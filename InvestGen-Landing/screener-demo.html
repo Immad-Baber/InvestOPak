@@ -1466,6 +1466,7 @@
                     } else if (opt.action === 'show-eli5') {
                         setTimeout(() => appendAIMessage("Basically, RSI acts like a stretched rubber band, if it's pulled too far down, it might snap back up. Bollinger Bands show the 'walls' of the market, and MACD tells us if the trend is accelerating.", { options: [ { label: "Got it, continue", nextStep: 5, action: 'activate-base-indicators' }, { label: "Add more indicators", action: 'show-add-indicators' } ] }), 300);
                     } else if (opt.action === 'show-add-indicators') {
+                        handleRightPanelTrigger('activate-base-indicators');
                         appendMultiSelect();
                     } else if (opt.action === 'run-what-if') {
                         setTimeout(() => appendAIMessage("Our RAG Agent found a similar scenario in 2022. High inflation typically squeezes cement margins. Adjusting fundamentals weight by -15%.", { options: [ { label: "Proceed to Final Assessment", nextStep: 7 } ] }), 400);
