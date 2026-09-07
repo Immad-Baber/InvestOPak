@@ -644,6 +644,7 @@
         }
         .stock-selector button:hover { background: var(--accent-hover); }
 
+
         /* Final Report Card */
         .final-report-card {
             background: var(--bg-secondary);
@@ -828,10 +829,10 @@
             // Step 3 (Agent Working State then Regime Detection)
             {
                 isAgentWorking: true,
-                aiMsg: (stock) => `I've detected a Sideways market regime for **${stock}**. Based on this, I recommend RSI, MACD, and Bollinger Bands.`,
+                aiMsg: (stock) => `I've detected a **Sideways (Range-Bound) market regime** for **${stock}**. In this regime, price oscillates between support and resistance without a clear trend direction. I'm applying **RSI**, **MACD**, and **Bollinger Bands** — the optimal indicator trio for this specific chart structure.`,
                 
                 options: [
-                    { label: "Continue with these", nextStep: 5, action: 'activate-base-indicators' },
+                    { label: "Apply these indicators", action: 'activate-base-indicators' },
                     { label: "Add more indicators", action: 'show-add-indicators' },
                     { label: "Why these?", action: 'show-why' }
                 ]
@@ -841,7 +842,7 @@
                 aiMsg: "RSI and Bollinger Bands are great for identifying overbought/oversold levels in a sideways (range-bound) market, while MACD helps spot momentum shifts.",
                 options: [
                     { label: "Simplify this (ELI5)", action: 'show-eli5' },
-                    { label: "Continue with these", nextStep: 5, action: 'activate-base-indicators' },
+                    { label: "Apply these indicators", action: 'activate-base-indicators' },
                     { label: "Add more indicators", action: 'show-add-indicators' }
                 ]
             },
@@ -871,6 +872,34 @@
                 options: []
             }
         ];
+
+        // ── Indicator Explanation Definitions ──
+        const INDICATOR_EXPLANATIONS = {
+            rsi: {
+                label: 'RSI',
+                humanText: 'Since the price is bouncing predictably between support and resistance, RSI helps us time our entries. Watch for it to dip below 30 to buy the bottom of the range, or rise above 70 to sell the top.'
+            },
+            macd: {
+                label: 'MACD',
+                humanText: 'This detects shifts in momentum. If you see a bullish crossover near the bottom of the price range, it confirms the bounce is legitimate.'
+            },
+            bb: {
+                label: 'Bollinger Bands',
+                humanText: "These literally draw the boundaries of our sideways range on the chart. If the price hugs the upper band, it's a good time to sell. If it touches the lower band, it's a buy signal."
+            },
+            adx: {
+                label: 'ADX',
+                humanText: 'I use this to monitor the strength of the trend. If ADX rises above 25, it means our sideways range is ending and a new trend is forming, so we should tighten our stops.'
+            },
+            obv: {
+                label: 'OBV',
+                humanText: "This tracks institutional volume. If OBV starts rising while the price is still flat, it's an early warning that the range will likely break out upwards."
+            },
+            atr: {
+                label: 'ATR',
+                humanText: "This measures how volatile the candles are. It helps us figure out exactly how far away to place our stop-loss so we don't get chopped out by normal market noise."
+            }
+        };
 
         // Helpers
         let isTyping = false;
@@ -1457,17 +1486,19 @@
                     
                     if (opt.nextStep !== undefined) {
                         step = opt.nextStep;
-                        if (opt.action) {
-                            handleRightPanelTrigger(opt.action);
-                        }
+                        if (opt.action) handleRightPanelTrigger(opt.action);
                         setTimeout(() => processStep(), 300);
                     } else if (opt.action === 'show-why') {
                         setTimeout(() => appendAIMessage(stateMachine[4].aiMsg, stateMachine[4]), 300);
                     } else if (opt.action === 'show-eli5') {
-                        setTimeout(() => appendAIMessage("Basically, RSI acts like a stretched rubber band, if it's pulled too far down, it might snap back up. Bollinger Bands show the 'walls' of the market, and MACD tells us if the trend is accelerating.", { options: [ { label: "Got it, continue", nextStep: 5, action: 'activate-base-indicators' }, { label: "Add more indicators", action: 'show-add-indicators' } ] }), 300);
+                        setTimeout(() => appendAIMessage("Basically, RSI acts like a stretched rubber band — if it's pulled too far down, it might snap back up. Bollinger Bands show the 'walls' of the market, and MACD tells us if the trend is accelerating.", { options: [ { label: "Got it, apply and explain", action: 'activate-base-indicators' }, { label: "Add more indicators", action: 'show-add-indicators' } ] }), 300);
                     } else if (opt.action === 'show-add-indicators') {
                         handleRightPanelTrigger('activate-base-indicators');
                         appendMultiSelect();
+                    } else if (opt.action === 'activate-base-indicators') {
+                        // Standalone: activate chips and explain
+                        handleRightPanelTrigger('activate-base-indicators');
+                        setTimeout(() => appendIndicatorExplanations(['rsi', 'macd', 'bb']), 1400);
                     } else if (opt.action === 'run-what-if') {
                         setTimeout(() => appendAIMessage("Our RAG Agent found a similar scenario in 2022. High inflation typically squeezes cement margins. Adjusting fundamentals weight by -15%.", { options: [ { label: "Proceed to Final Assessment", nextStep: 7 } ] }), 400);
                     }
@@ -1529,12 +1560,82 @@
                             toggleIndicator(chip);
                         }
                     });
+                    // Explain each newly added indicator
+                    const indicatorIds = selected.map(s => s.toLowerCase());
+                    setTimeout(() => appendIndicatorExplanations(indicatorIds, true), 800);
                 } else {
                     appendUserMessage("Don't add any");
+                    step = 5;
+                    setTimeout(() => processStep(), 300);
                 }
-                step = 5;
-                setTimeout(() => processStep(), 300);
             };
+        }
+
+        /**
+         * Wait for the isTyping lock to release, then run callback.
+         */
+        function waitForTyping(callback) {
+            if (!isTyping) { callback(); return; }
+            const check = setInterval(() => {
+                if (!isTyping) { clearInterval(check); callback(); }
+            }, 100);
+        }
+
+        /**
+         * Appends AI explanation cards for each indicator in the given list.
+         * @param {string[]} ids - Indicator IDs (e.g. ['rsi', 'macd', 'bb'])
+         * @param {boolean} isUserAdded - true when the user manually added them (vs AI auto-applied)
+         * @returns {Promise} resolves when all cards have been appended
+         */
+        function appendIndicatorExplanations(ids, isUserAdded = false) {
+            return new Promise(resolve => {
+                waitForTyping(async () => {
+                    const introText = isUserAdded
+                        ? "I've added those to the chart. Here is a quick breakdown of what they're showing:"
+                        : "Here is why these indicators work well for this sideways range:";
+
+                    await appendAIMessage(introText, {});
+
+                    for (const id of ids) {
+                        const exp = INDICATOR_EXPLANATIONS[id];
+                        if (!exp) continue;
+
+                        await appendAIMessage(exp.label + ": " + exp.humanText, {});
+                        await new Promise(r => setTimeout(r, 400));
+                    }
+
+                    // After explaining all indicators, show continue options if in a pre-step-5 state
+                    if (step < 5) {
+                        await new Promise(r => setTimeout(r, 500));
+                        const nextOpts = isUserAdded
+                            ? [ { label: 'Continue to Analysis', nextStep: 5 } ]
+                            : [ { label: 'Continue to Analysis', nextStep: 5 }, { label: 'Add more indicators', action: 'show-add-indicators' } ];
+                        const container = document.createElement('div');
+                        container.className = 'quick-replies';
+                        nextOpts.forEach(opt => {
+                            const btn = document.createElement('button');
+                            btn.className = 'qr-btn';
+                            btn.innerText = opt.label;
+                            btn.onclick = () => {
+                                container.style.display = 'none';
+                                appendUserMessage(opt.label);
+                                if (opt.nextStep !== undefined) {
+                                    step = opt.nextStep;
+                                    handleRightPanelTrigger('activate-base-indicators');
+                                    setTimeout(() => processStep(), 300);
+                                } else if (opt.action === 'show-add-indicators') {
+                                    appendMultiSelect();
+                                }
+                            };
+                            container.appendChild(btn);
+                        });
+                        chat.appendChild(container);
+                        scrollToBottom();
+                    }
+
+                    resolve();
+                });
+            });
         }
 
         function appendFinalCard() {
