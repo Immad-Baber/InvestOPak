@@ -936,9 +936,41 @@ a:hover {
    -------------------------------------------------------------------------- */
 .has-tip {
   position: relative;
-  cursor: help;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Only apply dotted border to inline glossary words in paragraphs, never to badges or pills */
+p .has-tip:not(.regime-status-pill):not(.badge) {
   border-bottom: 1px dotted var(--text-muted);
-  display: inline-block;
+}
+
+.regime-status-pill,
+.regime-status-pill.has-tip,
+.badge.has-tip {
+  border-bottom: none !important;
+  text-decoration: none !important;
+}
+
+.regime-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  line-height: 1.35;
+  border-bottom: none !important;
+}
+
+.regime-status-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
 }
 
 .has-tip .tip-box {
@@ -947,19 +979,20 @@ a:hover {
   width: 220px;
   background: #0f172a;
   color: #f8fafc;
-  text-align: left;
-  border-radius: var(--radius-md);
+  text-align: center;
+  border-radius: 6px;
   padding: 8px 12px;
   position: absolute;
-  z-index: 9999;
-  bottom: calc(100% + 8px);
+  z-index: 99999;
+  top: calc(100% + 8px) !important;
+  bottom: auto !important;
   left: 50%;
   transform: translateX(-50%) translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.15s ease, transform 0.15s ease;
   font-size: 0.75rem;
-  line-height: 1.45;
+  line-height: 1.4;
   font-weight: 400;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   pointer-events: none;
   white-space: normal;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -968,11 +1001,13 @@ a:hover {
 .has-tip .tip-box::after {
   content: "";
   position: absolute;
-  top: 100%;
+  bottom: 100% !important;
+  top: auto !important;
   left: 50%;
   transform: translateX(-50%);
   border: 5px solid transparent;
-  border-top-color: #0f172a;
+  border-bottom-color: #0f172a !important;
+  border-top-color: transparent !important;
 }
 
 .has-tip:hover .tip-box {

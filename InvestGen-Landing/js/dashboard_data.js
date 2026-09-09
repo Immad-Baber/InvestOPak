@@ -62,11 +62,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         
         // --- 3. Market Overview: Text Description ---
+        const marketText = document.querySelector('#market-regime-text');
         const marketDesc = document.querySelector('#market-regime-desc');
-        if (marketDesc) {
+        if (marketText) {
+            marketText.textContent = data.market_overview.regime;
+            if (data.market_overview.regime.includes("Bearish") && marketDesc) {
+                marketDesc.className = "regime-status-pill bearish-badge has-tip";
+            }
+        } else if (marketDesc) {
             marketDesc.textContent = data.market_overview.regime;
             if(data.market_overview.regime.includes("Bearish")) {
-                marketDesc.className = "badge bearish-badge";
+                marketDesc.className = "regime-status-pill bearish-badge has-tip";
             }
         }
 
@@ -280,6 +286,42 @@ function renderChart(chartData, containerId) {
         });
         ro.observe(chartContainer);
     }
+
+    // Live OHLC Legend on Crosshair Move
+    const legendEl = document.getElementById('index-chart-legend');
+    function updateLegend(candle) {
+        if (!legendEl || !candle) return;
+        const change = ((candle.close - candle.open) / candle.open) * 100;
+        const isUp = change >= 0;
+        const colorClass = isUp ? 'bullish' : 'bearish';
+        const sign = isUp ? '+' : '';
+        const timeStr = typeof candle.time === 'string' ? candle.time : new Date(candle.time * 1000).toISOString().split('T')[0];
+        legendEl.innerHTML = `
+            <span><strong style="color:var(--text-primary);">${timeStr}</strong></span>
+            <span>O: <strong>${Number(candle.open).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+            <span>H: <strong>${Number(candle.high).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+            <span>L: <strong>${Number(candle.low).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+            <span>C: <strong>${Number(candle.close).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+            <span class="${colorClass}"><strong>${sign}${change.toFixed(2)}%</strong></span>
+        `;
+    }
+
+    if (sortedData.length > 0) {
+        updateLegend(sortedData[sortedData.length - 1]);
+    }
+
+    chart.subscribeCrosshairMove(param => {
+        if (param.time && param.seriesData) {
+            const candle = param.seriesData.get(candlestickSeries);
+            if (candle) {
+                updateLegend(candle);
+                return;
+            }
+        }
+        if (sortedData.length > 0) {
+            updateLegend(sortedData[sortedData.length - 1]);
+        }
+    });
 
     // Add filter logic if buttons exist
     const filterBtns = document.querySelectorAll('.filter-btn');

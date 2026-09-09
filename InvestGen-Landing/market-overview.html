@@ -6,7 +6,36 @@
     <title>InvestOPak | Market Overview</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=4" rel="stylesheet"/>
+    <link href="css/style.css?v=15" rel="stylesheet"/>
+    <style>
+        .regime-status-pill, .regime-status-pill.has-tip, .market-status .has-tip {
+            border-bottom: none !important;
+            text-decoration: none !important;
+        }
+        .has-tip .tip-box, .regime-tooltip {
+            top: calc(100% + 8px) !important;
+            bottom: auto !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 220px !important;
+            text-align: center !important;
+            padding: 8px 12px !important;
+            font-size: 0.75rem !important;
+            font-weight: 400 !important;
+            line-height: 1.4 !important;
+            border-radius: 6px !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+        }
+        .has-tip .tip-box::after, .regime-tooltip::after {
+            bottom: 100% !important;
+            top: auto !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            border: 5px solid transparent !important;
+            border-bottom-color: #0f172a !important;
+            border-top-color: transparent !important;
+        }
+    </style>
     <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body class="dashboard-body">
@@ -61,8 +90,10 @@
                     <p class="market-status">PSX Benchmark Index &amp; Global Macro Asset Overview</p>
                 </div>
                 <div style="display: flex; gap: 0.5rem;">
-                    <span class="badge bullish-badge" id="market-regime-desc" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
-                        <i class="fas fa-arrow-trend-up"></i> Trending Bullish
+                    <span class="regime-status-pill bullish-badge has-tip" id="market-regime-desc" style="padding: 0.4rem 0.85rem; font-size: 0.8rem; border-bottom: none !important; text-decoration: none !important; cursor: pointer;">
+                        <i class="fas fa-arrow-trend-up"></i>
+                        <span id="market-regime-text">Trending Bullish</span>
+                        <span class="tip-box" style="top: calc(100% + 8px) !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; width: 220px !important; text-align: center !important;">Low-volatility regime with strong institutional momentum.</span>
                     </span>
                 </div>
             </div>
@@ -118,6 +149,7 @@
                     </div>
                 </div>
                 <div class="widget-body" style="padding: 0.75rem;">
+                    <div id="index-chart-legend" style="display: flex; gap: 12px; align-items: center; font-size: 0.75rem; color: var(--text-muted); padding: 4px 8px; margin-bottom: 6px; border-radius: 4px; min-height: 24px;"></div>
                     <div id="index-chart-container" style="height: 380px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center;">
                         <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fas fa-circle-notch fa-spin"></i> Loading Index Chart...</span>
                     </div>

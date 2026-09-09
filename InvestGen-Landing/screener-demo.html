@@ -744,8 +744,9 @@
 
     <!-- Candlestick Chart -->
     <div class="chart-box">
-      <div class="regime-badge" id="regime-badge">
-        <i class="fas fa-arrows-alt-h"></i> Sideways Market
+      <div id="screener-chart-legend" style="position: absolute; top: 10px; left: 12px; z-index: 10; font-size: 0.72rem; display: flex; gap: 8px; align-items: center; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 4px; pointer-events: none;"></div>
+      <div class="regime-badge active" id="regime-badge" style="background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); opacity: 1;">
+        <i class="fas fa-arrow-trend-up"></i> KSE-100: Trending Bullish
       </div>
       <div id="stockChartContainer" style="width:100%; height:100%;"></div>
     </div>
@@ -908,6 +909,52 @@
         let indicatorSeries = {};
         let oscillatorCharts = {};
 
+        let currentMarketData = null;
+        let currentChartData = [];
+
+        function updateScreenerLegend(candle) {
+            const legend = document.getElementById('screener-chart-legend');
+            if (!legend || !candle) return;
+            const change = ((candle.close - candle.open) / (candle.open || 1)) * 100;
+            const isUp = change >= 0;
+            const color = isUp ? '#10b981' : '#ef4444';
+            const sign = isUp ? '+' : '';
+            const timeStr = typeof candle.time === 'string' ? candle.time : new Date(candle.time * 1000).toISOString().split('T')[0];
+            const titlePrefix = selectedStock ? selectedStock : 'KSE-100';
+            legend.innerHTML = `
+                <span style="font-weight:700; color:var(--text-primary);">${titlePrefix}</span>
+                <span style="opacity:0.6;">${timeStr}</span>
+                <span>O: <strong>${Number(candle.open).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+                <span>H: <strong>${Number(candle.high).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+                <span>L: <strong>${Number(candle.low).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+                <span>C: <strong>${Number(candle.close).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</strong></span>
+                <span style="color:${color}; font-weight:700;">${sign}${change.toFixed(2)}%</span>
+            `;
+        }
+
+        async function fetchMarketData() {
+            try {
+                const res = await fetch('data/market_data.json?t=' + Date.now());
+                if (res.ok) {
+                    currentMarketData = await res.json();
+                    if (currentMarketData?.market_overview?.index_chart?.length > 0) {
+                        const sortedIndex = [...currentMarketData.market_overview.index_chart].sort((a, b) => new Date(a.time) - new Date(b.time));
+                        if (!selectedStock) {
+                            currentChartData = sortedIndex;
+                            if (candleSeries && chartInstance) {
+                                candleSeries.setData(currentChartData);
+                                chartInstance.timeScale().fitContent();
+                                updateChartIndicators();
+                                updateScreenerLegend(currentChartData[currentChartData.length - 1]);
+                            }
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn("Could not fetch market_data.json:", err);
+            }
+        }
+
         function initChart() {
             const container = document.getElementById('stockChartContainer');
             if (!container) return;
@@ -941,18 +988,44 @@
                 borderVisible: false, wickUpColor: '#10b981', wickDownColor: '#ef4444'
             });
 
-            // Default: market-level data (KSE-100 range ~70k)
-            const data = generateCandles(60, 70000, 500, 800);
-            candleSeries.setData(data);
-            setTimeout(() => {
-                chartInstance.timeScale().fitContent();
-                updateChartIndicators();
-            }, 100);
+            chartInstance.subscribeCrosshairMove(param => {
+                if (param.time && param.seriesData) {
+                    const candle = param.seriesData.get(candleSeries);
+                    if (candle) {
+                        updateScreenerLegend(candle);
+                        return;
+                    }
+                }
+                if (currentChartData.length > 0) {
+                    updateScreenerLegend(currentChartData[currentChartData.length - 1]);
+                }
+            });
+
+            // Initial load with market data if already ready, otherwise generate temporary matching set until fetch finishes
+            if (currentChartData.length > 0) {
+                candleSeries.setData(currentChartData);
+                setTimeout(() => {
+                    chartInstance.timeScale().fitContent();
+                    updateChartIndicators();
+                    updateScreenerLegend(currentChartData[currentChartData.length - 1]);
+                }, 100);
+            } else {
+                fetchMarketData().then(() => {
+                    if (currentChartData.length > 0) {
+                        candleSeries.setData(currentChartData);
+                        setTimeout(() => {
+                            chartInstance.timeScale().fitContent();
+                            updateChartIndicators();
+                            updateScreenerLegend(currentChartData[currentChartData.length - 1]);
+                        }, 100);
+                    }
+                });
+            }
         }
 
         function generateCandles(count, startPrice, fluctSmall, fluctBig) {
             const data = [];
-            let time = new Date('2023-01-01').getTime();
+            let time = new Date('2026-06-01').getTime();
             let price = startPrice;
             for (let i = 0; i < count; i++) {
                 time += 86400000;
@@ -960,7 +1033,7 @@
                 const close = open + (Math.random() - 0.5) * fluctBig;
                 const high = Math.max(open, close) + Math.random() * (fluctSmall / 2);
                 const low = Math.min(open, close) - Math.random() * (fluctSmall / 2);
-                data.push({ time: Math.floor(time / 1000), open, high, low, close });
+                data.push({ time: new Date(time).toISOString().split('T')[0], open: parseFloat(open.toFixed(2)), high: parseFloat(high.toFixed(2)), low: parseFloat(low.toFixed(2)), close: parseFloat(close.toFixed(2)) });
                 price = close;
             }
             return data;
@@ -986,42 +1059,73 @@
             }
         });
         
-        // Switch chart to specific stock (stock-level prices ~100-300 range)
+        // Switch chart to specific stock (using real PSX data from market_data.json if available)
         function updateChartToStock(stock) {
             if (!candleSeries || !chartInstance) return;
-            const data = generateCandles(60, 185, 4, 8);
-            candleSeries.setData(data);
+            const ticker = stock.toUpperCase();
+            const regimeBadge = document.getElementById('regime-badge');
+            
+            if (currentMarketData?.stocks?.[ticker]?.chart_data?.length > 0) {
+                const stockInfo = currentMarketData.stocks[ticker];
+                currentChartData = [...stockInfo.chart_data].sort((a, b) => new Date(a.time) - new Date(b.time));
+                candleSeries.setData(currentChartData);
+                
+                if (regimeBadge) {
+                    regimeBadge.className = 'regime-badge active';
+                    if (stockInfo.regime === 'Trending Bullish' || stockInfo.regime === 'Bullish') {
+                        regimeBadge.style.cssText = 'background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); opacity: 1;';
+                        regimeBadge.innerHTML = `<i class="fas fa-arrow-trend-up"></i> ${ticker}: Trending Bullish`;
+                    } else if (stockInfo.regime === 'Trending Bearish' || stockInfo.regime === 'Bearish') {
+                        regimeBadge.style.cssText = 'background: rgba(239, 68, 68, 0.14); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); opacity: 1;';
+                        regimeBadge.innerHTML = `<i class="fas fa-arrow-trend-down"></i> ${ticker}: Trending Bearish`;
+                    } else {
+                        regimeBadge.style.cssText = 'background: rgba(245, 158, 11, 0.14); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3); opacity: 1;';
+                        regimeBadge.innerHTML = `<i class="fas fa-arrows-alt-h"></i> ${ticker}: Sideways Market`;
+                    }
+                }
+            } else {
+                const data = generateCandles(60, 185, 4, 8);
+                currentChartData = data;
+                candleSeries.setData(data);
+                if (regimeBadge) {
+                    regimeBadge.className = 'regime-badge active';
+                    regimeBadge.style.cssText = 'background: rgba(245, 158, 11, 0.14); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3); opacity: 1;';
+                    regimeBadge.innerHTML = `<i class="fas fa-arrows-alt-h"></i> ${ticker}: Sideways Market`;
+                }
+            }
+
             setTimeout(() => {
                 chartInstance.timeScale().fitContent();
                 updateChartIndicators();
-            }, 100);
+                if (currentChartData.length > 0) {
+                    updateScreenerLegend(currentChartData[currentChartData.length - 1]);
+                }
+            }, 80);
         }
 
         // Setup chart time filters
         document.addEventListener('DOMContentLoaded', () => {
+            fetchMarketData();
+
             const filterBtns = document.querySelectorAll('.filter-btn');
             filterBtns.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     filterBtns.forEach(b => b.classList.remove('active'));
                     e.target.classList.add('active');
                     
-                    if(!chartInstance || !candleSeries) return;
+                    if(!chartInstance || !candleSeries || currentChartData.length === 0) return;
                     
                     const period = e.target.getAttribute('data-period');
-                    const timeScale = chartInstance.timeScale();
-                    const mockData = candleSeries.data();
-                    if(!mockData || mockData.length === 0) return;
+                    let filtered = [...currentChartData];
+                    if (period === '7D') filtered = currentChartData.slice(-7);
+                    else if (period === '1M') filtered = currentChartData.slice(-30);
+                    else if (period === '3M') filtered = currentChartData.slice(-90);
                     
-                    if (period === 'ALL' || period === '3M') {
-                        timeScale.fitContent();
-                    } else if (period === '1M') {
-                        const startData = mockData[Math.max(0, mockData.length - 30)];
-                        const endData = mockData[mockData.length - 1];
-                        timeScale.setVisibleRange({ from: startData.time, to: endData.time });
-                    } else if (period === '7D') {
-                        const startData = mockData[Math.max(0, mockData.length - 7)];
-                        const endData = mockData[mockData.length - 1];
-                        timeScale.setVisibleRange({ from: startData.time, to: endData.time });
+                    candleSeries.setData(filtered);
+                    chartInstance.timeScale().fitContent();
+                    updateChartIndicators();
+                    if (filtered.length > 0) {
+                        updateScreenerLegend(filtered[filtered.length - 1]);
                     }
                 });
             });
