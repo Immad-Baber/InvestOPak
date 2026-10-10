@@ -1,0 +1,158 @@
+"""Market-regime detection with an ensemble of Gaussian HMMs.
+
+Design (follows the ensemble-HMM idea in the proposal's literature review):
+  * features  : daily log-return, 10-day realised volatility, 20-day mean return (momentum)
+  * model     : 3-state Gaussian HMM, several random seeds
+  * labelling : in each model the state with the highest mean momentum = Bullish,
+                lowest = Bearish, the other = Sideways
+  * ensemble  : soft vote (average of the models' posterior probabilities per label)
+  * smoothing : regime runs shorter than MIN_REGIME_DAYS are merged into the neighbouring regime
+
+IMPORTANT (for the evaluation chapter): the model is fitted on the stock's full history and the
+posterior probabilities use forward-backward over the whole sequence, so labels for PAST days use
+some future information. This is fine for describing history on a chart and exact for the latest
+day, but backtests in Phase 4 must use an expanding-window (walk-forward) fit instead.
+"""
+from __future__ import annotations
+
+import warnings
+from typing import Dict, List
+
+import numpy as np
+import pandas as pd
+
+from . import config
+
+LABELS = ["Bearish", "Sideways", "Bullish"]
+_mem: Dict[str, dict] = {}
+
+
+def _features(df: pd.DataFrame) -> pd.DataFrame:
+    r = np.log(df["close"]).diff().clip(-config.RETURN_CLIP, config.RETURN_CLIP)
+    f = pd.DataFrame({
+        "ret": r,
+        "vol10": r.rolling(10).std(),
+        "mom20": r.rolling(20).mean(),
+    })
+    return f.dropna()
+
+
+def _fit_one(X: np.ndarray, mom: np.ndarray, seed: int):
+    from hmmlearn.hmm import GaussianHMM
+
+    n = config.HMM_STATES
+    model = GaussianHMM(n_components=n, covariance_type="diag", n_iter=200, tol=1e-3,
+                        min_covar=1e-3, random_state=seed, init_params="mc", params="stmc")
+    # "sticky" prior: regimes are persistent
+    model.startprob_ = np.full(n, 1.0 / n)
+    trans = np.full((n, n), 0.1 / (n - 1))
+    np.fill_diagonal(trans, 0.9)
+    model.transmat_ = trans
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        model.fit(X)
+        post = model.predict_proba(X)
+
+    hard = post.argmax(axis=1)
+    state_mom = np.array([mom[hard == s].mean() if (hard == s).any() else np.nan for s in range(n)])
+    order = np.argsort(np.nan_to_num(state_mom, nan=0.0))          # low -> high momentum
+    label_of_state = {int(order[0]): "Bearish", int(order[-1]): "Bullish"}
+    for s in range(n):
+        label_of_state.setdefault(s, "Sideways")
+    # posterior per label (n x 3, columns = LABELS)
+    out = np.zeros((len(X), 3))
+    for s, lab in label_of_state.items():
+        out[:, LABELS.index(lab)] += post[:, s]
+    return out
+
+
+def _segments(labels: List[str]):
+    segs, start = [], 0
+    for i in range(1, len(labels) + 1):
+        if i == len(labels) or labels[i] != labels[start]:
+            segs.append([start, i - 1, labels[start]])
+            start = i
+    return segs
+
+
+def _smooth(labels: List[str], min_len: int) -> List[str]:
+    labs = list(labels)
+    while True:
+        segs = _segments(labs)
+        if len(segs) < 2:
+            return labs
+        short = [(e - s, i) for i, (s, e, _) in enumerate(segs) if e - s + 1 < min_len]
+        if not short:
+            return labs
+        _, i = min(short)                                        # merge the shortest run first
+        s, e, _ = segs[i]
+        new = segs[i - 1][2] if i > 0 else segs[i + 1][2]
+        for k in range(s, e + 1):
+            labs[k] = new
+
+
+def detect(ticker: str, df: pd.DataFrame) -> dict:
+    """Return {"labels": Series[str], "conf": Series[float 0-1], "probs": DataFrame, "agreement": float}."""
+    sig = (len(df), str(df.index[-1]), float(df["close"].iloc[-1]))
+    hit = _mem.get(ticker)
+    if hit and hit["sig"] == sig:
+        return hit["res"]
+
+    if len(df) < config.MIN_HISTORY_ROWS:
+        raise ValueError(f"{ticker}: only {len(df)} rows of history, need at least {config.MIN_HISTORY_ROWS}")
+
+    feats = _features(df)
+    raw = feats.values
+    X = (raw - raw.mean(axis=0)) / (raw.std(axis=0) + 1e-9)
+    mom = feats["mom20"].values
+
+    runs = [_fit_one(X, mom, seed) for seed in config.HMM_SEEDS]
+    avg = np.mean(runs, axis=0)                                  # soft vote
+    hard = [LABELS[i] for i in avg.argmax(axis=1)]
+    smooth = _smooth(hard, config.MIN_REGIME_DAYS)
+
+    probs = pd.DataFrame(avg, index=feats.index, columns=LABELS)
+    labels = pd.Series(smooth, index=feats.index)
+    conf = pd.Series([avg[i, LABELS.index(l)] for i, l in enumerate(smooth)], index=feats.index)
+
+    last_votes = [LABELS[r[-1].argmax()] for r in runs]
+    agreement = float(np.mean([v == smooth[-1] for v in last_votes]))
+
+    res = {"labels": labels, "conf": conf, "probs": probs, "agreement": agreement, "n_models": len(runs)}
+    _mem[ticker] = {"sig": sig, "res": res}
+    return res
+
+
+def regime_stats(df: pd.DataFrame, labels: pd.Series) -> dict:
+    """Descriptive history of each regime for this stock (in-sample)."""
+    close = df["close"].reindex(labels.index)
+    fwd20 = close.shift(-20) / close - 1
+    out = {}
+    segs = _segments(list(labels.values))
+    for lab in LABELS:
+        mask = labels == lab
+        lens = [e - s + 1 for s, e, l in segs if l == lab]
+        f = fwd20[mask].dropna()
+        out[lab] = {
+            "pct_time": round(float(mask.mean()) * 100, 1),
+            "episodes": len(lens),
+            "avg_duration_days": round(float(np.mean(lens)), 1) if lens else 0.0,
+            "avg_fwd_20d_return_pct": round(float(f.mean()) * 100, 2) if len(f) else None,
+            "pct_positive_fwd_20d": round(float((f > 0).mean()) * 100, 1) if len(f) else None,
+        }
+    return out
+
+
+def current_regime_info(labels: pd.Series, conf: pd.Series, probs: pd.DataFrame, agreement: float) -> dict:
+    segs = _segments(list(labels.values))
+    s, e, lab = segs[-1]
+    p = probs.iloc[-1]
+    return {
+        "code": lab,
+        "label": {"Bullish": "Trending Bullish", "Bearish": "Trending Bearish", "Sideways": "Sideways (Range-Bound)"}[lab],
+        "confidence": round(float(conf.iloc[-1]) * 100),
+        "model_agreement": round(agreement * 100),
+        "since": labels.index[s].strftime("%Y-%m-%d"),
+        "duration_days": int(e - s + 1),
+        "probabilities": {k: round(float(p[k]) * 100, 1) for k in LABELS},
+    }
