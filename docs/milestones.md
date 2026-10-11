@@ -10,7 +10,7 @@ The following table tracks Module 1 mid-evaluation progress across architectural
 | **Quantitative Calibration Spike (Brier Score, ECE, HMM vs GMM)** | Taha Salam | TBD | Completed (Offline Spike) | [InvestGen-Landing/unified_comparison.py](file:///c:/Users/Taha%20Salam/OneDrive/Documents/PSX-prototype-/InvestGen-Landing/unified_comparison.py), [InvestGen-Landing/calibration.html](file:///c:/Users/Taha%20Salam/OneDrive/Documents/PSX-prototype-/InvestGen-Landing/calibration.html) |
 | **Interactive Frontend Prototype & AI Screener Demo** | Immad Baber | TBD | Completed (Prototype) | [InvestGen-Landing/screener-demo.html](file:///c:/Users/Taha%20Salam/OneDrive/Documents/PSX-prototype-/InvestGen-Landing/screener-demo.html), [InvestGen-Landing/dashboard.html](file:///c:/Users/Taha%20Salam/OneDrive/Documents/PSX-prototype-/InvestGen-Landing/dashboard.html) |
 | **Market Regime Detection & Recommendation Backend Service** | Manahil | TBD | In Progress (Isolated Branch) | Remote branch `origin/manahil:InvestGen-Landing/backend/` |
-| **Continuous Integration (CI) & Release Automation Pipeline** | Taha Salam | TBD | Pending Step 3 | TBD (Proposed: `.github/workflows/ci.yml`) |
+| **Continuous Integration (CI) & Release Automation Pipeline** | Taha Salam | TBD | Completed (Implemented; Remote Run Pending) | [.github/workflows/ci.yml](file:///c:/Users/Taha%20Salam/OneDrive/Documents/PSX-prototype-/.github/workflows/ci.yml) |
 | **Frontend to Backend API Integration** | Team | TBD | Pending Integration | TBD |
 | **Module 1 Evaluation Deliverables & Presentation Deck** | Team | TBD | In Progress | TBD |
 

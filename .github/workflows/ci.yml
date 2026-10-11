@@ -1,0 +1,81 @@
+name: CI & Release Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Code Validation & Test Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate Python syntax
+        run: |
+          echo "Validating Python syntax for repository scripts..."
+          python -m compileall -q InvestGen-Landing/
+
+      - name: Run automated test suite (if present)
+        run: |
+          if [ -f "InvestGen-Landing/backend/selftest.py" ]; then
+            echo "Backend self-test suite detected."
+            if [ -f "InvestGen-Landing/backend/requirements.txt" ]; then
+              echo "Installing backend dependencies required for tests..."
+              pip install --no-cache-dir -r InvestGen-Landing/backend/requirements.txt
+            fi
+            echo "Running backend/selftest.py via module invocation..."
+            (cd InvestGen-Landing && python -m backend.selftest)
+          elif [ -d "tests" ] || [ -d "test" ]; then
+            echo "Test directory detected. Installing pytest and running tests..."
+            pip install --no-cache-dir pytest
+            pytest
+          else
+            echo "::notice title=Test Suite Status::No automated test suite is present on this branch yet. Backend self-tests (selftest.py) are currently under development on origin/manahil."
+          fi
+
+  release:
+    name: Build & Draft Release Archive
+    needs: validate
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build release archive
+        run: |
+          ARCHIVE_NAME="investopak-${GITHUB_REF_NAME}.zip"
+          echo "Packaging repository archive via git archive with top-level prefix: ${ARCHIVE_NAME}"
+          git archive --format=zip --prefix="investopak-${GITHUB_REF_NAME}/" --output="${ARCHIVE_NAME}" HEAD
+          echo "Archive generated successfully:"
+          ls -lh "${ARCHIVE_NAME}"
+
+      - name: Create Draft GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "INVESTOPAK ${GITHUB_REF_NAME}" \
+            --draft \
+            --notes "Draft release for INVESTOPAK prototype tag ${GITHUB_REF_NAME}. Contains prototype UI, documentation, and quantitative calibration scripts." \
+            "${ARCHIVE_NAME}"

@@ -95,6 +95,14 @@ python InvestGen-Landing/unified_comparison.py
 
 ---
 
+## Continuous Integration & Release Automation
+
+The repository includes a GitHub Actions workflow defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+* **Validation**: Automatically triggers on pushes and pull requests targeting `main` and `develop`. It compiles Python source files to ensure syntax integrity, installs requirements if present, and executes automated test suites (or logs a notice when test suites are still under development on isolated feature branches).
+* **Draft Releases**: Automatically triggers when a semantic version tag (e.g., `v0.1.0`) is pushed. It builds a clean ZIP archive of the repository using `git archive` (excluding caches, virtual environments, and IDE configs) and publishes a **Draft** GitHub Release for team review before final publication.
+
+---
+
 ## Contributing and Milestones
 
 * See [CONTRIBUTING.md](file:///c:/Users/Taha%20Salam/OneDrive/Documents/PSX-prototype-/CONTRIBUTING.md) for branch naming conventions (`feat/*`, `fix/*`), review procedures, and integration workflows.
