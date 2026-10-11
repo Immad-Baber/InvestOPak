@@ -955,6 +955,17 @@
             } catch (e) {}
         }
 
+        // On load: tell the user immediately whether the backend is connected
+        let availableTickers = [];
+        fetch(`${API_BASE}/api/health`).then(r => r.json()).then(h => {
+            availableTickers = h.tickers || [];
+            const el = document.getElementById('backend-status');
+            if (el) { el.textContent = `Backend connected \u00b7 ${h.stocks_available} stocks`; el.style.background = 'rgba(16,185,129,0.14)'; el.style.color = '#10b981'; }
+        }).catch(() => {
+            const el = document.getElementById('backend-status');
+            if (el) { el.textContent = 'Backend offline - start the server'; el.style.background = 'rgba(239,68,68,0.14)'; el.style.color = '#ef4444'; }
+        });
+
         function setBackendStatus(ok, a) {
             const el = document.getElementById('backend-status');
             if (!el) return;
@@ -1918,6 +1929,11 @@
             chat.appendChild(container);
             scrollToBottom();
 
+            const inp = document.getElementById('stock-inp');
+            if (availableTickers.length) {
+                inp.placeholder = 'e.g. ' + availableTickers.slice(0, 4).join(', ');
+                if (!availableTickers.includes(inp.value.toUpperCase())) inp.value = availableTickers[0];
+            }
             document.getElementById('stock-btn').onclick = () => {
                 const val = document.getElementById('stock-inp').value || 'LUCK';
                 selectedStock = val.toUpperCase();
