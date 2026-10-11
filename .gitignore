@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# SQLite databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Editor and type checker configurations
+.vscode/
+pyrightconfig.json
+
+# Testing and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Operating System artifacts
+.DS_Store
+Thumbs.db
