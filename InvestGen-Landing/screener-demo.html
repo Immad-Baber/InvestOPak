@@ -716,7 +716,7 @@
 <div class="glass-panel chat-container">
 <div class="chat-header">
 <h2><i class="fas fa-robot" style="color: var(--accent-color);"></i> Interactive Screener</h2>
-<span class="demo-badge">Demo Mode</span>
+<span class="demo-badge" id="backend-status">Demo Mode</span>
 </div>
 <div class="chat-messages" id="chat">
 <!-- Messages injected via JS -->
@@ -737,6 +737,7 @@
     <div class="tab-group" id="chart-filters-container">
       <button class="tab-btn active filter-btn" data-period="ALL">All</button>
       <button class="tab-btn filter-btn" data-period="3M">3M</button>
+      <button class="tab-btn filter-btn" data-period="1Y">1Y</button>
       <button class="tab-btn filter-btn" data-period="1M">1M</button>
       <button class="tab-btn filter-btn" data-period="7D">7D</button>
     </div>
@@ -745,9 +746,10 @@
     <!-- Candlestick Chart -->
     <div class="chart-box">
       <div id="screener-chart-legend" style="position: absolute; top: 10px; left: 12px; z-index: 10; font-size: 0.72rem; display: flex; gap: 8px; align-items: center; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 4px; pointer-events: none;"></div>
-      <div class="regime-badge active" id="regime-badge" style="background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); opacity: 1;">
+      <div class="regime-badge active" id="regime-badge" style="top: 40px; right: 64px; background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); opacity: 1;">
         <i class="fas fa-arrow-trend-up"></i> KSE-100: Trending Bullish
       </div>
+      <div id="regime-legend" style="display:none; position:absolute; bottom:30px; left:10px; z-index:10; font-size:0.68rem; gap:10px; align-items:center; color:var(--text-muted); background:var(--bg-secondary); border:1px solid var(--border-color); padding:3px 8px; border-radius:4px; pointer-events:none;"></div>
       <div id="stockChartContainer" style="width:100%; height:100%;"></div>
     </div>
     
@@ -766,6 +768,7 @@
         <div class="chip" id="chip-bb"   onclick="toggleIndicator(this)" data-tip="<strong>Bollinger Bands (20)</strong><br>Shows volatility bands. Price at upper band may reverse down; lower band may bounce up.">Bollinger Bands</div>
         <div class="chip" id="chip-adx"  onclick="toggleIndicator(this)" data-tip="<strong>ADX</strong><br>Average Directional Index: Measures trend strength regardless of direction. >25 = strong trend.">ADX</div>
         <div class="chip" id="chip-obv"  onclick="toggleIndicator(this)" data-tip="<strong>OBV</strong><br>On-Balance Volume: Uses volume flow to confirm price trends and detect accumulation/distribution.">OBV</div>
+        <div class="chip" id="chip-ema"  onclick="toggleIndicator(this)" data-tip="<strong>EMA</strong><br>Exponential Moving Average: a smoothed average of recent prices. Price above a rising EMA signals an uptrend.">EMA</div>
         <div class="chip" id="chip-atr"  onclick="toggleIndicator(this)" data-tip="<strong>ATR</strong><br>Average True Range: Measures volatility to help set safe, calibrated stop-loss levels.">ATR</div>
       </div>
     </div>
@@ -787,7 +790,7 @@
       <div class="conf-bar-track">
         <div class="conf-bar-fill" id="conf-meter"></div>
       </div>
-      <p class="conf-sub">Based on current market regime &amp; disconfirmation analysis</p>
+      <p class="conf-sub">Regime-detection confidence (HMM ensemble agreement). Calibrated forecast confidence (Brier/ECE) arrives in a later iteration.</p>
     </div>
 
   </div>
@@ -830,17 +833,18 @@
             // Step 3 (Agent Working State then Regime Detection)
             {
                 isAgentWorking: true,
-                aiMsg: (stock) => `I've detected a **Sideways (Range-Bound) market regime** for **${stock}**. In this regime, price oscillates between support and resistance without a clear trend direction. I'm applying **RSI**, **MACD**, and **Bollinger Bands** — the optimal indicator trio for this specific chart structure.`,
+                aiMsg: (stock) => buildRegimeMessage(stock),
                 
                 options: [
                     { label: "Apply these indicators", action: 'activate-base-indicators' },
                     { label: "Add more indicators", action: 'show-add-indicators' },
+                    { label: "Remove some", action: 'show-remove-indicators' },
                     { label: "Why these?", action: 'show-why' }
                 ]
             },
             // Step 4 (Dummy for explanation + ELI5)
             {
-                aiMsg: "RSI and Bollinger Bands are great for identifying overbought/oversold levels in a sideways (range-bound) market, while MACD helps spot momentum shifts.",
+                aiMsg: () => buildWhyMessage(),
                 options: [
                     { label: "Simplify this (ELI5)", action: 'show-eli5' },
                     { label: "Apply these indicators", action: 'activate-base-indicators' },
@@ -902,6 +906,283 @@
             }
         };
 
+        // ═══════════════ InvestOPak backend integration (Iteration 1) ═══════════════
+        // The page talks to the FastAPI backend (backend/main.py). If the backend is not reachable
+        // everything falls back to the original demo behaviour.
+        const API_BASE = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+        const sessionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+        const prefs = { goal: null, risk: null };      // answers from the first two chat questions
+        let analysis = null;                           // latest /analysis response (null = demo mode)
+        let analysisError = '';
+        let recommendedIds = [];                       // indicators the backend recommends for the current regime
+        let backendSeries = {};                        // id -> {1: Map(time->value), 2: ..., 3: ...}
+        let viewData = [];                             // candles currently shown on the chart
+        let regimeSeries = null;
+        const analysisPromises = {};
+
+        const REGIME_BAND = {
+            Bullish:  'rgba(16, 185, 129, 0.16)',
+            Bearish:  'rgba(239, 68, 68, 0.16)',
+            Sideways: 'rgba(245, 158, 11, 0.12)'
+        };
+        const REGIME_SOLID = { Bullish: '#10b981', Bearish: '#ef4444', Sideways: '#f59e0b' };
+        const TONE_COLORS = { bullish: '#10b981', bearish: '#ef4444', neutral: '#f59e0b' };
+
+        function loadAnalysis(ticker) {
+            const q = new URLSearchParams({ days: 1260 });
+            if (prefs.goal) q.set('goal', prefs.goal);
+            if (prefs.risk) q.set('risk', prefs.risk);
+            const url = `${API_BASE}/api/stocks/${encodeURIComponent(ticker)}/analysis?${q}`;
+            if (!analysisPromises[url]) {
+                analysisPromises[url] = fetch(url).then(async res => {
+                    if (!res.ok) {
+                        let msg = res.statusText;
+                        try { msg = (await res.json()).detail || msg; } catch (e) {}
+                        const err = new Error(msg); err.http = true; throw err;
+                    }
+                    return res.json();
+                }).catch(err => { delete analysisPromises[url]; throw err; });
+            }
+            return analysisPromises[url];
+        }
+
+        function logDecision(action, indicators, note) {
+            try {
+                fetch(`${API_BASE}/api/decisions`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_id: sessionId, ticker: selectedStock || null, action, indicators: indicators || [], note: note || null })
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        // On load: tell the user immediately whether the backend is connected
+        let availableTickers = [];
+        fetch(`${API_BASE}/api/health`).then(r => r.json()).then(h => {
+            availableTickers = h.tickers || [];
+            const el = document.getElementById('backend-status');
+            if (el) { el.textContent = `Backend connected \u00b7 ${h.stocks_available} stocks`; el.style.background = 'rgba(16,185,129,0.14)'; el.style.color = '#10b981'; }
+        }).catch(() => {
+            const el = document.getElementById('backend-status');
+            if (el) { el.textContent = 'Backend offline - start the server'; el.style.background = 'rgba(239,68,68,0.14)'; el.style.color = '#ef4444'; }
+        });
+
+        function setBackendStatus(ok, a) {
+            const el = document.getElementById('backend-status');
+            if (!el) return;
+            if (ok && a) {
+                el.textContent = `Live data \u00b7 ${a.data_quality.rows.toLocaleString()} bars`;
+                el.style.background = 'rgba(16,185,129,0.14)'; el.style.color = '#10b981';
+            } else {
+                el.textContent = 'Demo Mode (backend offline)';
+                el.style.background = ''; el.style.color = '';
+            }
+        }
+
+        // ── regime shading: a full-height histogram series drawn underneath the candles ──
+        function ensureRegimeSeries() {
+            if (regimeSeries || !chartInstance) return;
+            regimeSeries = chartInstance.addSeries(LightweightCharts.HistogramSeries, {
+                priceScaleId: '', priceLineVisible: false, lastValueVisible: false, base: 0
+            });
+            regimeSeries.priceScale().applyOptions({ scaleMargins: { top: 0, bottom: 0 } });
+        }
+
+        function applyRegimeBands(data) {
+            if (!regimeSeries) return;
+            regimeSeries.setData(data.map(d => REGIME_BAND[d.regime]
+                ? { time: d.time, value: 1, color: REGIME_BAND[d.regime] }
+                : { time: d.time }));
+        }
+
+        // every change of the visible candles goes through here
+        function setCandles(data) {
+            viewData = data;
+            candleSeries.setData(data);
+            applyRegimeBands(data);
+            resetIndicatorSeries();                    // indicators are rebuilt for the new data window
+        }
+
+        function disposeOscillator(id) {
+            const o = oscillatorCharts[id];
+            if (!o) return;
+            try { chartInstance.timeScale().unsubscribeVisibleTimeRangeChange(o.mainSync); } catch (e) {}
+            try { o.chart.remove(); } catch (e) {}
+            o.pane.remove();
+            delete oscillatorCharts[id];
+        }
+
+        function resetIndicatorSeries() {
+            Object.keys(indicatorSeries).forEach(k => {
+                try { chartInstance.removeSeries(indicatorSeries[k]); } catch (e) {}
+                delete indicatorSeries[k];
+            });
+            Object.keys(oscillatorCharts).forEach(disposeOscillator);
+        }
+
+        // ── indicator series: backend values (aligned to candles) -> [{time, value}] for the chart ──
+        function hasLine(id, which) {
+            return !!((backendSeries[id] && backendSeries[id][which]) || (which === 2 && INDICATOR_CONFIG[id].calc2));
+        }
+
+        function seriesFor(id, data, which) {
+            const bs = backendSeries[id];
+            if (bs && bs[which]) {
+                const m = bs[which], out = [];
+                for (const d of data) {
+                    const v = m.get(d.time);
+                    if (v !== undefined) out.push({ time: d.time, value: v });
+                }
+                return out;
+            }
+            const cfg = INDICATOR_CONFIG[id];
+            const fn = which === 1 ? cfg.calc : cfg.calc2;
+            return fn ? fn(data) : [];
+        }
+
+        function ingestAnalysis(a) {
+            analysis = a;
+            analysisError = '';
+            recommendedIds = a.recommendation.indicators.map(i => i.id);
+            backendSeries = {};
+            const times = a.candles.map(c => c.time);
+            Object.keys(a.indicators).forEach(id => {
+                if (!INDICATOR_CONFIG[id]) return;
+                const lines = Object.values(a.indicators[id].lines);
+                backendSeries[id] = {};
+                lines.forEach((vals, k) => {
+                    const m = new Map();
+                    for (let i = 0; i < times.length; i++) if (vals[i] !== null && vals[i] !== undefined) m.set(times[i], vals[i]);
+                    backendSeries[id][k + 1] = m;
+                });
+                INDICATOR_CONFIG[id].label = a.indicators[id].label;
+            });
+        }
+
+        function setRegimeBadgeFromAnalysis(a) {
+            const el = document.getElementById('regime-badge');
+            if (!el) return;
+            const r = a.regime;
+            const style = {
+                Bullish:  ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'],
+                Bearish:  ['rgba(239, 68, 68, 0.14)',  '#ef4444', 'rgba(239, 68, 68, 0.3)',  'fa-arrow-trend-down'],
+                Sideways: ['rgba(245, 158, 11, 0.14)', '#d97706', 'rgba(245, 158, 11, 0.3)', 'fa-arrows-alt-h']
+            }[r.code];
+            el.className = 'regime-badge active';
+            el.style.cssText = `background: ${style[0]}; color: ${style[1]}; border: 1px solid ${style[2]}; opacity: 1;`;
+            el.innerHTML = `<i class="fas ${style[3]}"></i> ${r.code} \u00b7 ${r.confidence}%`;
+        }
+
+        function renderRegimeLegend(a) {
+            const el = document.getElementById('regime-legend');
+            if (!el) return;
+            const st = a.regime_stats;
+            el.style.display = 'flex';
+            el.innerHTML = ['Bullish', 'Sideways', 'Bearish'].map(k =>
+                `<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:2px;background:${REGIME_SOLID[k]};opacity:.75;"></span>${k} ${st[k].pct_time}%</span>`
+            ).join('');
+        }
+
+        function applyAnalysisToChart(a) {
+            if (!chartInstance || !candleSeries) return;
+            ingestAnalysis(a);
+            currentChartData = a.candles;
+            setCandles(currentChartData);
+            setRegimeBadgeFromAnalysis(a);
+            renderRegimeLegend(a);
+            setBackendStatus(true, a);
+            setTimeout(() => {
+                chartInstance.timeScale().fitContent();
+                updateChartIndicators();
+                updateScreenerLegend(currentChartData[currentChartData.length - 1]);
+            }, 80);
+        }
+
+        // called when the user picks a stock: real data if the backend answers, demo data otherwise
+        async function updateChartToStock(stock) {
+            analysis = null; backendSeries = {}; recommendedIds = []; analysisError = '';
+            try {
+                applyAnalysisToChart(await loadAnalysis(stock));
+            } catch (e) {
+                analysisError = e.message || String(e);
+                setBackendStatus(false);
+                if (!e.http) updateChartToStockFallback(stock);     // only fake data when the server is unreachable
+            }
+        }
+
+        // ── text the AI says (every number comes from the backend response) ──
+        function buildRegimeMessage(stock) {
+            if (!analysis) {
+                return `I couldn't analyse <strong>${stock}</strong>: ${analysisError || 'the analysis server is not reachable'}.<br><br>` +
+                       `Check the ticker, or start the backend with <code>uvicorn backend.main:app --port 8000</code>.`;
+            }
+            const r = analysis.regime, rec = analysis.recommendation, q = analysis.data_quality;
+            const st = analysis.regime_stats[r.code];
+            const names = rec.indicators.map(i => `<strong>${i.label}</strong>`).join(', ');
+            let msg = `I loaded <strong>${q.rows.toLocaleString()}</strong> daily bars for <strong>${analysis.ticker}</strong> (${q.first_date} to ${q.last_date}) and ran an ensemble of ${r.n_models} HMMs.<br><br>` +
+                      `Current regime: <strong>${r.label}</strong>, confidence ${r.confidence}% (${r.model_agreement}% of models agree), in place for ${r.duration_days} trading days (since ${r.since}).<br><br>`;
+            if (st && st.avg_fwd_20d_return_pct !== null) {
+                msg += `In ${analysis.ticker}'s own history, the 20 trading days after a ${r.code} reading returned ${st.avg_fwd_20d_return_pct >= 0 ? '+' : ''}${st.avg_fwd_20d_return_pct}% on average ` +
+                       `(positive ${st.pct_positive_fwd_20d}% of the time; descriptive, not a forecast).<br><br>`;
+            }
+            msg += `For this regime I recommend ${names}. You can apply them, add more, remove some, or ask why.`;
+            return msg;
+        }
+
+        function buildWhyMessage() {
+            if (!analysis) return "RSI and Bollinger Bands are great for identifying overbought/oversold levels in a sideways market, while MACD helps spot momentum shifts.";
+            const rec = analysis.recommendation;
+            let msg = `Why these indicators for a <strong>${analysis.regime.label}</strong> regime:<br><br>` +
+                      rec.indicators.map(i => `<strong>${i.label}</strong> (${i.role}): ${i.reason}`).join('<br><br>');
+            if (rec.avoid.length) {
+                msg += `<br><br>Not recommended right now:<br><br>` + rec.avoid.map(i => `<strong>${i.label}</strong>: ${i.reason}`).join('<br><br>');
+            }
+            return msg;
+        }
+
+        const ELI5 = {
+            rsi:  "RSI is like a stretched rubber band: if the price has been pulled too far up or down, it tends to snap back.",
+            macd: "MACD tells you whether the trend is speeding up or slowing down, like a car's accelerator.",
+            bb:   "Bollinger Bands are the walls of a hallway: the price usually bounces between them.",
+            ema:  "A moving average is the market's recent average price. Price above it means buyers are in charge.",
+            adx:  "ADX is a strength meter. It does not say up or down, only how strong the trend is.",
+            obv:  "OBV watches volume: are more shares changing hands on up days or on down days?",
+            atr:  "ATR measures how far the price normally moves in a day, so you can place a sensible stop-loss.",
+            stoch: "Stochastic shows where today's price sits inside its recent high-low range."
+        };
+
+        function buildEli5Message() {
+            const ids = recommendedIds.length ? recommendedIds : ['rsi', 'bb', 'macd'];
+            return "In simple terms:<br><br>" + ids.filter(id => ELI5[id]).map(id => `<strong>${INDICATOR_CONFIG[id].label}</strong>: ${ELI5[id]}`).join('<br><br>');
+        }
+
+        function explainIndicator(id) {
+            const cfg = INDICATOR_CONFIG[id];
+            if (!cfg) return null;
+            if (analysis) {
+                const rec = analysis.recommendation.indicators.find(i => i.id === id);
+                if (rec) return { label: rec.label, text: rec.reason };
+                const av = analysis.recommendation.avoid.find(i => i.id === id);
+                if (av) return { label: av.label, text: `Heads-up, this is not usually recommended in this regime. ${av.reason} It is on your chart because you added it, so treat its signals with caution.` };
+                const sig = analysis.signals[id];
+                return { label: cfg.label, text: `${ELI5[id] || ''} Current reading: ${sig ? sig.text : 'n/a'}.` };
+            }
+            const e = INDICATOR_EXPLANATIONS[id];
+            return e ? { label: e.label, text: e.humanText } : null;
+        }
+
+        function finalTag() {
+            return analysis ? analysis.regime.label : 'Bullish Outlook';
+        }
+
+        function technicalSummary() {
+            if (!analysis) return "RSI indicates stock is oversold, potential bounce. MACD crossing signal line upwards.";
+            const active = Object.keys(INDICATOR_CONFIG).filter(id => {
+                const c = document.getElementById('chip-' + id); return c && c.classList.contains('active');
+            });
+            const readings = active.filter(id => analysis.signals[id]).map(id => `${INDICATOR_CONFIG[id].label}: ${analysis.signals[id].text}`);
+            return `${analysis.regime.label} regime (${analysis.regime.confidence}% confidence). ` + (readings.length ? readings.join('; ') + '.' : 'No indicators selected.');
+        }
+
         // Helpers
         let isTyping = false;
         let chartInstance = null;
@@ -942,7 +1223,7 @@
                         if (!selectedStock) {
                             currentChartData = sortedIndex;
                             if (candleSeries && chartInstance) {
-                                candleSeries.setData(currentChartData);
+                                setCandles(currentChartData);
                                 chartInstance.timeScale().fitContent();
                                 updateChartIndicators();
                                 updateScreenerLegend(currentChartData[currentChartData.length - 1]);
@@ -983,6 +1264,7 @@
                 timeScale: { borderVisible: false },
             });
 
+            ensureRegimeSeries();
             candleSeries = chartInstance.addSeries(LightweightCharts.CandlestickSeries, {
                 upColor: '#10b981', downColor: '#ef4444',
                 borderVisible: false, wickUpColor: '#10b981', wickDownColor: '#ef4444'
@@ -1003,7 +1285,7 @@
 
             // Initial load with market data if already ready, otherwise generate temporary matching set until fetch finishes
             if (currentChartData.length > 0) {
-                candleSeries.setData(currentChartData);
+                setCandles(currentChartData);
                 setTimeout(() => {
                     chartInstance.timeScale().fitContent();
                     updateChartIndicators();
@@ -1012,7 +1294,7 @@
             } else {
                 fetchMarketData().then(() => {
                     if (currentChartData.length > 0) {
-                        candleSeries.setData(currentChartData);
+                        setCandles(currentChartData);
                         setTimeout(() => {
                             chartInstance.timeScale().fitContent();
                             updateChartIndicators();
@@ -1060,7 +1342,7 @@
         });
         
         // Switch chart to specific stock (using real PSX data from market_data.json if available)
-        function updateChartToStock(stock) {
+        function updateChartToStockFallback(stock) {
             if (!candleSeries || !chartInstance) return;
             const ticker = stock.toUpperCase();
             const regimeBadge = document.getElementById('regime-badge');
@@ -1068,7 +1350,7 @@
             if (currentMarketData?.stocks?.[ticker]?.chart_data?.length > 0) {
                 const stockInfo = currentMarketData.stocks[ticker];
                 currentChartData = [...stockInfo.chart_data].sort((a, b) => new Date(a.time) - new Date(b.time));
-                candleSeries.setData(currentChartData);
+                setCandles(currentChartData);
                 
                 if (regimeBadge) {
                     regimeBadge.className = 'regime-badge active';
@@ -1086,7 +1368,7 @@
             } else {
                 const data = generateCandles(60, 185, 4, 8);
                 currentChartData = data;
-                candleSeries.setData(data);
+                setCandles(data);
                 if (regimeBadge) {
                     regimeBadge.className = 'regime-badge active';
                     regimeBadge.style.cssText = 'background: rgba(245, 158, 11, 0.14); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3); opacity: 1;';
@@ -1120,8 +1402,9 @@
                     if (period === '7D') filtered = currentChartData.slice(-7);
                     else if (period === '1M') filtered = currentChartData.slice(-30);
                     else if (period === '3M') filtered = currentChartData.slice(-90);
+                    else if (period === '1Y') filtered = currentChartData.slice(-252);
                     
-                    candleSeries.setData(filtered);
+                    setCandles(filtered);
                     chartInstance.timeScale().fitContent();
                     updateChartIndicators();
                     if (filtered.length > 0) {
@@ -1234,7 +1517,7 @@
 
         const INDICATOR_CONFIG = {
             rsi:  { type: 'oscillator', label: 'RSI (14)', color: '#f59e0b', lineWidth: 2, calc: (d) => calcRSI(d, 14) },
-            macd: { type: 'oscillator', label: 'MACD (26,12)', color: '#8b5cf6', lineWidth: 2, calc: (d) => calcMACD(d, 12, 26) },
+            macd: { type: 'oscillator', label: 'MACD (26,12)', color: '#8b5cf6', lineWidth: 2, extra: ['#94a3b8'], calc: (d) => calcMACD(d, 12, 26) },
             bb:   { type: 'overlay', label: 'BB Upper', color: 'rgba(100,180,255,0.7)', lineWidth: 1,
                     calc: (d) => calcSMA(d, 20, x => x.close).map((v, i) => {
                         const slice = d.slice(Math.max(0, i - 19), i + 1);
@@ -1250,9 +1533,11 @@
                     }),
                     color2: 'rgba(100,180,255,0.7)'
                   },
-            adx:  { type: 'oscillator', label: 'ADX (14)', color: '#eab308', lineWidth: 1, calc: (d) => calcADX(d, 14) },
+            adx:  { type: 'oscillator', label: 'ADX (14)', color: '#eab308', lineWidth: 1, extra: ['#10b981', '#ef4444'], calc: (d) => calcADX(d, 14) },
             obv:  { type: 'oscillator', label: 'OBV', color: '#14b8a6', lineWidth: 2, calc: (d) => calcOBV(d) },
             atr:  { type: 'oscillator', label: 'ATR (14)', color: '#f43f5e', lineWidth: 1, calc: (d) => calcATR(d, 14) },
+            ema:  { type: 'overlay', label: 'EMA (20/50)', color: '#3b82f6', color2: '#f97316', lineWidth: 2,
+                    calc: (d) => calcEMA(d, 20, x => x.close), calc2: (d) => calcEMA(d, 50, x => x.close) },
         };
 
         function syncCrosshair(chart1, chart2) {
@@ -1267,7 +1552,7 @@
 
         function updateChartIndicators() {
             if (!chartInstance || !candleSeries) return;
-            const rawData = candleSeries.data();
+            const rawData = viewData;
             if (!rawData || rawData.length === 0) return;
 
             const oscillatorsContainer = document.getElementById('oscillators-container');
@@ -1287,14 +1572,14 @@
                                 color: cfg.color, lineWidth: cfg.lineWidth,
                                 priceLineVisible: false, lastValueVisible: false,
                             });
-                            indicatorSeries[id].setData(cfg.calc(rawData));
+                            indicatorSeries[id].setData(seriesFor(id, rawData, 1));
                         }
-                        if (cfg.calc2 && !indicatorSeries[id + '_2']) {
+                        if (hasLine(id, 2) && !indicatorSeries[id + '_2']) {
                             indicatorSeries[id + '_2'] = chartInstance.addSeries(LightweightCharts.LineSeries, {
                                 color: cfg.color2, lineWidth: cfg.lineWidth,
                                 priceLineVisible: false, lastValueVisible: false,
                             });
-                            indicatorSeries[id + '_2'].setData(cfg.calc2(rawData));
+                            indicatorSeries[id + '_2'].setData(seriesFor(id, rawData, 2));
                         }
                     } else if (cfg.type === 'oscillator') {
                         // Create a subplot if it doesn't exist
@@ -1340,7 +1625,16 @@
                                 priceLineVisible: false, lastValueVisible: false,
                                 priceScaleId: 'right'
                             });
-                            series.setData(cfg.calc(rawData));
+                            series.setData(seriesFor(id, rawData, 1));
+                            (cfg.extra || []).forEach((col, k) => {
+                                const data2 = seriesFor(id, rawData, k + 2);
+                                if (!data2.length) return;
+                                const s2 = chart.addSeries(LightweightCharts.LineSeries, { color: col, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, priceScaleId: 'right' });
+                                s2.setData(data2);
+                            });
+                            if (id === 'adx') {
+                                series.createPriceLine({ price: 25, color: 'rgba(148,163,184,0.6)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'Trend' });
+                            }
                             
                             if (id === 'rsi') {
                                 series.createPriceLine({ price: 70, color: 'rgba(239, 68, 68, 0.5)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'OB' });
@@ -1348,17 +1642,16 @@
                             }
                             
                             // Sync time scales
-                            chartInstance.timeScale().subscribeVisibleTimeRangeChange(range => {
-                                chart.timeScale().setVisibleRange(range);
-                            });
+                            const mainSync = range => { if (range) chart.timeScale().setVisibleRange(range); };
+                            chartInstance.timeScale().subscribeVisibleTimeRangeChange(mainSync);
                             chart.timeScale().subscribeVisibleTimeRangeChange(range => {
-                                chartInstance.timeScale().setVisibleRange(range);
+                                if (range) chartInstance.timeScale().setVisibleRange(range);
                             });
                             
                             // Fit content to start
                             chart.timeScale().fitContent();
                             
-                            oscillatorCharts[id] = { chart, series, pane };
+                            oscillatorCharts[id] = { chart, series, pane, mainSync };
                         }
                     }
                 } else {
@@ -1366,11 +1659,7 @@
                         if (indicatorSeries[id]) { chartInstance.removeSeries(indicatorSeries[id]); delete indicatorSeries[id]; }
                         if (indicatorSeries[id + '_2']) { chartInstance.removeSeries(indicatorSeries[id + '_2']); delete indicatorSeries[id + '_2']; }
                     } else if (cfg.type === 'oscillator') {
-                        if (oscillatorCharts[id]) {
-                            oscillatorCharts[id].chart.remove();
-                            oscillatorCharts[id].pane.remove();
-                            delete oscillatorCharts[id];
-                        }
+                        if (oscillatorCharts[id]) { disposeOscillator(id); }
                     }
                 }
             });
@@ -1391,7 +1680,7 @@
                 titleEl.innerText = selectedStock || 'Live';
             }
             
-            const rawData = candleSeries && candleSeries.data();
+            const rawData = viewData;
             
             Object.keys(INDICATOR_CONFIG).forEach(id => {
                 const chip = document.getElementById('chip-' + id);
@@ -1401,8 +1690,11 @@
                 let signalText = "Not Applied";
                 let color = "var(--border-color)";
                 
-                if (isActive && rawData && rawData.length > 0) {
-                    const seriesData = cfg.calc(rawData);
+                const bsig = (analysis && analysis.signals) ? analysis.signals[id] : null;
+                if (isActive && bsig) {
+                    signalText = bsig.text; color = TONE_COLORS[bsig.tone] || color;
+                } else if (isActive && rawData && rawData.length > 0) {
+                    const seriesData = seriesFor(id, rawData, 1);
                     const lastVal = seriesData[seriesData.length - 1].value;
                     
                     if (id === 'rsi') {
@@ -1489,31 +1781,41 @@
             wrap.innerHTML = `
                 <div class="avatar"><i class="fas fa-network-wired"></i></div>
                 <div class="msg-bubble" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59,130,246,0.3); font-size: 0.85rem;">
-                    <div id="ag-1" style="opacity: 0.5; margin-bottom: 4px;"><i class="fas fa-spinner fa-spin"></i> Data Agent: Fetching historicals & financials...</div>
-                    <div id="ag-2" style="opacity: 0.5; margin-bottom: 4px; display: none;"><i class="fas fa-spinner fa-spin"></i> Fundamental Agent: Analyzing P/E, EPS & Debt...</div>
-                    <div id="ag-3" style="opacity: 0.5; display: none;"><i class="fas fa-spinner fa-spin"></i> Technical Agent: Optimizing GA parameters...</div>
+                    <div id="ag-1" style="opacity: 0.5; margin-bottom: 4px;"><i class="fas fa-spinner fa-spin"></i> Data Agent: loading price history...</div>
+                    <div id="ag-2" style="opacity: 0.5; margin-bottom: 4px; display: none;"><i class="fas fa-spinner fa-spin"></i> Technical Agent: detecting market regime (HMM ensemble)...</div>
+                    <div id="ag-3" style="opacity: 0.5; display: none;"><i class="fas fa-spinner fa-spin"></i> Technical Agent: selecting indicators for this regime...</div>
                 </div>
             `;
             chat.appendChild(wrap);
             scrollToBottom();
-            
-            await new Promise(r => setTimeout(r, 1000));
-            document.getElementById('ag-1').innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i> Data Agent: Financials & price data loaded.';
-            document.getElementById('ag-1').style.opacity = '1';
+
+            const sleep = ms => new Promise(r => setTimeout(r, ms));
+            const done = (id, text) => {
+                const el = document.getElementById(id);
+                el.innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i> ' + text;
+                el.style.opacity = '1';
+                scrollToBottom();
+            };
+
+            let a = null;
+            try { a = await loadAnalysis(selectedStock); } catch (e) { analysisError = e.message || String(e); }
+
+            if (!a) {
+                const el = document.getElementById('ag-1');
+                el.innerHTML = '<i class="fas fa-times-circle" style="color:#ef4444;"></i> Data Agent: could not load ' + selectedStock;
+                el.style.opacity = '1';
+                await sleep(300);
+                return;
+            }
+            const q = a.data_quality, r = a.regime;
+            done('ag-1', `Data Agent: ${q.rows.toLocaleString()} daily bars loaded (${q.first_date} \u2192 ${q.last_date}).`);
             document.getElementById('ag-2').style.display = 'block';
-            scrollToBottom();
-            
-            await new Promise(r => setTimeout(r, 1200));
-            document.getElementById('ag-2').innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i> Fundamental Agent: Valuations look solid.';
-            document.getElementById('ag-2').style.opacity = '1';
+            await sleep(500);
+            done('ag-2', `Technical Agent: regime = ${r.label} (${r.model_agreement}% of ${r.n_models} HMMs agree).`);
             document.getElementById('ag-3').style.display = 'block';
-            scrollToBottom();
-            
-            await new Promise(r => setTimeout(r, 1500));
-            document.getElementById('ag-3').innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i> Technical Agent: Parameters optimized.';
-            document.getElementById('ag-3').style.opacity = '1';
-            scrollToBottom();
-            await new Promise(r => setTimeout(r, 600));
+            await sleep(500);
+            done('ag-3', `Technical Agent: ${a.recommendation.indicators.length} indicators selected for this regime.`);
+            await sleep(400);
         }
 
         async function appendAIMessage(textFnOrString, stateObj) {
@@ -1589,20 +1891,24 @@
                     appendUserMessage(opt.label);
                     
                     if (opt.nextStep !== undefined) {
+                        if (step === 0) prefs.goal = opt.label;
+                        if (step === 1) prefs.risk = opt.label;
                         step = opt.nextStep;
                         if (opt.action) handleRightPanelTrigger(opt.action);
                         setTimeout(() => processStep(), 300);
                     } else if (opt.action === 'show-why') {
                         setTimeout(() => appendAIMessage(stateMachine[4].aiMsg, stateMachine[4]), 300);
                     } else if (opt.action === 'show-eli5') {
-                        setTimeout(() => appendAIMessage("Basically, RSI acts like a stretched rubber band — if it's pulled too far down, it might snap back up. Bollinger Bands show the 'walls' of the market, and MACD tells us if the trend is accelerating.", { options: [ { label: "Got it, apply and explain", action: 'activate-base-indicators' }, { label: "Add more indicators", action: 'show-add-indicators' } ] }), 300);
+                        setTimeout(() => appendAIMessage(buildEli5Message(), { options: [ { label: "Got it, apply and explain", action: 'activate-base-indicators' }, { label: "Add more indicators", action: 'show-add-indicators' } ] }), 300);
                     } else if (opt.action === 'show-add-indicators') {
-                        handleRightPanelTrigger('activate-base-indicators');
-                        appendMultiSelect();
+                        appendMultiSelect('add');
+                    } else if (opt.action === 'show-remove-indicators') {
+                        appendMultiSelect('remove');
                     } else if (opt.action === 'activate-base-indicators') {
-                        // Standalone: activate chips and explain
+                        // Accept the AI's recommendation: switch the recommended indicators on and explain them
                         handleRightPanelTrigger('activate-base-indicators');
-                        setTimeout(() => appendIndicatorExplanations(['rsi', 'macd', 'bb']), 1400);
+                        logDecision('accept', recommendedIds);
+                        setTimeout(() => appendIndicatorExplanations(recommendedIds.length ? recommendedIds : ['rsi', 'macd', 'bb']), 1400);
                     } else if (opt.action === 'run-what-if') {
                         setTimeout(() => appendAIMessage("Our RAG Agent found a similar scenario in 2022. High inflation typically squeezes cement margins. Adjusting fundamentals weight by -15%.", { options: [ { label: "Proceed to Final Assessment", nextStep: 7 } ] }), 400);
                     }
@@ -1623,6 +1929,11 @@
             chat.appendChild(container);
             scrollToBottom();
 
+            const inp = document.getElementById('stock-inp');
+            if (availableTickers.length) {
+                inp.placeholder = 'e.g. ' + availableTickers.slice(0, 4).join(', ');
+                if (!availableTickers.includes(inp.value.toUpperCase())) inp.value = availableTickers[0];
+            }
             document.getElementById('stock-btn').onclick = () => {
                 const val = document.getElementById('stock-inp').value || 'LUCK';
                 selectedStock = val.toUpperCase();
@@ -1637,15 +1948,24 @@
             };
         }
 
-        function appendMultiSelect() {
+        function appendMultiSelect(mode = 'add') {
+            const isActive = id => { const c = document.getElementById('chip-' + id); return !!(c && c.classList.contains('active')); };
+            const labelOf = id => (analysis && analysis.indicators && analysis.indicators[id]) ? analysis.indicators[id].label : INDICATOR_CONFIG[id].label;
+            const ids = Object.keys(INDICATOR_CONFIG).filter(id => mode === 'add' ? !isActive(id) : isActive(id));
+
+            if (ids.length === 0) {
+                appendAIMessage(mode === 'add' ? "Every indicator is already on the chart." : "There are no active indicators to remove yet. Apply the recommended ones first.", {
+                    options: [{ label: 'Continue to Analysis', nextStep: 5 }]
+                });
+                return;
+            }
+
             const container = document.createElement('div');
             container.className = 'multi-select-container';
             container.innerHTML = `
-                <div class="ms-label">Select indicators to add:</div>
+                <div class="ms-label">${mode === 'add' ? 'Select indicators to add:' : 'Select indicators to remove:'}</div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <div class="ms-chip" onclick="this.classList.toggle('selected')">ADX</div>
-                    <div class="ms-chip" onclick="this.classList.toggle('selected')">ATR</div>
-                    <div class="ms-chip" onclick="this.classList.toggle('selected')">OBV</div>
+                    ${ids.map(id => `<div class="ms-chip" data-id="${id}" onclick="this.classList.toggle('selected')">${labelOf(id)}</div>`).join('')}
                 </div>
                 <button class="confirm-btn">Confirm</button>
             `;
@@ -1653,24 +1973,30 @@
             scrollToBottom();
 
             container.querySelector('.confirm-btn').onclick = () => {
-                const selected = Array.from(container.querySelectorAll('.ms-chip.selected')).map(c => c.innerText);
+                const picked = Array.from(container.querySelectorAll('.ms-chip.selected')).map(c => c.dataset.id);
                 container.style.display = 'none';
-                
-                if (selected.length > 0) {
-                    appendUserMessage(`Add ${selected.join(', ')}`);
-                    selected.forEach(ind => {
-                        const chip = document.getElementById('chip-' + ind.toLowerCase());
-                        if(chip && !chip.classList.contains('active')) {
-                            toggleIndicator(chip);
-                        }
-                    });
-                    // Explain each newly added indicator
-                    const indicatorIds = selected.map(s => s.toLowerCase());
-                    setTimeout(() => appendIndicatorExplanations(indicatorIds, true), 800);
-                } else {
-                    appendUserMessage("Don't add any");
+
+                if (picked.length === 0) {
+                    appendUserMessage(mode === 'add' ? "Don't add any" : "Keep them all");
                     step = 5;
                     setTimeout(() => processStep(), 300);
+                    return;
+                }
+                const names = picked.map(labelOf).join(', ');
+                if (mode === 'add') {
+                    appendUserMessage(`Add ${names}`);
+                    picked.forEach(id => { const chip = document.getElementById('chip-' + id); if (chip && !chip.classList.contains('active')) toggleIndicator(chip); });
+                    logDecision('add', picked);
+                    setTimeout(() => appendIndicatorExplanations(picked, true), 800);
+                } else {
+                    appendUserMessage(`Remove ${names}`);
+                    picked.forEach(id => { const chip = document.getElementById('chip-' + id); if (chip && chip.classList.contains('active')) toggleIndicator(chip); });
+                    logDecision('reject', picked);
+                    const left = Object.keys(INDICATOR_CONFIG).filter(isActive).map(labelOf);
+                    setTimeout(() => appendAIMessage(
+                        `Removed <strong>${names}</strong>. Still on your chart: <strong>${left.length ? left.join(', ') : 'nothing'}</strong>. The heatmap and final assessment will only use what you keep.`,
+                        { options: [ { label: 'Continue to Analysis', nextStep: 5 }, { label: 'Add more indicators', action: 'show-add-indicators' } ] }
+                    ), 500);
                 }
             };
         }
@@ -1696,15 +2022,15 @@
                 waitForTyping(async () => {
                     const introText = isUserAdded
                         ? "I've added those to the chart. Here is a quick breakdown of what they're showing:"
-                        : "Here is why these indicators work well for this sideways range:";
+                        : (analysis ? `Here is why these indicators fit the ${analysis.regime.label} regime:` : "Here is why these indicators work well for this chart:");
 
                     await appendAIMessage(introText, {});
 
                     for (const id of ids) {
-                        const exp = INDICATOR_EXPLANATIONS[id];
+                        const exp = explainIndicator(id);
                         if (!exp) continue;
 
-                        await appendAIMessage(exp.label + ": " + exp.humanText, {});
+                        await appendAIMessage(exp.label + ": " + exp.text, {});
                         await new Promise(r => setTimeout(r, 400));
                     }
 
@@ -1725,7 +2051,6 @@
                                 appendUserMessage(opt.label);
                                 if (opt.nextStep !== undefined) {
                                     step = opt.nextStep;
-                                    handleRightPanelTrigger('activate-base-indicators');
                                     setTimeout(() => processStep(), 300);
                                 } else if (opt.action === 'show-add-indicators') {
                                     appendMultiSelect();
@@ -1751,12 +2076,12 @@
                 <div class="final-report-card" style="width: 100%; max-width: 400px; margin-left: 0;">
                     <div class="frc-header">
                         <h4 class="frc-title">${selectedStock} Analysis</h4>
-                        <span class="frc-tag">Bullish Outlook</span>
+                        <span class="frc-tag">${finalTag()}</span>
                     </div>
                     <div class="frc-body">
                         <ul>
                             <li><strong>Fundamental:</strong> Strong EPS growth, P/E ratio is undervalued compared to sector average.</li>
-                            <li><strong>Technical:</strong> RSI indicates stock is oversold, potential bounce. MACD crossing signal line upwards.</li>
+                            <li><strong>Technical:</strong> ${technicalSummary()}</li>
                             <li><strong>Disconfirmation:</strong> Historical analog suggests caution.</li>
                             <li><strong>What-If:</strong> Margins squeezed if inflation rises.</li>
                         </ul>
@@ -1791,7 +2116,7 @@
                     
                     <div style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 12px;">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-secondary); padding: 8px 12px; font-weight: 600; font-size: 0.8rem; color: var(--text-secondary); border-bottom: 1px solid var(--border-color);">
-                            <div>Current Setup (OGDC)</div>
+                            <div>Current Setup (${selectedStock})</div>
                             <div>Historical Match (Mar '24)</div>
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; padding: 12px; font-size: 0.85rem; gap: 10px;">
@@ -1809,6 +2134,7 @@
                     <div style="font-size: 0.8rem; color: #f59e0b; font-weight: 500;">
                         <i class="fas fa-info-circle"></i> Recommendation: Downgrade confidence score.
                     </div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 8px;">Illustrative example only. Historical retrieval (RAG) and disconfirmation are built in a later iteration.</div>
                 </div>
             `;
             chat.appendChild(wrap);
@@ -1818,24 +2144,17 @@
         function handleRightPanelTrigger(trigger) {
             if (trigger === 'activate-base-indicators') {
                 document.getElementById('regime-badge').classList.add('active');
-                setTimeout(() => {
-                    const rsi = document.getElementById('chip-rsi');
-                    if (!rsi.classList.contains('active')) toggleIndicator(rsi);
-                }, 200);
-                setTimeout(() => {
-                    const macd = document.getElementById('chip-macd');
-                    if (!macd.classList.contains('active')) toggleIndicator(macd);
-                }, 600);
-                setTimeout(() => {
-                    const bb = document.getElementById('chip-bb');
-                    if (!bb.classList.contains('active')) toggleIndicator(bb);
-                }, 1000);
+                const ids = recommendedIds.length ? recommendedIds : ['rsi', 'macd', 'bb'];
+                ids.forEach((id, i) => setTimeout(() => {
+                    const chip = document.getElementById('chip-' + id);
+                    if (chip && !chip.classList.contains('active')) toggleIndicator(chip);
+                }, 200 + i * 400));
             } else if (trigger === 'disconfirmation-warning') {
                 // Not altering chart for disconfirmation visually, just show warning in chat
             } else if (trigger === 'finalize') {
                 const bar  = document.getElementById('conf-meter');
                 const val  = document.getElementById('conf-val');
-                const target = 82;
+                const target = analysis ? analysis.regime.confidence : 82;
                 let conf = 0;
 
                 // Animate the horizontal bar
