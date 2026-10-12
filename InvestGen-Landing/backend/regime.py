@@ -53,6 +53,12 @@ def _fit_one(X: np.ndarray, mom: np.ndarray, seed: int):
         model.fit(X)
         post = model.predict_proba(X)
 
+    if post.shape != (len(X), n) or not np.isfinite(post).all():
+        raise RuntimeError(f"HMM seed {seed} returned invalid posterior probabilities")
+    row_sums = post.sum(axis=1)
+    if (row_sums <= 0).any():
+        raise RuntimeError(f"HMM seed {seed} returned empty posterior rows")
+    post = post / row_sums[:, None]
     hard = post.argmax(axis=1)
     state_mom = np.array([mom[hard == s].mean() if (hard == s).any() else np.nan for s in range(n)])
     order = np.argsort(np.nan_to_num(state_mom, nan=0.0))          # low -> high momentum
@@ -91,10 +97,30 @@ def _smooth(labels: List[str], min_len: int) -> List[str]:
             labs[k] = new
 
 
-def detect(ticker: str, df: pd.DataFrame) -> dict:
-    """Return {"labels": Series[str], "conf": Series[float 0-1], "probs": DataFrame, "agreement": float}."""
-    sig = (len(df), str(df.index[-1]), float(df["close"].iloc[-1]))
-    hit = _mem.get(ticker)
+def detect(ticker: str, df: pd.DataFrame, asof=None) -> dict:
+    """Detect regimes using only rows at or before ``asof``.
+
+    With ``asof`` set, the frame is truncated BEFORE feature construction, scaling,
+    fitting, posterior inference and smoothing. This makes the final row a valid
+    as-of estimate for walk-forward evaluation. Earlier rows remain smoothed using
+    information up to the requested date (not just information available on each row).
+    """
+    ticker = ticker.upper().strip()
+    if df.empty:
+        raise ValueError(f"{ticker}: no price history")
+    if asof is not None:
+        cutoff = pd.Timestamp(asof)
+        if getattr(df.index, "tz", None) is not None and cutoff.tzinfo is None:
+            cutoff = cutoff.tz_localize(df.index.tz)
+        df = df.loc[df.index <= cutoff]
+    if df.empty:
+        raise ValueError(f"{ticker}: no data at or before {asof}")
+    # Data signature prevents stale cache hits when older rows are revised or an
+    # as-of evaluation is run on a truncated slice.
+    sig = (len(df), str(df.index[0]), str(df.index[-1]),
+           hash(pd.util.hash_pandas_object(df[["close"]], index=True).values.tobytes()))
+    cache_key = (ticker, str(df.index[-1]))
+    hit = _mem.get(cache_key)
     if hit and hit["sig"] == sig:
         return hit["res"]
 
@@ -119,7 +145,7 @@ def detect(ticker: str, df: pd.DataFrame) -> dict:
     agreement = float(np.mean([v == smooth[-1] for v in last_votes]))
 
     res = {"labels": labels, "conf": conf, "probs": probs, "agreement": agreement, "n_models": len(runs)}
-    _mem[ticker] = {"sig": sig, "res": res}
+    _mem[cache_key] = {"sig": sig, "res": res}
     return res
 
 

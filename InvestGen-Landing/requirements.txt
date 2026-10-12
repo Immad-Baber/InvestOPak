@@ -1,2 +1,8 @@
-pandas
+# Install the complete application stack from the repository root.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pandas>=2.0
+numpy>=1.26
+hmmlearn>=0.3.0
 psxdata
+pytest>=8.0

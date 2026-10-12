@@ -1,0 +1,600 @@
+{
+  "ticker": "LUCK",
+  "method": "expanding-window as-of fit; future prices used only for outcomes",
+  "step": 20,
+  "horizon": 20,
+  "observations": 61,
+  "hmm": {
+    "per_regime": {
+      "Bearish": {
+        "n": 4,
+        "mean_forward_return_pct": 5.79,
+        "hit_rate_pct": 25.0
+      },
+      "Sideways": {
+        "n": 54,
+        "mean_forward_return_pct": 3.998,
+        "hit_rate_pct": 29.63
+      },
+      "Bullish": {
+        "n": 3,
+        "mean_forward_return_pct": 0.314,
+        "hit_rate_pct": 66.67
+      }
+    },
+    "overall_hit_rate_pct": 31.15,
+    "flip_rate_per_100_steps": 23.33
+  },
+  "sma200": {
+    "per_regime": {
+      "Bearish": {
+        "n": 5,
+        "mean_forward_return_pct": 7.504,
+        "hit_rate_pct": 0.0
+      },
+      "Sideways": {
+        "n": 0,
+        "mean_forward_return_pct": null,
+        "hit_rate_pct": null
+      },
+      "Bullish": {
+        "n": 56,
+        "mean_forward_return_pct": 3.615,
+        "hit_rate_pct": 62.5
+      }
+    },
+    "overall_hit_rate_pct": 57.38,
+    "flip_rate_per_100_steps": 15.0
+  },
+  "rows": [
+    {
+      "as_of": "2010-08-13",
+      "regime": "Sideways",
+      "confidence": 0.9830130704420732,
+      "forward_return": 0.10878470641784244,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2010-09-14",
+      "regime": "Sideways",
+      "confidence": 0.9813028303188288,
+      "forward_return": -0.008073344280240868,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2010-10-12",
+      "regime": "Sideways",
+      "confidence": 0.9984911787219234,
+      "forward_return": 0.08966754035039326,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2010-11-10",
+      "regime": "Sideways",
+      "confidence": 0.9920692347076221,
+      "forward_return": -0.0536776807190783,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2010-12-13",
+      "regime": "Sideways",
+      "confidence": 0.9953510906409837,
+      "forward_return": -0.000936454849498225,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-01-12",
+      "regime": "Sideways",
+      "confidence": 0.998961957996673,
+      "forward_return": -0.05369576861274783,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-02-09",
+      "regime": "Sideways",
+      "confidence": 0.9960481775793004,
+      "forward_return": -0.032545634639875476,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-03-10",
+      "regime": "Bearish",
+      "confidence": 0.9094161281939321,
+      "forward_return": 0.029252596167909983,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-04-08",
+      "regime": "Sideways",
+      "confidence": 0.9992835316048364,
+      "forward_return": -0.010800056842404482,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-05-06",
+      "regime": "Sideways",
+      "confidence": 0.9975086817649643,
+      "forward_return": 0.07383996552219507,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-06-03",
+      "regime": "Sideways",
+      "confidence": 0.9953647020199636,
+      "forward_return": -0.050702341137123796,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-07-01",
+      "regime": "Sideways",
+      "confidence": 0.997267086688502,
+      "forward_return": 0.030439684329199634,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-07-29",
+      "regime": "Sideways",
+      "confidence": 0.9993526430066024,
+      "forward_return": -0.015317286652078876,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-08-29",
+      "regime": "Sideways",
+      "confidence": 0.9978800278715354,
+      "forward_return": 0.04097222222222219,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2011-09-29",
+      "regime": "Sideways",
+      "confidence": 0.9878052356034734,
+      "forward_return": 0.09432955303535673,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2011-10-28",
+      "regime": "Sideways",
+      "confidence": 0.9910469224179721,
+      "forward_return": -0.005120702267739641,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-11-30",
+      "regime": "Sideways",
+      "confidence": 0.9984593855659538,
+      "forward_return": -0.08039215686274492,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2011-12-30",
+      "regime": "Sideways",
+      "confidence": 0.9869965276882301,
+      "forward_return": 0.15978144989339005,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-01-27",
+      "regime": "Sideways",
+      "confidence": 0.9899797326527248,
+      "forward_return": 0.09651844191658054,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-02-24",
+      "regime": "Sideways",
+      "confidence": 0.9979910400334004,
+      "forward_return": 0.08257361416745246,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-03-26",
+      "regime": "Sideways",
+      "confidence": 0.9991498118767403,
+      "forward_return": 0.33230084212564104,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-04-23",
+      "regime": "Bullish",
+      "confidence": 0.9999787773081155,
+      "forward_return": -0.07505085730892169,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2012-05-22",
+      "regime": "Sideways",
+      "confidence": 0.7720151457955744,
+      "forward_return": -0.09912811248134479,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2012-06-19",
+      "regime": "Sideways",
+      "confidence": 0.9630315260876353,
+      "forward_return": 0.11901647920481295,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-07-17",
+      "regime": "Sideways",
+      "confidence": 0.9966867027488941,
+      "forward_return": 0.0059217702976468445,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-08-15",
+      "regime": "Sideways",
+      "confidence": 0.999370539294999,
+      "forward_return": 0.025019364833462676,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-09-18",
+      "regime": "Sideways",
+      "confidence": 0.9994481293092491,
+      "forward_return": -0.006272198292148534,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2012-10-17",
+      "regime": "Sideways",
+      "confidence": 0.9988883009844495,
+      "forward_return": 0.0862357414448669,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-11-19",
+      "regime": "Sideways",
+      "confidence": 0.9987612001128074,
+      "forward_return": 0.040114813777653247,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2012-12-17",
+      "regime": "Sideways",
+      "confidence": 0.9995151909732207,
+      "forward_return": -0.016019384801776893,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2013-01-15",
+      "regime": "Sideways",
+      "confidence": 0.9894605016983278,
+      "forward_return": 0.10705246596894447,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2013-02-14",
+      "regime": "Sideways",
+      "confidence": 0.9981516556376195,
+      "forward_return": -0.0051285219970341744,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2013-03-14",
+      "regime": "Sideways",
+      "confidence": 0.999450463499395,
+      "forward_return": 0.08303832060120486,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2013-04-11",
+      "regime": "Sideways",
+      "confidence": 0.9991402920050515,
+      "forward_return": 0.015196696868907011,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2013-05-10",
+      "regime": "Sideways",
+      "confidence": 0.9993916147917327,
+      "forward_return": 0.08094673219228388,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2013-06-07",
+      "regime": "Sideways",
+      "confidence": 0.999131450964018,
+      "forward_return": 0.15854933110367875,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2013-07-05",
+      "regime": "Bullish",
+      "confidence": 0.7496685500710683,
+      "forward_return": 0.06820027063599454,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2013-08-05",
+      "regime": "Sideways",
+      "confidence": 0.9993452114517696,
+      "forward_return": -0.009205303606114379,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2013-09-05",
+      "regime": "Bearish",
+      "confidence": 0.9384645266240339,
+      "forward_return": -0.002812819638595254,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2013-10-03",
+      "regime": "Sideways",
+      "confidence": 0.9993069128923094,
+      "forward_return": 0.11513804598683652,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2013-11-06",
+      "regime": "Sideways",
+      "confidence": 0.940727251513756,
+      "forward_return": 0.07500383259236543,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2013-12-06",
+      "regime": "Sideways",
+      "confidence": 0.9988561891869479,
+      "forward_return": 0.1281329102641806,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-01-06",
+      "regime": "Sideways",
+      "confidence": 0.9939561536890631,
+      "forward_return": -0.028379104383275955,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2014-02-04",
+      "regime": "Sideways",
+      "confidence": 0.9972581432175265,
+      "forward_return": 0.07819157586599457,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-03-05",
+      "regime": "Sideways",
+      "confidence": 0.9993422982265491,
+      "forward_return": 0.03610968656671387,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-04-02",
+      "regime": "Sideways",
+      "confidence": 0.9476090117770845,
+      "forward_return": 0.035637337681243775,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-04-30",
+      "regime": "Sideways",
+      "confidence": 0.9990382967093472,
+      "forward_return": 0.014759628900758992,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-05-29",
+      "regime": "Sideways",
+      "confidence": 0.9981797510453241,
+      "forward_return": 0.06291730156531394,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-06-26",
+      "regime": "Sideways",
+      "confidence": 0.9991624218933881,
+      "forward_return": 0.07381535734765143,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-07-24",
+      "regime": "Sideways",
+      "confidence": 0.9970446289885444,
+      "forward_return": -0.15872129715034722,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2014-08-29",
+      "regime": "Bearish",
+      "confidence": 0.9999224915724876,
+      "forward_return": 0.1644305952277909,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-09-26",
+      "regime": "Sideways",
+      "confidence": 0.7799370001448687,
+      "forward_return": 0.01159621388572285,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-10-29",
+      "regime": "Sideways",
+      "confidence": 0.9989482045038228,
+      "forward_return": 0.16736883358644006,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-11-28",
+      "regime": "Bullish",
+      "confidence": 0.9832664124378871,
+      "forward_return": 0.01628233911748045,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2014-12-29",
+      "regime": "Sideways",
+      "confidence": 0.9975038669024219,
+      "forward_return": 0.05516671828223396,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2015-01-26",
+      "regime": "Sideways",
+      "confidence": 0.999274093893413,
+      "forward_return": 0.01567299978476533,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2015-02-24",
+      "regime": "Sideways",
+      "confidence": 0.9995778000095749,
+      "forward_return": -0.09963782075980587,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2015-03-25",
+      "regime": "Bearish",
+      "confidence": 0.5052541675974364,
+      "forward_return": 0.04071807600136923,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2015-04-22",
+      "regime": "Sideways",
+      "confidence": 0.9974601111707588,
+      "forward_return": -0.08776907419971625,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2015-05-21",
+      "regime": "Sideways",
+      "confidence": 0.9891786675751362,
+      "forward_return": 0.13288257831868378,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2015-06-18",
+      "regime": "Sideways",
+      "confidence": 0.9879754004656878,
+      "forward_return": 0.14753511319778778,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+(function () {
+  const byId = id => document.getElementById(id);
+  const params = { ema: 20, sma: 50, rsi: 14, macd: 12, bb: 20, atr: 14, adx: 14, stoch: 14 };
+  const defaults = () => [{id:'ema', period:20},{id:'sma',period:50}];
+  let configured = defaults(), lineSeries = [];
+  const fmt = (n, digits=2) => Number.isFinite(Number(n)) ? Number(n).toFixed(digits) : '—';
+  const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const getCloses = () => (window.investOPakAnalysis?.candles || []).map(c => Number(c.close));
+  function sma(values, n) { return values.map((_,i) => i+1<n ? null : values.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n); }
+  function ema(values,n) {
+    const out=Array(values.length).fill(null); if(values.length<n)return out;
+    let prev=values.slice(0,n).reduce((a,b)=>a+b,0)/n; out[n-1]=prev; const k=2/(n+1);
+    for(let i=n;i<values.length;i++){prev=values[i]*k+prev*(1-k);out[i]=prev;} return out;
+  }
+  function rsi(values,n) {
+    const out=Array(values.length).fill(null); if(values.length<=n)return out;
+    let gain=0,loss=0;
+    for(let i=1;i<=n;i++){const d=values[i]-values[i-1];gain+=Math.max(0,d);loss+=Math.max(0,-d);}
+    gain/=n;loss/=n;out[n]=loss===0?100:100-(100/(1+gain/loss));
+    for(let i=n+1;i<values.length;i++){const d=values[i]-values[i-1];gain=(gain*(n-1)+Math.max(0,d))/n;loss=(loss*(n-1)+Math.max(0,-d))/n;out[i]=loss===0?100:100-(100/(1+gain/loss));}
+    return out;
+  }
+  function addLineData(id, period, key, values) {
+    if(!window.investOPakChart || !window.investOPakAnalysis) return;
+    const candles=window.investOPakAnalysis.candles || [];
+    const series=window.investOPakChart.addLineSeries({color: key==='ema'?'#2563eb':key==='sma'?'#10b981':key==='bb'?'#8b5cf6':'#f59e0b',lineWidth:2,priceLineVisible:false,lastValueVisible:true});
+    series.setData(values.map((v,i)=>v==null||!Number.isFinite(v)?null:{time:candles[i]?.time,value:v}).filter(Boolean));
+    lineSeries.push(series);
+  }
+  function applyIndicators() {
+    lineSeries.forEach(s=>{try{window.investOPakChart.removeSeries(s);}catch{}});
+    lineSeries=[];
+    const closes=getCloses(), candles=window.investOPakAnalysis?.candles||[];
+    if(!closes.length){byId('indicator-result-note').textContent='Waiting for real price history from the backend.';return;}
+    const result=[];
+    configured.forEach((item,index)=>{
+      const n=Math.max(2,Math.min(200,Number(item.period)||14));
+      if(item.id==='ema'||item.id==='sma'){
+        const values=item.id==='ema'?ema(closes,n):sma(closes,n);
+        addLineData(item.id,n,item.id,values);
+        result.push(`${item.id.toUpperCase()}(${n}): ${fmt(values.at(-1))}`);
+      } else if(item.id==='bb'){
+        const mid=sma(closes,n);
+        const upper=mid.map((m,i)=>m==null?null:m+2*Math.sqrt(closes.slice(i-n+1,i+1).reduce((s,v)=>s+(v-m)**2,0)/n));
+        const lower=mid.map((m,i)=>m==null?null:m-(2*Math.sqrt(closes.slice(i-n+1,i+1).reduce((s,v)=>s+(v-m)**2,0)/n)));
+        addLineData('bb',n,'bb',upper); addLineData('bb',n,'bb',mid); addLineData('bb',n,'bb',lower);
+        result.push(`Bollinger(${n}, 2σ): upper ${fmt(upper.at(-1))}, middle ${fmt(mid.at(-1))}, lower ${fmt(lower.at(-1))}`);
+      } else if(item.id==='rsi') {
+        result.push(`RSI(${n}): ${fmt(rsi(closes,n).at(-1))}`);
+      } else {
+        const apiKey={macd:'macd',atr:'atr',adx:'adx',stoch:'stoch'}[item.id];
+        const ind=window.investOPakAnalysis?.indicators?.[apiKey];
+        const vals=ind?.lines ? Object.values(ind.lines).map(a=>a.at(-1)) : [];
+        result.push(`${item.id.toUpperCase()}(${n}): ${vals.length?vals.map(v=>fmt(v)).join(' / '):'parameter saved; refresh analysis to recalculate this indicator'}`);
+      }
+    });
+    byId('indicator-result-note').textContent=result.length ? `Applied to chart: ${result.join(' · ')}` : 'No indicators selected.';
+    if(window.investOPakChart) window.investOPakChart.timeScale().fitContent();
+  }
+  function renderConfigs() {
+    byId('indicator-config-list').innerHTML=configured.map((item,i)=>`
+      <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;border:1px solid var(--border-color);border-radius:var(--radius-md);padding:.65rem .75rem;">
+        <strong style="min-width:110px;">${safe(({ema:'EMA',sma:'SMA',rsi:'RSI',macd:'MACD',bb:'Bollinger Bands',atr:'ATR',adx:'ADX',stoch:'Stochastic'})[item.id])}</strong>
+        <label style="font-size:.82rem;color:var(--text-secondary);">Period
+          <input type="number" min="2" max="200" value="${item.period}" data-period-index="${i}" class="form-control" style="width:88px;display:inline-block;margin-left:.3rem;">
+        </label>
+        <button type="button" class="tab-btn" data-remove-index="${i}" aria-label="Remove ${item.id}">Remove</button>
+      </div>`).join('') || '<div style="color:var(--text-secondary);font-size:.85rem;">No indicators selected. Add one above to begin.</div>';
+    byId('indicator-config-list').querySelectorAll('[data-period-index]').forEach(el=>el.addEventListener('change',e=>{
+      configured[Number(e.target.dataset.periodIndex)].period=Math.max(2,Math.min(200,Number(e.target.value)||14));applyIndicators();
+    }));
+    byId('indicator-config-list').querySelectorAll('[data-remove-index]').forEach(el=>el.addEventListener('click',e=>{
+      configured.splice(Number(e.currentTarget.dataset.removeIndex),1);renderConfigs();applyIndicators();
+    }));
+    applyIndicators();
+  }
+  async function loadPanel() {
+    const ticker=new URLSearchParams(location.search).get('ticker') || 'LUCK';
+    byId('adaptive-api-status').textContent='Connecting…';
+    try {
+      const r=await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=365`);
+      if(!r.ok) throw new Error((await r.json()).detail || `Analysis API ${r.status}`);
+      const a=await r.json(); window.investOPakAnalysis=a;
+      const reg=a.regime||{};
+      byId('hmm-regime-value').textContent=reg.label||reg.code||'Unavailable';
+      byId('hmm-regime-meta').textContent=`As of ${a.as_of||'—'} · confidence ${reg.confidence??'—'}% · model agreement ${reg.model_agreement??'—'}%`;
+      byId('hmm-probabilities').innerHTML=Object.entries(reg.probabilities||{}).map(([k,v])=>`<div>${safe(k)} <strong>${safe(v)}%</strong></div>`).join('')||'Probabilities unavailable';
+      byId('adaptive-api-status').textContent='API connected';
+      const g=await fetch(`/api/engine/ga/${encodeURIComponent(ticker)}`);
+      if(g.ok){
+        const ga=await g.json(), genome=ga.best_genome||ga.results?.ga?.genome||{};
+        const labels={use_rsi:'RSI',use_macd:'MACD',use_ema:'EMA',use_bb:'Bollinger Bands',use_adx:'ADX',use_obv:'OBV',use_atr:'ATR',use_stoch:'Stochastic'};
+        const selected=Object.entries(labels).filter(([k])=>Number(genome[k])===1).map(([k,v])=>v);
+        byId('ga-summary').innerHTML=`<div><strong>Selected indicators:</strong> ${safe(selected.join(', ')||'Not recorded')}</div>
+          <div><strong>RSI period:</strong> ${safe(genome.rsi_period??'—')} · <strong>EMA:</strong> ${safe(genome.ema_fast??'—')}/${safe(genome.ema_slow??'—')}</div>
+          <div><strong>MACD:</strong> ${safe(genome.macd_fast??'—')}/${safe(genome.macd_slow??'—')}/${safe(genome.macd_signal??'—')}</div>
+          <div><strong>Holdout return:</strong> ${fmt((ga.results?.ga?.test?.total_return??NaN)*100)}% · <strong>Sharpe:</strong> ${fmt(ga.results?.ga?.test?.sharpe)}</div>
+          <div><strong>Max drawdown:</strong> ${fmt((ga.results?.ga?.test?.max_drawdown??NaN)*100)}%</div>`;
+        byId('ga-verdict').textContent=ga.verdict||'Saved historical experiment; not recalculated on page load.';
+      } else {
+        byId('ga-summary').textContent='No saved GA experiment for this ticker. Run the optimizer first.';
+        byId('ga-verdict').textContent='No GA metrics are invented or substituted.';
+      }
+      if(!window.investOPakCandles) {
+        // Chart initialization is asynchronous; let it finish before attaching overlays.
+        let tries=0; const wait=setInterval(()=>{tries++;if(window.investOPakChart&&window.investOPakCandles){clearInterval(wait);renderConfigs();}else if(tries>50)clearInterval(wait);},100);
+      } else renderConfigs();
+    } catch(e) {
+      byId('adaptive-api-status').textContent='Analysis unavailable';
+      byId('hmm-regime-value').textContent='Unavailable';
+      byId('hmm-regime-meta').textContent=e.message||'Could not load backend analysis';
+      byId('ga-summary').textContent='GA results are unavailable until the backend endpoint responds.';
+    }
+  }
+  byId('add-indicator-btn').addEventListener('click',()=>{
+    const id=byId('indicator-to-add').value;
+    configured.push({id,period:params[id]||14});renderConfigs();
+  });
+  byId('reset-indicators-btn').addEventListener('click',()=>{configured=defaults();renderConfigs();});
+  window.addEventListener('load',loadPanel);
+})();

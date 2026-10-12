@@ -6,8 +6,7 @@ from typing import Dict
 import numpy as np
 import pandas as pd
 
-# Parameter presets by investment horizon. The Genetic Algorithm (next iteration)
-# will replace these fixed presets with parameters optimised per regime.
+# Parameter presets by investment horizon. The GA searches these indicator families and parameters.
 PRESETS: Dict[str, dict] = {
     "short":  dict(rsi=9,  macd=(8, 17, 9),  bb=(14, 2.0), ema=(10, 30),  adx=10, atr=10, stoch=(9, 3)),
     "medium": dict(rsi=14, macd=(12, 26, 9), bb=(20, 2.0), ema=(20, 50),  adx=14, atr=14, stoch=(14, 3)),
