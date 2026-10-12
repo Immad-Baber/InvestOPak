@@ -23,8 +23,76 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 @app.get("/api/health")
 def health():
     tickers = data_loader.list_tickers()
-    return {"status": "ok", "data_dir": str(config.DATA_DIR), "stocks_available": len(tickers), "tickers": tickers[:50],
+    return {"status": "ok", "data_dir": str(config.DATA_DIR), "stocks_available": len(tickers), "symbols_discovered": len(tickers), "tickers": tickers[:50],
             "skipped_files": [{"file": f, "reason": r} for f, r, _ in data_loader.skipped_files()]}
+
+
+@app.get("/api/engine/status")
+def engine_status():
+    """Truthful implementation inventory for the technical-engine workspace."""
+    from pathlib import Path
+    root = config.PROJECT_DIR
+    checks = {
+        "data_loader": (config.BASE_DIR / "data_loader.py").exists(),
+        "indicators": (config.BASE_DIR / "indicators.py").exists(),
+        "hmm_regime": (config.BASE_DIR / "regime.py").exists(),
+        "walk_forward_evaluation": (config.BASE_DIR / "eval_regime.py").exists(),
+        "model_selection": (config.BASE_DIR / "model_selection.py").exists(),
+        "backtester": (config.BASE_DIR / "backtest.py").exists(),
+        "genetic_optimizer": (config.BASE_DIR / "ga.py").exists(),
+        "tests": (root / "tests").exists(),
+    }
+    reports = {
+        "data_quality": (root / "docs" / "data_quality_report.md").exists(),
+        "hmm_selection": (root / "docs" / "hmm_state_selection.md").exists(),
+        "test_results": (root / "docs" / "TEST_RESULTS.md").exists(),
+        "ga_example": (root / "docs" / "ga_results" / "LUCK.json").exists(),
+    }
+    # Validation status is evidence-based and deliberately distinct from file presence.
+    component_status = {
+        "data_loader": "code_present",
+        "indicators": "code_present",
+        "hmm_regime": "needs_runtime_validation",
+        "walk_forward_evaluation": "implemented_not_run",
+        "model_selection": "implemented_not_run",
+        "backtester": "tested",
+        "genetic_optimizer": "tested_with_real_data_artifact" if reports["ga_example"] else "implemented_not_run",
+        "tests": "partially_passed_hmm_tests_skipped",
+    }
+    return {"status": "ok", "components": checks, "component_status": component_status, "reports": reports,
+            "stocks_available": len(data_loader.list_tickers()),
+            "data_directory": str(config.DATA_DIR),
+            "validation": {"last_recorded": "2026-10-12", "passed": 13, "skipped": 3,
+                           "skipped_reason": "hmmlearn unavailable in the preparation environment"},
+            "notes": ["Code presence is not the same as empirical model validation.",
+                      "Walk-forward evaluation and HMM state selection need to be run locally with hmmlearn installed."]}
+
+
+@app.get("/api/engine/artifacts")
+def engine_artifacts():
+    """List only reviewable Markdown/JSON artifacts under the project docs directory."""
+    from pathlib import Path
+    docs = config.PROJECT_DIR / "docs"
+    items = []
+    if docs.exists():
+        for path in sorted(docs.rglob("*")):
+            if path.is_file() and path.suffix.lower() in {".md", ".json"}:
+                rel = path.relative_to(config.PROJECT_DIR).as_posix()
+                items.append({"name": path.name, "path": rel, "bytes": path.stat().st_size})
+    return {"count": len(items), "items": items}
+
+
+@app.get("/api/engine/ga/{ticker}")
+def ga_result(ticker: str):
+    """Return the latest saved GA experiment for a ticker, if one exists."""
+    import json
+    path = config.PROJECT_DIR / "docs" / "ga_results" / f"{ticker.upper().strip()}.json"
+    if not path.is_file():
+        raise HTTPException(404, detail=f"No saved GA experiment for {ticker.upper().strip()}. Run backend.ga for this ticker first.")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(500, detail=f"Could not read saved GA result for {ticker.upper().strip()}: {exc}")
 
 
 @app.get("/api/stocks")

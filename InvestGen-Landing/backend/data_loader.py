@@ -134,6 +134,9 @@ def _finish(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
     """Clean a frame that already has numeric date/open/high/low/close/volume columns."""
     df = df.dropna(subset=["date", "close"])
     df = df[df["close"] > 0]
+    if df.empty:
+        empty = pd.DataFrame(columns=["open", "high", "low", "close", "volume"], index=pd.DatetimeIndex([], name="date"))
+        return empty.astype(float)
     df = df.sort_values("date").drop_duplicates("date", keep="last").reset_index(drop=True)
     # PSX files often contain 0 / blank for open, high, low on some days -> fall back to close
     for k in ("open", "high", "low"):
@@ -199,6 +202,8 @@ def load_stock(ticker: str) -> pd.DataFrame:
 
 def data_quality(df: pd.DataFrame) -> dict:
     """Small report shown in the UI/console so bad data is noticed early."""
+    if df.empty:
+        return {"rows": 0, "first_date": None, "last_date": None, "extreme_moves": 0, "gaps_over_10_days": 0, "zero_volume_days": 0}
     ret = np.log(df["close"]).diff().dropna()
     gaps = df.index.to_series().diff().dt.days.dropna()
     return {

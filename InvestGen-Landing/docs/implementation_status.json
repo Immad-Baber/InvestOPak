@@ -1,0 +1,105 @@
+{
+  "project": "InvestOPak",
+  "as_of": "2026-10-12",
+  "status_semantics": {
+    "Implemented": "Code exists",
+    "Verified": "Tests or runtime checks passed",
+    "In progress": "Partial implementation exists",
+    "Planned": "Not found in supplied repository",
+    "Blocked": "Cannot verify until prerequisite is available"
+  },
+  "modules": [
+    {
+      "id": "data-loader",
+      "name": "Data loading and cleaning",
+      "status": "Implemented",
+      "evidence": "backend/data_loader.py handles empty symbol partitions without crashing; data quality audit covers 1,232 discovered symbols, 997 non-empty partitions.",
+      "next": "Review flagged corporate actions and source adjustments."
+    },
+    {
+      "id": "quality-report",
+      "name": "Data quality report",
+      "status": "Implemented",
+      "evidence": "docs/data_quality_report.md and docs/data_quality_summary.json generated from supplied local CSVs.",
+      "next": "Review extreme-return observations and zero-volume semantics."
+    },
+    {
+      "id": "indicators",
+      "name": "Technical indicators",
+      "status": "Verified",
+      "evidence": "Existing indicator functions plus new pytest regression tests.",
+      "next": "Candlestick patterns/SMA coverage remains a separate future extension."
+    },
+    {
+      "id": "hmm",
+      "name": "HMM regime detector",
+      "status": "Implemented",
+      "evidence": "backend/regime.py now supports detect(..., asof=...) and data-signature caching.",
+      "next": "Install hmmlearn and run skipped HMM regression tests."
+    },
+    {
+      "id": "model-selection",
+      "name": "BIC/AIC model selection",
+      "status": "Implemented",
+      "evidence": "backend/model_selection.py compares state counts using AIC/BIC.",
+      "next": "Blocked from generating numbers in this offline environment because hmmlearn is not installed."
+    },
+    {
+      "id": "walk-forward-eval",
+      "name": "Walk-forward regime evaluation",
+      "status": "Implemented",
+      "evidence": "backend/eval_regime.py performs as-of evaluation and SMA200 comparison with source-aware logging.",
+      "next": "Blocked from execution here by unavailable hmmlearn dependency."
+    },
+    {
+      "id": "storage",
+      "name": "Prediction storage and migration",
+      "status": "Verified",
+      "evidence": "Source-aware uniqueness and additive legacy migration covered by tests/test_storage.py.",
+      "next": "Back up existing production database before first deployment."
+    },
+    {
+      "id": "backtest",
+      "name": "Cost-aware backtesting",
+      "status": "Verified",
+      "evidence": "backend/backtest.py and tests cover delay, cost, zero-trade and hand-calculated outcomes.",
+      "next": "Use execution prices/spread/slippage appropriate to the intended market before investment use."
+    },
+    {
+      "id": "ga",
+      "name": "Genetic Algorithm indicator optimizer",
+      "status": "Verified",
+      "evidence": "backend/ga.py searches RSI, MACD, EMA, Bollinger Bands, ADX, OBV, ATR and Stochastic with constrained parameters, chronological validation folds and an untouched final holdout; docs/ga_results/LUCK.json records a real-data run.",
+      "next": "GA did not beat buy-and-hold on the holdout; supplied LUCK series ends in 2015. Validate data freshness and corporate actions before research use."
+    },
+    {
+      "id": "api",
+      "name": "FastAPI integration",
+      "status": "Verified",
+      "evidence": "Health, engine-status and artifact-index endpoints smoke-tested.",
+      "next": "Run under the target local environment to validate all dependencies."
+    },
+    {
+      "id": "frontend",
+      "name": "Technical engine frontend visibility",
+      "status": "Implemented",
+      "evidence": "technical-engine.html and assets read live API status and enumerate actual artifact files.",
+      "next": "Visual QA in target browser is still recommended."
+    },
+    {
+      "id": "automated-tests",
+      "name": "Pytest suite",
+      "status": "Verified",
+      "evidence": "13 passed, 3 skipped; skipped tests require hmmlearn.",
+      "next": "Install requirements and rerun to execute HMM tests."
+    },
+    {
+      "id": "runtime-deps",
+      "name": "HMM runtime dependency",
+      "status": "Blocked",
+      "evidence": "backend/requirements.txt declares hmmlearn>=0.3.0.",
+      "next": "Install dependencies in local virtual environment with package-index access."
+    }
+  ],
+  "honesty_note": "13 tests passed and 3 HMM-dependent tests skipped because hmmlearn could not be installed in the offline preparation environment. The updated GA searches eight indicator families and its local LUCK holdout report underperforms buy-and-hold. No HMM BIC or walk-forward results were fabricated."
+}

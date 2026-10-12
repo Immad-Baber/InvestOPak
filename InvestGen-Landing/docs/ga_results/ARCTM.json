@@ -1,0 +1,247 @@
+{
+  "ticker": "ARCTM",
+  "seed": 42,
+  "fitness": "median walk-forward Sharpe - drawdown/turnover penalties",
+  "train_rows": 695,
+  "test_rows": 298,
+  "split_date": "2006-03-13 00:00:00",
+  "validation_folds": [
+    {
+      "start": "2003-08-21 00:00:00",
+      "end": "2004-06-22 00:00:00"
+    },
+    {
+      "start": "2004-06-23 00:00:00",
+      "end": "2005-03-14 00:00:00"
+    },
+    {
+      "start": "2005-03-16 00:00:00",
+      "end": "2006-03-08 00:00:00"
+    }
+  ],
+  "holdout_used_during_search": false,
+  "cost_per_position_change": 0.0025,
+  "history": [
+    {
+      "generation": 1,
+      "best_fitness": -0.2965882162588928,
+      "mean_fitness": -0.9656383494932692
+    },
+    {
+      "generation": 2,
+      "best_fitness": -0.2965882162588928,
+      "mean_fitness": -0.9297017926869293
+    }
+  ],
+  "best_genome": {
+    "rsi_period": 7,
+    "rsi_lower": 35,
+    "rsi_upper": 77,
+    "macd_fast": 9,
+    "macd_slow": 29,
+    "macd_signal": 11,
+    "ema_fast": 8,
+    "ema_slow": 149,
+    "bb_period": 16,
+    "bb_std_x10": 16,
+    "adx_period": 17,
+    "adx_min": 35,
+    "atr_period": 20,
+    "stoch_period": 21,
+    "stoch_signal": 6,
+    "use_rsi": 1,
+    "use_macd": 1,
+    "use_ema": 0,
+    "use_bb": 1,
+    "use_adx": 0,
+    "use_obv": 1,
+    "use_atr": 0,
+    "use_stoch": 0
+  },
+  "best_fitness": -0.2965882162588928,
+  "results": {
+    "ga": {
+      "genome": {
+        "rsi_period": 7,
+        "rsi_lower": 35,
+        "rsi_upper": 77,
+        "macd_fast": 9,
+        "macd_slow": 29,
+        "macd_signal": 11,
+        "ema_fast": 8,
+        "ema_slow": 149,
+        "bb_period": 16,
+        "bb_std_x10": 16,
+        "adx_period": 17,
+        "adx_min": 35,
+        "atr_period": 20,
+        "stoch_period": 21,
+        "stoch_signal": 6,
+        "use_rsi": 1,
+        "use_macd": 1,
+        "use_ema": 0,
+        "use_bb": 1,
+        "use_adx": 0,
+        "use_obv": 1,
+        "use_atr": 0,
+        "use_stoch": 0
+      },
+      "train": {
+        "total_return": -0.2429154822790921,
+        "annualised_return": -0.09597807380618462,
+        "sharpe": 0.5534592815592378,
+        "max_drawdown": -0.7211357153163466,
+        "n_trades": 57,
+        "exposure": 0.8532374100719424
+      },
+      "test": {
+        "total_return": -0.9458078348205267,
+        "annualised_return": -0.9150097467404399,
+        "sharpe": 1.0533125258455718,
+        "max_drawdown": -0.9854841502837137,
+        "n_trades": 32,
+        "exposure": 0.9161073825503355
+      }
+    },
+    "short": {
+      "genome": {
+        "rsi_period": 9,
+        "rsi_lower": 30,
+        "rsi_upper": 70,
+        "macd_fast": 8,
+        "macd_slow": 20,
+        "macd_signal": 9,
+        "ema_fast": 20,
+        "ema_slow": 30,
+        "bb_period": 10,
+        "bb_std_x10": 15,
+        "adx_period": 7,
+        "adx_min": 12,
+        "atr_period": 7,
+        "stoch_period": 7,
+        "stoch_signal": 2,
+        "use_rsi": 1,
+        "use_macd": 1,
+        "use_ema": 1,
+        "use_bb": 0,
+        "use_adx": 0,
+        "use_obv": 0,
+        "use_atr": 0,
+        "use_stoch": 0
+      },
+      "train": {
+        "total_return": -0.6224233516727691,
+        "annualised_return": -0.29753236536919236,
+        "sharpe": 0.12928522931415534,
+        "max_drawdown": -0.8860735776427345,
+        "n_trades": 104,
+        "exposure": 0.5007194244604316
+      },
+      "test": {
+        "total_return": -0.9414668539891102,
+        "annualised_return": -0.9092871748254876,
+        "sharpe": -0.18562350937262312,
+        "max_drawdown": -0.9491617969788643,
+        "n_trades": 48,
+        "exposure": 0.45302013422818793
+      }
+    },
+    "medium": {
+      "genome": {
+        "rsi_period": 14,
+        "rsi_lower": 30,
+        "rsi_upper": 70,
+        "macd_fast": 12,
+        "macd_slow": 26,
+        "macd_signal": 9,
+        "ema_fast": 20,
+        "ema_slow": 50,
+        "bb_period": 10,
+        "bb_std_x10": 15,
+        "adx_period": 7,
+        "adx_min": 12,
+        "atr_period": 7,
+        "stoch_period": 7,
+        "stoch_signal": 2,
+        "use_rsi": 1,
+        "use_macd": 1,
+        "use_ema": 1,
+        "use_bb": 0,
+        "use_adx": 0,
+        "use_obv": 0,
+        "use_atr": 0,
+        "use_stoch": 0
+      },
+      "train": {
+        "total_return": 0.03202222011726108,
+        "annualised_return": 0.011494465775980345,
+        "sharpe": 0.4146768080603402,
+        "max_drawdown": -0.7174552957745302,
+        "n_trades": 68,
+        "exposure": 0.381294964028777
+      },
+      "test": {
+        "total_return": -0.659019172591675,
+        "annualised_return": -0.5974137919568352,
+        "sharpe": 0.3990632018327049,
+        "max_drawdown": -0.86692048479129,
+        "n_trades": 28,
+        "exposure": 0.21140939597315436
+      }
+    },
+    "long": {
+      "genome": {
+        "rsi_period": 21,
+        "rsi_lower": 30,
+        "rsi_upper": 70,
+        "macd_fast": 15,
+        "macd_slow": 39,
+        "macd_signal": 9,
+        "ema_fast": 20,
+        "ema_slow": 200,
+        "bb_period": 10,
+        "bb_std_x10": 15,
+        "adx_period": 7,
+        "adx_min": 12,
+        "atr_period": 7,
+        "stoch_period": 7,
+        "stoch_signal": 2,
+        "use_rsi": 1,
+        "use_macd": 1,
+        "use_ema": 1,
+        "use_bb": 0,
+        "use_adx": 0,
+        "use_obv": 0,
+        "use_atr": 0,
+        "use_stoch": 0
+      },
+      "train": {
+        "total_return": -0.6995222853618479,
+        "annualised_return": -0.35336383873142796,
+        "sharpe": 0.05428874562271981,
+        "max_drawdown": -0.8996289759688233,
+        "n_trades": 50,
+        "exposure": 0.5280575539568345
+      },
+      "test": {
+        "total_return": -0.6135457308271945,
+        "annualised_return": -0.5524571297938079,
+        "sharpe": -0.5708259245432801,
+        "max_drawdown": -0.7927949986364462,
+        "n_trades": 24,
+        "exposure": 0.08053691275167785
+      }
+    },
+    "buy_and_hold": {
+      "test": {
+        "total_return": -0.6931013431013432,
+        "annualised_return": -0.6317152965751622,
+        "sharpe": 1.5388836230018306,
+        "max_drawdown": -0.92,
+        "n_trades": 1,
+        "exposure": 0.9966442953020134
+      }
+    }
+  },
+  "verdict": "GA did not beat every fixed baseline on final holdout return; do not prefer it solely because it was optimised."
+}
