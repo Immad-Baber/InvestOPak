@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import config, data_loader, service, storage
+from . import config, data_loader, recommender, service, storage
 
 app = FastAPI(title="InvestOPak API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -105,12 +105,19 @@ def analysis(ticker: str,
              goal: Optional[str] = Query(None, description="Long-term Growth | Short-term Trading | Just Exploring"),
              risk: Optional[str] = Query(None, description="Conservative | Balanced | Aggressive"),
              days: int = Query(config.DEFAULT_WINDOW_DAYS, description="candles to return; 0 = full history")):
+    if goal is not None and goal.strip().lower() not in recommender.GOAL_TO_HORIZON:
+        raise HTTPException(422, detail=f"Invalid goal '{goal}'. Must be one of: Long-term Growth, Short-term Trading, Just Exploring")
+    if risk is not None and risk.strip().lower() not in recommender.VALID_RISK:
+        raise HTTPException(422, detail=f"Invalid risk '{risk}'. Must be one of: Conservative, Balanced, Aggressive")
     try:
         return service.analyze(ticker, goal, risk, days)
     except KeyError:
         raise HTTPException(404, detail=f"No data file for '{ticker.upper()}'. Put {ticker.upper()}.csv in {config.DATA_DIR}. "
                                         f"Available: {', '.join(data_loader.list_tickers()[:20]) or 'none'}")
     except (ValueError, data_loader.DataError) as e:
+        msg = str(e).lower()
+        if "rows of history" in msg or "no price history" in msg or "no data" in msg or "too little" in msg or "need at least" in msg or "empty" in msg:
+            raise HTTPException(400, detail=str(e))
         raise HTTPException(422, detail=str(e))
 
 

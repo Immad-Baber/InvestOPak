@@ -718,6 +718,10 @@
 <h2><i class="fas fa-robot" style="color: var(--accent-color);"></i> Interactive Screener</h2>
 <span class="demo-badge" id="backend-status">Demo Mode</span>
 </div>
+<div id="backend-offline-banner" style="display: none; margin: 10px 16px 0 16px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 9px 12px; font-size: 0.78rem; color: #ef4444; align-items: center; gap: 8px;">
+<i class="fas fa-exclamation-triangle"></i>
+<span><strong>Backend Offline:</strong> FastAPI analysis service is unreachable. Operating in client-side demonstration mode with pre-cached behaviors. Start server with <code>python -m uvicorn backend.main:app --port 8000</code>.</span>
+</div>
 <div class="chat-messages" id="chat">
 <!-- Messages injected via JS -->
 </div>
@@ -791,6 +795,51 @@
         <div class="conf-bar-fill" id="conf-meter"></div>
       </div>
       <p class="conf-sub">Regime-detection confidence (HMM ensemble agreement). Calibrated forecast confidence (Brier/ECE) arrives in a later iteration.</p>
+    </div>
+
+    <!-- Under the Hood Panel (Engine Diagnostics) -->
+    <div class="confidence-box" id="under-the-hood-panel" style="margin-top: 14px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="toggleUnderTheHood()">
+        <h4 style="margin:0; font-size: 0.82rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-microchip" style="color: var(--accent-color);"></i> Under the Hood (Engine Diagnostics)
+        </h4>
+        <span id="uth-toggle-icon" style="font-size: 0.78rem; color: var(--text-secondary);"><i class="fas fa-chevron-down"></i></span>
+      </div>
+      <div id="uth-content" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.78rem;">
+          <span style="color: var(--text-secondary);">HMM Model Agreement:</span>
+          <strong id="uth-agreement" style="color: var(--text-primary);">—</strong>
+        </div>
+        <div style="background: var(--bg-secondary); padding: 8px 10px; border-radius: 6px; font-size: 0.75rem; border: 1px solid var(--border-color);">
+          <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 3px;">Regime Characteristics (<span id="uth-regime-name">—</span>)</div>
+          <div id="uth-regime-details" style="color: var(--text-secondary); line-height: 1.45;">Waiting for stock analysis...</div>
+        </div>
+        <div style="background: var(--bg-secondary); padding: 8px 10px; border-radius: 6px; font-size: 0.75rem; border: 1px solid var(--border-color);">
+          <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 3px;">Data Quality Audit</div>
+          <div id="uth-data-quality" style="color: var(--text-secondary); line-height: 1.45;">Waiting for stock analysis...</div>
+        </div>
+        <div style="background: var(--bg-secondary); padding: 8px 10px; border-radius: 6px; font-size: 0.75rem; border: 1px solid var(--border-color);">
+          <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 3px;">Genetic Algorithm (GA) Optimization</div>
+          <div id="uth-ga-details" style="color: var(--text-secondary); line-height: 1.45;">Waiting for stock analysis...</div>
+        </div>
+        <details style="font-size: 0.75rem; margin-top: 2px;">
+          <summary style="cursor: pointer; color: var(--accent-color); font-weight: 600;">View Raw API Payload</summary>
+          <pre id="uth-raw-json" style="background: var(--bg-secondary); padding: 8px; border-radius: 4px; max-height: 160px; overflow: auto; font-size: 0.68rem; color: var(--text-secondary); margin-top: 4px; border: 1px solid var(--border-color);">No active response payload</pre>
+        </details>
+      </div>
+    </div>
+
+    <!-- Decision Audit Trail Panel -->
+    <div class="confidence-box" id="decision-history-panel" style="margin-top: 14px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <h4 style="margin:0; font-size: 0.82rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-history" style="color: #10b981;"></i> Decision Audit Trail
+        </h4>
+        <span class="badge" style="font-size: 0.65rem; background: rgba(16,185,129,0.12); color: #10b981; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(16,185,129,0.25);">SQLite Logged</span>
+      </div>
+      <div id="decision-history-list" style="font-size: 0.75rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto;">
+        <div style="font-style: italic; color: var(--text-muted);">No interactive decisions logged in this session yet.</div>
+      </div>
     </div>
 
   </div>
@@ -951,8 +1000,34 @@
                 fetch(`${API_BASE}/api/decisions`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ session_id: sessionId, ticker: selectedStock || null, action, indicators: indicators || [], note: note || null })
-                }).catch(() => {});
+                }).then(() => setTimeout(loadDecisionHistory, 200)).catch(() => {});
             } catch (e) {}
+        }
+
+        async function loadDecisionHistory() {
+            const list = document.getElementById('decision-history-list');
+            if (!list) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/decisions?session_id=${encodeURIComponent(sessionId)}`);
+                if (!res.ok) return;
+                const rows = await res.json();
+                if (!rows.length) {
+                    list.innerHTML = '<div style="font-style: italic; color: var(--text-muted);">No interactive decisions logged in this session yet.</div>';
+                    return;
+                }
+                list.innerHTML = rows.map(r => {
+                    const timeStr = r.created_at ? r.created_at.split('T')[1]?.slice(0, 8) : '';
+                    const actionColor = { accept: '#10b981', reject: '#ef4444', add: '#3b82f6', modify: '#f59e0b' }[r.action] || 'var(--text-primary)';
+                    return `
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 4px; padding: 5px 8px; font-size: 0.73rem;">
+                            <span style="color: var(--text-muted); font-size: 0.68rem;">${timeStr}</span>
+                            <strong style="color: ${actionColor}; margin-left: 4px; text-transform: uppercase;">${r.action}</strong>
+                            ${r.ticker ? `<span>· <strong>${r.ticker}</strong></span>` : ''}
+                            <span style="color: var(--text-secondary); margin-left: 4px;">[${(r.indicators || []).join(', ') || 'none'}]</span>
+                        </div>
+                    `;
+                }).join('');
+            } catch {}
         }
 
         // On load: tell the user immediately whether the backend is connected
@@ -960,21 +1035,92 @@
         fetch(`${API_BASE}/api/health`).then(r => r.json()).then(h => {
             availableTickers = h.tickers || [];
             const el = document.getElementById('backend-status');
+            const banner = document.getElementById('backend-offline-banner');
+            if (banner) banner.style.display = 'none';
             if (el) { el.textContent = `Backend connected \u00b7 ${h.stocks_available} stocks`; el.style.background = 'rgba(16,185,129,0.14)'; el.style.color = '#10b981'; }
+            loadDecisionHistory();
         }).catch(() => {
             const el = document.getElementById('backend-status');
-            if (el) { el.textContent = 'Backend offline - start the server'; el.style.background = 'rgba(239,68,68,0.14)'; el.style.color = '#ef4444'; }
+            const banner = document.getElementById('backend-offline-banner');
+            if (banner) banner.style.display = 'flex';
+            if (el) { el.textContent = 'Backend offline'; el.style.background = 'rgba(239,68,68,0.14)'; el.style.color = '#ef4444'; }
         });
 
         function setBackendStatus(ok, a) {
             const el = document.getElementById('backend-status');
-            if (!el) return;
-            if (ok && a) {
-                el.textContent = `Live data \u00b7 ${a.data_quality.rows.toLocaleString()} bars`;
-                el.style.background = 'rgba(16,185,129,0.14)'; el.style.color = '#10b981';
+            const banner = document.getElementById('backend-offline-banner');
+            if (ok) {
+                if (banner) banner.style.display = 'none';
+                if (el) {
+                    el.textContent = a ? `Live data \u00b7 ${a.data_quality.rows.toLocaleString()} bars` : 'Backend connected';
+                    el.style.background = 'rgba(16,185,129,0.14)'; el.style.color = '#10b981';
+                }
             } else {
-                el.textContent = 'Demo Mode (backend offline)';
-                el.style.background = ''; el.style.color = '';
+                if (banner) banner.style.display = 'flex';
+                if (el) {
+                    el.textContent = 'Demo Mode (backend offline)';
+                    el.style.background = 'rgba(239,68,68,0.14)'; el.style.color = '#ef4444';
+                }
+            }
+        }
+
+        function toggleUnderTheHood() {
+            const content = document.getElementById('uth-content');
+            const icon = document.getElementById('uth-toggle-icon');
+            if (!content) return;
+            const isHidden = content.style.display === 'none';
+            content.style.display = isHidden ? 'flex' : 'none';
+            if (icon) icon.innerHTML = isHidden ? '<i class="fas fa-chevron-up"></i>' : '<i class="fas fa-chevron-down"></i>';
+        }
+
+        async function populateUnderTheHood(a) {
+            if (!a) return;
+            const byId = id => document.getElementById(id);
+            if (byId('uth-agreement')) {
+                byId('uth-agreement').textContent = `${a.regime.model_agreement}% (${a.regime.n_models} Gaussian HMM Seeds)`;
+            }
+            if (byId('uth-regime-name')) {
+                byId('uth-regime-name').textContent = a.regime.label;
+            }
+            if (byId('uth-regime-details')) {
+                const curCode = a.regime.code;
+                const st = a.regime_stats ? a.regime_stats[curCode] : null;
+                if (st) {
+                    byId('uth-regime-details').innerHTML = `
+                        <div><strong>In-Sample Frequency:</strong> ${st.pct_time}% (${st.episodes} episodes)</div>
+                        <div><strong>Average Episode Duration:</strong> ${st.avg_duration_days} trading days</div>
+                        <div><strong>Mean 20d Forward Return:</strong> ${st.avg_fwd_20d_return_pct !== null ? st.avg_fwd_20d_return_pct + '%' : 'N/A'} (Win rate: ${st.pct_positive_fwd_20d !== null ? st.pct_positive_fwd_20d + '%' : 'N/A'})</div>
+                    `;
+                }
+            }
+            if (byId('uth-data-quality')) {
+                const dq = a.data_quality;
+                byId('uth-data-quality').innerHTML = `
+                    <div><strong>Observations:</strong> ${dq.rows.toLocaleString()} bars (${dq.first_date} to ${dq.last_date})</div>
+                    <div><strong>Extreme Daily Moves (>15%):</strong> ${dq.extreme_moves}</div>
+                    <div><strong>Calendar Gaps (>10d):</strong> ${dq.gaps_over_10_days} | <strong>Zero Volume Days:</strong> ${dq.zero_volume_days}</div>
+                `;
+            }
+            if (byId('uth-raw-json')) {
+                byId('uth-raw-json').textContent = JSON.stringify(a, null, 2);
+            }
+            const gaEl = byId('uth-ga-details');
+            if (gaEl) {
+                try {
+                    const gaRes = await fetch(`${API_BASE}/api/engine/ga/${encodeURIComponent(a.ticker)}`);
+                    if (gaRes.ok) {
+                        const ga = await gaRes.json();
+                        gaEl.innerHTML = `
+                            <div><strong>Best Genome:</strong> RSI(${ga.best_genome.rsi_period}), MACD(${ga.best_genome.macd_fast}/${ga.best_genome.macd_slow}), EMA(${ga.best_genome.ema_period})</div>
+                            <div><strong>Test Sharpe:</strong> ${ga.test_metrics.ga.sharpe.toFixed(2)} vs B&H: ${ga.test_metrics.buy_and_hold.sharpe.toFixed(2)}</div>
+                            <div><strong>Verdict:</strong> <em>${ga.verdict}</em></div>
+                        `;
+                    } else {
+                        gaEl.innerHTML = `<div>No pre-cached GA run for ${a.ticker}. Run <code>python -m backend.ga --ticker ${a.ticker}</code>.</div>`;
+                    }
+                } catch {
+                    gaEl.innerHTML = `<div>GA engine status check unavailable.</div>`;
+                }
             }
         }
 
@@ -1090,6 +1236,7 @@
             setRegimeBadgeFromAnalysis(a);
             renderRegimeLegend(a);
             setBackendStatus(true, a);
+            populateUnderTheHood(a);
             setTimeout(() => {
                 chartInstance.timeScale().fitContent();
                 updateChartIndicators();
@@ -1934,17 +2081,33 @@
                 inp.placeholder = 'e.g. ' + availableTickers.slice(0, 4).join(', ');
                 if (!availableTickers.includes(inp.value.toUpperCase())) inp.value = availableTickers[0];
             }
-            document.getElementById('stock-btn').onclick = () => {
+            document.getElementById('stock-btn').onclick = async () => {
                 const val = document.getElementById('stock-inp').value || 'LUCK';
                 selectedStock = val.toUpperCase();
                 container.style.display = 'none';
                 
-                // Change chart data to simulate the specific stock
-                updateChartToStock(selectedStock);
-                
                 appendUserMessage(`Analyze ${selectedStock}`);
+
+                const loadBubble = document.createElement('div');
+                loadBubble.className = 'message ai';
+                loadBubble.id = 'screener-loading-bubble';
+                loadBubble.innerHTML = `
+                    <div class="avatar"><i class="fas fa-robot"></i></div>
+                    <div class="msg-bubble" style="display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-spinner fa-spin" style="color:var(--accent-color);"></i>
+                        <span>Querying quantitative engine & calculating 5-model HMM regime for <strong>${selectedStock}</strong>...</span>
+                    </div>
+                `;
+                chat.appendChild(loadBubble);
+                scrollToBottom();
+
+                await updateChartToStock(selectedStock);
+
+                const lb = document.getElementById('screener-loading-bubble');
+                if (lb) lb.remove();
+
                 step = 3;
-                setTimeout(() => processStep(), 300);
+                setTimeout(() => processStep(), 200);
             };
         }
 
@@ -2102,41 +2265,57 @@
             const wrap = document.createElement('div');
             wrap.className = 'message ai';
             wrap.style.width = '100%';
-            wrap.innerHTML = `
-                <div class="avatar"><i class="fas fa-shield-alt" style="color:#ef4444;"></i></div>
-                <div style="background: #fff; border-left: 4px solid #ef4444; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border-radius: 4px; padding: 1.5rem; width: 100%; max-width: 450px;">
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-                        <i class="fas fa-exclamation-circle" style="color:#ef4444; font-size: 1.2rem;"></i>
-                        <h4 style="color:var(--text-main); margin:0; font-size: 1.1rem;">Historical Contradiction Detected</h4>
-                    </div>
-                    
-                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5;">
-                        The system has identified a <strong>94% vector match</strong> with a historical market setup (March 2024) where this exact technical structure resulted in a bearish reversal.
-                    </p>
-                    
-                    <div style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 12px;">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-secondary); padding: 8px 12px; font-weight: 600; font-size: 0.8rem; color: var(--text-secondary); border-bottom: 1px solid var(--border-color);">
-                            <div>Current Setup (${selectedStock})</div>
-                            <div>Historical Match (Mar '24)</div>
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; padding: 12px; font-size: 0.85rem; gap: 10px;">
-                            <div>
-                                <div style="color: var(--text-main);"><i class="fas fa-check" style="color: #10b981; margin-right: 4px;"></i> RSI: 68</div>
-                                <div style="color: var(--text-main); margin-top: 4px;"><i class="fas fa-check" style="color: #10b981; margin-right: 4px;"></i> MACD: Bullish Cross</div>
+
+            const conflicts = (analysis && Array.isArray(analysis.conflicts)) ? analysis.conflicts : [];
+
+            if (conflicts.length > 0) {
+                wrap.innerHTML = `
+                    <div class="avatar"><i class="fas fa-shield-alt" style="color:#ef4444;"></i></div>
+                    <div style="background: var(--bg-primary); border-left: 4px solid #ef4444; border: 1px solid var(--border-color); border-left-width: 4px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border-radius: 6px; padding: 1.25rem; width: 100%; max-width: 460px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-exclamation-triangle" style="color:#ef4444; font-size: 1.1rem;"></i>
+                                <h4 style="color:var(--text-primary); margin:0; font-size: 0.95rem;">Signal Conflict Detected (${selectedStock || 'PSX'})</h4>
                             </div>
-                            <div style="border-left: 1px solid var(--border-color); padding-left: 10px;">
-                                <div style="color: var(--text-secondary);">RSI: 69</div>
-                                <div style="color: var(--text-secondary); margin-top: 4px;">MACD: Bullish Cross</div>
-                                <div style="color: #ef4444; font-weight: 600; margin-top: 8px;"><i class="fas fa-arrow-down"></i> Actual Outcome: -12%</div>
-                            </div>
+                            <span style="font-size: 0.65rem; font-weight: 700; background: rgba(239, 68, 68, 0.12); color: #ef4444; padding: 3px 7px; border-radius: 4px; border: 1px solid rgba(239, 68, 68, 0.25);">RULE-BASED DISCONFIRMATION</span>
                         </div>
+                        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+                            ${conflicts.map(c => `
+                                <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 8px 12px; font-size: 0.8rem;">
+                                    <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 3px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;">
+                                        ${c.rule.replace(/_/g, ' ')} · <span style="color:${c.severity === 'warning' ? '#ef4444' : '#f59e0b'}; font-weight: 700;">${c.severity.toUpperCase()}</span>
+                                    </div>
+                                    <div style="color: var(--text-secondary); line-height: 1.45;">${c.text}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="font-size: 0.75rem; color: #f59e0b; font-weight: 500;">
+                            <i class="fas fa-info-circle"></i> Safeguard Advice: Momentum/volume signals diverge from the regime. Recommended to reduce position size.
+                        </div>
+                        <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 8px;">Deterministic rule-based checks from <code>backend.conflicts</code>. Full historical analog retrieval (RAG) is scheduled for FYP-2.</div>
                     </div>
-                    <div style="font-size: 0.8rem; color: #f59e0b; font-weight: 500;">
-                        <i class="fas fa-info-circle"></i> Recommendation: Downgrade confidence score.
+                `;
+            } else {
+                wrap.innerHTML = `
+                    <div class="avatar"><i class="fas fa-shield-alt" style="color:#10b981;"></i></div>
+                    <div style="background: var(--bg-primary); border-left: 4px solid #10b981; border: 1px solid var(--border-color); border-left-width: 4px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border-radius: 6px; padding: 1.25rem; width: 100%; max-width: 460px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-check-circle" style="color:#10b981; font-size: 1.1rem;"></i>
+                                <h4 style="color:var(--text-primary); margin:0; font-size: 0.95rem;">Disconfirmation Check Passed (${selectedStock || 'PSX'})</h4>
+                            </div>
+                            <span style="font-size: 0.65rem; font-weight: 700; background: rgba(16, 185, 129, 0.12); color: #10b981; padding: 3px 7px; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.25);">RULE-BASED AUDIT</span>
+                        </div>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.45;">
+                            All technical indicators (EMA, MACD, RSI, OBV, and ATR) were evaluated against the active regime. No trend/momentum contradictions or divergence flags were found.
+                        </p>
+                        <div style="font-size: 0.75rem; color: #10b981; font-weight: 500;">
+                            <i class="fas fa-check"></i> Alignment: Technical setup and market regime are mutually confirming.
+                        </div>
+                        <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 8px;">Deterministic rule-based checks from <code>backend.conflicts</code>. Full historical analog retrieval (RAG) is scheduled for FYP-2.</div>
                     </div>
-                    <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 8px;">Illustrative example only. Historical retrieval (RAG) and disconfirmation are built in a later iteration.</div>
-                </div>
-            `;
+                `;
+            }
             chat.appendChild(wrap);
             scrollToBottom();
         }

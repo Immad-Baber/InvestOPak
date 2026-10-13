@@ -6,7 +6,7 @@ from typing import Optional
 
 import pandas as pd
 
-from . import config, data_loader, indicators, recommender, regime, storage
+from . import config, conflicts, data_loader, indicators, recommender, regime, storage
 
 DRAWN = ["rsi", "macd", "bb", "ema", "adx", "obv", "atr", "stoch"]
 
@@ -65,6 +65,7 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
         "regime": info,
         "regime_stats": regime.regime_stats(df, reg["labels"]),
         "recommendation": rec,
+        "conflicts": conflicts.detect_conflicts(df, ind, info),
         "signals": signals,
         "indicators": series,
         "candles": candles,
