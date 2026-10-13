@@ -35,20 +35,26 @@ jobs:
 
       - name: Run automated test suite (if present)
         run: |
-          if [ -f "InvestGen-Landing/backend/selftest.py" ]; then
-            echo "Backend self-test suite detected."
-            if [ -f "InvestGen-Landing/backend/requirements.txt" ]; then
-              echo "Installing backend dependencies required for tests..."
-              pip install --no-cache-dir -r InvestGen-Landing/backend/requirements.txt
+          if [ -d "InvestGen-Landing/tests" ]; then
+            echo "Automated test suite detected in InvestGen-Landing/tests."
+            echo "Installing dependencies required for automated tests..."
+            if [ -f "InvestGen-Landing/requirements.txt" ]; then
+              pip install --no-cache-dir -r InvestGen-Landing/requirements.txt
+            else
+              pip install --no-cache-dir -r InvestGen-Landing/backend/requirements.txt pytest
             fi
-            echo "Running backend/selftest.py via module invocation..."
-            (cd InvestGen-Landing && python -m backend.selftest)
+            echo "Running pytest suite..."
+            (cd InvestGen-Landing && python -m pytest tests -v)
           elif [ -d "tests" ] || [ -d "test" ]; then
             echo "Test directory detected. Installing pytest and running tests..."
             pip install --no-cache-dir pytest
-            pytest
+            pytest -v
+          elif [ -f "InvestGen-Landing/backend/selftest.py" ]; then
+            echo "Backend self-test script detected. Note: selftest requires local CSV data."
+            pip install --no-cache-dir -r InvestGen-Landing/backend/requirements.txt
+            (cd InvestGen-Landing && python -m backend.selftest)
           else
-            echo "::notice title=Test Suite Status::No automated test suite is present on this branch yet. Backend self-tests (selftest.py) are currently under development on origin/manahil."
+            echo "::notice title=Test Suite Status::No automated test suite is present on this branch."
           fi
 
   release:

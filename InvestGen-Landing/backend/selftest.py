@@ -54,6 +54,10 @@ for t in tickers:
 SAMPLE = usable[0] if usable else None
 
 
+def _need_sample():
+    assert SAMPLE is not None, "no stock data; check backend/data/stocks"
+
+
 def _data_ok():
     for t in usable:
         d = data_loader.load_stock(t)
@@ -66,7 +70,7 @@ def _data_ok():
 
 
 check("clean frames: sorted dates, no duplicates, high>=close>=low", _data_ok)
-check("data quality report", lambda: json.dumps(data_loader.data_quality(data_loader.load_stock(SAMPLE))))
+check("data quality report", lambda: (_need_sample() or json.dumps(data_loader.data_quality(data_loader.load_stock(SAMPLE)))))
 check("non-price files are skipped, not crashed on", lambda: f"{len(data_loader.skipped_files())} skipped")
 
 # ------------------------------------------------------------------ 2. indicators
@@ -87,6 +91,7 @@ def _obv():
 
 
 def _ranges():
+    _need_sample()
     d = data_loader.load_stock(SAMPLE)
     r = indicators.rsi(d["close"], 14).dropna(); assert r.between(0, 100).all()
     a = indicators.adx(d, 14)["adx"].dropna(); assert a.between(0, 100).all()
@@ -106,6 +111,7 @@ REG = {}
 
 
 def _regime():
+    _need_sample()
     d = data_loader.load_stock(SAMPLE)
     r = regime.detect(SAMPLE, d); REG.update(r)
     assert set(r["labels"].unique()) <= set(regime.LABELS)
@@ -118,6 +124,7 @@ def _regime():
 
 
 def _stats():
+    _need_sample()
     st = regime.regime_stats(data_loader.load_stock(SAMPLE), REG["labels"])
     total = sum(v["pct_time"] for v in st.values())
     assert abs(total - 100) < 0.5, f"time shares sum to {total}"
@@ -125,6 +132,7 @@ def _stats():
 
 
 def _repeat():
+    _need_sample()
     d = data_loader.load_stock(SAMPLE)
     again = regime.detect(SAMPLE, d)
     assert again["labels"].equals(REG["labels"]), "same data gave different labels"
@@ -139,6 +147,7 @@ section("4. Recommendation logic")
 
 
 def _rec(goal, risk):
+    _need_sample()
     d = data_loader.load_stock(SAMPLE)
     ind = indicators.compute_all(d, recommender.preset_for(goal))
     sig = recommender.describe_signals(d, ind)
@@ -179,6 +188,7 @@ section("5. /analysis payload")
 
 
 def _payload():
+    _need_sample()
     a = service.analyze(SAMPLE, "Just Exploring", "Balanced", 500)
     n = len(a["candles"])
     assert n == min(500, a["data_quality"]["rows"]), "wrong number of candles"
@@ -199,6 +209,7 @@ section("6. SQLite logging")
 
 
 def _store():
+    _need_sample()
     storage.log_prediction("TEST", "2026-01-01", "Bullish", 0.9)
     storage.log_prediction("TEST", "2026-01-01", "Bullish", 0.9)           # duplicate must be ignored
     assert len(storage.list_predictions("TEST")) == 1, "duplicate prediction was stored twice"
@@ -218,6 +229,7 @@ section("7. API endpoints")
 
 
 def _api():
+    _need_sample()
     h = main.health(); assert h["status"] == "ok" and h["stocks_available"] == len(tickers)
     assert SAMPLE in main.stocks()["tickers"]
     a = main.analysis(SAMPLE, goal="Long-term Growth", risk="Aggressive", days=300)

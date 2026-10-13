@@ -181,6 +181,8 @@ def _load_multi(path: Path, symcol: str, sig) -> None:
 
 def load_stock(ticker: str) -> pd.DataFrame:
     """Return a clean OHLCV DataFrame indexed by date (ascending)."""
+    if not isinstance(ticker, str) or not ticker.strip():
+        raise KeyError(ticker)
     ticker = ticker.upper().strip()
     idx = _scan()
     if ticker not in idx["map"]:

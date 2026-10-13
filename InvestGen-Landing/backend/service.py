@@ -17,6 +17,8 @@ def _arr(s: pd.Series):
 
 def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
             days: int = config.DEFAULT_WINDOW_DAYS) -> dict:
+    if not isinstance(ticker, str) or not ticker.strip():
+        raise KeyError(ticker)
     ticker = ticker.upper().strip()
     df = data_loader.load_stock(ticker)                       # KeyError if unknown
     reg = regime.detect(ticker, df)                           # ValueError if too little history
