@@ -114,7 +114,8 @@ def optimize(df, pop=30, generations=20, seed=42, cost=backtest.DEFAULT_COST):
     if pop < 4 or generations < 1: raise ValueError('population must be >=4 and generations >=1')
     if cost < 0 or cost >= 1: raise ValueError('cost must be in [0, 1)')
     split = int(len(d) * .7); train = d.iloc[:split]; test = d.iloc[split:]
-    folds = _folds(len(train), max(180, int(len(train) * .45)), 3)
+    min_train = min(180, max(100, int(len(train) * 0.45)))
+    folds = _folds(len(train), min_train, 3)
     if not folds: raise ValueError('not enough training rows to create chronological validation folds')
     rng = np.random.default_rng(seed)
 
