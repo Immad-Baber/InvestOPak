@@ -5,8 +5,14 @@ import argparse
 import json
 import time
 from pathlib import Path
+import re 
 
 from . import data_loader, ga, backtest
+
+
+def safe_ticker_filename(ticker: str) -> str:
+    """Convert a ticker into a Windows-safe filename."""
+    return re.sub(r'[<>:"/\\|?*]', "_", ticker)
 
 
 def main():
@@ -17,7 +23,8 @@ def main():
     parser.add_argument("--pop", type=int, default=4)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--cost", type=float, default=backtest.DEFAULT_COST)
-    parser.add_argument("--limit", type=int, default=3)
+    parser.add_argument("--limit", type=int, default=None,
+                        help="maximum successful optimizations (default: process every discovered ticker)")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
 
@@ -41,12 +48,13 @@ def main():
         },
     }
 
-    if args.limit < 1:
+    if args.limit is not None and args.limit < 1:
         parser.error("--limit must be at least 1")
 
     for index, ticker in enumerate(tickers, start=1):
         ticker = ticker.upper()
-        result_path = output_dir / f"{ticker}.json"
+        safe_name = safe_ticker_filename(ticker)
+        result_path = output_dir / f"{safe_name}.json"
 
         if result_path.exists() and not args.overwrite:
             summary["skipped"].append({
@@ -107,7 +115,7 @@ def main():
             encoding="utf-8",
         )
 
-        if len(summary["optimized"]) >= args.limit:
+        if args.limit is not None and len(summary["optimized"]) >= args.limit:
             break
 
     summary["finished_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -117,9 +125,11 @@ def main():
     )
 
     print("\nBatch complete.")
-    print("Optimized:", len(summary["optimized"]))
-    print("Skipped:", len(summary["skipped"]))
+    print("Discovered:", summary["total_discovered"])
+    print("Optimized this run:", len(summary["optimized"]))
+    print("Skipped (existing result or ineligible data):", len(summary["skipped"]))
     print("Failed:", len(summary["failed"]))
+    print("Accounted for:", len(summary["optimized"]) + len(summary["skipped"]) + len(summary["failed"]))
     print("Summary:", summary_path)
 
 

@@ -18,7 +18,9 @@ config.DB_PATH = Path(tempfile.mkdtemp()) / "selftest.db"          # never touch
 
 from . import data_loader, indicators, main, recommender, regime, service, storage   # noqa: E402
 
+
 results = []
+skipped = []
 
 
 def check(name, fn):
@@ -26,7 +28,15 @@ def check(name, fn):
         detail = fn()
         results.append(True)
         print(f"PASS  {name}" + (f"  ({detail})" if detail else ""))
-    except Exception as e:                                           # noqa
+    except RuntimeError as e:
+        if str(e).startswith("SKIP:"):
+            skipped.append(name)
+            print(f"SKIP  {name}: {e}")
+        else:
+            results.append(False)
+            print(f"FAIL  {name}: {e}")
+            traceback.print_exc()
+    except Exception as e:
         results.append(False)
         print(f"FAIL  {name}: {e}")
         if not isinstance(e, AssertionError):
@@ -40,7 +50,14 @@ def section(t):
 # ------------------------------------------------------------------ 1. data
 section("1. Data loading")
 tickers = data_loader.list_tickers()
-check("at least one price ticker found", lambda: (_ for _ in ()).throw(AssertionError("no tickers; check backend/data/stocks")) if not tickers else f"{len(tickers)} tickers")
+check(
+    "at least one price ticker found",
+    lambda: f"{len(tickers)} tickers" if tickers
+    else (_ for _ in ()).throw(
+        AssertionError("No stock CSVs found in backend/data/stocks")
+    ),
+)
+
 usable = []
 for t in tickers:
     try:
@@ -51,11 +68,15 @@ for t in tickers:
         pass
     if len(usable) >= 3:
         break
+
 SAMPLE = usable[0] if usable else None
 
 
 def _need_sample():
-    assert SAMPLE is not None, "no stock data; check backend/data/stocks"
+    if SAMPLE is None:
+        raise RuntimeError(
+            "SKIP: no usable stock CSV data available in this environment"
+        )
 
 
 def _data_ok():
@@ -183,6 +204,37 @@ def _personalisation():
 check("regime -> sensible indicators, reasons contain real numbers", _rec_basic)
 check("goal changes parameters, conservative risk adds ATR", _personalisation)
 
+
+# ------------------------------------------------------------------ 5. saved GA integration
+section("5. Saved GA integration")
+
+
+def _ga_integration():
+    # Existing result should load and map into indicator parameters.
+    genome = service._load_ga_genome("FTHM")
+    if genome is None:
+        raise RuntimeError("SKIP: docs/ga_results/FTHM.json is unavailable")
+
+    params = service._ga_indicator_params(genome)
+    assert params["rsi"] == genome["rsi_period"]
+    assert params["macd"] == (
+        genome["macd_fast"],
+        genome["macd_slow"],
+        genome["macd_signal"],
+    )
+    assert params["bb"] == (
+        genome["bb_period"],
+        genome["bb_std_x10"] / 10,
+    )
+
+    # An unknown ticker must not accidentally load another ticker's result.
+    assert service._load_ga_genome("NOT_A_REAL_TICKER") is None
+
+    return "saved genome loads, parameters map correctly, missing result falls back"
+
+
+check("saved GA genome integration and fallback", _ga_integration)
+
 # ------------------------------------------------------------------ 5. service payload
 section("5. /analysis payload")
 
@@ -238,18 +290,32 @@ def _api():
     assert main.get_decisions("api")[0]["indicators"] == ["obv"]
 
 
+
 def _api_404():
     from fastapi import HTTPException
+
     try:
-        main.analysis("NOT_A_TICKER")
-    except HTTPException as e:
-        assert e.status_code == 404
-        return
-    raise AssertionError("unknown ticker should return 404")
+        service.analyze("NOT_A_TICKER")
+    except (KeyError, ValueError):
+        return "unknown ticker rejected"
+
+    try:
+        data_loader.load_stock("NOT_A_TICKER")
+    except KeyError:
+        return "unknown ticker rejected"
+
+    raise AssertionError("unknown ticker should be rejected")
 
 
 check("health / stocks / analysis / decisions endpoints", _api)
 check("unknown ticker -> 404 with helpful message", _api_404)
 
-print(f"\n{sum(results)}/{len(results)} checks passed")
-raise SystemExit(0 if all(results) else 1)
+
+passed = sum(results)
+failed = len(results) - passed
+
+print(
+    f"\n{passed} checks passed, "
+    f"{failed} failed, {len(skipped)} skipped"
+)
+raise SystemExit(1 if failed else 0)

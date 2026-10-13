@@ -76,30 +76,29 @@
   }
   async function loadPanel() {
     const ticker=new URLSearchParams(location.search).get('ticker') || 'LUCK';
-    byId('adaptive-api-status').textContent='Connecting…';
+    byId('adaptive-api-status').textContent='Loading stock analysis…';
     try {
       const r=await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=365`);
       if(!r.ok) throw new Error((await r.json()).detail || `Analysis API ${r.status}`);
       const a=await r.json(); window.investOPakAnalysis=a;
       const reg=a.regime||{};
       byId('hmm-regime-value').textContent=reg.label||reg.code||'Unavailable';
-      byId('hmm-regime-meta').textContent=`As of ${a.as_of||'—'} · confidence ${reg.confidence??'—'}% · model agreement ${reg.model_agreement??'—'}%`;
-      byId('hmm-probabilities').innerHTML=Object.entries(reg.probabilities||{}).map(([k,v])=>`<div>${safe(k)} <strong>${safe(v)}%</strong></div>`).join('')||'Probabilities unavailable';
-      byId('adaptive-api-status').textContent='API connected';
+      byId('hmm-regime-meta').textContent=`Updated ${a.as_of||'—'} · assessment confidence ${reg.confidence??'—'}%`; 
+      byId('hmm-probabilities').innerHTML=Object.entries(reg.probabilities||{}).map(([k,v])=>`<div>${safe(({bullish:'Upward-trend signals',bearish:'Downward-trend signals',sideways:'Sideways-market signals'}[String(k).toLowerCase()]||String(k).replace(/_/g,' ')))} <strong>${safe(v)}%</strong></div>`).join('')||'A detailed breakdown is not available for this stock.';
+      byId('adaptive-api-status').textContent='Analysis ready';
       const g=await fetch(`/api/engine/ga/${encodeURIComponent(ticker)}`);
       if(g.ok){
         const ga=await g.json(), genome=ga.best_genome||ga.results?.ga?.genome||{};
         const labels={use_rsi:'RSI',use_macd:'MACD',use_ema:'EMA',use_bb:'Bollinger Bands',use_adx:'ADX',use_obv:'OBV',use_atr:'ATR',use_stoch:'Stochastic'};
         const selected=Object.entries(labels).filter(([k])=>Number(genome[k])===1).map(([k,v])=>v);
-        byId('ga-summary').innerHTML=`<div><strong>Selected indicators:</strong> ${safe(selected.join(', ')||'Not recorded')}</div>
-          <div><strong>RSI period:</strong> ${safe(genome.rsi_period??'—')} · <strong>EMA:</strong> ${safe(genome.ema_fast??'—')}/${safe(genome.ema_slow??'—')}</div>
-          <div><strong>MACD:</strong> ${safe(genome.macd_fast??'—')}/${safe(genome.macd_slow??'—')}/${safe(genome.macd_signal??'—')}</div>
-          <div><strong>Holdout return:</strong> ${fmt((ga.results?.ga?.test?.total_return??NaN)*100)}% · <strong>Sharpe:</strong> ${fmt(ga.results?.ga?.test?.sharpe)}</div>
-          <div><strong>Max drawdown:</strong> ${fmt((ga.results?.ga?.test?.max_drawdown??NaN)*100)}%</div>`;
-        byId('ga-verdict').textContent=ga.verdict||'Saved historical experiment; not recalculated on page load.';
+        byId('ga-summary').innerHTML=`<div><strong>Indicators used:</strong> ${safe(selected.join(', ')||'Not recorded')}</div>
+          <div><strong>Settings:</strong> RSI ${safe(genome.rsi_period??'—')} · EMA ${safe(genome.ema_fast??'—')}/${safe(genome.ema_slow??'—')} · MACD ${safe(genome.macd_fast??'—')}/${safe(genome.macd_slow??'—')}/${safe(genome.macd_signal??'—')}</div>
+          <div><strong>Historical test return:</strong> ${fmt((ga.results?.ga?.test?.total_return??NaN)*100)}% · <strong>Risk-adjusted score:</strong> ${fmt(ga.results?.ga?.test?.sharpe)}</div>
+          <div><strong>Largest historical decline:</strong> ${fmt((ga.results?.ga?.test?.max_drawdown??NaN)*100)}%</div>`;
+        byId('ga-verdict').textContent=ga.verdict||'These are historical test results, not a promise of future performance.';
       } else {
-        byId('ga-summary').textContent='No saved GA experiment for this ticker. Run the optimizer first.';
-        byId('ga-verdict').textContent='No GA metrics are invented or substituted.';
+        byId('ga-summary').textContent='Standard indicator settings are being used for this stock.';
+        byId('ga-verdict').textContent='Stock-specific tuning is not available yet; no optimized result is being implied.';
       }
       if(!window.investOPakCandles) {
         // Chart initialization is asynchronous; let it finish before attaching overlays.
@@ -108,8 +107,8 @@
     } catch(e) {
       byId('adaptive-api-status').textContent='Analysis unavailable';
       byId('hmm-regime-value').textContent='Unavailable';
-      byId('hmm-regime-meta').textContent=e.message||'Could not load backend analysis';
-      byId('ga-summary').textContent='GA results are unavailable until the backend endpoint responds.';
+      byId('hmm-regime-meta').textContent='Could not load market conditions. Please try again shortly.';
+      byId('ga-summary').textContent='Custom indicator settings are temporarily unavailable. You can still explore the available price analysis.';
     }
   }
   byId('add-indicator-btn').addEventListener('click',()=>{

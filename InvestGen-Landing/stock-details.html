@@ -95,7 +95,7 @@
 
 
 
-            <!-- HMM + GA adaptive technical analysis, styled with existing widget classes -->
+            <!-- User-facing adaptive analysis; model implementation details stay in the backend. -->
             <section class="widget-card" id="adaptive-analysis" style="margin-bottom:1.25rem;">
                 <div class="widget-header">
                     <h3><i class="fas fa-wave-square" style="color:var(--accent-color);"></i> Adaptive Technical Analysis</h3>
@@ -104,22 +104,22 @@
                 <div class="widget-body" style="padding:1rem;">
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
                         <div>
-                            <h4 style="margin:0 0 .65rem;">HMM Market Regime</h4>
+                            <h4 style="margin:0 0 .65rem;">Market Conditions</h4>
                             <div id="hmm-regime-value" class="metric-value" style="font-size:1.1rem;">Loading…</div>
-                            <div id="hmm-regime-meta" class="metric-sub" style="margin:.3rem 0;">Fetching probabilities</div>
+                            <div id="hmm-regime-meta" class="metric-sub" style="margin:.3rem 0;">Assessing recent price behavior…</div>
                             <div id="hmm-probabilities" style="font-size:.85rem;line-height:1.8;"></div>
                         </div>
                         <div>
-                            <h4 style="margin:0 0 .65rem;">Genetic Algorithm (GA)</h4>
-                            <div id="ga-summary" style="font-size:.9rem;line-height:1.8;">Loading saved experiment…</div>
+                            <h4 style="margin:0 0 .65rem;">Indicator Settings</h4>
+                            <div id="ga-summary" style="font-size:.9rem;line-height:1.8;">Loading saved analysis…</div>
                             <div id="ga-verdict" style="font-size:.82rem;color:var(--text-secondary);margin-top:.4rem;"></div>
                         </div>
                     </div>
                     <hr style="border:0;border-top:1px solid var(--border-color);margin:1rem 0;">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;">
                         <div>
-                            <h4 style="margin:0;">Indicator configuration</h4>
-                            <p style="font-size:.82rem;color:var(--text-secondary);margin:.25rem 0 .75rem;">Add indicators, change parameters, or remove them. Price overlays are drawn on the chart; oscillator and volatility indicators show their latest values below. GA recommendations are shown separately.</p>
+                            <h4 style="margin:0;">Customize Your Analysis</h4>
+                            <p style="font-size:.82rem;color:var(--text-secondary);margin:.25rem 0 .75rem;">Choose indicators and adjust their settings to explore price trends and momentum. Price overlays appear on the chart, while other readings are summarized below. Any stock recommendation is shown separately with its supporting signals.</p>
                         </div>
                         <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;">
                             <select id="indicator-to-add" class="form-control" aria-label="Choose indicator to add">
@@ -139,7 +139,7 @@
             <!-- 6 Key Financial & Technical Metrics -->
             <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; margin-bottom: 1.25rem;">
                 <div class="metric-card" style="padding: 0.75rem 1rem;">
-                    <span class="metric-label" style="font-size: 0.68rem;">HMM Regime</span>
+                    <span class="metric-label" style="font-size: 0.68rem;">Market Conditions</span>
                     <div class="metric-value bullish" style="font-size: 1.05rem; margin: 2px 0;">Bullish</div>
                     <div class="metric-sub" style="font-size: 0.7rem;">Persistent trend</div>
                 </div>

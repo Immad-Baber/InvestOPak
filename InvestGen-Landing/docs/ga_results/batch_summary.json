@@ -2,2032 +2,16 @@
   "total_discovered": 1232,
   "optimized": [
     {
-      "ticker": "ABL",
-      "result_file": "docs\\ga_results\\ABL.json"
+      "ticker": "FTHM",
+      "result_file": "docs\\ga_results\\FTHM.json"
     },
     {
-      "ticker": "ABOT",
-      "result_file": "docs\\ga_results\\ABOT.json"
+      "ticker": "HATM",
+      "result_file": "docs\\ga_results\\HATM.json"
     },
     {
-      "ticker": "ACPL",
-      "result_file": "docs\\ga_results\\ACPL.json"
-    },
-    {
-      "ticker": "ADAMS",
-      "result_file": "docs\\ga_results\\ADAMS.json"
-    },
-    {
-      "ticker": "ADMM",
-      "result_file": "docs\\ga_results\\ADMM.json"
-    },
-    {
-      "ticker": "ADOS",
-      "result_file": "docs\\ga_results\\ADOS.json"
-    },
-    {
-      "ticker": "ADTM",
-      "result_file": "docs\\ga_results\\ADTM.json"
-    },
-    {
-      "ticker": "AGIC",
-      "result_file": "docs\\ga_results\\AGIC.json"
-    },
-    {
-      "ticker": "AGIL",
-      "result_file": "docs\\ga_results\\AGIL.json"
-    },
-    {
-      "ticker": "AGL",
-      "result_file": "docs\\ga_results\\AGL.json"
-    },
-    {
-      "ticker": "AGSML",
-      "result_file": "docs\\ga_results\\AGSML.json"
-    },
-    {
-      "ticker": "AGTL",
-      "result_file": "docs\\ga_results\\AGTL.json"
-    },
-    {
-      "ticker": "AHCL",
-      "result_file": "docs\\ga_results\\AHCL.json"
-    },
-    {
-      "ticker": "AHL",
-      "result_file": "docs\\ga_results\\AHL.json"
-    },
-    {
-      "ticker": "AHTM",
-      "result_file": "docs\\ga_results\\AHTM.json"
-    },
-    {
-      "ticker": "AICL",
-      "result_file": "docs\\ga_results\\AICL.json"
-    },
-    {
-      "ticker": "AKBL",
-      "result_file": "docs\\ga_results\\AKBL.json"
-    },
-    {
-      "ticker": "AKDCL",
-      "result_file": "docs\\ga_results\\AKDCL.json"
-    },
-    {
-      "ticker": "AKGL",
-      "result_file": "docs\\ga_results\\AKGL.json"
-    },
-    {
-      "ticker": "AKZO",
-      "result_file": "docs\\ga_results\\AKZO.json"
-    },
-    {
-      "ticker": "ALNRS",
-      "result_file": "docs\\ga_results\\ALNRS.json"
-    },
-    {
-      "ticker": "ALQT",
-      "result_file": "docs\\ga_results\\ALQT.json"
-    },
-    {
-      "ticker": "ALTN",
-      "result_file": "docs\\ga_results\\ALTN.json"
-    },
-    {
-      "ticker": "AMBL",
-      "result_file": "docs\\ga_results\\AMBL.json"
-    },
-    {
-      "ticker": "AMSL",
-      "result_file": "docs\\ga_results\\AMSL.json"
-    },
-    {
-      "ticker": "AMTEX",
-      "result_file": "docs\\ga_results\\AMTEX.json"
-    },
-    {
-      "ticker": "ANL",
-      "result_file": "docs\\ga_results\\ANL.json"
-    },
-    {
-      "ticker": "ANSM",
-      "result_file": "docs\\ga_results\\ANSM.json"
-    },
-    {
-      "ticker": "APL",
-      "result_file": "docs\\ga_results\\APL.json"
-    },
-    {
-      "ticker": "APOT",
-      "result_file": "docs\\ga_results\\APOT.json"
-    },
-    {
-      "ticker": "AQTM",
-      "result_file": "docs\\ga_results\\AQTM.json"
-    },
-    {
-      "ticker": "ARCTM",
-      "result_file": "docs\\ga_results\\ARCTM.json"
-    },
-    {
-      "ticker": "ARM",
-      "result_file": "docs\\ga_results\\ARM.json"
-    },
-    {
-      "ticker": "ARPAK",
-      "result_file": "docs\\ga_results\\ARPAK.json"
-    },
-    {
-      "ticker": "ARPL",
-      "result_file": "docs\\ga_results\\ARPL.json"
-    },
-    {
-      "ticker": "ARUJ",
-      "result_file": "docs\\ga_results\\ARUJ.json"
-    },
-    {
-      "ticker": "ASHT",
-      "result_file": "docs\\ga_results\\ASHT.json"
-    },
-    {
-      "ticker": "ASL",
-      "result_file": "docs\\ga_results\\ASL.json"
-    },
-    {
-      "ticker": "ASLPS",
-      "result_file": "docs\\ga_results\\ASLPS.json"
-    },
-    {
-      "ticker": "ASTM",
-      "result_file": "docs\\ga_results\\ASTM.json"
-    },
-    {
-      "ticker": "ATBA",
-      "result_file": "docs\\ga_results\\ATBA.json"
-    },
-    {
-      "ticker": "ATIL",
-      "result_file": "docs\\ga_results\\ATIL.json"
-    },
-    {
-      "ticker": "ATLH",
-      "result_file": "docs\\ga_results\\ATLH.json"
-    },
-    {
-      "ticker": "ATRL",
-      "result_file": "docs\\ga_results\\ATRL.json"
-    },
-    {
-      "ticker": "AVN",
-      "result_file": "docs\\ga_results\\AVN.json"
-    },
-    {
-      "ticker": "AZTM",
-      "result_file": "docs\\ga_results\\AZTM.json"
-    },
-    {
-      "ticker": "BAFL",
-      "result_file": "docs\\ga_results\\BAFL.json"
-    },
-    {
-      "ticker": "BAFS",
-      "result_file": "docs\\ga_results\\BAFS.json"
-    },
-    {
-      "ticker": "BAHL",
-      "result_file": "docs\\ga_results\\BAHL.json"
-    },
-    {
-      "ticker": "BAPL",
-      "result_file": "docs\\ga_results\\BAPL.json"
-    },
-    {
-      "ticker": "BATA",
-      "result_file": "docs\\ga_results\\BATA.json"
-    },
-    {
-      "ticker": "BCL",
-      "result_file": "docs\\ga_results\\BCL.json"
-    },
-    {
-      "ticker": "BCML",
-      "result_file": "docs\\ga_results\\BCML.json"
-    },
-    {
-      "ticker": "BEEM",
-      "result_file": "docs\\ga_results\\BEEM.json"
-    },
-    {
-      "ticker": "BELA",
-      "result_file": "docs\\ga_results\\BELA.json"
-    },
-    {
-      "ticker": "BERG",
-      "result_file": "docs\\ga_results\\BERG.json"
-    },
-    {
-      "ticker": "BFMOD",
-      "result_file": "docs\\ga_results\\BFMOD.json"
-    },
-    {
-      "ticker": "BGL",
-      "result_file": "docs\\ga_results\\BGL.json"
-    },
-    {
-      "ticker": "BHAT",
-      "result_file": "docs\\ga_results\\BHAT.json"
-    },
-    {
-      "ticker": "BIFO",
-      "result_file": "docs\\ga_results\\BIFO.json"
-    },
-    {
-      "ticker": "BIIC",
-      "result_file": "docs\\ga_results\\BIIC.json"
-    },
-    {
-      "ticker": "BILF",
-      "result_file": "docs\\ga_results\\BILF.json"
-    },
-    {
-      "ticker": "BIPL",
-      "result_file": "docs\\ga_results\\BIPL.json"
-    },
-    {
-      "ticker": "BML",
-      "result_file": "docs\\ga_results\\BML.json"
-    },
-    {
-      "ticker": "BNWM",
-      "result_file": "docs\\ga_results\\BNWM.json"
-    },
-    {
-      "ticker": "BOK",
-      "result_file": "docs\\ga_results\\BOK.json"
-    },
-    {
-      "ticker": "BOP",
-      "result_file": "docs\\ga_results\\BOP.json"
-    },
-    {
-      "ticker": "BPBL",
-      "result_file": "docs\\ga_results\\BPBL.json"
-    },
-    {
-      "ticker": "BPL",
-      "result_file": "docs\\ga_results\\BPL.json"
-    },
-    {
-      "ticker": "BROT",
-      "result_file": "docs\\ga_results\\BROT.json"
-    },
-    {
-      "ticker": "BRR",
-      "result_file": "docs\\ga_results\\BRR.json"
-    },
-    {
-      "ticker": "BTL",
-      "result_file": "docs\\ga_results\\BTL.json"
-    },
-    {
-      "ticker": "BUXL",
-      "result_file": "docs\\ga_results\\BUXL.json"
-    },
-    {
-      "ticker": "BWCL",
-      "result_file": "docs\\ga_results\\BWCL.json"
-    },
-    {
-      "ticker": "BWHL",
-      "result_file": "docs\\ga_results\\BWHL.json"
-    },
-    {
-      "ticker": "BYCO",
-      "result_file": "docs\\ga_results\\BYCO.json"
-    },
-    {
-      "ticker": "CCM",
-      "result_file": "docs\\ga_results\\CCM.json"
-    },
-    {
-      "ticker": "CECL",
-      "result_file": "docs\\ga_results\\CECL.json"
-    },
-    {
-      "ticker": "CENI",
-      "result_file": "docs\\ga_results\\CENI.json"
-    },
-    {
-      "ticker": "CEPB",
-      "result_file": "docs\\ga_results\\CEPB.json"
-    },
-    {
-      "ticker": "CFL",
-      "result_file": "docs\\ga_results\\CFL.json"
-    },
-    {
-      "ticker": "CHAS",
-      "result_file": "docs\\ga_results\\CHAS.json"
-    },
-    {
-      "ticker": "CHBL",
-      "result_file": "docs\\ga_results\\CHBL.json"
-    },
-    {
-      "ticker": "CHCC",
-      "result_file": "docs\\ga_results\\CHCC.json"
-    },
-    {
-      "ticker": "CJPL",
-      "result_file": "docs\\ga_results\\CJPL.json"
-    },
-    {
-      "ticker": "CLCPS",
-      "result_file": "docs\\ga_results\\CLCPS.json"
-    },
-    {
-      "ticker": "CLOUD",
-      "result_file": "docs\\ga_results\\CLOUD.json"
-    },
-    {
-      "ticker": "CLOV",
-      "result_file": "docs\\ga_results\\CLOV.json"
-    },
-    {
-      "ticker": "CNERGY",
-      "result_file": "docs\\ga_results\\CNERGY.json"
-    },
-    {
-      "ticker": "COLG",
-      "result_file": "docs\\ga_results\\COLG.json"
-    },
-    {
-      "ticker": "COST",
-      "result_file": "docs\\ga_results\\COST.json"
-    },
-    {
-      "ticker": "COTT",
-      "result_file": "docs\\ga_results\\COTT.json"
-    },
-    {
-      "ticker": "CPAL",
-      "result_file": "docs\\ga_results\\CPAL.json"
-    },
-    {
-      "ticker": "CPPL",
-      "result_file": "docs\\ga_results\\CPPL.json"
-    },
-    {
-      "ticker": "CRTM",
-      "result_file": "docs\\ga_results\\CRTM.json"
-    },
-    {
-      "ticker": "CSAP",
-      "result_file": "docs\\ga_results\\CSAP.json"
-    },
-    {
-      "ticker": "CSIL",
-      "result_file": "docs\\ga_results\\CSIL.json"
-    },
-    {
-      "ticker": "CSM",
-      "result_file": "docs\\ga_results\\CSM.json"
-    },
-    {
-      "ticker": "CWSM",
-      "result_file": "docs\\ga_results\\CWSM.json"
-    },
-    {
-      "ticker": "CYAN",
-      "result_file": "docs\\ga_results\\CYAN.json"
-    },
-    {
-      "ticker": "DAAG",
-      "result_file": "docs\\ga_results\\DAAG.json"
-    },
-    {
-      "ticker": "DADX",
-      "result_file": "docs\\ga_results\\DADX.json"
-    },
-    {
-      "ticker": "DATM",
-      "result_file": "docs\\ga_results\\DATM.json"
-    },
-    {
-      "ticker": "DAWH",
-      "result_file": "docs\\ga_results\\DAWH.json"
-    },
-    {
-      "ticker": "DBCI",
-      "result_file": "docs\\ga_results\\DBCI.json"
-    },
-    {
-      "ticker": "DCL",
-      "result_file": "docs\\ga_results\\DCL.json"
-    },
-    {
-      "ticker": "DCM",
-      "result_file": "docs\\ga_results\\DCM.json"
-    },
-    {
-      "ticker": "DEL",
-      "result_file": "docs\\ga_results\\DEL.json"
-    },
-    {
-      "ticker": "DFML",
-      "result_file": "docs\\ga_results\\DFML.json"
-    },
-    {
-      "ticker": "DFSM",
-      "result_file": "docs\\ga_results\\DFSM.json"
-    },
-    {
-      "ticker": "DGKC",
-      "result_file": "docs\\ga_results\\DGKC.json"
-    },
-    {
-      "ticker": "DIIL",
-      "result_file": "docs\\ga_results\\DIIL.json"
-    },
-    {
-      "ticker": "DINT",
-      "result_file": "docs\\ga_results\\DINT.json"
-    },
-    {
-      "ticker": "DKTM",
-      "result_file": "docs\\ga_results\\DKTM.json"
-    },
-    {
-      "ticker": "DLL",
-      "result_file": "docs\\ga_results\\DLL.json"
-    },
-    {
-      "ticker": "DMC",
-      "result_file": "docs\\ga_results\\DMC.json"
-    },
-    {
-      "ticker": "DMTM",
-      "result_file": "docs\\ga_results\\DMTM.json"
-    },
-    {
-      "ticker": "DMTX",
-      "result_file": "docs\\ga_results\\DMTX.json"
-    },
-    {
-      "ticker": "DNCC",
-      "result_file": "docs\\ga_results\\DNCC.json"
-    },
-    {
-      "ticker": "DOL",
-      "result_file": "docs\\ga_results\\DOL.json"
-    },
-    {
-      "ticker": "DOMF",
-      "result_file": "docs\\ga_results\\DOMF.json"
-    },
-    {
-      "ticker": "DSFL",
-      "result_file": "docs\\ga_results\\DSFL.json"
-    },
-    {
-      "ticker": "DSIL",
-      "result_file": "docs\\ga_results\\DSIL.json"
-    },
-    {
-      "ticker": "DSL",
-      "result_file": "docs\\ga_results\\DSL.json"
-    },
-    {
-      "ticker": "DSML",
-      "result_file": "docs\\ga_results\\DSML.json"
-    },
-    {
-      "ticker": "DWAE",
-      "result_file": "docs\\ga_results\\DWAE.json"
-    },
-    {
-      "ticker": "DWSM",
-      "result_file": "docs\\ga_results\\DWSM.json"
-    },
-    {
-      "ticker": "DWTM",
-      "result_file": "docs\\ga_results\\DWTM.json"
-    },
-    {
-      "ticker": "DYNO",
-      "result_file": "docs\\ga_results\\DYNO.json"
-    },
-    {
-      "ticker": "ECOP",
-      "result_file": "docs\\ga_results\\ECOP.json"
-    },
-    {
-      "ticker": "EFERT",
-      "result_file": "docs\\ga_results\\EFERT.json"
-    },
-    {
-      "ticker": "EFOODS",
-      "result_file": "docs\\ga_results\\EFOODS.json"
-    },
-    {
-      "ticker": "EFUG",
-      "result_file": "docs\\ga_results\\EFUG.json"
-    },
-    {
-      "ticker": "EFUL",
-      "result_file": "docs\\ga_results\\EFUL.json"
-    },
-    {
-      "ticker": "ELCM",
-      "result_file": "docs\\ga_results\\ELCM.json"
-    },
-    {
-      "ticker": "ELSM",
-      "result_file": "docs\\ga_results\\ELSM.json"
-    },
-    {
-      "ticker": "EMCO",
-      "result_file": "docs\\ga_results\\EMCO.json"
-    },
-    {
-      "ticker": "ENGL",
-      "result_file": "docs\\ga_results\\ENGL.json"
-    },
-    {
-      "ticker": "ENGRO",
-      "result_file": "docs\\ga_results\\ENGRO.json"
-    },
-    {
-      "ticker": "ENGROH",
-      "result_file": "docs\\ga_results\\ENGROH.json"
-    },
-    {
-      "ticker": "EPCL",
-      "result_file": "docs\\ga_results\\EPCL.json"
-    },
-    {
-      "ticker": "ESBL",
-      "result_file": "docs\\ga_results\\ESBL.json"
-    },
-    {
-      "ticker": "EWLA",
-      "result_file": "docs\\ga_results\\EWLA.json"
-    },
-    {
-      "ticker": "EXIDE",
-      "result_file": "docs\\ga_results\\EXIDE.json"
-    },
-    {
-      "ticker": "FABL",
-      "result_file": "docs\\ga_results\\FABL.json"
-    },
-    {
-      "ticker": "FAEL",
-      "result_file": "docs\\ga_results\\FAEL.json"
-    },
-    {
-      "ticker": "FANM",
-      "result_file": "docs\\ga_results\\FANM.json"
-    },
-    {
-      "ticker": "FASM",
-      "result_file": "docs\\ga_results\\FASM.json"
-    },
-    {
-      "ticker": "FATIMA",
-      "result_file": "docs\\ga_results\\FATIMA.json"
-    },
-    {
-      "ticker": "FCCL",
-      "result_file": "docs\\ga_results\\FCCL.json"
-    },
-    {
-      "ticker": "FCEPL",
-      "result_file": "docs\\ga_results\\FCEPL.json"
-    },
-    {
-      "ticker": "FCIBL",
-      "result_file": "docs\\ga_results\\FCIBL.json"
-    },
-    {
-      "ticker": "FCONM",
-      "result_file": "docs\\ga_results\\FCONM.json"
-    },
-    {
-      "ticker": "FCSC",
-      "result_file": "docs\\ga_results\\FCSC.json"
-    },
-    {
-      "ticker": "FDIBL",
-      "result_file": "docs\\ga_results\\FDIBL.json"
-    },
-    {
-      "ticker": "FDMF",
-      "result_file": "docs\\ga_results\\FDMF.json"
-    },
-    {
-      "ticker": "FDPL",
-      "result_file": "docs\\ga_results\\FDPL.json"
-    },
-    {
-      "ticker": "FECM",
-      "result_file": "docs\\ga_results\\FECM.json"
-    },
-    {
-      "ticker": "FECTC",
-      "result_file": "docs\\ga_results\\FECTC.json"
-    },
-    {
-      "ticker": "FEM",
-      "result_file": "docs\\ga_results\\FEM.json"
-    },
-    {
-      "ticker": "FEROZ",
-      "result_file": "docs\\ga_results\\FEROZ.json"
-    },
-    {
-      "ticker": "FFBL",
-      "result_file": "docs\\ga_results\\FFBL.json"
-    },
-    {
-      "ticker": "FFC",
-      "result_file": "docs\\ga_results\\FFC.json"
-    },
-    {
-      "ticker": "FFLM",
-      "result_file": "docs\\ga_results\\FFLM.json"
-    },
-    {
-      "ticker": "FHAM",
-      "result_file": "docs\\ga_results\\FHAM.json"
-    },
-    {
-      "ticker": "FIBLM",
-      "result_file": "docs\\ga_results\\FIBLM.json"
-    },
-    {
-      "ticker": "FIM",
-      "result_file": "docs\\ga_results\\FIM.json"
-    },
-    {
-      "ticker": "FIMM",
-      "result_file": "docs\\ga_results\\FIMM.json"
-    },
-    {
-      "ticker": "FLYNG",
-      "result_file": "docs\\ga_results\\FLYNG.json"
-    },
-    {
-      "ticker": "FML",
-      "result_file": "docs\\ga_results\\FML.json"
-    },
-    {
-      "ticker": "FNBM",
-      "result_file": "docs\\ga_results\\FNBM.json"
-    },
-    {
-      "ticker": "FNEL",
-      "result_file": "docs\\ga_results\\FNEL.json"
-    },
-    {
-      "ticker": "FPJM",
-      "result_file": "docs\\ga_results\\FPJM.json"
-    },
-    {
-      "ticker": "FPRM",
-      "result_file": "docs\\ga_results\\FPRM.json"
-    },
-    {
-      "ticker": "FRCL",
-      "result_file": "docs\\ga_results\\FRCL.json"
-    },
-    {
-      "ticker": "FRSM",
-      "result_file": "docs\\ga_results\\FRSM.json"
-    },
-    {
-      "ticker": "FTSM",
-      "result_file": "docs\\ga_results\\FTSM.json"
-    },
-    {
-      "ticker": "FUDLM",
-      "result_file": "docs\\ga_results\\FUDLM.json"
-    },
-    {
-      "ticker": "FZCM",
-      "result_file": "docs\\ga_results\\FZCM.json"
-    },
-    {
-      "ticker": "GADT",
-      "result_file": "docs\\ga_results\\GADT.json"
-    },
-    {
-      "ticker": "GAIL",
-      "result_file": "docs\\ga_results\\GAIL.json"
-    },
-    {
-      "ticker": "GAL",
-      "result_file": "docs\\ga_results\\GAL.json"
-    },
-    {
-      "ticker": "GAMON",
-      "result_file": "docs\\ga_results\\GAMON.json"
-    },
-    {
-      "ticker": "GASF",
-      "result_file": "docs\\ga_results\\GASF.json"
-    },
-    {
-      "ticker": "GATI",
-      "result_file": "docs\\ga_results\\GATI.json"
-    },
-    {
-      "ticker": "GATM",
-      "result_file": "docs\\ga_results\\GATM.json"
-    },
-    {
-      "ticker": "GENP",
-      "result_file": "docs\\ga_results\\GENP.json"
-    },
-    {
-      "ticker": "GFIL",
-      "result_file": "docs\\ga_results\\GFIL.json"
-    },
-    {
-      "ticker": "GGL",
-      "result_file": "docs\\ga_results\\GGL.json"
-    },
-    {
-      "ticker": "GHGL",
-      "result_file": "docs\\ga_results\\GHGL.json"
-    },
-    {
-      "ticker": "GHNI",
-      "result_file": "docs\\ga_results\\GHNI.json"
-    },
-    {
-      "ticker": "GHNL",
-      "result_file": "docs\\ga_results\\GHNL.json"
-    },
-    {
-      "ticker": "GLAT",
-      "result_file": "docs\\ga_results\\GLAT.json"
-    },
-    {
-      "ticker": "GLAXO",
-      "result_file": "docs\\ga_results\\GLAXO.json"
-    },
-    {
-      "ticker": "GLPL",
-      "result_file": "docs\\ga_results\\GLPL.json"
-    },
-    {
-      "ticker": "GRYL",
-      "result_file": "docs\\ga_results\\GRYL.json"
-    },
-    {
-      "ticker": "GSPM",
-      "result_file": "docs\\ga_results\\GSPM.json"
-    },
-    {
-      "ticker": "GTYR",
-      "result_file": "docs\\ga_results\\GTYR.json"
-    },
-    {
-      "ticker": "GUSM",
-      "result_file": "docs\\ga_results\\GUSM.json"
-    },
-    {
-      "ticker": "GUTM",
-      "result_file": "docs\\ga_results\\GUTM.json"
-    },
-    {
-      "ticker": "GVGL",
-      "result_file": "docs\\ga_results\\GVGL.json"
-    },
-    {
-      "ticker": "GWLC",
-      "result_file": "docs\\ga_results\\GWLC.json"
-    },
-    {
-      "ticker": "HABSM",
-      "result_file": "docs\\ga_results\\HABSM.json"
-    },
-    {
-      "ticker": "HADC",
-      "result_file": "docs\\ga_results\\HADC.json"
-    },
-    {
-      "ticker": "HAEL",
-      "result_file": "docs\\ga_results\\HAEL.json"
-    },
-    {
-      "ticker": "HAFL",
-      "result_file": "docs\\ga_results\\HAFL.json"
-    },
-    {
-      "ticker": "HAJT",
-      "result_file": "docs\\ga_results\\HAJT.json"
-    },
-    {
-      "ticker": "HAL",
-      "result_file": "docs\\ga_results\\HAL.json"
-    },
-    {
-      "ticker": "HASCOL",
-      "result_file": "docs\\ga_results\\HASCOL.json"
-    },
-    {
-      "ticker": "HBL",
-      "result_file": "docs\\ga_results\\HBL.json"
-    },
-    {
-      "ticker": "HCAR",
-      "result_file": "docs\\ga_results\\HCAR.json"
-    },
-    {
-      "ticker": "HICL",
-      "result_file": "docs\\ga_results\\HICL.json"
-    },
-    {
-      "ticker": "HIFA",
-      "result_file": "docs\\ga_results\\HIFA.json"
-    },
-    {
-      "ticker": "HINO",
-      "result_file": "docs\\ga_results\\HINO.json"
-    },
-    {
-      "ticker": "HINOON",
-      "result_file": "docs\\ga_results\\HINOON.json"
-    },
-    {
-      "ticker": "HIRAT",
-      "result_file": "docs\\ga_results\\HIRAT.json"
-    },
-    {
-      "ticker": "HKKT",
-      "result_file": "docs\\ga_results\\HKKT.json"
-    },
-    {
-      "ticker": "HMB",
-      "result_file": "docs\\ga_results\\HMB.json"
-    },
-    {
-      "ticker": "HMIM",
-      "result_file": "docs\\ga_results\\HMIM.json"
-    },
-    {
-      "ticker": "HPL",
-      "result_file": "docs\\ga_results\\HPL.json"
-    },
-    {
-      "ticker": "HSPI",
-      "result_file": "docs\\ga_results\\HSPI.json"
-    },
-    {
-      "ticker": "HUBC",
-      "result_file": "docs\\ga_results\\HUBC.json"
-    },
-    {
-      "ticker": "HUMNL",
-      "result_file": "docs\\ga_results\\HUMNL.json"
-    },
-    {
-      "ticker": "HUSI",
-      "result_file": "docs\\ga_results\\HUSI.json"
-    },
-    {
-      "ticker": "HWQS",
-      "result_file": "docs\\ga_results\\HWQS.json"
-    },
-    {
-      "ticker": "IBFL",
-      "result_file": "docs\\ga_results\\IBFL.json"
-    },
-    {
-      "ticker": "IBLHL",
-      "result_file": "docs\\ga_results\\IBLHL.json"
-    },
-    {
-      "ticker": "ICCT",
-      "result_file": "docs\\ga_results\\ICCT.json"
-    },
-    {
-      "ticker": "ICI",
-      "result_file": "docs\\ga_results\\ICI.json"
-    },
-    {
-      "ticker": "ICIBL",
-      "result_file": "docs\\ga_results\\ICIBL.json"
-    },
-    {
-      "ticker": "ICL",
-      "result_file": "docs\\ga_results\\ICL.json"
-    },
-    {
-      "ticker": "IDRT",
-      "result_file": "docs\\ga_results\\IDRT.json"
-    },
-    {
-      "ticker": "IDSM",
-      "result_file": "docs\\ga_results\\IDSM.json"
-    },
-    {
-      "ticker": "IDYM",
-      "result_file": "docs\\ga_results\\IDYM.json"
-    },
-    {
-      "ticker": "IFSL",
-      "result_file": "docs\\ga_results\\IFSL.json"
-    },
-    {
-      "ticker": "IGIBL",
-      "result_file": "docs\\ga_results\\IGIBL.json"
-    },
-    {
-      "ticker": "IGIHL",
-      "result_file": "docs\\ga_results\\IGIHL.json"
-    },
-    {
-      "ticker": "IGIIL",
-      "result_file": "docs\\ga_results\\IGIIL.json"
-    },
-    {
-      "ticker": "ILTM",
-      "result_file": "docs\\ga_results\\ILTM.json"
-    },
-    {
-      "ticker": "IMSL",
-      "result_file": "docs\\ga_results\\IMSL.json"
-    },
-    {
-      "ticker": "INDU",
-      "result_file": "docs\\ga_results\\INDU.json"
-    },
-    {
-      "ticker": "INIL",
-      "result_file": "docs\\ga_results\\INIL.json"
-    },
-    {
-      "ticker": "INKL",
-      "result_file": "docs\\ga_results\\INKL.json"
-    },
-    {
-      "ticker": "INMF",
-      "result_file": "docs\\ga_results\\INMF.json"
-    },
-    {
-      "ticker": "ISIL",
-      "result_file": "docs\\ga_results\\ISIL.json"
-    },
-    {
-      "ticker": "ISL",
-      "result_file": "docs\\ga_results\\ISL.json"
-    },
-    {
-      "ticker": "ISTM",
-      "result_file": "docs\\ga_results\\ISTM.json"
-    },
-    {
-      "ticker": "ITANZ",
-      "result_file": "docs\\ga_results\\ITANZ.json"
-    },
-    {
-      "ticker": "ITSL",
-      "result_file": "docs\\ga_results\\ITSL.json"
-    },
-    {
-      "ticker": "JATM",
-      "result_file": "docs\\ga_results\\JATM.json"
-    },
-    {
-      "ticker": "JDMT",
-      "result_file": "docs\\ga_results\\JDMT.json"
-    },
-    {
-      "ticker": "JDWS",
-      "result_file": "docs\\ga_results\\JDWS.json"
-    },
-    {
-      "ticker": "JGICL",
-      "result_file": "docs\\ga_results\\JGICL.json"
-    },
-    {
-      "ticker": "JKSM",
-      "result_file": "docs\\ga_results\\JKSM.json"
-    },
-    {
-      "ticker": "JLICL",
-      "result_file": "docs\\ga_results\\JLICL.json"
-    },
-    {
-      "ticker": "JOPP",
-      "result_file": "docs\\ga_results\\JOPP.json"
-    },
-    {
-      "ticker": "JOVC",
-      "result_file": "docs\\ga_results\\JOVC.json"
-    },
-    {
-      "ticker": "JPGL",
-      "result_file": "docs\\ga_results\\JPGL.json"
-    },
-    {
-      "ticker": "JSBL",
-      "result_file": "docs\\ga_results\\JSBL.json"
-    },
-    {
-      "ticker": "JSCL",
-      "result_file": "docs\\ga_results\\JSCL.json"
-    },
-    {
-      "ticker": "JSGCL",
-      "result_file": "docs\\ga_results\\JSGCL.json"
-    },
-    {
-      "ticker": "JSIL",
-      "result_file": "docs\\ga_results\\JSIL.json"
-    },
-    {
-      "ticker": "JUBS",
-      "result_file": "docs\\ga_results\\JUBS.json"
-    },
-    {
-      "ticker": "JVDC",
-      "result_file": "docs\\ga_results\\JVDC.json"
-    },
-    {
-      "ticker": "KAPCO",
-      "result_file": "docs\\ga_results\\KAPCO.json"
-    },
-    {
-      "ticker": "KASBM",
-      "result_file": "docs\\ga_results\\KASBM.json"
-    },
-    {
-      "ticker": "KCL",
-      "result_file": "docs\\ga_results\\KCL.json"
-    },
-    {
-      "ticker": "KEL",
-      "result_file": "docs\\ga_results\\KEL.json"
-    },
-    {
-      "ticker": "KHSM",
-      "result_file": "docs\\ga_results\\KHSM.json"
-    },
-    {
-      "ticker": "KHTC",
-      "result_file": "docs\\ga_results\\KHTC.json"
-    },
-    {
-      "ticker": "KML",
-      "result_file": "docs\\ga_results\\KML.json"
-    },
-    {
-      "ticker": "KOHC",
-      "result_file": "docs\\ga_results\\KOHC.json"
-    },
-    {
-      "ticker": "KOHE",
-      "result_file": "docs\\ga_results\\KOHE.json"
-    },
-    {
-      "ticker": "KOHP",
-      "result_file": "docs\\ga_results\\KOHP.json"
-    },
-    {
-      "ticker": "KOHTM",
-      "result_file": "docs\\ga_results\\KOHTM.json"
-    },
-    {
-      "ticker": "KOIL",
-      "result_file": "docs\\ga_results\\KOIL.json"
-    },
-    {
-      "ticker": "KOSM",
-      "result_file": "docs\\ga_results\\KOSM.json"
-    },
-    {
-      "ticker": "KSBP",
-      "result_file": "docs\\ga_results\\KSBP.json"
-    },
-    {
-      "ticker": "KSTM",
-      "result_file": "docs\\ga_results\\KSTM.json"
-    },
-    {
-      "ticker": "KTML",
-      "result_file": "docs\\ga_results\\KTML.json"
-    },
-    {
-      "ticker": "LCI",
-      "result_file": "docs\\ga_results\\LCI.json"
-    },
-    {
-      "ticker": "LEUL",
-      "result_file": "docs\\ga_results\\LEUL.json"
-    },
-    {
-      "ticker": "LINDE",
-      "result_file": "docs\\ga_results\\LINDE.json"
-    },
-    {
-      "ticker": "LIVEN",
-      "result_file": "docs\\ga_results\\LIVEN.json"
-    },
-    {
-      "ticker": "LMSM",
-      "result_file": "docs\\ga_results\\LMSM.json"
-    },
-    {
-      "ticker": "LOTCHEM",
-      "result_file": "docs\\ga_results\\LOTCHEM.json"
-    },
-    {
-      "ticker": "LPCL",
-      "result_file": "docs\\ga_results\\LPCL.json"
-    },
-    {
-      "ticker": "LPGL",
-      "result_file": "docs\\ga_results\\LPGL.json"
-    },
-    {
-      "ticker": "LPL",
-      "result_file": "docs\\ga_results\\LPL.json"
-    },
-    {
-      "ticker": "MACFL",
-      "result_file": "docs\\ga_results\\MACFL.json"
-    },
-    {
-      "ticker": "MARI",
-      "result_file": "docs\\ga_results\\MARI.json"
-    },
-    {
-      "ticker": "MCB",
-      "result_file": "docs\\ga_results\\MCB.json"
-    },
-    {
-      "ticker": "MCBAH",
-      "result_file": "docs\\ga_results\\MCBAH.json"
-    },
-    {
-      "ticker": "MCBIM",
-      "result_file": "docs\\ga_results\\MCBIM.json"
-    },
-    {
-      "ticker": "MDTL",
-      "result_file": "docs\\ga_results\\MDTL.json"
-    },
-    {
-      "ticker": "MEBL",
-      "result_file": "docs\\ga_results\\MEBL.json"
-    },
-    {
-      "ticker": "MEHT",
-      "result_file": "docs\\ga_results\\MEHT.json"
-    },
-    {
-      "ticker": "MERIT",
-      "result_file": "docs\\ga_results\\MERIT.json"
-    },
-    {
-      "ticker": "MFFL",
-      "result_file": "docs\\ga_results\\MFFL.json"
-    },
-    {
-      "ticker": "MFTM",
-      "result_file": "docs\\ga_results\\MFTM.json"
-    },
-    {
-      "ticker": "MIRKS",
-      "result_file": "docs\\ga_results\\MIRKS.json"
-    },
-    {
-      "ticker": "MLCF",
-      "result_file": "docs\\ga_results\\MLCF.json"
-    },
-    {
-      "ticker": "MODAM",
-      "result_file": "docs\\ga_results\\MODAM.json"
-    },
-    {
-      "ticker": "MOON",
-      "result_file": "docs\\ga_results\\MOON.json"
-    },
-    {
-      "ticker": "MQTM",
-      "result_file": "docs\\ga_results\\MQTM.json"
-    },
-    {
-      "ticker": "MRNS",
-      "result_file": "docs\\ga_results\\MRNS.json"
-    },
-    {
-      "ticker": "MSCL",
-      "result_file": "docs\\ga_results\\MSCL.json"
-    },
-    {
-      "ticker": "MSOT",
-      "result_file": "docs\\ga_results\\MSOT.json"
-    },
-    {
-      "ticker": "MTIL",
-      "result_file": "docs\\ga_results\\MTIL.json"
-    },
-    {
-      "ticker": "MTL",
-      "result_file": "docs\\ga_results\\MTL.json"
-    },
-    {
-      "ticker": "MUBT",
-      "result_file": "docs\\ga_results\\MUBT.json"
-    },
-    {
-      "ticker": "MUKT",
-      "result_file": "docs\\ga_results\\MUKT.json"
-    },
-    {
-      "ticker": "MUREB",
-      "result_file": "docs\\ga_results\\MUREB.json"
-    },
-    {
-      "ticker": "MWMP",
-      "result_file": "docs\\ga_results\\MWMP.json"
-    },
-    {
-      "ticker": "MZSM",
-      "result_file": "docs\\ga_results\\MZSM.json"
-    },
-    {
-      "ticker": "NAGC",
-      "result_file": "docs\\ga_results\\NAGC.json"
-    },
-    {
-      "ticker": "NATF",
-      "result_file": "docs\\ga_results\\NATF.json"
-    },
-    {
-      "ticker": "NBP",
-      "result_file": "docs\\ga_results\\NBP.json"
-    },
-    {
-      "ticker": "NCL",
-      "result_file": "docs\\ga_results\\NCL.json"
-    },
-    {
-      "ticker": "NCPL",
-      "result_file": "docs\\ga_results\\NCPL.json"
-    },
-    {
-      "ticker": "NESTLE",
-      "result_file": "docs\\ga_results\\NESTLE.json"
-    },
-    {
-      "ticker": "NETSOL",
-      "result_file": "docs\\ga_results\\NETSOL.json"
-    },
-    {
-      "ticker": "NEXT",
-      "result_file": "docs\\ga_results\\NEXT.json"
-    },
-    {
-      "ticker": "NIB",
-      "result_file": "docs\\ga_results\\NIB.json"
-    },
-    {
-      "ticker": "NICL",
-      "result_file": "docs\\ga_results\\NICL.json"
-    },
-    {
-      "ticker": "NINA",
-      "result_file": "docs\\ga_results\\NINA.json"
-    },
-    {
-      "ticker": "NMFL",
-      "result_file": "docs\\ga_results\\NMFL.json"
-    },
-    {
-      "ticker": "NML",
-      "result_file": "docs\\ga_results\\NML.json"
-    },
-    {
-      "ticker": "NONS",
-      "result_file": "docs\\ga_results\\NONS.json"
-    },
-    {
-      "ticker": "NPL",
-      "result_file": "docs\\ga_results\\NPL.json"
-    },
-    {
-      "ticker": "NPSM",
-      "result_file": "docs\\ga_results\\NPSM.json"
-    },
-    {
-      "ticker": "NRL",
-      "result_file": "docs\\ga_results\\NRL.json"
-    },
-    {
-      "ticker": "NSRM",
-      "result_file": "docs\\ga_results\\NSRM.json"
-    },
-    {
-      "ticker": "OGDC",
-      "result_file": "docs\\ga_results\\OGDC.json"
-    },
-    {
-      "ticker": "OLPL",
-      "result_file": "docs\\ga_results\\OLPL.json"
-    },
-    {
-      "ticker": "OLSM",
-      "result_file": "docs\\ga_results\\OLSM.json"
-    },
-    {
-      "ticker": "OTSU",
-      "result_file": "docs\\ga_results\\OTSU.json"
-    },
-    {
-      "ticker": "PACE",
-      "result_file": "docs\\ga_results\\PACE.json"
-    },
-    {
-      "ticker": "PAEL",
-      "result_file": "docs\\ga_results\\PAEL.json"
-    },
-    {
-      "ticker": "PAKCEM",
-      "result_file": "docs\\ga_results\\PAKCEM.json"
-    },
-    {
-      "ticker": "PAKD",
-      "result_file": "docs\\ga_results\\PAKD.json"
-    },
-    {
-      "ticker": "PAKL",
-      "result_file": "docs\\ga_results\\PAKL.json"
-    },
-    {
-      "ticker": "PAKMI",
-      "result_file": "docs\\ga_results\\PAKMI.json"
-    },
-    {
-      "ticker": "PAKRI",
-      "result_file": "docs\\ga_results\\PAKRI.json"
-    },
-    {
-      "ticker": "PAKT",
-      "result_file": "docs\\ga_results\\PAKT.json"
-    },
-    {
-      "ticker": "PASL",
-      "result_file": "docs\\ga_results\\PASL.json"
-    },
-    {
-      "ticker": "PASM",
-      "result_file": "docs\\ga_results\\PASM.json"
-    },
-    {
-      "ticker": "PCAL",
-      "result_file": "docs\\ga_results\\PCAL.json"
-    },
-    {
-      "ticker": "PDGH",
-      "result_file": "docs\\ga_results\\PDGH.json"
-    },
-    {
-      "ticker": "PECO",
-      "result_file": "docs\\ga_results\\PECO.json"
-    },
-    {
-      "ticker": "PGCL",
-      "result_file": "docs\\ga_results\\PGCL.json"
-    },
-    {
-      "ticker": "PGF",
-      "result_file": "docs\\ga_results\\PGF.json"
-    },
-    {
-      "ticker": "PGLC",
-      "result_file": "docs\\ga_results\\PGLC.json"
-    },
-    {
-      "ticker": "PHDL",
-      "result_file": "docs\\ga_results\\PHDL.json"
-    },
-    {
-      "ticker": "PIAA",
-      "result_file": "docs\\ga_results\\PIAA.json"
-    },
-    {
-      "ticker": "PIAHCLA",
-      "result_file": "docs\\ga_results\\PIAHCLA.json"
-    },
-    {
-      "ticker": "PIBTL",
-      "result_file": "docs\\ga_results\\PIBTL.json"
-    },
-    {
-      "ticker": "PICL",
-      "result_file": "docs\\ga_results\\PICL.json"
-    },
-    {
-      "ticker": "PICT",
-      "result_file": "docs\\ga_results\\PICT.json"
-    },
-    {
-      "ticker": "PIF",
-      "result_file": "docs\\ga_results\\PIF.json"
-    },
-    {
-      "ticker": "PIL",
-      "result_file": "docs\\ga_results\\PIL.json"
-    },
-    {
-      "ticker": "PINL",
-      "result_file": "docs\\ga_results\\PINL.json"
-    },
-    {
-      "ticker": "PIOC",
-      "result_file": "docs\\ga_results\\PIOC.json"
-    },
-    {
-      "ticker": "PKGI",
-      "result_file": "docs\\ga_results\\PKGI.json"
-    },
-    {
-      "ticker": "PKGP",
-      "result_file": "docs\\ga_results\\PKGP.json"
-    },
-    {
-      "ticker": "PKGS",
-      "result_file": "docs\\ga_results\\PKGS.json"
-    },
-    {
-      "ticker": "PMI",
-      "result_file": "docs\\ga_results\\PMI.json"
-    },
-    {
-      "ticker": "PMPK",
-      "result_file": "docs\\ga_results\\PMPK.json"
-    },
-    {
-      "ticker": "PMRS",
-      "result_file": "docs\\ga_results\\PMRS.json"
-    },
-    {
-      "ticker": "PNGRS",
-      "result_file": "docs\\ga_results\\PNGRS.json"
-    },
-    {
-      "ticker": "PNSC",
-      "result_file": "docs\\ga_results\\PNSC.json"
-    },
-    {
-      "ticker": "POL",
-      "result_file": "docs\\ga_results\\POL.json"
-    },
-    {
-      "ticker": "POML",
-      "result_file": "docs\\ga_results\\POML.json"
-    },
-    {
-      "ticker": "POWER",
-      "result_file": "docs\\ga_results\\POWER.json"
-    },
-    {
-      "ticker": "PPL",
-      "result_file": "docs\\ga_results\\PPL.json"
-    },
-    {
-      "ticker": "PPP",
-      "result_file": "docs\\ga_results\\PPP.json"
-    },
-    {
-      "ticker": "PPVC",
-      "result_file": "docs\\ga_results\\PPVC.json"
-    },
-    {
-      "ticker": "PRET",
-      "result_file": "docs\\ga_results\\PRET.json"
-    },
-    {
-      "ticker": "PRIB",
-      "result_file": "docs\\ga_results\\PRIB.json"
-    },
-    {
-      "ticker": "PRIC",
-      "result_file": "docs\\ga_results\\PRIC.json"
-    },
-    {
-      "ticker": "PRL",
-      "result_file": "docs\\ga_results\\PRL.json"
-    },
-    {
-      "ticker": "PRWM",
-      "result_file": "docs\\ga_results\\PRWM.json"
-    },
-    {
-      "ticker": "PSEL",
-      "result_file": "docs\\ga_results\\PSEL.json"
-    },
-    {
-      "ticker": "PSMC",
-      "result_file": "docs\\ga_results\\PSMC.json"
-    },
-    {
-      "ticker": "PSO",
-      "result_file": "docs\\ga_results\\PSO.json"
-    },
-    {
-      "ticker": "PSYL",
-      "result_file": "docs\\ga_results\\PSYL.json"
-    },
-    {
-      "ticker": "PTC",
-      "result_file": "docs\\ga_results\\PTC.json"
-    },
-    {
-      "ticker": "PUDF",
-      "result_file": "docs\\ga_results\\PUDF.json"
-    },
-    {
-      "ticker": "QUET",
-      "result_file": "docs\\ga_results\\QUET.json"
-    },
-    {
-      "ticker": "QUICE",
-      "result_file": "docs\\ga_results\\QUICE.json"
-    },
-    {
-      "ticker": "RAVT",
-      "result_file": "docs\\ga_results\\RAVT.json"
-    },
-    {
-      "ticker": "RCML",
-      "result_file": "docs\\ga_results\\RCML.json"
-    },
-    {
-      "ticker": "REDCO",
-      "result_file": "docs\\ga_results\\REDCO.json"
-    },
-    {
-      "ticker": "REWM",
-      "result_file": "docs\\ga_results\\REWM.json"
-    },
-    {
-      "ticker": "RICL",
-      "result_file": "docs\\ga_results\\RICL.json"
-    },
-    {
-      "ticker": "RMPL",
-      "result_file": "docs\\ga_results\\RMPL.json"
-    },
-    {
-      "ticker": "RUBY",
-      "result_file": "docs\\ga_results\\RUBY.json"
-    },
-    {
-      "ticker": "RUPL",
-      "result_file": "docs\\ga_results\\RUPL.json"
-    },
-    {
-      "ticker": "SAIF",
-      "result_file": "docs\\ga_results\\SAIF.json"
-    },
-    {
-      "ticker": "SALT",
-      "result_file": "docs\\ga_results\\SALT.json"
-    },
-    {
-      "ticker": "SANE",
-      "result_file": "docs\\ga_results\\SANE.json"
-    },
-    {
-      "ticker": "SANSM",
-      "result_file": "docs\\ga_results\\SANSM.json"
-    },
-    {
-      "ticker": "SAPL",
-      "result_file": "docs\\ga_results\\SAPL.json"
-    },
-    {
-      "ticker": "SAPT",
-      "result_file": "docs\\ga_results\\SAPT.json"
-    },
-    {
-      "ticker": "SARC",
-      "result_file": "docs\\ga_results\\SARC.json"
-    },
-    {
-      "ticker": "SASML",
-      "result_file": "docs\\ga_results\\SASML.json"
-    },
-    {
-      "ticker": "SAZEW",
-      "result_file": "docs\\ga_results\\SAZEW.json"
-    },
-    {
-      "ticker": "SBL",
-      "result_file": "docs\\ga_results\\SBL.json"
-    },
-    {
-      "ticker": "SCBPL",
-      "result_file": "docs\\ga_results\\SCBPL.json"
-    },
-    {
-      "ticker": "SCL",
-      "result_file": "docs\\ga_results\\SCL.json"
-    },
-    {
-      "ticker": "SEARL",
-      "result_file": "docs\\ga_results\\SEARL.json"
-    },
-    {
-      "ticker": "SEL",
-      "result_file": "docs\\ga_results\\SEL.json"
-    },
-    {
-      "ticker": "SEPCO",
-      "result_file": "docs\\ga_results\\SEPCO.json"
-    },
-    {
-      "ticker": "SEPL",
-      "result_file": "docs\\ga_results\\SEPL.json"
-    },
-    {
-      "ticker": "SERF",
-      "result_file": "docs\\ga_results\\SERF.json"
-    },
-    {
-      "ticker": "SERT",
-      "result_file": "docs\\ga_results\\SERT.json"
-    },
-    {
-      "ticker": "SFAT",
-      "result_file": "docs\\ga_results\\SFAT.json"
-    },
-    {
-      "ticker": "SFL",
-      "result_file": "docs\\ga_results\\SFL.json"
-    },
-    {
-      "ticker": "SGPL",
-      "result_file": "docs\\ga_results\\SGPL.json"
-    },
-    {
-      "ticker": "SHCI",
-      "result_file": "docs\\ga_results\\SHCI.json"
-    },
-    {
-      "ticker": "SHCM",
-      "result_file": "docs\\ga_results\\SHCM.json"
-    },
-    {
-      "ticker": "SHDT",
-      "result_file": "docs\\ga_results\\SHDT.json"
-    },
-    {
-      "ticker": "SHEL",
-      "result_file": "docs\\ga_results\\SHEL.json"
-    },
-    {
-      "ticker": "SHEZ",
-      "result_file": "docs\\ga_results\\SHEZ.json"
-    },
-    {
-      "ticker": "SHFA",
-      "result_file": "docs\\ga_results\\SHFA.json"
-    },
-    {
-      "ticker": "SHJS",
-      "result_file": "docs\\ga_results\\SHJS.json"
-    },
-    {
-      "ticker": "SHNI",
-      "result_file": "docs\\ga_results\\SHNI.json"
-    },
-    {
-      "ticker": "SHSML",
-      "result_file": "docs\\ga_results\\SHSML.json"
-    },
-    {
-      "ticker": "SIBL",
-      "result_file": "docs\\ga_results\\SIBL.json"
-    },
-    {
-      "ticker": "SIEM",
-      "result_file": "docs\\ga_results\\SIEM.json"
-    },
-    {
-      "ticker": "SILK",
-      "result_file": "docs\\ga_results\\SILK.json"
-    },
-    {
-      "ticker": "SING",
-      "result_file": "docs\\ga_results\\SING.json"
-    },
-    {
-      "ticker": "SITC",
-      "result_file": "docs\\ga_results\\SITC.json"
-    },
-    {
-      "ticker": "SJTM",
-      "result_file": "docs\\ga_results\\SJTM.json"
-    },
-    {
-      "ticker": "SKRS",
-      "result_file": "docs\\ga_results\\SKRS.json"
-    },
-    {
-      "ticker": "SLCL",
-      "result_file": "docs\\ga_results\\SLCL.json"
-    },
-    {
-      "ticker": "SLYT",
-      "result_file": "docs\\ga_results\\SLYT.json"
-    },
-    {
-      "ticker": "SMBL",
-      "result_file": "docs\\ga_results\\SMBL.json"
-    },
-    {
-      "ticker": "SMCPL",
-      "result_file": "docs\\ga_results\\SMCPL.json"
-    },
-    {
-      "ticker": "SMTM",
-      "result_file": "docs\\ga_results\\SMTM.json"
-    },
-    {
-      "ticker": "SNAI",
-      "result_file": "docs\\ga_results\\SNAI.json"
-    },
-    {
-      "ticker": "SNBL",
-      "result_file": "docs\\ga_results\\SNBL.json"
-    },
-    {
-      "ticker": "SNGP",
-      "result_file": "docs\\ga_results\\SNGP.json"
-    },
-    {
-      "ticker": "SPCL",
-      "result_file": "docs\\ga_results\\SPCL.json"
-    },
-    {
-      "ticker": "SPL",
-      "result_file": "docs\\ga_results\\SPL.json"
-    },
-    {
-      "ticker": "SPLC",
-      "result_file": "docs\\ga_results\\SPLC.json"
-    },
-    {
-      "ticker": "SRSM",
-      "result_file": "docs\\ga_results\\SRSM.json"
-    },
-    {
-      "ticker": "SRVI",
-      "result_file": "docs\\ga_results\\SRVI.json"
-    },
-    {
-      "ticker": "SSGC",
-      "result_file": "docs\\ga_results\\SSGC.json"
-    },
-    {
-      "ticker": "SSIC",
-      "result_file": "docs\\ga_results\\SSIC.json"
-    },
-    {
-      "ticker": "SSML",
-      "result_file": "docs\\ga_results\\SSML.json"
-    },
-    {
-      "ticker": "SSOM",
-      "result_file": "docs\\ga_results\\SSOM.json"
-    },
-    {
-      "ticker": "STCL",
-      "result_file": "docs\\ga_results\\STCL.json"
-    },
-    {
-      "ticker": "STJT",
-      "result_file": "docs\\ga_results\\STJT.json"
-    },
-    {
-      "ticker": "STML",
-      "result_file": "docs\\ga_results\\STML.json"
-    },
-    {
-      "ticker": "STPL",
-      "result_file": "docs\\ga_results\\STPL.json"
-    },
-    {
-      "ticker": "SUCM",
-      "result_file": "docs\\ga_results\\SUCM.json"
-    },
-    {
-      "ticker": "SUHJ",
-      "result_file": "docs\\ga_results\\SUHJ.json"
-    },
-    {
-      "ticker": "SURC",
-      "result_file": "docs\\ga_results\\SURC.json"
-    },
-    {
-      "ticker": "SUTM",
-      "result_file": "docs\\ga_results\\SUTM.json"
-    },
-    {
-      "ticker": "SZTM",
-      "result_file": "docs\\ga_results\\SZTM.json"
-    },
-    {
-      "ticker": "TAJT",
-      "result_file": "docs\\ga_results\\TAJT.json"
-    },
-    {
-      "ticker": "TATM",
-      "result_file": "docs\\ga_results\\TATM.json"
-    },
-    {
-      "ticker": "TCLTC",
-      "result_file": "docs\\ga_results\\TCLTC.json"
-    },
-    {
-      "ticker": "TDIL",
-      "result_file": "docs\\ga_results\\TDIL.json"
-    },
-    {
-      "ticker": "TELE",
-      "result_file": "docs\\ga_results\\TELE.json"
-    },
-    {
-      "ticker": "TGL",
-      "result_file": "docs\\ga_results\\TGL.json"
-    },
-    {
-      "ticker": "THALL",
-      "result_file": "docs\\ga_results\\THALL.json"
-    },
-    {
-      "ticker": "THAS",
-      "result_file": "docs\\ga_results\\THAS.json"
-    },
-    {
-      "ticker": "THCCL",
-      "result_file": "docs\\ga_results\\THCCL.json"
-    },
-    {
-      "ticker": "TICL",
-      "result_file": "docs\\ga_results\\TICL.json"
-    },
-    {
-      "ticker": "TOWL",
-      "result_file": "docs\\ga_results\\TOWL.json"
-    },
-    {
-      "ticker": "TPL",
-      "result_file": "docs\\ga_results\\TPL.json"
-    },
-    {
-      "ticker": "TPLL",
-      "result_file": "docs\\ga_results\\TPLL.json"
-    },
-    {
-      "ticker": "TREET",
-      "result_file": "docs\\ga_results\\TREET.json"
-    },
-    {
-      "ticker": "TREI",
-      "result_file": "docs\\ga_results\\TREI.json"
-    },
-    {
-      "ticker": "TRG",
-      "result_file": "docs\\ga_results\\TRG.json"
-    },
-    {
-      "ticker": "TRIBL",
-      "result_file": "docs\\ga_results\\TRIBL.json"
-    },
-    {
-      "ticker": "TRIPF",
-      "result_file": "docs\\ga_results\\TRIPF.json"
-    },
-    {
-      "ticker": "TRPOL",
-      "result_file": "docs\\ga_results\\TRPOL.json"
-    },
-    {
-      "ticker": "TRSM",
-      "result_file": "docs\\ga_results\\TRSM.json"
-    },
-    {
-      "ticker": "TSBL",
-      "result_file": "docs\\ga_results\\TSBL.json"
-    },
-    {
-      "ticker": "TSMF",
-      "result_file": "docs\\ga_results\\TSMF.json"
-    },
-    {
-      "ticker": "TSML",
-      "result_file": "docs\\ga_results\\TSML.json"
-    },
-    {
-      "ticker": "TSPL",
-      "result_file": "docs\\ga_results\\TSPL.json"
-    },
-    {
-      "ticker": "UBDL",
-      "result_file": "docs\\ga_results\\UBDL.json"
-    },
-    {
-      "ticker": "UBL",
-      "result_file": "docs\\ga_results\\UBL.json"
-    },
-    {
-      "ticker": "UCAPM",
-      "result_file": "docs\\ga_results\\UCAPM.json"
-    },
-    {
-      "ticker": "UDPL",
-      "result_file": "docs\\ga_results\\UDPL.json"
-    },
-    {
-      "ticker": "UNIC",
-      "result_file": "docs\\ga_results\\UNIC.json"
-    },
-    {
-      "ticker": "UPFL",
-      "result_file": "docs\\ga_results\\UPFL.json"
-    },
-    {
-      "ticker": "USMT",
-      "result_file": "docs\\ga_results\\USMT.json"
-    },
-    {
-      "ticker": "UVIC",
-      "result_file": "docs\\ga_results\\UVIC.json"
-    },
-    {
-      "ticker": "WAFI",
-      "result_file": "docs\\ga_results\\WAFI.json"
-    },
-    {
-      "ticker": "WAHN",
-      "result_file": "docs\\ga_results\\WAHN.json"
-    },
-    {
-      "ticker": "WASL",
-      "result_file": "docs\\ga_results\\WASL.json"
-    },
-    {
-      "ticker": "WAVES",
-      "result_file": "docs\\ga_results\\WAVES.json"
-    },
-    {
-      "ticker": "WAVESAPP",
-      "result_file": "docs\\ga_results\\WAVESAPP.json"
-    },
-    {
-      "ticker": "WHALE",
-      "result_file": "docs\\ga_results\\WHALE.json"
-    },
-    {
-      "ticker": "WTL",
-      "result_file": "docs\\ga_results\\WTL.json"
-    },
-    {
-      "ticker": "WYETH",
-      "result_file": "docs\\ga_results\\WYETH.json"
-    },
-    {
-      "ticker": "YOUW",
-      "result_file": "docs\\ga_results\\YOUW.json"
-    },
-    {
-      "ticker": "ZAHID",
-      "result_file": "docs\\ga_results\\ZAHID.json"
-    },
-    {
-      "ticker": "ZELP",
-      "result_file": "docs\\ga_results\\ZELP.json"
-    },
-    {
-      "ticker": "ZHCM",
-      "result_file": "docs\\ga_results\\ZHCM.json"
-    },
-    {
-      "ticker": "ZIL",
-      "result_file": "docs\\ga_results\\ZIL.json"
-    },
-    {
-      "ticker": "ZTL",
-      "result_file": "docs\\ga_results\\ZTL.json"
+      "ticker": "IGIL",
+      "result_file": "docs\\ga_results\\IGIL.json"
     }
   ],
   "skipped": [
@@ -2054,6 +38,14 @@
       "reason": "result already exists"
     },
     {
+      "ticker": "ABL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ABOT",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "ABSON",
       "rows": 121,
       "reason": "fewer than 260 rows"
@@ -2062,6 +54,26 @@
       "ticker": "ACIETF",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "ACPL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ADAMS",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ADMM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ADOS",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ADTM",
+      "reason": "result already exists"
     },
     {
       "ticker": "AEL",
@@ -2074,6 +86,18 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "AGIC",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AGIL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AGL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "AGLNCPS",
       "rows": 41,
       "reason": "fewer than 260 rows"
@@ -2084,9 +108,37 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "AGSML",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AGTL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AHCL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AHL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AHTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AICL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "AIRLINK",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "AKBL",
+      "reason": "result already exists"
     },
     {
       "ticker": "AKBLTFC6",
@@ -2099,6 +151,10 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "AKDCL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "AKDHL",
       "rows": 0,
       "reason": "fewer than 260 rows"
@@ -2107,6 +163,14 @@
       "ticker": "AKDSL",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "AKGL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AKZO",
+      "reason": "result already exists"
     },
     {
       "ticker": "ALAC",
@@ -2119,6 +183,34 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "ALNRS",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ALQT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ALTN",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AMBL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AMSL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AMTEX",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ANL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "ANLPS",
       "rows": 185,
       "reason": "fewer than 260 rows"
@@ -2129,9 +221,45 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "ANSM",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "ANTM",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "APL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "APOT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AQTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ARCTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ARM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ARPAK",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ARPL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ARUJ",
+      "reason": "result already exists"
     },
     {
       "ticker": "ASC",
@@ -2144,14 +272,26 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "ASHT",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "ASIC",
       "rows": 63,
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "ASL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "ASLCPS",
       "rows": 20,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "ASLPS",
+      "reason": "result already exists"
     },
     {
       "ticker": "ASRL",
@@ -2162,6 +302,30 @@
       "ticker": "ASTL",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "ASTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ATBA",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ATIL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ATLH",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ATRL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "AVN",
+      "reason": "result already exists"
     },
     {
       "ticker": "AWTX",
@@ -2189,6 +353,14 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "AZTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BAFL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "BAFLTFC6",
       "rows": 0,
       "reason": "fewer than 260 rows"
@@ -2197,6 +369,14 @@
       "ticker": "BAFLTFC8",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "BAFS",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BAHL",
+      "reason": "result already exists"
     },
     {
       "ticker": "BAHLTFC10",
@@ -2209,14 +389,42 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "BAPL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BATA",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "BBFL",
       "rows": 0,
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "BCL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BCML",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "BECO",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "BEEM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BELA",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BERG",
+      "reason": "result already exists"
     },
     {
       "ticker": "BFAGRO",
@@ -2227,6 +435,34 @@
       "ticker": "BFBIO",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "BFMOD",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BGL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BHAT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BIFO",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BIIC",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BILF",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BIPL",
+      "reason": "result already exists"
     },
     {
       "ticker": "BIPLS",
@@ -2244,9 +480,25 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "BML",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "BNL",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "BNWM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BOK",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BOP",
+      "reason": "result already exists"
     },
     {
       "ticker": "BOPTFC2",
@@ -2254,9 +506,45 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "BPBL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BPL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BROT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BRR",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "BRRG",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "BTL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BUXL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BWCL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BWHL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "BYCO",
+      "reason": "result already exists"
     },
     {
       "ticker": "CASH",
@@ -2264,9 +552,77 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "CCM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CECL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CENI",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CEPB",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CFL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CHAS",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CHBL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CHCC",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CJPL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CLCPS",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CLOUD",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CLOV",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "CLVL",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "CNERGY",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "COLG",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "COST",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "COTT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CPAL",
+      "reason": "result already exists"
     },
     {
       "ticker": "CPHL",
@@ -2274,14 +630,70 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "CPPL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CRTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CSAP",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CSIL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CSM",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "CTM",
       "rows": 259,
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "CWSM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "CYAN",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DAAG",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DADX",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DATM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DAWH",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DBCI",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "DBSL",
       "rows": 137,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "DCL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DCM",
+      "reason": "result already exists"
     },
     {
       "ticker": "DCR",
@@ -2294,9 +706,33 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "DEL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DFML",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DFSM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DGKC",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "DHPL",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "DIIL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DINT",
+      "reason": "result already exists"
     },
     {
       "ticker": "DKL",
@@ -2304,14 +740,126 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "DKTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DLL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DMC",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "DMIL",
       "rows": 0,
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "DMTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DMTX",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DNCC",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DOL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DOMF",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DSFL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DSIL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DSL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DSML",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DWAE",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DWSM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DWTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "DYNO",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ECOP",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "EFERT",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "EFGH",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "EFOODS",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "EFUG",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "EFUL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ELCM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ELSM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "EMCO",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ENGL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ENGRO",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "ENGROH",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "EPCL",
+      "reason": "result already exists"
     },
     {
       "ticker": "EPCLPS",
@@ -2324,9 +872,21 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "ESBL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "EWIC",
       "rows": 86,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "EWLA",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "EXIDE",
+      "reason": "result already exists"
     },
     {
       "ticker": "EXTR",
@@ -2334,9 +894,41 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "FABL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FAEL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FANM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FASM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FATIMA",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FCCL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "FCEL",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "FCEPL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FCIBL",
+      "reason": "result already exists"
     },
     {
       "ticker": "FCL",
@@ -2344,9 +936,57 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "FCONM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FCSC",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FDIBL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FDMF",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FDPL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FECM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FECTC",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FEM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FEROZ",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FFBL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FFC",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "FFL",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "FFLM",
+      "reason": "result already exists"
     },
     {
       "ticker": "FFLR1",
@@ -2354,14 +994,62 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "FHAM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FIBLM",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "FIL",
       "rows": 178,
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "FIM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FIMM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FLYNG",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "FLYNGR1",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "FML",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FNBM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FNEL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FPJM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FPRM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FRCL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FRSM",
+      "reason": "result already exists"
     },
     {
       "ticker": "FSWL",
@@ -2372,6 +1060,46 @@
       "ticker": "FTMM",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "FTSM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FUDLM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "FZCM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GADT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GAIL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GAL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GAMON",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GASF",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GATI",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GATM",
+      "reason": "result already exists"
     },
     {
       "ticker": "GCIL",
@@ -2429,6 +1157,14 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "GENP",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GFIL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "GGGL",
       "rows": 54,
       "reason": "fewer than 260 rows"
@@ -2439,9 +1175,25 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "GGL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "GGLR1",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "GHGL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GHNI",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GHNL",
+      "reason": "result already exists"
     },
     {
       "ticker": "GIL",
@@ -2449,9 +1201,21 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "GLAT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GLAXO",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "GLOT",
       "rows": 112,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "GLPL",
+      "reason": "result already exists"
     },
     {
       "ticker": "GOC",
@@ -2469,9 +1233,17 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "GRYL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "GSKCH",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "GSPM",
+      "reason": "result already exists"
     },
     {
       "ticker": "GTECH",
@@ -2484,9 +1256,53 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "GTYR",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GUSM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GUTM",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GVGL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "GWLC",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HABSM",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "HACC",
       "rows": 120,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "HADC",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HAEL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HAFL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HAJT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HAL",
+      "reason": "result already exists"
     },
     {
       "ticker": "HALEON",
@@ -2494,9 +1310,17 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "HASCOL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "HASCOLR1",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "HBL",
+      "reason": "result already exists"
     },
     {
       "ticker": "HBLTETF",
@@ -2514,6 +1338,10 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "HCAR",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "HCL",
       "rows": 0,
       "reason": "fewer than 260 rows"
@@ -2524,14 +1352,50 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "HICL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HIFA",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HINO",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HINOON",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HIRAT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HKKT",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HMB",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "HMICL",
       "rows": 149,
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "HMIM",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "HMM",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "HPL",
+      "reason": "result already exists"
     },
     {
       "ticker": "HRPL",
@@ -2554,9 +1418,17 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "HSPI",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "HTL",
       "rows": 0,
       "reason": "fewer than 260 rows"
+    },
+    {
+      "ticker": "HUBC",
+      "reason": "result already exists"
     },
     {
       "ticker": "HUBPHLSC",
@@ -2564,2679 +1436,82 @@
       "reason": "fewer than 260 rows"
     },
     {
+      "ticker": "HUMNL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HUSI",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "HWQS",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "IBFL",
+      "reason": "result already exists"
+    },
+    {
+      "ticker": "IBLHL",
+      "reason": "result already exists"
+    },
+    {
       "ticker": "ICCI",
       "rows": 0,
       "reason": "fewer than 260 rows"
     },
     {
-      "ticker": "ILP",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "IMAGE",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "IMAGER1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "IML",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "IMS",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "IPAK",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "ISHT",
-      "rows": 144,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "ITTEFAQ",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSBLR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSBLTFC2",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSBLTFC3",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSBLTFC4",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSCLPSA",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSCLR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSGBETF",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSMFETF",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JSML",
-      "rows": 126,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "JVDCPS",
-      "rows": 27,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "KACM",
-      "rows": 4,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "KAKL",
-      "rows": 128,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "KELSC5",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "KELSC6",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "KFGB1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "KHYT",
-      "rows": 168,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "KPUS",
-      "rows": 209,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "LOADS",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "LSECL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "LSEFSL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "LSEPL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "LSEVL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "LUCK",
+      "ticker": "ICCT",
       "reason": "result already exists"
     },
     {
-      "ticker": "MACTER",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
+      "ticker": "ICI",
+      "reason": "result already exists"
     },
     {
-      "ticker": "MDTM",
-      "rows": 149,
-      "reason": "fewer than 260 rows"
+      "ticker": "ICIBL",
+      "reason": "result already exists"
     },
     {
-      "ticker": "META",
-      "rows": 120,
-      "reason": "fewer than 260 rows"
+      "ticker": "ICL",
+      "reason": "result already exists"
     },
     {
-      "ticker": "MFL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
+      "ticker": "IDRT",
+      "reason": "result already exists"
     },
     {
-      "ticker": "MIIETF",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
+      "ticker": "IDSM",
+      "reason": "result already exists"
     },
     {
-      "ticker": "MODAMR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
+      "ticker": "IDYM",
+      "reason": "result already exists"
     },
     {
-      "ticker": "MOHE",
-      "rows": 74,
-      "reason": "fewer than 260 rows"
+      "ticker": "IFSL",
+      "reason": "result already exists"
     },
     {
-      "ticker": "MOIL",
-      "rows": 194,
-      "reason": "fewer than 260 rows"
+      "ticker": "IGIBL",
+      "reason": "result already exists"
     },
     {
-      "ticker": "MSOTPS",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
+      "ticker": "IGIHL",
+      "reason": "result already exists"
     },
     {
-      "ticker": "MUGHAL",
-      "rows": 83,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "MUGHALC",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "MUGHALR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "MUGHALSC",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "MZNPETF",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "NAFL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "NATM",
-      "rows": 248,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "NBPGETF",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "NCML",
-      "rows": 58,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "NITGETF",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "NORS",
-      "rows": 50,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "NRSL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "OBOY",
-      "rows": 171,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "OBOYR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "OCTOPUS",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "OLPM",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "OML",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "ORIXM",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "ORM",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS031225",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS040226",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS060326",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS061125",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS080126",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS150825",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS170925",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS201025",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS230726",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS250626",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS290526",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P01GIS300426",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P02PFL210925",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03FRR090128",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03FRR100527",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03FRR180927",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03FRR211027",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03FRR240127",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03FRR280627",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03FRR300528",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03GVR190528",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03PFL090226",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03PFL191026",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03PFL210926",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03PIB040825",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03VRR090128",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03VRR100527",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03VRR180927",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03VRR211027",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03VRR240127",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P03VRR280627",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05FRR090130",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05FRR100529",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05FRR180929",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05FRR211029",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05FRR240129",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05FRR280629",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05FRR300530",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05GIS091225",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05GIS290725",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05PFL060428",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05PFL161127",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05PFL191028",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05PFL210928",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05PIB131027",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05PIB151025",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05PIB290427",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05VRR090130",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05VRR100529",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05VRR180929",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05VRR211029",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05VRR240129",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P05VRR280629",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10FRR180934",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10FRR211034",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10PFL220829",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10PIB101230",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10PIB120728",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10PIB190929",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10VRR070335",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10VRR090135",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10VRR180934",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "P10VRR211034",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PABC",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PAKOXY",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PESC1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PESC2",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PGIC",
-      "rows": 129,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PIAB",
-      "rows": 153,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PIAHCLB",
-      "rows": 153,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PIM",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PK12TB040925",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PK12TB070825",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PK12TB100725",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PK12TB210825",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PK12TB240725",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "POWERPS",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "POWERR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PREMA",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PSX",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PSX:ANLNV",
-      "rows": 112,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PSX:NATM",
-      "rows": 180,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "PTL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "REGAL",
-      "rows": 81,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "RPL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SBLTFC",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SCHT",
-      "rows": 199,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SDIL",
-      "rows": 120,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SDOT",
-      "rows": 164,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SEARLR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SFLL",
-      "rows": 110,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SGABL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SGF",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SGFL",
-      "rows": 21,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SICL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SINDM",
-      "rows": 87,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SLCPA",
-      "rows": 29,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SLGL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SLL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SLSO",
-      "rows": 5,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SMBLCPSB",
-      "rows": 10,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SML",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SMLR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SNBLTFC3",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SNBLTFC4",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SPEL",
-      "rows": 128,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SPLCTFC3",
-      "rows": 68,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SPWL",
-      "rows": 167,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "STL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "STYLERS",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SURAJ",
-      "rows": 29,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SWL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SYM",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "SYS",
-      "rows": 132,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TBL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TCORP",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TCORPCPS",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TCORPR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TOMCL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TPLI",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TPLP",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TPLPTFC2",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TPLRF1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TPLSC",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TPLT",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "TPLTFC3",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "UBLPETF",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "UBLTFC5",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "UDLI",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "UMBLTFC1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "UNITY",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "UNITYR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "WAVESR1",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
-    },
-    {
-      "ticker": "ZAL",
-      "rows": 0,
-      "reason": "fewer than 260 rows"
+      "ticker": "IGIIL",
+      "reason": "result already exists"
     }
   ],
-  "failed": [
-    {
-      "ticker": "FTHM",
-      "error": "not enough training rows to create chronological validation folds"
-    },
-    {
-      "ticker": "HATM",
-      "error": "not enough training rows to create chronological validation folds"
-    },
-    {
-      "ticker": "IGIL",
-      "error": "not enough training rows to create chronological validation folds"
-    },
-    {
-      "ticker": "PSX:786",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:786.json.tmp' -> 'docs\\\\ga_results\\\\PSX:786.json'"
-    },
-    {
-      "ticker": "PSX:AABS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AABS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AABS.json'"
-    },
-    {
-      "ticker": "PSX:AATM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AATM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AATM.json'"
-    },
-    {
-      "ticker": "PSX:ABOT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ABOT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ABOT.json'"
-    },
-    {
-      "ticker": "PSX:ACPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ACPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ACPL.json'"
-    },
-    {
-      "ticker": "PSX:ADAMS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ADAMS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ADAMS.json'"
-    },
-    {
-      "ticker": "PSX:ADMM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ADMM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ADMM.json'"
-    },
-    {
-      "ticker": "PSX:AGHA",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AGHA.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AGHA.json'"
-    },
-    {
-      "ticker": "PSX:AGIC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AGIC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AGIC.json'"
-    },
-    {
-      "ticker": "PSX:AGIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AGIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AGIL.json'"
-    },
-    {
-      "ticker": "PSX:AGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AGL.json'"
-    },
-    {
-      "ticker": "PSX:AGP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AGP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AGP.json'"
-    },
-    {
-      "ticker": "PSX:AGSML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AGSML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AGSML.json'"
-    },
-    {
-      "ticker": "PSX:AGTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AGTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AGTL.json'"
-    },
-    {
-      "ticker": "PSX:AHCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AHCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AHCL.json'"
-    },
-    {
-      "ticker": "PSX:AHL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AHL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AHL.json'"
-    },
-    {
-      "ticker": "PSX:AHTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AHTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AHTM.json'"
-    },
-    {
-      "ticker": "PSX:AICL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AICL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AICL.json'"
-    },
-    {
-      "ticker": "PSX:AIRLINK",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AIRLINK.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AIRLINK.json'"
-    },
-    {
-      "ticker": "PSX:AKBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AKBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AKBL.json'"
-    },
-    {
-      "ticker": "PSX:AKDHL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AKDHL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AKDHL.json'"
-    },
-    {
-      "ticker": "PSX:AKDSL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AKDSL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AKDSL.json'"
-    },
-    {
-      "ticker": "PSX:AKGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AKGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AKGL.json'"
-    },
-    {
-      "ticker": "PSX:ALAC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ALAC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ALAC.json'"
-    },
-    {
-      "ticker": "PSX:ALIFE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ALIFE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ALIFE.json'"
-    },
-    {
-      "ticker": "PSX:ALNRS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ALNRS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ALNRS.json'"
-    },
-    {
-      "ticker": "PSX:ALTN",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ALTN.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ALTN.json'"
-    },
-    {
-      "ticker": "PSX:AMBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AMBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AMBL.json'"
-    },
-    {
-      "ticker": "PSX:AMTEX",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AMTEX.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AMTEX.json'"
-    },
-    {
-      "ticker": "PSX:ANL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ANL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ANL.json'"
-    },
-    {
-      "ticker": "PSX:ANSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ANSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ANSM.json'"
-    },
-    {
-      "ticker": "PSX:ANTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ANTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ANTM.json'"
-    },
-    {
-      "ticker": "PSX:APL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:APL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:APL.json'"
-    },
-    {
-      "ticker": "PSX:ARPAK",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ARPAK.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ARPAK.json'"
-    },
-    {
-      "ticker": "PSX:ARPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ARPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ARPL.json'"
-    },
-    {
-      "ticker": "PSX:ARUJ",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ARUJ.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ARUJ.json'"
-    },
-    {
-      "ticker": "PSX:ASC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ASC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ASC.json'"
-    },
-    {
-      "ticker": "PSX:ASHT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ASHT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ASHT.json'"
-    },
-    {
-      "ticker": "PSX:ASIC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ASIC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ASIC.json'"
-    },
-    {
-      "ticker": "PSX:ASL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ASL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ASL.json'"
-    },
-    {
-      "ticker": "PSX:ASTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ASTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ASTL.json'"
-    },
-    {
-      "ticker": "PSX:ASTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ASTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ASTM.json'"
-    },
-    {
-      "ticker": "PSX:ATBA",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ATBA.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ATBA.json'"
-    },
-    {
-      "ticker": "PSX:ATIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ATIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ATIL.json'"
-    },
-    {
-      "ticker": "PSX:ATLH",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ATLH.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ATLH.json'"
-    },
-    {
-      "ticker": "PSX:ATRL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ATRL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ATRL.json'"
-    },
-    {
-      "ticker": "PSX:AVN",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:AVN.json.tmp' -> 'docs\\\\ga_results\\\\PSX:AVN.json'"
-    },
-    {
-      "ticker": "PSX:BAFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BAFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BAFL.json'"
-    },
-    {
-      "ticker": "PSX:BAFS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BAFS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BAFS.json'"
-    },
-    {
-      "ticker": "PSX:BAHL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BAHL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BAHL.json'"
-    },
-    {
-      "ticker": "PSX:BAPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BAPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BAPL.json'"
-    },
-    {
-      "ticker": "PSX:BATA",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BATA.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BATA.json'"
-    },
-    {
-      "ticker": "PSX:BCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BCL.json'"
-    },
-    {
-      "ticker": "PSX:BECO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BECO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BECO.json'"
-    },
-    {
-      "ticker": "PSX:BELA",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BELA.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BELA.json'"
-    },
-    {
-      "ticker": "PSX:BERG",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BERG.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BERG.json'"
-    },
-    {
-      "ticker": "PSX:BFAGRO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BFAGRO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BFAGRO.json'"
-    },
-    {
-      "ticker": "PSX:BFBIO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BFBIO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BFBIO.json'"
-    },
-    {
-      "ticker": "PSX:BFMOD",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BFMOD.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BFMOD.json'"
-    },
-    {
-      "ticker": "PSX:BGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BGL.json'"
-    },
-    {
-      "ticker": "PSX:BHAT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BHAT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BHAT.json'"
-    },
-    {
-      "ticker": "PSX:BIFO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BIFO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BIFO.json'"
-    },
-    {
-      "ticker": "PSX:BIPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BIPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BIPL.json'"
-    },
-    {
-      "ticker": "PSX:BNL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BNL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BNL.json'"
-    },
-    {
-      "ticker": "PSX:BNWM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BNWM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BNWM.json'"
-    },
-    {
-      "ticker": "PSX:BOK",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BOK.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BOK.json'"
-    },
-    {
-      "ticker": "PSX:BOP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BOP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BOP.json'"
-    },
-    {
-      "ticker": "PSX:BPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BPL.json'"
-    },
-    {
-      "ticker": "PSX:BTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BTL.json'"
-    },
-    {
-      "ticker": "PSX:BUXL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BUXL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BUXL.json'"
-    },
-    {
-      "ticker": "PSX:BWCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BWCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BWCL.json'"
-    },
-    {
-      "ticker": "PSX:BWHL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:BWHL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:BWHL.json'"
-    },
-    {
-      "ticker": "PSX:CCM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CCM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CCM.json'"
-    },
-    {
-      "ticker": "PSX:CENI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CENI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CENI.json'"
-    },
-    {
-      "ticker": "PSX:CEPB",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CEPB.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CEPB.json'"
-    },
-    {
-      "ticker": "PSX:CFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CFL.json'"
-    },
-    {
-      "ticker": "PSX:CHAS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CHAS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CHAS.json'"
-    },
-    {
-      "ticker": "PSX:CHBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CHBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CHBL.json'"
-    },
-    {
-      "ticker": "PSX:CHCC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CHCC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CHCC.json'"
-    },
-    {
-      "ticker": "PSX:CJPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CJPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CJPL.json'"
-    },
-    {
-      "ticker": "PSX:CLOV",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CLOV.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CLOV.json'"
-    },
-    {
-      "ticker": "PSX:CLVL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CLVL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CLVL.json'"
-    },
-    {
-      "ticker": "PSX:CNERGY",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CNERGY.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CNERGY.json'"
-    },
-    {
-      "ticker": "PSX:COLG",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:COLG.json.tmp' -> 'docs\\\\ga_results\\\\PSX:COLG.json'"
-    },
-    {
-      "ticker": "PSX:CPHL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CPHL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CPHL.json'"
-    },
-    {
-      "ticker": "PSX:CPPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CPPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CPPL.json'"
-    },
-    {
-      "ticker": "PSX:CRTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CRTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CRTM.json'"
-    },
-    {
-      "ticker": "PSX:CSAP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CSAP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CSAP.json'"
-    },
-    {
-      "ticker": "PSX:CSIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CSIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CSIL.json'"
-    },
-    {
-      "ticker": "PSX:CTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:CTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:CTM.json'"
-    },
-    {
-      "ticker": "PSX:DAAG",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DAAG.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DAAG.json'"
-    },
-    {
-      "ticker": "PSX:DADX",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DADX.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DADX.json'"
-    },
-    {
-      "ticker": "PSX:DBCI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DBCI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DBCI.json'"
-    },
-    {
-      "ticker": "PSX:DCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DCL.json'"
-    },
-    {
-      "ticker": "PSX:DEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DEL.json'"
-    },
-    {
-      "ticker": "PSX:DFML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DFML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DFML.json'"
-    },
-    {
-      "ticker": "PSX:DFSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DFSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DFSM.json'"
-    },
-    {
-      "ticker": "PSX:DGKC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DGKC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DGKC.json'"
-    },
-    {
-      "ticker": "PSX:DIIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DIIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DIIL.json'"
-    },
-    {
-      "ticker": "PSX:DINT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DINT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DINT.json'"
-    },
-    {
-      "ticker": "PSX:DLL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DLL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DLL.json'"
-    },
-    {
-      "ticker": "PSX:DNCC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DNCC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DNCC.json'"
-    },
-    {
-      "ticker": "PSX:DOL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DOL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DOL.json'"
-    },
-    {
-      "ticker": "PSX:DSIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DSIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DSIL.json'"
-    },
-    {
-      "ticker": "PSX:DSL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DSL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DSL.json'"
-    },
-    {
-      "ticker": "PSX:DWAE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DWAE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DWAE.json'"
-    },
-    {
-      "ticker": "PSX:DWSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DWSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DWSM.json'"
-    },
-    {
-      "ticker": "PSX:DWTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DWTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DWTM.json'"
-    },
-    {
-      "ticker": "PSX:DYNO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:DYNO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:DYNO.json'"
-    },
-    {
-      "ticker": "PSX:ECOP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ECOP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ECOP.json'"
-    },
-    {
-      "ticker": "PSX:EFERT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:EFERT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:EFERT.json'"
-    },
-    {
-      "ticker": "PSX:EFUG",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:EFUG.json.tmp' -> 'docs\\\\ga_results\\\\PSX:EFUG.json'"
-    },
-    {
-      "ticker": "PSX:EFUL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:EFUL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:EFUL.json'"
-    },
-    {
-      "ticker": "PSX:ELCM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ELCM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ELCM.json'"
-    },
-    {
-      "ticker": "PSX:ELSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ELSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ELSM.json'"
-    },
-    {
-      "ticker": "PSX:EMCO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:EMCO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:EMCO.json'"
-    },
-    {
-      "ticker": "PSX:EPCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:EPCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:EPCL.json'"
-    },
-    {
-      "ticker": "PSX:EPQL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:EPQL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:EPQL.json'"
-    },
-    {
-      "ticker": "PSX:ESBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ESBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ESBL.json'"
-    },
-    {
-      "ticker": "PSX:EWIC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:EWIC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:EWIC.json'"
-    },
-    {
-      "ticker": "PSX:EXIDE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:EXIDE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:EXIDE.json'"
-    },
-    {
-      "ticker": "PSX:FABL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FABL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FABL.json'"
-    },
-    {
-      "ticker": "PSX:FANM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FANM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FANM.json'"
-    },
-    {
-      "ticker": "PSX:FASM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FASM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FASM.json'"
-    },
-    {
-      "ticker": "PSX:FATIMA",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FATIMA.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FATIMA.json'"
-    },
-    {
-      "ticker": "PSX:FCCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FCCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FCCL.json'"
-    },
-    {
-      "ticker": "PSX:FCEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FCEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FCEL.json'"
-    },
-    {
-      "ticker": "PSX:FCEPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FCEPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FCEPL.json'"
-    },
-    {
-      "ticker": "PSX:FCIBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FCIBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FCIBL.json'"
-    },
-    {
-      "ticker": "PSX:FCSC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FCSC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FCSC.json'"
-    },
-    {
-      "ticker": "PSX:FECM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FECM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FECM.json'"
-    },
-    {
-      "ticker": "PSX:FECTC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FECTC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FECTC.json'"
-    },
-    {
-      "ticker": "PSX:FEM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FEM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FEM.json'"
-    },
-    {
-      "ticker": "PSX:FEROZ",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FEROZ.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FEROZ.json'"
-    },
-    {
-      "ticker": "PSX:FFC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FFC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FFC.json'"
-    },
-    {
-      "ticker": "PSX:FFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FFL.json'"
-    },
-    {
-      "ticker": "PSX:FFLM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FFLM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FFLM.json'"
-    },
-    {
-      "ticker": "PSX:FHAM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FHAM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FHAM.json'"
-    },
-    {
-      "ticker": "PSX:FIBLM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FIBLM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FIBLM.json'"
-    },
-    {
-      "ticker": "PSX:FIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FIL.json'"
-    },
-    {
-      "ticker": "PSX:FIMM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FIMM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FIMM.json'"
-    },
-    {
-      "ticker": "PSX:FLYNG",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FLYNG.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FLYNG.json'"
-    },
-    {
-      "ticker": "PSX:FML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FML.json'"
-    },
-    {
-      "ticker": "PSX:FNEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FNEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FNEL.json'"
-    },
-    {
-      "ticker": "PSX:FPJM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FPJM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FPJM.json'"
-    },
-    {
-      "ticker": "PSX:FPRM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FPRM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FPRM.json'"
-    },
-    {
-      "ticker": "PSX:FRCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FRCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FRCL.json'"
-    },
-    {
-      "ticker": "PSX:FRSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FRSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FRSM.json'"
-    },
-    {
-      "ticker": "PSX:FSWL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FSWL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FSWL.json'"
-    },
-    {
-      "ticker": "PSX:FTMM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FTMM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FTMM.json'"
-    },
-    {
-      "ticker": "PSX:FTSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FTSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FTSM.json'"
-    },
-    {
-      "ticker": "PSX:FZCM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:FZCM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:FZCM.json'"
-    },
-    {
-      "ticker": "PSX:GADT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GADT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GADT.json'"
-    },
-    {
-      "ticker": "PSX:GAL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GAL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GAL.json'"
-    },
-    {
-      "ticker": "PSX:GAMON",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GAMON.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GAMON.json'"
-    },
-    {
-      "ticker": "PSX:GATI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GATI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GATI.json'"
-    },
-    {
-      "ticker": "PSX:GATM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GATM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GATM.json'"
-    },
-    {
-      "ticker": "PSX:GCIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GCIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GCIL.json'"
-    },
-    {
-      "ticker": "PSX:GEMPAPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GEMPAPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GEMPAPL.json'"
-    },
-    {
-      "ticker": "PSX:GFIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GFIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GFIL.json'"
-    },
-    {
-      "ticker": "PSX:GGGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GGGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GGGL.json'"
-    },
-    {
-      "ticker": "PSX:GGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GGL.json'"
-    },
-    {
-      "ticker": "PSX:GHGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GHGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GHGL.json'"
-    },
-    {
-      "ticker": "PSX:GHNI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GHNI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GHNI.json'"
-    },
-    {
-      "ticker": "PSX:GLAXO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GLAXO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GLAXO.json'"
-    },
-    {
-      "ticker": "PSX:GOC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GOC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GOC.json'"
-    },
-    {
-      "ticker": "PSX:GRYL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GRYL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GRYL.json'"
-    },
-    {
-      "ticker": "PSX:GSPM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GSPM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GSPM.json'"
-    },
-    {
-      "ticker": "PSX:GTYR",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GTYR.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GTYR.json'"
-    },
-    {
-      "ticker": "PSX:GUSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GUSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GUSM.json'"
-    },
-    {
-      "ticker": "PSX:GVGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GVGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GVGL.json'"
-    },
-    {
-      "ticker": "PSX:GWLC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:GWLC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:GWLC.json'"
-    },
-    {
-      "ticker": "PSX:HABSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HABSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HABSM.json'"
-    },
-    {
-      "ticker": "PSX:HAEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HAEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HAEL.json'"
-    },
-    {
-      "ticker": "PSX:HAFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HAFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HAFL.json'"
-    },
-    {
-      "ticker": "PSX:HALEON",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HALEON.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HALEON.json'"
-    },
-    {
-      "ticker": "PSX:HASCOL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HASCOL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HASCOL.json'"
-    },
-    {
-      "ticker": "PSX:HBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HBL.json'"
-    },
-    {
-      "ticker": "PSX:HCAR",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HCAR.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HCAR.json'"
-    },
-    {
-      "ticker": "PSX:HICL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HICL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HICL.json'"
-    },
-    {
-      "ticker": "PSX:HINO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HINO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HINO.json'"
-    },
-    {
-      "ticker": "PSX:HINOON",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HINOON.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HINOON.json'"
-    },
-    {
-      "ticker": "PSX:HIRAT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HIRAT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HIRAT.json'"
-    },
-    {
-      "ticker": "PSX:HMB",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HMB.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HMB.json'"
-    },
-    {
-      "ticker": "PSX:HTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HTL.json'"
-    },
-    {
-      "ticker": "PSX:HUBC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HUBC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HUBC.json'"
-    },
-    {
-      "ticker": "PSX:HUMNL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HUMNL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HUMNL.json'"
-    },
-    {
-      "ticker": "PSX:HUSI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HUSI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HUSI.json'"
-    },
-    {
-      "ticker": "PSX:HWQS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:HWQS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:HWQS.json'"
-    },
-    {
-      "ticker": "PSX:IBFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:IBFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:IBFL.json'"
-    },
-    {
-      "ticker": "PSX:IBLHL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:IBLHL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:IBLHL.json'"
-    },
-    {
-      "ticker": "PSX:ICCI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ICCI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ICCI.json'"
-    },
-    {
-      "ticker": "PSX:ICIBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ICIBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ICIBL.json'"
-    },
-    {
-      "ticker": "PSX:ICL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ICL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ICL.json'"
-    },
-    {
-      "ticker": "PSX:IDRT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:IDRT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:IDRT.json'"
-    },
-    {
-      "ticker": "PSX:IDYM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:IDYM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:IDYM.json'"
-    },
-    {
-      "ticker": "PSX:IGIHL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:IGIHL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:IGIHL.json'"
-    },
-    {
-      "ticker": "PSX:IGIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:IGIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:IGIL.json'"
-    },
-    {
-      "ticker": "PSX:ILP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ILP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ILP.json'"
-    },
-    {
-      "ticker": "PSX:IMAGE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:IMAGE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:IMAGE.json'"
-    },
-    {
-      "ticker": "PSX:IML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:IML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:IML.json'"
-    },
-    {
-      "ticker": "PSX:INDU",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:INDU.json.tmp' -> 'docs\\\\ga_results\\\\PSX:INDU.json'"
-    },
-    {
-      "ticker": "PSX:INIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:INIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:INIL.json'"
-    },
-    {
-      "ticker": "PSX:INKL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:INKL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:INKL.json'"
-    },
-    {
-      "ticker": "PSX:ISIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ISIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ISIL.json'"
-    },
-    {
-      "ticker": "PSX:ISL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ISL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ISL.json'"
-    },
-    {
-      "ticker": "PSX:ITTEFAQ",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ITTEFAQ.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ITTEFAQ.json'"
-    },
-    {
-      "ticker": "PSX:JATM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JATM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JATM.json'"
-    },
-    {
-      "ticker": "PSX:JDMT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JDMT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JDMT.json'"
-    },
-    {
-      "ticker": "PSX:JDWS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JDWS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JDWS.json'"
-    },
-    {
-      "ticker": "PSX:JGICL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JGICL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JGICL.json'"
-    },
-    {
-      "ticker": "PSX:JKSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JKSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JKSM.json'"
-    },
-    {
-      "ticker": "PSX:JLICL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JLICL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JLICL.json'"
-    },
-    {
-      "ticker": "PSX:JSBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JSBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JSBL.json'"
-    },
-    {
-      "ticker": "PSX:JSCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JSCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JSCL.json'"
-    },
-    {
-      "ticker": "PSX:JSGCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JSGCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JSGCL.json'"
-    },
-    {
-      "ticker": "PSX:JSIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JSIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JSIL.json'"
-    },
-    {
-      "ticker": "PSX:JSML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JSML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JSML.json'"
-    },
-    {
-      "ticker": "PSX:JUBS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JUBS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JUBS.json'"
-    },
-    {
-      "ticker": "PSX:JVDC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:JVDC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:JVDC.json'"
-    },
-    {
-      "ticker": "PSX:KAPCO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KAPCO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KAPCO.json'"
-    },
-    {
-      "ticker": "PSX:KCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KCL.json'"
-    },
-    {
-      "ticker": "PSX:KEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KEL.json'"
-    },
-    {
-      "ticker": "PSX:KHTC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KHTC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KHTC.json'"
-    },
-    {
-      "ticker": "PSX:KHYT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KHYT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KHYT.json'"
-    },
-    {
-      "ticker": "PSX:KML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KML.json'"
-    },
-    {
-      "ticker": "PSX:KOHC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KOHC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KOHC.json'"
-    },
-    {
-      "ticker": "PSX:KOHE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KOHE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KOHE.json'"
-    },
-    {
-      "ticker": "PSX:KOHP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KOHP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KOHP.json'"
-    },
-    {
-      "ticker": "PSX:KOHTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KOHTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KOHTM.json'"
-    },
-    {
-      "ticker": "PSX:KOIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KOIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KOIL.json'"
-    },
-    {
-      "ticker": "PSX:KOSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KOSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KOSM.json'"
-    },
-    {
-      "ticker": "PSX:KPUS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KPUS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KPUS.json'"
-    },
-    {
-      "ticker": "PSX:KSBP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KSBP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KSBP.json'"
-    },
-    {
-      "ticker": "PSX:KSTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KSTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KSTM.json'"
-    },
-    {
-      "ticker": "PSX:KTML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:KTML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:KTML.json'"
-    },
-    {
-      "ticker": "PSX:LCI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:LCI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:LCI.json'"
-    },
-    {
-      "ticker": "PSX:LEUL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:LEUL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:LEUL.json'"
-    },
-    {
-      "ticker": "PSX:LOADS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:LOADS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:LOADS.json'"
-    },
-    {
-      "ticker": "PSX:LOTCHEM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:LOTCHEM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:LOTCHEM.json'"
-    },
-    {
-      "ticker": "PSX:LPGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:LPGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:LPGL.json'"
-    },
-    {
-      "ticker": "PSX:LPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:LPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:LPL.json'"
-    },
-    {
-      "ticker": "PSX:LUCK",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:LUCK.json.tmp' -> 'docs\\\\ga_results\\\\PSX:LUCK.json'"
-    },
-    {
-      "ticker": "PSX:MACFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MACFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MACFL.json'"
-    },
-    {
-      "ticker": "PSX:MACTER",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MACTER.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MACTER.json'"
-    },
-    {
-      "ticker": "PSX:MARI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MARI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MARI.json'"
-    },
-    {
-      "ticker": "PSX:MCB",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MCB.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MCB.json'"
-    },
-    {
-      "ticker": "PSX:MDTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MDTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MDTL.json'"
-    },
-    {
-      "ticker": "PSX:MEBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MEBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MEBL.json'"
-    },
-    {
-      "ticker": "PSX:MEHT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MEHT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MEHT.json'"
-    },
-    {
-      "ticker": "PSX:MERIT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MERIT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MERIT.json'"
-    },
-    {
-      "ticker": "PSX:MFFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MFFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MFFL.json'"
-    },
-    {
-      "ticker": "PSX:MFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MFL.json'"
-    },
-    {
-      "ticker": "PSX:MIRKS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MIRKS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MIRKS.json'"
-    },
-    {
-      "ticker": "PSX:MLCF",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MLCF.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MLCF.json'"
-    },
-    {
-      "ticker": "PSX:MQTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MQTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MQTM.json'"
-    },
-    {
-      "ticker": "PSX:MRNS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MRNS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MRNS.json'"
-    },
-    {
-      "ticker": "PSX:MSCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MSCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MSCL.json'"
-    },
-    {
-      "ticker": "PSX:MSOT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MSOT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MSOT.json'"
-    },
-    {
-      "ticker": "PSX:MTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MTL.json'"
-    },
-    {
-      "ticker": "PSX:MUGHAL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MUGHAL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MUGHAL.json'"
-    },
-    {
-      "ticker": "PSX:MUREB",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MUREB.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MUREB.json'"
-    },
-    {
-      "ticker": "PSX:MWMP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:MWMP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:MWMP.json'"
-    },
-    {
-      "ticker": "PSX:NAGC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NAGC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NAGC.json'"
-    },
-    {
-      "ticker": "PSX:NATF",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NATF.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NATF.json'"
-    },
-    {
-      "ticker": "PSX:NBP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NBP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NBP.json'"
-    },
-    {
-      "ticker": "PSX:NCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NCL.json'"
-    },
-    {
-      "ticker": "PSX:NCML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NCML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NCML.json'"
-    },
-    {
-      "ticker": "PSX:NCPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NCPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NCPL.json'"
-    },
-    {
-      "ticker": "PSX:NESTLE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NESTLE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NESTLE.json'"
-    },
-    {
-      "ticker": "PSX:NETSOL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NETSOL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NETSOL.json'"
-    },
-    {
-      "ticker": "PSX:NEXT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NEXT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NEXT.json'"
-    },
-    {
-      "ticker": "PSX:NICL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NICL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NICL.json'"
-    },
-    {
-      "ticker": "PSX:NML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NML.json'"
-    },
-    {
-      "ticker": "PSX:NONS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NONS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NONS.json'"
-    },
-    {
-      "ticker": "PSX:NPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NPL.json'"
-    },
-    {
-      "ticker": "PSX:NRL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NRL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NRL.json'"
-    },
-    {
-      "ticker": "PSX:NRSL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NRSL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NRSL.json'"
-    },
-    {
-      "ticker": "PSX:NSRM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:NSRM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:NSRM.json'"
-    },
-    {
-      "ticker": "PSX:OBOY",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:OBOY.json.tmp' -> 'docs\\\\ga_results\\\\PSX:OBOY.json'"
-    },
-    {
-      "ticker": "PSX:OCTOPUS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:OCTOPUS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:OCTOPUS.json'"
-    },
-    {
-      "ticker": "PSX:OGDC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:OGDC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:OGDC.json'"
-    },
-    {
-      "ticker": "PSX:OLPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:OLPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:OLPL.json'"
-    },
-    {
-      "ticker": "PSX:OLPM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:OLPM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:OLPM.json'"
-    },
-    {
-      "ticker": "PSX:OML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:OML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:OML.json'"
-    },
-    {
-      "ticker": "PSX:ORM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ORM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ORM.json'"
-    },
-    {
-      "ticker": "PSX:OTSU",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:OTSU.json.tmp' -> 'docs\\\\ga_results\\\\PSX:OTSU.json'"
-    },
-    {
-      "ticker": "PSX:PABC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PABC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PABC.json'"
-    },
-    {
-      "ticker": "PSX:PACE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PACE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PACE.json'"
-    },
-    {
-      "ticker": "PSX:PAEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PAEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PAEL.json'"
-    },
-    {
-      "ticker": "PSX:PAKD",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PAKD.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PAKD.json'"
-    },
-    {
-      "ticker": "PSX:PAKL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PAKL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PAKL.json'"
-    },
-    {
-      "ticker": "PSX:PAKOXY",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PAKOXY.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PAKOXY.json'"
-    },
-    {
-      "ticker": "PSX:PAKRI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PAKRI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PAKRI.json'"
-    },
-    {
-      "ticker": "PSX:PAKT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PAKT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PAKT.json'"
-    },
-    {
-      "ticker": "PSX:PASL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PASL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PASL.json'"
-    },
-    {
-      "ticker": "PSX:PASM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PASM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PASM.json'"
-    },
-    {
-      "ticker": "PSX:PCAL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PCAL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PCAL.json'"
-    },
-    {
-      "ticker": "PSX:PECO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PECO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PECO.json'"
-    },
-    {
-      "ticker": "PSX:PGLC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PGLC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PGLC.json'"
-    },
-    {
-      "ticker": "PSX:PIBTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PIBTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PIBTL.json'"
-    },
-    {
-      "ticker": "PSX:PICT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PICT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PICT.json'"
-    },
-    {
-      "ticker": "PSX:PIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PIL.json'"
-    },
-    {
-      "ticker": "PSX:PIM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PIM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PIM.json'"
-    },
-    {
-      "ticker": "PSX:PINL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PINL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PINL.json'"
-    },
-    {
-      "ticker": "PSX:PIOC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PIOC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PIOC.json'"
-    },
-    {
-      "ticker": "PSX:PKGI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PKGI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PKGI.json'"
-    },
-    {
-      "ticker": "PSX:PKGP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PKGP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PKGP.json'"
-    },
-    {
-      "ticker": "PSX:PKGS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PKGS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PKGS.json'"
-    },
-    {
-      "ticker": "PSX:PMRS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PMRS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PMRS.json'"
-    },
-    {
-      "ticker": "PSX:PNSC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PNSC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PNSC.json'"
-    },
-    {
-      "ticker": "PSX:POL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:POL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:POL.json'"
-    },
-    {
-      "ticker": "PSX:POML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:POML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:POML.json'"
-    },
-    {
-      "ticker": "PSX:POWER",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:POWER.json.tmp' -> 'docs\\\\ga_results\\\\PSX:POWER.json'"
-    },
-    {
-      "ticker": "PSX:PPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PPL.json'"
-    },
-    {
-      "ticker": "PSX:PPP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PPP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PPP.json'"
-    },
-    {
-      "ticker": "PSX:PPVC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PPVC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PPVC.json'"
-    },
-    {
-      "ticker": "PSX:PREMA",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PREMA.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PREMA.json'"
-    },
-    {
-      "ticker": "PSX:PRET",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PRET.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PRET.json'"
-    },
-    {
-      "ticker": "PSX:PRL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PRL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PRL.json'"
-    },
-    {
-      "ticker": "PSX:PRWM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PRWM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PRWM.json'"
-    },
-    {
-      "ticker": "PSX:PSEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PSEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PSEL.json'"
-    },
-    {
-      "ticker": "PSX:PSO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PSO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PSO.json'"
-    },
-    {
-      "ticker": "PSX:PSX",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PSX.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PSX.json'"
-    },
-    {
-      "ticker": "PSX:PSYL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PSYL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PSYL.json'"
-    },
-    {
-      "ticker": "PSX:PTC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PTC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PTC.json'"
-    },
-    {
-      "ticker": "PSX:PTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:PTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:PTL.json'"
-    },
-    {
-      "ticker": "PSX:QUET",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:QUET.json.tmp' -> 'docs\\\\ga_results\\\\PSX:QUET.json'"
-    },
-    {
-      "ticker": "PSX:QUICE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:QUICE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:QUICE.json'"
-    },
-    {
-      "ticker": "PSX:REDCO",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:REDCO.json.tmp' -> 'docs\\\\ga_results\\\\PSX:REDCO.json'"
-    },
-    {
-      "ticker": "PSX:REWM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:REWM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:REWM.json'"
-    },
-    {
-      "ticker": "PSX:RICL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:RICL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:RICL.json'"
-    },
-    {
-      "ticker": "PSX:RMPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:RMPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:RMPL.json'"
-    },
-    {
-      "ticker": "PSX:RPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:RPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:RPL.json'"
-    },
-    {
-      "ticker": "PSX:RUBY",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:RUBY.json.tmp' -> 'docs\\\\ga_results\\\\PSX:RUBY.json'"
-    },
-    {
-      "ticker": "PSX:RUPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:RUPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:RUPL.json'"
-    },
-    {
-      "ticker": "PSX:SAIF",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SAIF.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SAIF.json'"
-    },
-    {
-      "ticker": "PSX:SANSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SANSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SANSM.json'"
-    },
-    {
-      "ticker": "PSX:SAPT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SAPT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SAPT.json'"
-    },
-    {
-      "ticker": "PSX:SARC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SARC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SARC.json'"
-    },
-    {
-      "ticker": "PSX:SASML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SASML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SASML.json'"
-    },
-    {
-      "ticker": "PSX:SAZEW",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SAZEW.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SAZEW.json'"
-    },
-    {
-      "ticker": "PSX:SBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SBL.json'"
-    },
-    {
-      "ticker": "PSX:SCBPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SCBPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SCBPL.json'"
-    },
-    {
-      "ticker": "PSX:SEARL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SEARL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SEARL.json'"
-    },
-    {
-      "ticker": "PSX:SEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SEL.json'"
-    },
-    {
-      "ticker": "PSX:SEPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SEPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SEPL.json'"
-    },
-    {
-      "ticker": "PSX:SERT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SERT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SERT.json'"
-    },
-    {
-      "ticker": "PSX:SFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SFL.json'"
-    },
-    {
-      "ticker": "PSX:SGF",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SGF.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SGF.json'"
-    },
-    {
-      "ticker": "PSX:SGPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SGPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SGPL.json'"
-    },
-    {
-      "ticker": "PSX:SHCM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SHCM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SHCM.json'"
-    },
-    {
-      "ticker": "PSX:SHDT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SHDT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SHDT.json'"
-    },
-    {
-      "ticker": "PSX:SHEZ",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SHEZ.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SHEZ.json'"
-    },
-    {
-      "ticker": "PSX:SHFA",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SHFA.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SHFA.json'"
-    },
-    {
-      "ticker": "PSX:SHJS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SHJS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SHJS.json'"
-    },
-    {
-      "ticker": "PSX:SHNI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SHNI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SHNI.json'"
-    },
-    {
-      "ticker": "PSX:SHSML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SHSML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SHSML.json'"
-    },
-    {
-      "ticker": "PSX:SIBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SIBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SIBL.json'"
-    },
-    {
-      "ticker": "PSX:SIEM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SIEM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SIEM.json'"
-    },
-    {
-      "ticker": "PSX:SINDM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SINDM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SINDM.json'"
-    },
-    {
-      "ticker": "PSX:SITC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SITC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SITC.json'"
-    },
-    {
-      "ticker": "PSX:SKRS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SKRS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SKRS.json'"
-    },
-    {
-      "ticker": "PSX:SLYT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SLYT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SLYT.json'"
-    },
-    {
-      "ticker": "PSX:SMCPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SMCPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SMCPL.json'"
-    },
-    {
-      "ticker": "PSX:SML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SML.json'"
-    },
-    {
-      "ticker": "PSX:SNAI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SNAI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SNAI.json'"
-    },
-    {
-      "ticker": "PSX:SNBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SNBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SNBL.json'"
-    },
-    {
-      "ticker": "PSX:SNGP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SNGP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SNGP.json'"
-    },
-    {
-      "ticker": "PSX:SPEL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SPEL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SPEL.json'"
-    },
-    {
-      "ticker": "PSX:SPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SPL.json'"
-    },
-    {
-      "ticker": "PSX:SPWL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SPWL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SPWL.json'"
-    },
-    {
-      "ticker": "PSX:SRVI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SRVI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SRVI.json'"
-    },
-    {
-      "ticker": "PSX:SSGC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SSGC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SSGC.json'"
-    },
-    {
-      "ticker": "PSX:SSML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SSML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SSML.json'"
-    },
-    {
-      "ticker": "PSX:SSOM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SSOM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SSOM.json'"
-    },
-    {
-      "ticker": "PSX:STCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:STCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:STCL.json'"
-    },
-    {
-      "ticker": "PSX:STJT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:STJT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:STJT.json'"
-    },
-    {
-      "ticker": "PSX:STML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:STML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:STML.json'"
-    },
-    {
-      "ticker": "PSX:STPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:STPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:STPL.json'"
-    },
-    {
-      "ticker": "PSX:SUHJ",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SUHJ.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SUHJ.json'"
-    },
-    {
-      "ticker": "PSX:SURC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SURC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SURC.json'"
-    },
-    {
-      "ticker": "PSX:SUTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SUTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SUTM.json'"
-    },
-    {
-      "ticker": "PSX:SYS",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SYS.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SYS.json'"
-    },
-    {
-      "ticker": "PSX:SZTM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:SZTM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:SZTM.json'"
-    },
-    {
-      "ticker": "PSX:TATM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TATM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TATM.json'"
-    },
-    {
-      "ticker": "PSX:TELE",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TELE.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TELE.json'"
-    },
-    {
-      "ticker": "PSX:TGL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TGL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TGL.json'"
-    },
-    {
-      "ticker": "PSX:THALL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:THALL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:THALL.json'"
-    },
-    {
-      "ticker": "PSX:THCCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:THCCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:THCCL.json'"
-    },
-    {
-      "ticker": "PSX:TICL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TICL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TICL.json'"
-    },
-    {
-      "ticker": "PSX:TOMCL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TOMCL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TOMCL.json'"
-    },
-    {
-      "ticker": "PSX:TOWL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TOWL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TOWL.json'"
-    },
-    {
-      "ticker": "PSX:TPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TPL.json'"
-    },
-    {
-      "ticker": "PSX:TPLI",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TPLI.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TPLI.json'"
-    },
-    {
-      "ticker": "PSX:TPLP",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TPLP.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TPLP.json'"
-    },
-    {
-      "ticker": "PSX:TPLT",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TPLT.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TPLT.json'"
-    },
-    {
-      "ticker": "PSX:TREET",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TREET.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TREET.json'"
-    },
-    {
-      "ticker": "PSX:TRG",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TRG.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TRG.json'"
-    },
-    {
-      "ticker": "PSX:TRIPF",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TRIPF.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TRIPF.json'"
-    },
-    {
-      "ticker": "PSX:TRSM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TRSM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TRSM.json'"
-    },
-    {
-      "ticker": "PSX:TSBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TSBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TSBL.json'"
-    },
-    {
-      "ticker": "PSX:TSML",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TSML.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TSML.json'"
-    },
-    {
-      "ticker": "PSX:TSPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:TSPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:TSPL.json'"
-    },
-    {
-      "ticker": "PSX:UBDL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:UBDL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:UBDL.json'"
-    },
-    {
-      "ticker": "PSX:UBL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:UBL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:UBL.json'"
-    },
-    {
-      "ticker": "PSX:UCAPM",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:UCAPM.json.tmp' -> 'docs\\\\ga_results\\\\PSX:UCAPM.json'"
-    },
-    {
-      "ticker": "PSX:UDPL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:UDPL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:UDPL.json'"
-    },
-    {
-      "ticker": "PSX:UNIC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:UNIC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:UNIC.json'"
-    },
-    {
-      "ticker": "PSX:UNITY",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:UNITY.json.tmp' -> 'docs\\\\ga_results\\\\PSX:UNITY.json'"
-    },
-    {
-      "ticker": "PSX:UPFL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:UPFL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:UPFL.json'"
-    },
-    {
-      "ticker": "PSX:UVIC",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:UVIC.json.tmp' -> 'docs\\\\ga_results\\\\PSX:UVIC.json'"
-    },
-    {
-      "ticker": "PSX:WAHN",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:WAHN.json.tmp' -> 'docs\\\\ga_results\\\\PSX:WAHN.json'"
-    },
-    {
-      "ticker": "PSX:WAVES",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:WAVES.json.tmp' -> 'docs\\\\ga_results\\\\PSX:WAVES.json'"
-    },
-    {
-      "ticker": "PSX:WTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:WTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:WTL.json'"
-    },
-    {
-      "ticker": "PSX:YOUW",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:YOUW.json.tmp' -> 'docs\\\\ga_results\\\\PSX:YOUW.json'"
-    },
-    {
-      "ticker": "PSX:ZAHID",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ZAHID.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ZAHID.json'"
-    },
-    {
-      "ticker": "PSX:ZAL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ZAL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ZAL.json'"
-    },
-    {
-      "ticker": "PSX:ZIL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ZIL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ZIL.json'"
-    },
-    {
-      "ticker": "PSX:ZTL",
-      "error": "[WinError 87] The parameter is incorrect: 'docs\\\\ga_results\\\\PSX:ZTL.json.tmp' -> 'docs\\\\ga_results\\\\PSX:ZTL.json'"
-    },
-    {
-      "ticker": "QUSW",
-      "error": "not enough training rows to create chronological validation folds"
-    }
-  ],
+  "failed": [],
   "settings": {
     "generations": 2,
     "population": 4,
     "seed": 42,
     "cost": 0.0025,
-    "limit": 2000
+    "limit": 3
   },
-  "finished_at": "2026-10-13 01:39:48"
+  "finished_at": "2026-10-13 21:46:47"
 }
