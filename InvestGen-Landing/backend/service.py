@@ -8,7 +8,7 @@ from typing import Optional
 
 import pandas as pd
 
-from . import config, conflicts, data_loader, indicators, recommender, regime, storage
+from . import calibration, config, conflicts, data_loader, indicators, recommender, regime, storage
 
 DRAWN = ["rsi", "macd", "bb", "ema", "adx", "obv", "atr", "stoch"]
 
@@ -127,6 +127,7 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
         "change_pct": round((last / prev - 1) * 100, 2),
         "data_quality": data_loader.data_quality(df),
         "regime": info,
+        "calibration": calibration.calibrate_regime_prediction(info["confidence"] / 100, info["code"]),
         "market_regime": market_info,
         "regime_stats": regime.regime_stats(df, reg["labels"]),
         "recommendation": rec,

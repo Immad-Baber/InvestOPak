@@ -92,6 +92,12 @@ def test_api_analysis_success(monkeypatch=None, tmp_path=None):
                     data = res.json()
                     assert data["ticker"] == "LUCK"
                     assert "regime" in data
+                    assert data["regime"]["confidence"] == 85
+                    assert "calibration" in data
+                    assert "raw_state_confidence" in data["calibration"]
+                    assert "calibrated_outcome_prob" in data["calibration"]
+                    assert data["calibration"]["raw_state_confidence"] == 0.85
+                    assert 0.0 <= data["calibration"]["calibrated_outcome_prob"] <= 1.0
                     assert "recommendation" in data
                     assert "conflicts" in data
                     assert isinstance(data["conflicts"], list)
@@ -123,3 +129,21 @@ def test_api_decisions_post_and_get(tmp_path=None, monkeypatch=None):
             assert decisions[0]["ticker"] == "LUCK"
             assert decisions[0]["action"] == "accept"
             assert decisions[0]["indicators"] == ["rsi", "macd", "bb"]
+
+
+def test_api_calibration_endpoint():
+    with tempfile.TemporaryDirectory() as td:
+        db_path = pathlib.Path(td) / "test_api_cal.db"
+        with patch.object(config, "DB_PATH", db_path):
+            storage.log_prediction("LUCK", "2024-01-01", "Bullish", 0.85, fwd_return_20d=0.04, hit=1, resolved=1, source="walkforward")
+            res = client.get("/api/calibration")
+            assert res.status_code == 200
+            data = res.json()
+            assert data["status"] == "ok"
+            assert data["resolved_count"] == 1
+            assert data["hit_rate"] == 1.0
+            assert "reliability_table" in data
+            assert len(data["reliability_table"]) == 10
+            assert "per_regime" in data
+            assert data["per_regime"]["Bullish"]["count"] == 1
+
