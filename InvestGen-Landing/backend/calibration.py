@@ -28,7 +28,36 @@ import numpy as np
 from scipy.optimize import minimize
 import pandas as pd
 
-from . import storage
+from . import config, storage
+
+
+def compute_auc_roc(confidences: np.ndarray, hits: np.ndarray) -> Optional[float]:
+    """Compute the Area Under the Receiver Operating Characteristic Curve (AUC-ROC)."""
+    if len(confidences) == 0 or len(hits) == 0:
+        return None
+    y = np.asarray(hits, dtype=int)
+    if len(np.unique(y)) < 2:
+        return None
+    try:
+        from sklearn.metrics import roc_auc_score
+        return float(roc_auc_score(y, confidences))
+    except Exception:
+        p = np.asarray(confidences, dtype=float)
+        pos = (y == 1)
+        n_pos = int(np.sum(pos))
+        n_neg = len(y) - n_pos
+        if n_pos == 0 or n_neg == 0:
+            return None
+        order = np.argsort(p)
+        ranks = np.empty_like(order, dtype=float)
+        ranks[order] = np.arange(1, len(p) + 1, dtype=float)
+        vals, counts = np.unique(p, return_counts=True)
+        for val, count in zip(vals, counts):
+            if count > 1:
+                ranks[p == val] = np.mean(ranks[p == val])
+        rank_sum = float(np.sum(ranks[pos]))
+        auc = (rank_sum - (n_pos * (n_pos + 1)) / 2.0) / (n_pos * n_neg)
+        return float(auc)
 
 
 EPS = 1e-4
@@ -499,11 +528,13 @@ def evaluate_out_of_sample_calibration(
         ll = compute_log_loss(p_arr, y_arr)
         ece = compute_ece(p_arr, y_arr, n_bins=n_bins)
         tbl = compute_reliability_table(p_arr, y_arr, n_bins=n_bins)
+        auc = compute_auc_roc(p_arr, y_arr)
         models_out[key] = {
             "label": label,
             "brier_score": round(brier, 4) if brier is not None else None,
             "log_loss": round(ll, 4) if ll is not None else None,
             "ece": round(ece, 4) if ece is not None else None,
+            "auc_roc": round(auc, 4) if auc is not None else None,
             "mean_prediction": round(float(np.mean(p_arr)), 4),
             "observed_accuracy": round(float(np.mean(y_arr)), 4),
             "reliability_table": tbl,
@@ -699,6 +730,20 @@ def get_calibration_metrics(
 ) -> dict:
     """Retrieve resolved predictions from storage and return evaluated calibration metrics."""
     records = storage.list_resolved_predictions(ticker=ticker, source=source)
+    if len(records) == 0 and (source is None or source == "walkforward"):
+        bench_file = config.PROJECT_DIR / "docs" / "walkforward_benchmark.json"
+        if bench_file.exists():
+            try:
+                import json
+                with bench_file.open("r", encoding="utf-8") as f:
+                    bench = json.load(f)
+                if ticker:
+                    bench = [r for r in bench if str(r.get("ticker", "")).upper() == ticker.upper()]
+                if source:
+                    bench = [r for r in bench if r.get("source") == source]
+                records = bench
+            except Exception:
+                pass
     res = evaluate_calibration(records, n_bins=n_bins, include_out_of_sample=include_out_of_sample)
     res["filter"] = {"ticker": ticker.upper() if ticker else None, "source": source}
     return res

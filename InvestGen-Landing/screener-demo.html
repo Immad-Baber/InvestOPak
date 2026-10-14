@@ -733,9 +733,12 @@
     <div class="canvas-header-left" style="flex-wrap: wrap; gap: 10px;">
       <span class="live-dot"></span>
       <h3><i class="fas fa-chart-line" style="color:var(--accent-color);"></i> Live Analysis Canvas</h3>
-      <div class="regime-badge active" id="regime-badge" style="background: rgba(239, 68, 68, 0.14); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 0.70rem; padding: 3px 9px; border-radius: 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+      <div class="regime-badge active" id="regime-badge" title="Market regime labels describe the detected market phase. They do not guarantee future price movements or investment returns." style="background: rgba(239, 68, 68, 0.14); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 0.70rem; padding: 3px 9px; border-radius: 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
         <i class="fas fa-arrow-trend-down"></i> KSE-100: Trending Bearish (70%)
       </div>
+      <span class="regime-helper-note" title="Market regime labels describe the detected market phase. They do not guarantee future price movements or investment returns." style="cursor:help; font-size:0.72rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:4px; margin-left:2px;">
+        <i class="fas fa-circle-info"></i>
+      </span>
     </div>
     <div class="tab-group" id="chart-filters-container">
       <button class="tab-btn active filter-btn" data-period="ALL">All</button>
@@ -1217,7 +1220,7 @@
             el.style.opacity = '1';
             const mInfo = window._marketRegime?.regime ? ` \u00b7 KSE-100: ${window._marketRegime.regime.code}` : '';
             el.innerHTML = `<i class="fas ${style[3]}"></i> ${a.ticker}: ${r.code} (${r.confidence}%)${mInfo}`;
-            el.title = `${a.ticker} Regime: ${r.label} (${r.confidence}% confidence)` + (window._marketRegime ? ` | KSE-100: ${window._marketRegime.regime.label}` : '');
+            el.title = `${a.ticker} Regime: ${r.label} (${r.confidence}% confidence)` + (window._marketRegime ? ` | KSE-100: ${window._marketRegime.regime.label}` : '') + ' \u2014 Market regime labels describe the detected market phase. They do not guarantee future price movements or investment returns.';
         }
 
         async function fetchMarketRegime() {
@@ -1241,7 +1244,7 @@
                     el.style.borderColor = style[2];
                     el.style.opacity = '1';
                     el.innerHTML = `<i class="fas ${style[3]}"></i> KSE-100: ${r.label} (${r.confidence}%)`;
-                    el.title = `PSX Macro Regime as of ${data.as_of}: ${r.label} (${r.confidence}% confidence). Last Close: ${data.last_close}`;
+                    el.title = `PSX Macro Regime as of ${data.as_of}: ${r.label} (${r.confidence}% confidence). Last Close: ${data.last_close} \u2014 Market regime labels describe the detected market phase. They do not guarantee future price movements or investment returns.`;
                 }
             } catch (e) {
                 console.warn('Could not fetch market regime:', e);
@@ -1253,9 +1256,11 @@
             if (!el) return;
             const st = a.regime_stats;
             el.style.display = 'flex';
+            const disclaimerTip = "Market regime labels describe the detected market phase. They do not guarantee future price movements or investment returns.";
+            el.title = disclaimerTip;
             el.innerHTML = ['Bullish', 'Sideways', 'Bearish'].map(k =>
-                `<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:2px;background:${REGIME_SOLID[k]};opacity:.75;"></span>${k} ${st[k].pct_time}%</span>`
-            ).join('');
+                `<span title="${disclaimerTip}" style="display:inline-flex;align-items:center;gap:4px;cursor:help;"><span style="width:9px;height:9px;border-radius:2px;background:${REGIME_SOLID[k]};opacity:.75;"></span>${k} ${st[k].pct_time}%</span>`
+            ).join('') + `<span title="${disclaimerTip}" style="display:inline-flex;align-items:center;margin-left:4px;cursor:help;color:var(--text-muted);"><i class="fas fa-circle-info"></i></span>`;
         }
 
         function applyAnalysisToChart(a) {
