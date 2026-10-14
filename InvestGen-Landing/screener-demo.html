@@ -2434,9 +2434,20 @@
             }
         });
 
-        // Start Conversation
+        // Start Conversation or Auto-Screen if ?ticker=XYZ provided in URL
         setTimeout(() => {
-            processStep();
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialTicker = urlParams.get('ticker');
+            if (initialTicker) {
+                selectedStock = initialTicker.toUpperCase().trim();
+                prefs.goal = urlParams.get('goal') || 'Long-term Growth';
+                prefs.risk = urlParams.get('risk') || 'Balanced';
+                step = 3;
+                updateChartToStock(selectedStock);
+                processStep();
+            } else {
+                processStep();
+            }
         }, 500);
     </script>
 
