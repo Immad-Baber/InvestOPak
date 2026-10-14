@@ -18,12 +18,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             data.top_5.forEach(stock => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td><strong>${stock.ticker}</strong></td>
+                    <td><strong><a href="screener-demo.html?ticker=${stock.ticker}" style="color:var(--accent-color); text-decoration:none;">${stock.ticker}</a></strong></td>
                     <td>${stock.name}</td>
                     <td>Rs. ${stock.price}</td>
                     <td class="${stock.change > 0 ? 'bullish' : 'bearish'}">${stock.change > 0 ? '+' : ''}${stock.change}%</td>
                     <td><span class="badge ${stock.change > 0 ? 'bullish-badge' : 'bearish-badge'}">${stock.regime}</span></td>
-                    <td>${stock.confidence}%</td>
+                    <td class="text-right">
+                        <a href="screener-demo.html?ticker=${stock.ticker}" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Screen <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
+                    </td>
                 `;
                 dashboardTableBody.appendChild(tr);
             });
@@ -33,7 +35,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         const watchlistGrid = document.querySelector('#dashboard-watchlist-grid');
         if (watchlistGrid) {
             watchlistGrid.innerHTML = '';
-            // Only show 2 stocks in the watchlist as requested
             const watchlistStocks = Object.values(data.stocks).slice(0, 2);
             watchlistStocks.forEach(stock => {
                 const card = document.createElement('div');
@@ -44,10 +45,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 card.style.display = "flex";
                 card.style.flexDirection = "column";
                 card.style.justifyContent = "space-between";
+                card.style.cursor = "pointer";
+                card.onclick = () => window.location.href = `screener-demo.html?ticker=${stock.ticker}`;
                 
                 card.innerHTML = `
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                        <strong style="font-size: 1.1rem;">${stock.ticker}</strong>
+                        <strong style="font-size: 1.1rem; color: var(--accent-color);">${stock.ticker}</strong>
                         <span style="font-size: 0.8rem; color: var(--text-secondary);">${stock.name.split(' ')[0]}</span>
                     </div>
                     <div style="display: flex; align-items: baseline; gap: 0.5rem;">
@@ -56,23 +59,80 @@ document.addEventListener('DOMContentLoaded', async () => {
                             ${stock.change > 0 ? '+' : ''}${stock.change}%
                         </span>
                     </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.72rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center;">
+                        <span>HMM Regime: <strong>${stock.regime || 'Bearish'}</strong></span>
+                        <span style="color: var(--accent-color);">Analyze &rarr;</span>
+                    </div>
                 `;
                 watchlistGrid.appendChild(card);
             });
         }
         
-        // --- 3. Market Overview: Text Description ---
-        const marketText = document.querySelector('#market-regime-text');
-        const marketDesc = document.querySelector('#market-regime-desc');
-        if (marketText) {
-            marketText.textContent = data.market_overview.regime;
-            if (data.market_overview.regime.includes("Bearish") && marketDesc) {
-                marketDesc.className = "regime-status-pill bearish-badge has-tip";
+        // --- 3. Market Overview & Dashboard: Dynamic Live Market Regime ---
+        try {
+            const mRes = await fetch('/api/market/regime');
+            if (mRes.ok) {
+                const mData = await mRes.json();
+                const mReg = mData.regime;
+                const isBull = mReg.code === 'Bullish';
+                const isBear = mReg.code === 'Bearish';
+                const badgeClass = isBull ? 'bullish-badge' : (isBear ? 'bearish-badge' : 'sideways-badge');
+                const icon = isBull ? 'fa-arrow-trend-up' : (isBear ? 'fa-arrow-trend-down' : 'fa-arrows-alt-h');
+                const sign = mData.change_pct >= 0 ? '+' : '';
+
+                // Update Dashboard header status
+                const dashPrice = document.querySelector('.market-status span.bullish, .market-status span.bearish, #dashboard-kse100-price');
+                const dashPill = document.querySelector('#dashboard-regime-pill');
+                if (dashPrice) {
+                    dashPrice.className = mData.change_pct >= 0 ? 'bullish' : 'bearish';
+                    dashPrice.innerHTML = `${mData.last_close.toLocaleString()} ${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}% <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.62rem; margin-left: 4px;">LIVE PSX</span>`;
+                }
+                if (dashPill) {
+                    dashPill.className = `regime-status-pill ${badgeClass} has-tip`;
+                    dashPill.innerHTML = `
+                        <i class="fas ${icon}"></i>
+                        <span>${mReg.label} (${mReg.confidence}%)</span>
+                        <span class="tip-box" style="top: calc(100% + 8px) !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; width: 240px !important; text-align: center !important;">
+                            KSE-100 Benchmark HMM Ensemble. In place since ${mReg.since} (${mReg.duration_days} days). Agreement: ${mReg.model_agreement}%.
+                        </span>
+                    `;
+                }
+
+                // Update Market Overview page regime pill
+                const marketText = document.querySelector('#market-regime-text');
+                const marketDesc = document.querySelector('#market-regime-desc');
+                if (marketDesc) {
+                    marketDesc.className = `regime-status-pill ${badgeClass} has-tip`;
+                    marketDesc.innerHTML = `
+                        <i class="fas ${icon}"></i>
+                        <span id="market-regime-text">${mReg.label} (${mReg.confidence}%)</span>
+                        <span class="tip-box" style="top: calc(100% + 8px) !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; width: 240px !important; text-align: center !important;">
+                            PSX KSE-100 Benchmark: ${mReg.label} (confidence ${mReg.confidence}%). Active since ${mReg.since}.
+                        </span>
+                    `;
+                }
+
+                // Update Multi-Asset Bar KSE-100 card
+                const moVal = document.querySelector('#mo-kse100-val');
+                const moSub = document.querySelector('#mo-kse100-sub');
+                if (moVal) moVal.innerHTML = `${mData.last_close.toLocaleString()}`;
+                if (moSub) moSub.innerHTML = `<span class="${mData.change_pct >= 0 ? 'bullish' : 'bearish'}">${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}%</span> as of ${mData.as_of}`;
+
+                const kseMetricCard = document.querySelector('.metric-card');
+                if (kseMetricCard && kseMetricCard.innerText.includes('KSE-100')) {
+                    const valEl = kseMetricCard.querySelector('.metric-value');
+                    const subEl = kseMetricCard.querySelector('.metric-sub');
+                    if (valEl && !moVal) valEl.innerHTML = `${mData.last_close.toLocaleString()} <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.58rem;">LIVE</span>`;
+                    if (subEl && !moSub) subEl.innerHTML = `<span class="${mData.change_pct >= 0 ? 'bullish' : 'bearish'}">${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}%</span> as of ${mData.as_of}`;
+                }
             }
-        } else if (marketDesc) {
-            marketDesc.textContent = data.market_overview.regime;
-            if(data.market_overview.regime.includes("Bearish")) {
-                marketDesc.className = "regime-status-pill bearish-badge has-tip";
+        } catch (e) {
+            console.warn('Live market regime fetch fallback:', e);
+            const marketText = document.querySelector('#market-regime-text');
+            const marketDesc = document.querySelector('#market-regime-desc');
+            if (marketText) marketText.textContent = data.market_overview?.regime || 'Sideways';
+            if (marketDesc && data.market_overview?.regime?.includes('Bearish')) {
+                marketDesc.className = 'regime-status-pill bearish-badge has-tip';
             }
         }
 

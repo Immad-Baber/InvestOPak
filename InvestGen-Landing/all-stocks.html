@@ -267,7 +267,7 @@
                     tr.onclick = (e) => {
                         // Prevent row click when clicking star or button
                         if (e.target.closest('.watchlist-star') || e.target.closest('a') || e.target.closest('button')) return;
-                        window.location.href = 'stock-details.html?ticker=' + stock.ticker;
+                        window.location.href = 'screener-demo.html?ticker=' + stock.ticker;
                     };
 
                     tr.innerHTML = `
@@ -295,8 +295,8 @@
                             ${aiSignal}
                         </td>
                         <td class="text-right">
-                            <a href="stock-details.html?ticker=${stock.ticker}" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">
-                                Analyze <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i>
+                            <a href="screener-demo.html?ticker=${stock.ticker}" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">
+                                Screen <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i>
                             </a>
                         </td>
                     `;
