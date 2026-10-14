@@ -40,13 +40,14 @@ def test_api_stocks():
 
 
 def test_api_market_regime():
-    res = client.get("/api/market/regime")
-    assert res.status_code == 200
-    data = res.json()
-    assert data["index"] == "KSE100"
-    assert "regime" in data
-    assert "code" in data["regime"]
-    assert "confidence" in data["regime"]
+    with patch.object(data_loader, "load_stock", return_value=_synthetic_stock_df(300)):
+        res = client.get("/api/market/regime")
+        assert res.status_code == 200
+        data = res.json()
+        assert data["index"] == "KSE100"
+        assert "regime" in data
+        assert "code" in data["regime"]
+        assert "confidence" in data["regime"]
 
 
 def test_api_analysis_unknown_ticker():
