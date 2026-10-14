@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import config, data_loader, recommender, service, storage
+from . import config, data_loader, recommender, regime, service, storage
 
 app = FastAPI(title="InvestOPak API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -93,6 +93,32 @@ def ga_result(ticker: str):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise HTTPException(500, detail=f"Could not read saved GA result for {ticker.upper().strip()}: {exc}")
+
+
+@app.get("/api/market/regime")
+def market_regime():
+    """Return the macro PSX market regime based on the KSE-100 benchmark index."""
+    try:
+        df = data_loader.load_stock("KSE100")
+    except KeyError:
+        raise HTTPException(404, detail="KSE-100 index data not found in backend/data/stocks/.")
+    try:
+        reg = regime.detect("KSE100", df)
+        info = regime.current_regime_info(reg["labels"], reg["conf"], reg["probs"], reg["agreement"])
+        info["n_models"] = reg["n_models"]
+        last = float(df["close"].iloc[-1])
+        prev = float(df["close"].iloc[-2]) if len(df) > 1 else last
+        return {
+            "index": "KSE100",
+            "name": "KSE-100 Benchmark Index",
+            "as_of": df.index[-1].strftime("%Y-%m-%d"),
+            "last_close": round(last, 2),
+            "change_pct": round((last / prev - 1) * 100, 2),
+            "regime": info,
+            "regime_stats": regime.regime_stats(df, reg["labels"]),
+        }
+    except Exception as e:
+        raise HTTPException(500, detail=f"Failed to compute market regime: {e}")
 
 
 @app.get("/api/stocks")

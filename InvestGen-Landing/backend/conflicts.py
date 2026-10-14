@@ -16,7 +16,8 @@ import pandas as pd
 def detect_conflicts(
     df: pd.DataFrame,
     ind: Dict[str, Any],
-    regime_info: Dict[str, Any]
+    regime_info: Dict[str, Any],
+    market_info: Dict[str, Any] | None = None
 ) -> List[Dict[str, str]]:
     """Examine indicators and regime to return active conflicts: [{rule, severity, text}]."""
     conflicts: List[Dict[str, str]] = []
@@ -113,6 +114,26 @@ def detect_conflicts(
                         "severity": "warning",
                         "text": f"Volatility spike: Current ATR ({curr_atr:.2f}) is {spike_pct}% above its {baseline_window}-day average ({mean_atr:.2f}), widening risk bounds."
                     })
+    except Exception:
+        pass
+
+    # 5. Macro Market vs Stock Regime Divergence
+    try:
+        if market_info:
+            m_code = market_info.get("code")
+            s_code = regime_info.get("code")
+            if s_code == "Bullish" and m_code == "Bearish":
+                conflicts.append({
+                    "rule": "market_vs_stock_regime",
+                    "severity": "warning",
+                    "text": f"Macro headwind: Stock exhibits a Bullish setup, but the broader KSE-100 benchmark is in a Trending Bearish regime ({market_info.get('confidence', 0)}% confidence). High risk of broader market drag."
+                })
+            elif s_code == "Bearish" and m_code == "Bullish":
+                conflicts.append({
+                    "rule": "market_vs_stock_regime",
+                    "severity": "caution",
+                    "text": f"Macro divergence: Stock exhibits a Bearish setup despite the broader KSE-100 benchmark being in a Trending Bullish regime. Check for company-specific headwinds."
+                })
     except Exception:
         pass
 

@@ -56,6 +56,15 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
     last, prev = float(df["close"].iloc[-1]), float(df["close"].iloc[-2])
     storage.log_prediction(ticker, df.index[-1].strftime("%Y-%m-%d"), info["code"], info["confidence"] / 100)
 
+    market_info = None
+    if ticker != "KSE100":
+        try:
+            m_df = data_loader.load_stock("KSE100")
+            m_reg = regime.detect("KSE100", m_df)
+            market_info = regime.current_regime_info(m_reg["labels"], m_reg["conf"], m_reg["probs"], m_reg["agreement"])
+        except Exception:
+            pass
+
     return {
         "ticker": ticker,
         "as_of": df.index[-1].strftime("%Y-%m-%d"),
@@ -63,9 +72,10 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
         "change_pct": round((last / prev - 1) * 100, 2),
         "data_quality": data_loader.data_quality(df),
         "regime": info,
+        "market_regime": market_info,
         "regime_stats": regime.regime_stats(df, reg["labels"]),
         "recommendation": rec,
-        "conflicts": conflicts.detect_conflicts(df, ind, info),
+        "conflicts": conflicts.detect_conflicts(df, ind, info, market_info),
         "signals": signals,
         "indicators": series,
         "candles": candles,

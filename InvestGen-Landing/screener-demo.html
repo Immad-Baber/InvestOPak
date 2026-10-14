@@ -1207,15 +1207,43 @@
         function setRegimeBadgeFromAnalysis(a) {
             const el = document.getElementById('regime-badge');
             if (!el) return;
+            window._currentAnalysis = a;
             const r = a.regime;
             const style = {
                 Bullish:  ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'],
                 Bearish:  ['rgba(239, 68, 68, 0.14)',  '#ef4444', 'rgba(239, 68, 68, 0.3)',  'fa-arrow-trend-down'],
                 Sideways: ['rgba(245, 158, 11, 0.14)', '#d97706', 'rgba(245, 158, 11, 0.3)', 'fa-arrows-alt-h']
-            }[r.code];
+            }[r.code] || ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'];
             el.className = 'regime-badge active';
             el.style.cssText = `background: ${style[0]}; color: ${style[1]}; border: 1px solid ${style[2]}; opacity: 1;`;
-            el.innerHTML = `<i class="fas ${style[3]}"></i> ${r.code} \u00b7 ${r.confidence}%`;
+            const mInfo = window._marketRegime?.regime ? ` \u00b7 KSE-100: ${window._marketRegime.regime.code}` : '';
+            el.innerHTML = `<i class="fas ${style[3]}"></i> ${a.ticker}: ${r.code} (${r.confidence}%)${mInfo}`;
+            el.title = `${a.ticker} Regime: ${r.label} (${r.confidence}% confidence)` + (window._marketRegime ? ` | KSE-100: ${window._marketRegime.regime.label}` : '');
+        }
+
+        async function fetchMarketRegime() {
+            const el = document.getElementById('regime-badge');
+            if (!el) return;
+            try {
+                const res = await fetch('/api/market/regime');
+                if (!res.ok) return;
+                const data = await res.json();
+                window._marketRegime = data;
+                const r = data.regime;
+                const style = {
+                    Bullish:  ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'],
+                    Bearish:  ['rgba(239, 68, 68, 0.14)',  '#ef4444', 'rgba(239, 68, 68, 0.3)',  'fa-arrow-trend-down'],
+                    Sideways: ['rgba(245, 158, 11, 0.14)', '#d97706', 'rgba(245, 158, 11, 0.3)', 'fa-arrows-alt-h']
+                }[r.code] || ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'];
+                if (!window._currentAnalysis) {
+                    el.className = 'regime-badge active';
+                    el.style.cssText = `top: 40px; right: 64px; background: ${style[0]}; color: ${style[1]}; border: 1px solid ${style[2]}; opacity: 1;`;
+                    el.innerHTML = `<i class="fas ${style[3]}"></i> KSE-100: ${r.label} (${r.confidence}%)`;
+                    el.title = `PSX Macro Regime as of ${data.as_of}: ${r.label} (${r.confidence}% confidence). Last Close: ${data.last_close}`;
+                }
+            } catch (e) {
+                console.warn('Could not fetch market regime:', e);
+            }
         }
 
         function renderRegimeLegend(a) {
@@ -1535,6 +1563,7 @@
         // Setup chart time filters
         document.addEventListener('DOMContentLoaded', () => {
             fetchMarketData();
+            fetchMarketRegime();
 
             const filterBtns = document.querySelectorAll('.filter-btn');
             filterBtns.forEach(btn => {

@@ -108,18 +108,28 @@ def _scan() -> dict:
             continue
         if sym is not None:
             symbols = pd.read_csv(p, usecols=[sym], dtype=str)[sym].dropna().str.strip().str.upper().unique()
+            is_legacy = (p.name.lower() == "psx.csv")
             for t in symbols:
-                tmap[t] = (p, sym)
+                clean_t = re.sub(r"^PSX:", "", t).strip()
+                if clean_t not in tmap or not is_legacy:
+                    tmap[clean_t] = (p, sym)
+                if t not in tmap or not is_legacy:
+                    tmap[t] = (p, sym)
             info.append((p.name, f"{len(symbols)} symbols (split by column '{sym}')", c))
         else:
-            tmap[_ticker_from_path(p)] = (p, None)
+            t_name = _ticker_from_path(p)
+            clean_t = re.sub(r"^PSX:", "", t_name).strip()
+            tmap[clean_t] = (p, None)
+            tmap[t_name] = (p, None)
             info.append((p.name, "single stock", c))
     _index_cache.update(sig=sig, map=tmap, skipped=skipped, info=info)
     return _index_cache
 
 
 def list_tickers() -> List[str]:
-    return sorted(_scan()["map"].keys())
+    keys = _scan()["map"].keys()
+    cleaned = {re.sub(r"^PSX:", "", k).strip() for k in keys if not k.startswith("PSX:")}
+    return sorted(cleaned)
 
 
 def skipped_files() -> list:
@@ -175,7 +185,10 @@ def _load_multi(path: Path, symcol: str, sig) -> None:
         for sym, g in sub.groupby("sym"):
             parts.setdefault(sym, []).append(g.drop(columns="sym"))
     for sym, gs in parts.items():
-        _frames[sym] = _finish(pd.concat(gs, ignore_index=True), sym)
+        clean_df = _finish(pd.concat(gs, ignore_index=True), sym)
+        _frames[sym] = clean_df
+        clean_sym = re.sub(r"^PSX:", "", sym).strip()
+        _frames[clean_sym] = clean_df
     _multi_loaded[str(path)] = sig
 
 
@@ -183,23 +196,36 @@ def load_stock(ticker: str) -> pd.DataFrame:
     """Return a clean OHLCV DataFrame indexed by date (ascending)."""
     if not isinstance(ticker, str) or not ticker.strip():
         raise KeyError(ticker)
-    ticker = ticker.upper().strip()
+    raw_ticker = ticker.upper().strip()
+    clean_ticker = re.sub(r"^PSX:", "", raw_ticker).strip()
     idx = _scan()
-    if ticker not in idx["map"]:
+    key = clean_ticker if clean_ticker in idx["map"] else raw_ticker
+    if key not in idx["map"]:
         raise KeyError(ticker)
-    path, symcol = idx["map"][ticker]
+    path, symcol = idx["map"][key]
     st = path.stat()
     sig = (str(path), st.st_mtime_ns, st.st_size)
     if symcol is None:
-        hit = _frames.get(ticker)
+        hit = _frames.get(key)
+        if hit is None:
+            hit = _frames.get(raw_ticker)
         if hit is not None and _multi_loaded.get(str(path)) == sig:
             return hit
-        _frames[ticker] = _load_single(path, ticker)
+        df = _load_single(path, key)
+        _frames[key] = df
+        _frames[raw_ticker] = df
         _multi_loaded[str(path)] = sig
-        return _frames[ticker]
+        return df
     if _multi_loaded.get(str(path)) != sig:
         _load_multi(path, symcol, sig)
-    return _frames[ticker]
+    hit = _frames.get(key)
+    if hit is None:
+        hit = _frames.get(raw_ticker)
+    if hit is None:
+        hit = _frames.get(f"PSX:{key}")
+    if hit is None:
+        raise KeyError(ticker)
+    return hit
 
 
 def data_quality(df: pd.DataFrame) -> dict:

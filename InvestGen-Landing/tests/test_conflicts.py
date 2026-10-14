@@ -85,3 +85,13 @@ def test_volatility_spike():
     c = conflicts.detect_conflicts(df, ind, {"label": "Sideways"})
     rules = [x["rule"] for x in c]
     assert "volatility_spike" in rules
+
+
+def test_macro_market_conflict():
+    df = _make_df(n=30)
+    stock_regime = {"code": "Bullish", "label": "Bullish"}
+    market_regime = {"code": "Bearish", "label": "Trending Bearish", "confidence": 75}
+    c = conflicts.detect_conflicts(df, {}, stock_regime, market_regime)
+    rules = [x["rule"] for x in c]
+    assert "market_vs_stock_regime" in rules
+    assert any("Macro headwind" in x["text"] for x in c)
