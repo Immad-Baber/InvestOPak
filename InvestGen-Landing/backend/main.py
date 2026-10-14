@@ -14,7 +14,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import config, data_loader, recommender, regime, service, storage
+from . import calibration, config, data_loader, recommender, regime, service, storage
+
 
 app = FastAPI(title="InvestOPak API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -170,5 +171,13 @@ def get_predictions(ticker: Optional[str] = None, limit: int = 200):
     return storage.list_predictions(ticker, limit)
 
 
+@app.get("/api/calibration")
+def get_calibration(ticker: Optional[str] = Query(None, description="Optional ticker filter (e.g. LUCK)"),
+                    source: Optional[str] = Query(None, description="Optional source filter ('live' or 'walkforward')"),
+                    bins: int = Query(10, ge=2, le=50, description="Number of probability bins")):
+    return calibration.get_calibration_metrics(ticker=ticker, source=source, n_bins=bins)
+
+
 # Static frontend (must be mounted last so it does not shadow /api)
+
 app.mount("/", StaticFiles(directory=config.PROJECT_DIR, html=True), name="frontend")
