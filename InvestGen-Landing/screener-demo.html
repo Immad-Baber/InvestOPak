@@ -748,12 +748,12 @@
   </div>
 
     <!-- Candlestick Chart -->
-    <div class="chart-box">
-      <div id="screener-chart-legend" style="position: absolute; top: 10px; left: 12px; z-index: 10; font-size: 0.72rem; display: flex; gap: 8px; align-items: center; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 4px; pointer-events: none;"></div>
-      <div class="regime-badge active" id="regime-badge" style="top: 40px; right: 64px; background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); opacity: 1;">
+    <div class="chart-box" style="position: relative;">
+      <div id="screener-chart-legend" style="position: absolute; top: 8px; left: 10px; z-index: 15; font-size: 0.70rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 4px 8px; border-radius: 6px; pointer-events: none; max-width: calc(100% - 240px); box-shadow: 0 1px 3px rgba(0,0,0,0.05);"></div>
+      <div class="regime-badge active" id="regime-badge" style="position: absolute; top: 8px; right: 10px; z-index: 20; background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); opacity: 1; font-size: 0.68rem; padding: 4px 9px; border-radius: 6px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
         <i class="fas fa-arrow-trend-up"></i> KSE-100: Trending Bullish
       </div>
-      <div id="regime-legend" style="display:none; position:absolute; bottom:30px; left:10px; z-index:10; font-size:0.68rem; gap:10px; align-items:center; color:var(--text-muted); background:var(--bg-secondary); border:1px solid var(--border-color); padding:3px 8px; border-radius:4px; pointer-events:none;"></div>
+      <div id="regime-legend" style="display:none; position:absolute; bottom:10px; left:10px; z-index:10; font-size:0.68rem; gap:10px; align-items:center; color:var(--text-muted); background:var(--bg-secondary); border:1px solid var(--border-color); padding:3px 8px; border-radius:4px; pointer-events:none;"></div>
       <div id="stockChartContainer" style="width:100%; height:100%;"></div>
     </div>
     
@@ -1207,15 +1207,43 @@
         function setRegimeBadgeFromAnalysis(a) {
             const el = document.getElementById('regime-badge');
             if (!el) return;
+            window._currentAnalysis = a;
             const r = a.regime;
             const style = {
                 Bullish:  ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'],
                 Bearish:  ['rgba(239, 68, 68, 0.14)',  '#ef4444', 'rgba(239, 68, 68, 0.3)',  'fa-arrow-trend-down'],
                 Sideways: ['rgba(245, 158, 11, 0.14)', '#d97706', 'rgba(245, 158, 11, 0.3)', 'fa-arrows-alt-h']
-            }[r.code];
+            }[r.code] || ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'];
             el.className = 'regime-badge active';
             el.style.cssText = `background: ${style[0]}; color: ${style[1]}; border: 1px solid ${style[2]}; opacity: 1;`;
-            el.innerHTML = `<i class="fas ${style[3]}"></i> ${r.code} \u00b7 ${r.confidence}%`;
+            const mInfo = window._marketRegime?.regime ? ` \u00b7 KSE-100: ${window._marketRegime.regime.code}` : '';
+            el.innerHTML = `<i class="fas ${style[3]}"></i> ${a.ticker}: ${r.code} (${r.confidence}%)${mInfo}`;
+            el.title = `${a.ticker} Regime: ${r.label} (${r.confidence}% confidence)` + (window._marketRegime ? ` | KSE-100: ${window._marketRegime.regime.label}` : '');
+        }
+
+        async function fetchMarketRegime() {
+            const el = document.getElementById('regime-badge');
+            if (!el) return;
+            try {
+                const res = await fetch('/api/market/regime');
+                if (!res.ok) return;
+                const data = await res.json();
+                window._marketRegime = data;
+                const r = data.regime;
+                const style = {
+                    Bullish:  ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'],
+                    Bearish:  ['rgba(239, 68, 68, 0.14)',  '#ef4444', 'rgba(239, 68, 68, 0.3)',  'fa-arrow-trend-down'],
+                    Sideways: ['rgba(245, 158, 11, 0.14)', '#d97706', 'rgba(245, 158, 11, 0.3)', 'fa-arrows-alt-h']
+                }[r.code] || ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'];
+                if (!window._currentAnalysis) {
+                    el.className = 'regime-badge active';
+                    el.style.cssText = `top: 40px; right: 64px; background: ${style[0]}; color: ${style[1]}; border: 1px solid ${style[2]}; opacity: 1;`;
+                    el.innerHTML = `<i class="fas ${style[3]}"></i> KSE-100: ${r.label} (${r.confidence}%)`;
+                    el.title = `PSX Macro Regime as of ${data.as_of}: ${r.label} (${r.confidence}% confidence). Last Close: ${data.last_close}`;
+                }
+            } catch (e) {
+                console.warn('Could not fetch market regime:', e);
+            }
         }
 
         function renderRegimeLegend(a) {
@@ -1535,6 +1563,7 @@
         // Setup chart time filters
         document.addEventListener('DOMContentLoaded', () => {
             fetchMarketData();
+            fetchMarketRegime();
 
             const filterBtns = document.querySelectorAll('.filter-btn');
             filterBtns.forEach(btn => {

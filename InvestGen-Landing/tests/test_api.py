@@ -39,6 +39,16 @@ def test_api_stocks():
     assert "tickers" in res.json()
 
 
+def test_api_market_regime():
+    res = client.get("/api/market/regime")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["index"] == "KSE100"
+    assert "regime" in data
+    assert "code" in data["regime"]
+    assert "confidence" in data["regime"]
+
+
 def test_api_analysis_unknown_ticker():
     res = client.get("/api/stocks/NONEXISTENT_TICKER_123/analysis")
     assert res.status_code == 404

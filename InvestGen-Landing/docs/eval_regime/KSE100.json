@@ -1,0 +1,600 @@
+{
+  "ticker": "KSE100",
+  "method": "expanding-window as-of fit; future prices used only for outcomes",
+  "step": 20,
+  "horizon": 20,
+  "observations": 61,
+  "hmm": {
+    "per_regime": {
+      "Bearish": {
+        "n": 25,
+        "mean_forward_return_pct": 3.521,
+        "hit_rate_pct": 16.0
+      },
+      "Sideways": {
+        "n": 8,
+        "mean_forward_return_pct": 0.328,
+        "hit_rate_pct": 50.0
+      },
+      "Bullish": {
+        "n": 28,
+        "mean_forward_return_pct": 2.147,
+        "hit_rate_pct": 50.0
+      }
+    },
+    "overall_hit_rate_pct": 36.07,
+    "flip_rate_per_100_steps": 63.33
+  },
+  "sma200": {
+    "per_regime": {
+      "Bearish": {
+        "n": 22,
+        "mean_forward_return_pct": 1.154,
+        "hit_rate_pct": 40.91
+      },
+      "Sideways": {
+        "n": 0,
+        "mean_forward_return_pct": null,
+        "hit_rate_pct": null
+      },
+      "Bullish": {
+        "n": 39,
+        "mean_forward_return_pct": 3.215,
+        "hit_rate_pct": 66.67
+      }
+    },
+    "overall_hit_rate_pct": 57.38,
+    "flip_rate_per_100_steps": 8.33
+  },
+  "rows": [
+    {
+      "as_of": "2021-10-13",
+      "regime": "Bearish",
+      "confidence": 0.9522430040374628,
+      "forward_return": 0.07233390202809797,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2021-11-11",
+      "regime": "Bullish",
+      "confidence": 0.7718526065319443,
+      "forward_return": -0.0610453312298348,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2021-12-09",
+      "regime": "Bearish",
+      "confidence": 0.875291987739064,
+      "forward_return": 0.035926049499481305,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2022-01-06",
+      "regime": "Bearish",
+      "confidence": 0.17907046605863836,
+      "forward_return": 0.017315664906182526,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2022-02-03",
+      "regime": "Sideways",
+      "confidence": 0.46242368132202405,
+      "forward_return": -0.0291566631264073,
+      "hit": true,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2022-03-03",
+      "regime": "Bearish",
+      "confidence": 0.669906096139864,
+      "forward_return": 0.014068048759233953,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2022-04-01",
+      "regime": "Sideways",
+      "confidence": 0.4696411403726282,
+      "forward_return": -0.00689447292717893,
+      "hit": true,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2022-05-06",
+      "regime": "Bullish",
+      "confidence": 0.1728523882297973,
+      "forward_return": -0.0786321656544563,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2022-06-03",
+      "regime": "Bearish",
+      "confidence": 0.9355285185318364,
+      "forward_return": 0.007635747701554507,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2022-07-01",
+      "regime": "Bearish",
+      "confidence": 0.30461027101044197,
+      "forward_return": -0.013487275509333818,
+      "hit": true,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2022-08-03",
+      "regime": "Bearish",
+      "confidence": 0.5377217489044506,
+      "forward_return": 0.019246451144139032,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2022-09-05",
+      "regime": "Bullish",
+      "confidence": 0.32102212749728276,
+      "forward_return": -0.015470875050466848,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2022-10-03",
+      "regime": "Bearish",
+      "confidence": 0.5572493369732,
+      "forward_return": 0.0012850719577208736,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2022-10-31",
+      "regime": "Sideways",
+      "confidence": 0.42630464189596634,
+      "forward_return": 0.026873600800297215,
+      "hit": true,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2022-11-29",
+      "regime": "Sideways",
+      "confidence": 0.4088592211966409,
+      "forward_return": -0.060667033404533166,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2022-12-27",
+      "regime": "Bearish",
+      "confidence": 0.8749302728821601,
+      "forward_return": -0.018774004212254836,
+      "hit": true,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2023-01-24",
+      "regime": "Bearish",
+      "confidence": 0.5753017991911682,
+      "forward_return": 0.04849976891947749,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2023-02-21",
+      "regime": "Bullish",
+      "confidence": 0.5929223790809852,
+      "forward_return": -0.0017548298113007066,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2023-03-21",
+      "regime": "Sideways",
+      "confidence": 0.40123359371234874,
+      "forward_return": 0.0031762821939831376,
+      "hit": true,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2023-04-20",
+      "regime": "Bearish",
+      "confidence": 0.3085995363187878,
+      "forward_return": 0.0026704662671657164,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2023-05-24",
+      "regime": "Bullish",
+      "confidence": 0.21933778037042218,
+      "forward_return": -0.021804188161050342,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2023-06-21",
+      "regime": "Bearish",
+      "confidence": 0.6173942429398802,
+      "forward_return": 0.14504957633861082,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2023-07-24",
+      "regime": "Bullish",
+      "confidence": 0.9811773165677462,
+      "forward_return": 0.02961297636446658,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2023-08-23",
+      "regime": "Bullish",
+      "confidence": 0.38879561461793666,
+      "forward_return": -0.03224576500839427,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2023-09-20",
+      "regime": "Bearish",
+      "confidence": 0.6969995475105573,
+      "forward_return": 0.10552046891690892,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2023-10-20",
+      "regime": "Bullish",
+      "confidence": 0.9309964817245338,
+      "forward_return": 0.1250907959828802,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2023-11-20",
+      "regime": "Bullish",
+      "confidence": 0.9614472323294526,
+      "forward_return": 0.14237930017120437,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2023-12-18",
+      "regime": "Bullish",
+      "confidence": 0.9788453259237604,
+      "forward_return": -0.02250175907618901,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2024-01-16",
+      "regime": "Bearish",
+      "confidence": 0.6450136035078307,
+      "forward_return": -0.04263426876439702,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2024-02-15",
+      "regime": "Bearish",
+      "confidence": 0.8058347634644415,
+      "forward_return": 0.06627672932474993,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-03-14",
+      "regime": "Bullish",
+      "confidence": 0.7425216845403982,
+      "forward_return": 0.08098223495015011,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-04-17",
+      "regime": "Bullish",
+      "confidence": 0.8413779362233823,
+      "forward_return": 0.06536560480864528,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-05-16",
+      "regime": "Bullish",
+      "confidence": 0.723543301011737,
+      "forward_return": 0.023702834752644897,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-06-14",
+      "regime": "Sideways",
+      "confidence": 0.42506463295736807,
+      "forward_return": 0.04446960809326206,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-07-19",
+      "regime": "Bullish",
+      "confidence": 0.5707809920790508,
+      "forward_return": -0.028552299617476185,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2024-08-19",
+      "regime": "Bearish",
+      "confidence": 0.6912610728285284,
+      "forward_return": 0.021338722148714684,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-09-16",
+      "regime": "Sideways",
+      "confidence": 0.45729692848405434,
+      "forward_return": 0.07987305251880894,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-10-15",
+      "regime": "Bullish",
+      "confidence": 0.8115717316767246,
+      "forward_return": 0.08602272544586853,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-11-12",
+      "regime": "Bullish",
+      "confidence": 0.8570016660183131,
+      "forward_return": 0.1681111715625152,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2024-12-10",
+      "regime": "Bullish",
+      "confidence": 0.9905679204822994,
+      "forward_return": 0.04822747072568356,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-01-08",
+      "regime": "Bullish",
+      "confidence": 0.5643841709443639,
+      "forward_return": -0.033704353085446837,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2025-02-06",
+      "regime": "Bearish",
+      "confidence": 0.7159611897638529,
+      "forward_return": 0.03093367286436499,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-03-06",
+      "regime": "Bearish",
+      "confidence": 0.20894269007569707,
+      "forward_return": 0.0038692084769769153,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-04-09",
+      "regime": "Bullish",
+      "confidence": 0.21534764608629953,
+      "forward_return": -0.06113295505792393,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2025-05-09",
+      "regime": "Bearish",
+      "confidence": 0.8984978968845908,
+      "forward_return": 0.15785898604371318,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-06-12",
+      "regime": "Bullish",
+      "confidence": 0.9875801165306075,
+      "forward_return": 0.07808031581444652,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-07-10",
+      "regime": "Bullish",
+      "confidence": 0.8010635689334391,
+      "forward_return": 0.08868725956749901,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-08-07",
+      "regime": "Bullish",
+      "confidence": 0.8603096186173109,
+      "forward_return": 0.05925313741141758,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-09-05",
+      "regime": "Bullish",
+      "confidence": 0.6474855633944262,
+      "forward_return": 0.09536652825994563,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-10-03",
+      "regime": "Bullish",
+      "confidence": 0.8936077474939227,
+      "forward_return": -0.04354303184796593,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2025-10-31",
+      "regime": "Bearish",
+      "confidence": 0.8162685546393034,
+      "forward_return": 0.0312189320747851,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-11-28",
+      "regime": "Bearish",
+      "confidence": 0.20514875882439404,
+      "forward_return": 0.04330897294599079,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2025-12-29",
+      "regime": "Bullish",
+      "confidence": 0.5120485954288305,
+      "forward_return": 0.0844832041893464,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2026-01-26",
+      "regime": "Bullish",
+      "confidence": 0.8222606990763157,
+      "forward_return": -0.11840175544889853,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2026-02-24",
+      "regime": "Bearish",
+      "confidence": 0.9924412948116146,
+      "forward_return": -0.08030011088151545,
+      "hit": true,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2026-03-26",
+      "regime": "Bearish",
+      "confidence": 0.9557060248995523,
+      "forward_return": 0.10637385350155393,
+      "hit": false,
+      "baseline": "Bearish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2026-04-23",
+      "regime": "Bullish",
+      "confidence": 0.9194703023679007,
+      "forward_return": -0.007856614320763677,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2026-05-22",
+      "regime": "Bearish",
+      "confidence": 0.46240965429535147,
+      "forward_return": 0.06986846436502891,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2026-06-24",
+      "regime": "Bullish",
+      "confidence": 0.7456628170824425,
+      "forward_return": -0.04761379701775226,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    },
+    {
+      "as_of": "2026-07-24",
+      "regime": "Bearish",
+      "confidence": 0.8196887703877842,
+      "forward_return": 0.03476463736659552,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": true
+    },
+    {
+      "as_of": "2026-08-24",
+      "regime": "Sideways",
+      "confidence": 0.37634188655334583,
+      "forward_return": -0.03144439216216344,
+      "hit": false,
+      "baseline": "Bullish",
+      "baseline_hit": false
+    }
+  ]
+}
