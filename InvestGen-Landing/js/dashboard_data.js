@@ -18,13 +18,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             data.top_5.forEach(stock => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td><strong><a href="screener-demo.html?ticker=${stock.ticker}" style="color:var(--accent-color); text-decoration:none;">${stock.ticker}</a></strong></td>
+                    <td><strong><a href="stock-details.html?ticker=${stock.ticker}" style="color:var(--accent-color); text-decoration:none;">${stock.ticker}</a></strong></td>
                     <td>${stock.name}</td>
                     <td>Rs. ${stock.price}</td>
                     <td class="${stock.change > 0 ? 'bullish' : 'bearish'}">${stock.change > 0 ? '+' : ''}${stock.change}%</td>
                     <td><span class="badge ${stock.change > 0 ? 'bullish-badge' : 'bearish-badge'}">${stock.regime}</span></td>
                     <td class="text-right">
-                        <a href="screener-demo.html?ticker=${stock.ticker}" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Screen <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
+                        <a href="stock-details.html?ticker=${stock.ticker}" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Details <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
                     </td>
                 `;
                 dashboardTableBody.appendChild(tr);
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 card.style.flexDirection = "column";
                 card.style.justifyContent = "space-between";
                 card.style.cursor = "pointer";
-                card.onclick = () => window.location.href = `screener-demo.html?ticker=${stock.ticker}`;
+                card.onclick = () => window.location.href = `stock-details.html?ticker=${stock.ticker}`;
                 
                 card.innerHTML = `
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
