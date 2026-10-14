@@ -82,8 +82,22 @@
       if(!r.ok) throw new Error((await r.json()).detail || `Analysis API ${r.status}`);
       const a=await r.json(); window.investOPakAnalysis=a;
       const reg=a.regime||{};
+      const cal=a.calibration||null;
       byId('hmm-regime-value').textContent=reg.label||reg.code||'Unavailable';
-      byId('hmm-regime-meta').textContent=`Updated ${a.as_of||'—'} · assessment confidence ${reg.confidence??'—'}%`; 
+      byId('hmm-regime-meta').textContent=`Updated ${a.as_of||'—'} · Regime: ${reg.label||reg.code||'—'}`;
+
+      const rawEl=byId('raw-regime-conf');
+      if(rawEl) rawEl.textContent = (reg.confidence!=null) ? `${reg.confidence}%` : 'Unavailable';
+
+      const calEl=byId('calibrated-outcome-prob');
+      if(calEl) {
+        if(cal && cal.calibrated_outcome_prob_pct != null) {
+          calEl.textContent = `${Number(cal.calibrated_outcome_prob_pct).toFixed(1)}%`;
+        } else {
+          calEl.textContent = 'Unavailable';
+        }
+      }
+
       byId('hmm-probabilities').innerHTML=Object.entries(reg.probabilities||{}).map(([k,v])=>`<div>${safe(({bullish:'Upward-trend signals',bearish:'Downward-trend signals',sideways:'Sideways-market signals'}[String(k).toLowerCase()]||String(k).replace(/_/g,' ')))} <strong>${safe(v)}%</strong></div>`).join('')||'A detailed breakdown is not available for this stock.';
       byId('adaptive-api-status').textContent='Analysis ready';
       const g=await fetch(`/api/engine/ga/${encodeURIComponent(ticker)}`);
@@ -108,6 +122,8 @@
       byId('adaptive-api-status').textContent='Analysis unavailable';
       byId('hmm-regime-value').textContent='Unavailable';
       byId('hmm-regime-meta').textContent='Could not load market conditions. Please try again shortly.';
+      const rawEl=byId('raw-regime-conf'); if(rawEl) rawEl.textContent='Unavailable';
+      const calEl=byId('calibrated-outcome-prob'); if(calEl) calEl.textContent='Unavailable';
       byId('ga-summary').textContent='Custom indicator settings are temporarily unavailable. You can still explore the available price analysis.';
     }
   }

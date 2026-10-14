@@ -107,6 +107,24 @@
                             <h4 style="margin:0 0 .65rem;">Market Conditions</h4>
                             <div id="hmm-regime-value" class="metric-value" style="font-size:1.1rem;">Loading…</div>
                             <div id="hmm-regime-meta" class="metric-sub" style="margin:.3rem 0;">Assessing recent price behavior…</div>
+
+                            <!-- Confidence & Calibration Transparency Cards -->
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin:0.6rem 0;">
+                                <div style="background:var(--bg-secondary);padding:0.5rem 0.65rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);" title="Posterior probability of the latent HMM regime state. Indicates pattern-matching strength, not trade profitability.">
+                                    <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Regime Confidence</div>
+                                    <div id="raw-regime-conf" style="font-size:1rem;font-weight:700;color:var(--text-primary);margin:2px 0;">Loading…</div>
+                                    <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.2;">HMM state classification</div>
+                                </div>
+                                <div style="background:var(--bg-secondary);padding:0.5rem 0.65rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);" title="Calibrated probability of subsequent 20-trading-day return matching regime direction. Historical benchmark; not a guaranteed forecast.">
+                                    <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Outcome Probability</div>
+                                    <div id="calibrated-outcome-prob" style="font-size:1rem;font-weight:700;color:var(--text-primary);margin:2px 0;">Loading…</div>
+                                    <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.2;">Calibrated 20d benchmark</div>
+                                </div>
+                            </div>
+                            <div id="calibration-transparency-note" style="font-size:0.74rem;color:var(--text-secondary);background:var(--bg-secondary);padding:6px 9px;border-radius:var(--radius-sm);border:1px solid var(--border-color);margin:0.5rem 0;line-height:1.4;" title="Market regime confidence indicates how strongly the model identifies the current market state. Historical outcome probability is a separate benchmark and does not guarantee future returns.">
+                                <i class="fas fa-info-circle" style="color:var(--accent-color);margin-right:4px;"></i> Market regime confidence indicates how strongly the model identifies the current market state. Historical outcome probability is a separate benchmark and does not guarantee future returns.
+                            </div>
+
                             <div id="hmm-probabilities" style="font-size:.85rem;line-height:1.8;"></div>
                         </div>
                         <div>
