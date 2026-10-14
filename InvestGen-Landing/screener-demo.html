@@ -363,25 +363,21 @@
             filter: drop-shadow(0 0 8px rgba(59,130,246,0.3));
         }
 
-        /* Regime badge */
+        /* Regime badge in canvas header */
         .regime-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
             background: rgba(245,158,11,0.12);
             color: #d97706;
-            padding: 4px 10px;
-            border-radius: 5px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            border: 1px solid rgba(245,158,11,0.2);
-            display: flex;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.70rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            border: 1px solid rgba(245,158,11,0.25);
+            display: inline-flex;
             align-items: center;
-            gap: 5px;
-            opacity: 0.3;
-            transition: opacity 0.5s;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.25s ease;
         }
         [data-theme="dark"] .regime-badge { color: #fbbf24; }
         .regime-badge.active { opacity: 1; }
@@ -733,10 +729,13 @@
 <!-- Right Panel -->
 <div class="glass-panel canvas-container">
   <!-- Header -->
-  <div class="canvas-header">
-    <div class="canvas-header-left">
+  <div class="canvas-header" style="flex-wrap: wrap; gap: 8px;">
+    <div class="canvas-header-left" style="flex-wrap: wrap; gap: 10px;">
       <span class="live-dot"></span>
       <h3><i class="fas fa-chart-line" style="color:var(--accent-color);"></i> Live Analysis Canvas</h3>
+      <div class="regime-badge active" id="regime-badge" style="background: rgba(239, 68, 68, 0.14); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 0.70rem; padding: 3px 9px; border-radius: 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+        <i class="fas fa-arrow-trend-down"></i> KSE-100: Trending Bearish (70%)
+      </div>
     </div>
     <div class="tab-group" id="chart-filters-container">
       <button class="tab-btn active filter-btn" data-period="ALL">All</button>
@@ -749,10 +748,7 @@
 
     <!-- Candlestick Chart -->
     <div class="chart-box" style="position: relative;">
-      <div id="screener-chart-legend" style="position: absolute; top: 8px; left: 10px; z-index: 15; font-size: 0.70rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 4px 8px; border-radius: 6px; pointer-events: none; max-width: calc(100% - 240px); box-shadow: 0 1px 3px rgba(0,0,0,0.05);"></div>
-      <div class="regime-badge active" id="regime-badge" style="position: absolute; top: 8px; right: 10px; z-index: 20; background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); opacity: 1; font-size: 0.68rem; padding: 4px 9px; border-radius: 6px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-        <i class="fas fa-arrow-trend-up"></i> KSE-100: Trending Bullish
-      </div>
+      <div id="screener-chart-legend" style="position: absolute; top: 8px; left: 10px; z-index: 15; font-size: 0.70rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 4px 8px; border-radius: 6px; pointer-events: none; max-width: calc(100% - 20px); box-shadow: 0 1px 3px rgba(0,0,0,0.05);"></div>
       <div id="regime-legend" style="display:none; position:absolute; bottom:10px; left:10px; z-index:10; font-size:0.68rem; gap:10px; align-items:center; color:var(--text-muted); background:var(--bg-secondary); border:1px solid var(--border-color); padding:3px 8px; border-radius:4px; pointer-events:none;"></div>
       <div id="stockChartContainer" style="width:100%; height:100%;"></div>
     </div>
@@ -1215,7 +1211,10 @@
                 Sideways: ['rgba(245, 158, 11, 0.14)', '#d97706', 'rgba(245, 158, 11, 0.3)', 'fa-arrows-alt-h']
             }[r.code] || ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'];
             el.className = 'regime-badge active';
-            el.style.cssText = `background: ${style[0]}; color: ${style[1]}; border: 1px solid ${style[2]}; opacity: 1;`;
+            el.style.backgroundColor = style[0];
+            el.style.color = style[1];
+            el.style.borderColor = style[2];
+            el.style.opacity = '1';
             const mInfo = window._marketRegime?.regime ? ` \u00b7 KSE-100: ${window._marketRegime.regime.code}` : '';
             el.innerHTML = `<i class="fas ${style[3]}"></i> ${a.ticker}: ${r.code} (${r.confidence}%)${mInfo}`;
             el.title = `${a.ticker} Regime: ${r.label} (${r.confidence}% confidence)` + (window._marketRegime ? ` | KSE-100: ${window._marketRegime.regime.label}` : '');
@@ -1237,7 +1236,10 @@
                 }[r.code] || ['rgba(16, 185, 129, 0.14)', '#10b981', 'rgba(16, 185, 129, 0.3)', 'fa-arrow-trend-up'];
                 if (!window._currentAnalysis) {
                     el.className = 'regime-badge active';
-                    el.style.cssText = `top: 40px; right: 64px; background: ${style[0]}; color: ${style[1]}; border: 1px solid ${style[2]}; opacity: 1;`;
+                    el.style.backgroundColor = style[0];
+                    el.style.color = style[1];
+                    el.style.borderColor = style[2];
+                    el.style.opacity = '1';
                     el.innerHTML = `<i class="fas ${style[3]}"></i> KSE-100: ${r.label} (${r.confidence}%)`;
                     el.title = `PSX Macro Regime as of ${data.as_of}: ${r.label} (${r.confidence}% confidence). Last Close: ${data.last_close}`;
                 }
@@ -1530,13 +1532,22 @@
                 if (regimeBadge) {
                     regimeBadge.className = 'regime-badge active';
                     if (stockInfo.regime === 'Trending Bullish' || stockInfo.regime === 'Bullish') {
-                        regimeBadge.style.cssText = 'background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); opacity: 1;';
+                        regimeBadge.style.backgroundColor = 'rgba(16, 185, 129, 0.14)';
+                        regimeBadge.style.color = '#10b981';
+                        regimeBadge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                        regimeBadge.style.opacity = '1';
                         regimeBadge.innerHTML = `<i class="fas fa-arrow-trend-up"></i> ${ticker}: Trending Bullish`;
                     } else if (stockInfo.regime === 'Trending Bearish' || stockInfo.regime === 'Bearish') {
-                        regimeBadge.style.cssText = 'background: rgba(239, 68, 68, 0.14); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); opacity: 1;';
+                        regimeBadge.style.backgroundColor = 'rgba(239, 68, 68, 0.14)';
+                        regimeBadge.style.color = '#ef4444';
+                        regimeBadge.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                        regimeBadge.style.opacity = '1';
                         regimeBadge.innerHTML = `<i class="fas fa-arrow-trend-down"></i> ${ticker}: Trending Bearish`;
                     } else {
-                        regimeBadge.style.cssText = 'background: rgba(245, 158, 11, 0.14); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3); opacity: 1;';
+                        regimeBadge.style.backgroundColor = 'rgba(245, 158, 11, 0.14)';
+                        regimeBadge.style.color = '#d97706';
+                        regimeBadge.style.borderColor = 'rgba(245, 158, 11, 0.3)';
+                        regimeBadge.style.opacity = '1';
                         regimeBadge.innerHTML = `<i class="fas fa-arrows-alt-h"></i> ${ticker}: Sideways Market`;
                     }
                 }
@@ -1546,7 +1557,10 @@
                 setCandles(data);
                 if (regimeBadge) {
                     regimeBadge.className = 'regime-badge active';
-                    regimeBadge.style.cssText = 'background: rgba(245, 158, 11, 0.14); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3); opacity: 1;';
+                    regimeBadge.style.backgroundColor = 'rgba(245, 158, 11, 0.14)';
+                    regimeBadge.style.color = '#d97706';
+                    regimeBadge.style.borderColor = 'rgba(245, 158, 11, 0.3)';
+                    regimeBadge.style.opacity = '1';
                     regimeBadge.innerHTML = `<i class="fas fa-arrows-alt-h"></i> ${ticker}: Sideways Market`;
                 }
             }
