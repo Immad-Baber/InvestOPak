@@ -19,3 +19,13 @@ RETURN_CLIP = 0.15                 # clip daily log-returns (guards against unad
 
 # API
 DEFAULT_WINDOW_DAYS = 1260         # about 5 trading years sent to the chart by default
+
+# Data validation
+SYMBOL_PREFIX_STRIP = ("PSX:",)    # "PSX:FFC" is exposed as "FFC"
+WARN_EXTREME_PCT = 0.5             # WARN if more than 0.5% of days move more than RETURN_CLIP
+WARN_GAP_COUNT = 20                # WARN if more than 20 gaps longer than 10 days
+STALE_DAYS = 365                   # WARN if the last row is older than this
+
+# Price store: merged, de-duplicated prices cached on disk (first start builds it, about a minute)
+USE_DISK_CACHE = True
+DOCS_DIR = Path(os.getenv("INVESTOPAK_DOCS", PROJECT_DIR / "docs"))    # reports and saved results

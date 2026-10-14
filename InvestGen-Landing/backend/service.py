@@ -1,6 +1,8 @@
 """Builds the full analysis payload the frontend needs for one stock."""
 from __future__ import annotations
 
+import json
+import re
 import math
 from typing import Optional
 
@@ -10,6 +12,53 @@ from . import config, conflicts, data_loader, indicators, recommender, regime, s
 
 DRAWN = ["rsi", "macd", "bb", "ema", "adx", "obv", "atr", "stoch"]
 
+
+def _load_ga_genome(ticker: str) -> Optional[dict]:
+    """Load a saved GA genome for a ticker, or return None."""
+    safe_ticker = re.sub(r'[<>:"/\\|?*]', "_", ticker.upper().strip())
+    path = config.PROJECT_DIR / "docs" / "ga_results" / f"{safe_ticker}.json"
+
+    try:
+        with path.open("r", encoding="utf-8") as file:
+            result = json.load(file)
+
+        genome = result.get("best_genome")
+        if result.get("ticker", "").upper().strip() != ticker.upper().strip():
+            return None
+        if not isinstance(genome, dict):
+            return None
+
+        required = (
+            "rsi_period", "macd_fast", "macd_slow", "macd_signal",
+            "ema_fast", "ema_slow", "bb_period", "bb_std_x10",
+            "adx_period", "atr_period", "stoch_period", "stoch_signal",
+        )
+        if any(key not in genome for key in required):
+            return None
+
+        return genome
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def _ga_indicator_params(genome: dict) -> dict:
+    """Convert saved GA parameters into the indicator module's format."""
+    return {
+        "rsi": int(genome["rsi_period"]),
+        "macd": (
+            int(genome["macd_fast"]),
+            int(genome["macd_slow"]),
+            int(genome["macd_signal"]),
+        ),
+        "bb": (int(genome["bb_period"]), int(genome["bb_std_x10"]) / 10),
+        "ema": (int(genome["ema_fast"]), int(genome["ema_slow"])),
+        "adx": int(genome["adx_period"]),
+        "atr": int(genome["atr_period"]),
+        "stoch": (
+            int(genome["stoch_period"]),
+            int(genome["stoch_signal"]),
+        ),
+    }
 
 def _arr(s: pd.Series):
     return [None if (v is None or (isinstance(v, float) and math.isnan(v))) else round(float(v), 4) for v in s.tolist()]
@@ -23,7 +72,13 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
     df = data_loader.load_stock(ticker)                       # KeyError if unknown
     reg = regime.detect(ticker, df)                           # ValueError if too little history
 
-    ind = indicators.compute_all(df, recommender.preset_for(goal))   # computed on FULL history (proper warm-up)
+    genome = _load_ga_genome(ticker)
+    params = (
+        _ga_indicator_params(genome)
+        if genome is not None
+        else recommender.preset_for(goal)
+    )
+    ind = indicators.compute_all(df, params)
     signals = recommender.describe_signals(df, ind)
     info = regime.current_regime_info(reg["labels"], reg["conf"], reg["probs"], reg["agreement"])
     info["n_models"] = reg["n_models"]
