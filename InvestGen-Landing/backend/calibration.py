@@ -722,6 +722,13 @@ def evaluate_calibration(
     return out
 
 
+_calibration_metrics_cache: Dict[Tuple, dict] = {}
+
+
+def clear_calibration_cache() -> None:
+    _calibration_metrics_cache.clear()
+
+
 def get_calibration_metrics(
     ticker: Optional[str] = None,
     source: Optional[str] = None,
@@ -729,6 +736,22 @@ def get_calibration_metrics(
     include_out_of_sample: bool = True
 ) -> dict:
     """Retrieve resolved predictions from storage and return evaluated calibration metrics."""
+    is_prod_db = (config.DB_PATH == config.BASE_DIR / "investopak.db")
+    cache_key = (str(config.DB_PATH), ticker.upper() if ticker else None, source, n_bins, include_out_of_sample)
+    if is_prod_db and cache_key in _calibration_metrics_cache:
+        return _calibration_metrics_cache[cache_key]
+
+    disk_cache_file = config.CACHE_DIR / f"calib_{cache_key[1]}_{cache_key[2]}_{cache_key[3]}_{cache_key[4]}.json"
+    if is_prod_db and config.USE_DISK_CACHE and disk_cache_file.exists():
+        try:
+            import json
+            with disk_cache_file.open("r", encoding="utf-8") as f:
+                data = json.load(f)
+            _calibration_metrics_cache[cache_key] = data
+            return data
+        except Exception:
+            pass
+
     records = storage.list_resolved_predictions(ticker=ticker, source=source)
     if len(records) == 0 and (source is None or source == "walkforward"):
         bench_file = config.PROJECT_DIR / "docs" / "walkforward_benchmark.json"
@@ -746,6 +769,18 @@ def get_calibration_metrics(
                 pass
     res = evaluate_calibration(records, n_bins=n_bins, include_out_of_sample=include_out_of_sample)
     res["filter"] = {"ticker": ticker.upper() if ticker else None, "source": source}
+    
+    if is_prod_db:
+        _calibration_metrics_cache[cache_key] = res
+        if config.USE_DISK_CACHE:
+            try:
+                import json
+                config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                with disk_cache_file.open("w", encoding="utf-8") as f:
+                    json.dump(res, f)
+            except Exception:
+                pass
+
     return res
 
 
