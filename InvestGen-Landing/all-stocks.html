@@ -264,18 +264,19 @@
 
                     const tr = document.createElement('tr');
                     tr.className = 'stock-row';
+                    const cleanT = (stock.ticker || '').replace(/(NC|XD|XR|XB|SPOT)$/, '').trim();
                     tr.onclick = (e) => {
                         // Prevent row click when clicking star or button
                         if (e.target.closest('.watchlist-star') || e.target.closest('a') || e.target.closest('button')) return;
-                        window.location.href = 'stock-details.html?ticker=' + encodeURIComponent(stock.ticker);
+                        window.location.href = 'stock-details.html?ticker=' + encodeURIComponent(cleanT);
                     };
 
                     tr.innerHTML = `
                         <td class="text-center">
-                            <i class="fas fa-star watchlist-star ${isStarred ? 'active' : ''}" onclick="toggleWatchlist(event, this, '${stock.ticker}')"></i>
+                            <i class="fas fa-star watchlist-star ${isStarred ? 'active' : ''}" onclick="toggleWatchlist(event, this, '${cleanT}')"></i>
                         </td>
                         <td>
-                            <strong style="color: var(--accent-color); font-size: 0.9rem;">${stock.ticker}</strong>
+                            <strong style="color: var(--accent-color); font-size: 0.9rem;">${cleanT}</strong>
                         </td>
                         <td>
                             <div style="font-weight: 500; color: var(--text-primary); max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${stock.name}">
@@ -295,7 +296,7 @@
                             ${aiSignal}
                         </td>
                         <td class="text-right">
-                            <a href="stock-details.html?ticker=${encodeURIComponent(stock.ticker)}" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">
+                            <a href="stock-details.html?ticker=${encodeURIComponent(cleanT)}" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">
                                 Details <i class="fas fa-chevron-right" style="font-size: 0.65rem;"></i>
                             </a>
                         </td>

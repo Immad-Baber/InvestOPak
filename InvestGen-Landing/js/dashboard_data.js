@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 card.innerHTML = `
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                         <strong style="font-size: 1.1rem; color: var(--accent-color);">${stock.ticker}</strong>
-                        <span style="font-size: 0.8rem; color: var(--text-secondary);">${stock.name.split(' ')[0]}</span>
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);">${((stock.name || stock.ticker || 'Stock')).split(' ')[0]}</span>
                     </div>
                     <div style="display: flex; align-items: baseline; gap: 0.5rem;">
                         <span style="font-size: 1.4rem; font-weight: bold;">Rs ${stock.price}</span>
@@ -138,9 +138,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // --- 4. Market Overview: Index Chart ---
         const indexChartContainer = document.querySelector('#index-chart-container');
-        if (indexChartContainer && data.market_overview.index_chart) {
+        if (indexChartContainer) {
             try {
-                renderChart(data.market_overview.index_chart, 'index-chart-container');
+                let candles = data.market_overview?.index_chart || [];
+                try {
+                    const kseRes = await fetch('/api/stocks/KSE100/analysis?days=365');
+                    if (kseRes.ok) {
+                        const kseJson = await kseRes.json();
+                        if (kseJson.candles && kseJson.candles.length > 0) {
+                            candles = kseJson.candles;
+                        }
+                    }
+                } catch(apiErr) {
+                    console.warn("Could not fetch live KSE100 analysis, using pre-cached real data:", apiErr);
+                }
+                if (candles && candles.length > 0) {
+                    renderChart(candles, 'index-chart-container');
+                }
             } catch(e) { 
                 console.error("Index Chart Error:", e);
                 indexChartContainer.innerHTML = '<div style="color:red;padding:20px;">Chart Error: ' + e.message + '</div>';
@@ -216,7 +230,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const currentTicker = urlParams.get('ticker') || 'ENGRO';
             const stock = data.stocks[currentTicker];
             if(stock) {
-                stockReportTitle.innerHTML = `${stock.ticker} <span style="font-size: 1.2rem; color: var(--text-secondary); font-weight: normal;">${stock.name}</span>`;
+                stockReportTitle.innerHTML = `${stock.ticker} <span style="font-size: 1.2rem; color: var(--text-secondary); font-weight: normal;">${stock.name || stock.ticker || ''}</span>`;
                 
                 document.querySelectorAll('.dynamic-ticker').forEach(el => {
                     el.textContent = stock.ticker;
@@ -388,21 +402,29 @@ function renderChart(chartData, containerId) {
     if (filterBtns.length > 0) {
         filterBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                // Reset styles
                 filterBtns.forEach(b => {
+                    b.classList.remove('active');
                     b.classList.remove('btn-primary');
                 });
-                e.target.classList.add('btn-primary');
+                e.target.classList.add('active');
                 
                 const period = e.target.dataset.period;
                 let filteredData = [...sortedData];
                 
                 if (period === '7D') filteredData = sortedData.slice(-7);
-                if (period === '1M') filteredData = sortedData.slice(-30);
-                if (period === '3M') filteredData = sortedData.slice(-90);
+                else if (period === '1M') filteredData = sortedData.slice(-22);
+                else if (period === '3M') filteredData = sortedData.slice(-65);
                 
                 candlestickSeries.setData(filteredData);
                 chart.timeScale().fitContent();
+                if (period !== 'ALL' && filteredData.length > 0) {
+                    try {
+                        chart.timeScale().setVisibleRange({
+                            from: filteredData[0].time,
+                            to: filteredData[filteredData.length - 1].time
+                        });
+                    } catch (err) {}
+                }
             });
         });
     }

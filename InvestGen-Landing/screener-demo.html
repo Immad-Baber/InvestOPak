@@ -1601,6 +1601,14 @@
                     
                     setCandles(filtered);
                     chartInstance.timeScale().fitContent();
+                    if (period !== 'ALL' && filtered.length > 0) {
+                        try {
+                            chartInstance.timeScale().setVisibleRange({
+                                from: filtered[0].time,
+                                to: filtered[filtered.length - 1].time
+                            });
+                        } catch (err) {}
+                    }
                     updateChartIndicators();
                     if (filtered.length > 0) {
                         updateScreenerLegend(filtered[filtered.length - 1]);

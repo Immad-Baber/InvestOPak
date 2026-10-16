@@ -23,8 +23,11 @@
   function addLineData(id, period, key, values) {
     if(!window.investOPakChart || !window.investOPakAnalysis) return;
     const candles=window.investOPakAnalysis.candles || [];
+    const visibleStart = window.investOPakVisibleStartTime || null;
     const series=window.investOPakChart.addLineSeries({color: key==='ema'?'#2563eb':key==='sma'?'#10b981':key==='bb'?'#8b5cf6':'#f59e0b',lineWidth:2,priceLineVisible:false,lastValueVisible:true});
-    series.setData(values.map((v,i)=>v==null||!Number.isFinite(v)?null:{time:candles[i]?.time,value:v}).filter(Boolean));
+    const points = values.map((v,i)=>v==null||!Number.isFinite(v)?null:{time:candles[i]?.time,value:v}).filter(Boolean);
+    const filteredPoints = visibleStart ? points.filter(p => p.time >= visibleStart) : points;
+    series.setData(filteredPoints);
     lineSeries.push(series);
   }
   function applyIndicators() {
@@ -55,8 +58,14 @@
       }
     });
     byId('indicator-result-note').textContent=result.length ? `Applied to chart: ${result.join(' · ')}` : 'No indicators selected.';
-    if(window.investOPakChart) window.investOPakChart.timeScale().fitContent();
+    if(window.investOPakChart) {
+      window.investOPakChart.timeScale().fitContent();
+      if(window.investOPakVisibleStartTime && window.investOPakVisibleEndTime) {
+        try { window.investOPakChart.timeScale().setVisibleRange({ from: window.investOPakVisibleStartTime, to: window.investOPakVisibleEndTime }); } catch(e) {}
+      }
+    }
   }
+  window.investOPakReapplyIndicators = applyIndicators;
   function renderConfigs() {
     byId('indicator-config-list').innerHTML=configured.map((item,i)=>`
       <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;border:1px solid var(--border-color);border-radius:var(--radius-md);padding:.65rem .75rem;">
@@ -75,12 +84,16 @@
     applyIndicators();
   }
   async function loadPanel() {
-    const ticker=new URLSearchParams(location.search).get('ticker') || 'LUCK';
+    const rawTicker=new URLSearchParams(location.search).get('ticker') || 'LUCK';
+    const ticker=rawTicker.replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
     byId('adaptive-api-status').textContent='Loading stock analysis…';
     try {
-      const r=await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=365`);
-      if(!r.ok) throw new Error((await r.json()).detail || `Analysis API ${r.status}`);
-      const a=await r.json(); window.investOPakAnalysis=a;
+      let a = window.investOPakAnalysis;
+      if (!a) {
+        const r=await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=365`);
+        if(!r.ok) throw new Error((await r.json()).detail || `Analysis API ${r.status}`);
+        a=await r.json(); window.investOPakAnalysis=a;
+      }
       const reg=a.regime||{};
       const cal=a.calibration||null;
       byId('hmm-regime-value').textContent=reg.label||reg.code||'Unavailable';

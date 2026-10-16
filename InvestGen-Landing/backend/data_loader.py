@@ -164,6 +164,10 @@ def _scan() -> dict:
 
 
 def list_tickers() -> List[str]:
+    store = _get_disk_store()
+    if store:
+        cleaned = {re.sub(r"^PSX:", "", k[0] if isinstance(k, tuple) else k).strip() for k in store.keys()}
+        return sorted([t for t in cleaned if t and not t.startswith("PSX:")])
     keys = _scan()["map"].keys()
     cleaned = {re.sub(r"^PSX:", "", k).strip() for k in keys if not k.startswith("PSX:")}
     return sorted(cleaned)
@@ -235,31 +239,55 @@ def _load_multi(path: Path, symcol: str, sig: tuple) -> None:
 
 
 
+_DISK_STORE: Optional[dict] = None
+
+
+def _get_disk_store() -> dict:
+    global _DISK_STORE
+    if _DISK_STORE is not None:
+        return _DISK_STORE
+    cache_path = config.CACHE_DIR / "prices_store.pkl"
+    if config.USE_DISK_CACHE and cache_path.exists():
+        try:
+            blob = pd.read_pickle(cache_path)
+            _DISK_STORE = blob.get("store", {}) if isinstance(blob, dict) else {}
+        except Exception:
+            _DISK_STORE = {}
+    else:
+        _DISK_STORE = {}
+    return _DISK_STORE
+
+
 def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     """Return a clean OHLCV DataFrame indexed by date (ascending)."""
     if not isinstance(ticker, str) or not ticker.strip():
         raise KeyError(ticker)
     raw_ticker = ticker.upper().strip()
     clean_ticker = re.sub(r"^PSX:", "", raw_ticker).strip()
+    base_ticker = re.sub(r"(NC|XD|XR|XB|SPOT)$", "", clean_ticker).strip()
 
-    cache_path = config.CACHE_DIR / "prices_store.pkl"
-    if config.USE_DISK_CACHE and cache_path.exists():
-        try:
-            blob = pd.read_pickle(cache_path)
-            store = blob.get("store", {}) if isinstance(blob, dict) else {}
-            if (clean_ticker, None) in store:
-                return store[(clean_ticker, None)]
-            if clean_ticker in store:
-                return store[clean_ticker]
-            if raw_ticker in store:
-                return store[raw_ticker]
-        except Exception:
-            pass
+    store = _get_disk_store()
+    for t_cand in (clean_ticker, base_ticker, raw_ticker):
+        if (t_cand, None) in store:
+            return store[(t_cand, None)]
+        if t_cand in store:
+            return store[t_cand]
 
-    idx = _scan()
-    candidates = idx["map"].get(clean_ticker) or idx["map"].get(raw_ticker)
-    if not candidates:
-        raise KeyError(ticker)
+    # Fast direct file check (avoids heavy scan of all multi-stock files)
+    for t_cand in (clean_ticker, base_ticker):
+        direct_file = config.DATA_DIR / f"{t_cand}.csv"
+        if direct_file.is_file():
+            try:
+                df = _load_single(direct_file, t_cand)
+                if not df.empty:
+                    store[t_cand] = df
+                    store[(t_cand, None)] = df
+                    return df
+            except Exception:
+                pass
+
+    # If not in indexed store or direct file, fail immediately rather than running an expensive 450-file scan
+    raise KeyError(ticker)
     if prefix:
         candidates = [c for c in candidates if c[2].startswith(prefix.upper())]
         if not candidates:
@@ -313,6 +341,7 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
 
     if config.USE_DISK_CACHE:
         config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        cache_path = config.CACHE_DIR / "prices_store.pkl"
         store_dict = {clean_ticker: winning_df, (clean_ticker, None): winning_df}
         if cache_path.exists():
             try:

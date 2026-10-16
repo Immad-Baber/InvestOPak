@@ -154,50 +154,6 @@
                 </div>
             </section>
 
-            <!-- 6 Key Financial & Technical Metrics -->
-            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; margin-bottom: 1.25rem;">
-                <div class="metric-card" style="padding: 0.75rem 1rem;">
-                    <span class="metric-label" style="font-size: 0.68rem;">Market Conditions</span>
-                    <div class="metric-value bullish" style="font-size: 1.05rem; margin: 2px 0;">Bullish</div>
-                    <div class="metric-sub" style="font-size: 0.7rem;">Persistent trend</div>
-                </div>
-                <div class="metric-card" style="padding: 0.75rem 1rem;">
-                    <span class="metric-label" style="font-size: 0.68rem;">RSI (14-Day)</span>
-                    <div class="metric-value" style="font-size: 1.05rem; margin: 2px 0;">64.2</div>
-                    <div class="metric-sub" style="font-size: 0.7rem;">Moderate momentum</div>
-                </div>
-                <div class="metric-card" style="padding: 0.75rem 1rem;">
-                    <span class="metric-label" style="font-size: 0.68rem;">P/E Valuation</span>
-                    <div class="metric-value" style="font-size: 1.05rem; margin: 2px 0;">6.8x</div>
-                    <div class="metric-sub" style="font-size: 0.7rem;"><span class="bullish">Undervalued</span></div>
-                </div>
-                <div class="metric-card" style="padding: 0.75rem 1rem;">
-                    <span class="metric-label" style="font-size: 0.68rem;">24h Volume</span>
-                    <div class="metric-value" style="font-size: 1.05rem; margin: 2px 0;">1.54M</div>
-                    <div class="metric-sub" style="font-size: 0.7rem;">Above 20D average</div>
-                </div>
-                <div class="metric-card" style="padding: 0.75rem 1rem;">
-                    <span class="metric-label" style="font-size: 0.68rem;">Market Cap</span>
-                    <div class="metric-value" style="font-size: 1.05rem; margin: 2px 0;">Rs 165.0B</div>
-                    <div class="metric-sub" style="font-size: 0.7rem;">Large Cap PSX</div>
-                </div>
-                <div class="metric-card" style="padding: 0.75rem 1rem;">
-                    <span class="metric-label" style="font-size: 0.68rem;">MACD Signal</span>
-                    <div class="metric-value bullish" style="font-size: 1.05rem; margin: 2px 0;">Crossover UP</div>
-                    <div class="metric-sub" style="font-size: 0.7rem;">Positive delta</div>
-                </div>
-            </div>
-
-            <!-- Quantitative Synthesis Summary -->
-            <div class="dashboard-brief" style="margin-bottom: 0;">
-                <div class="brief-content">
-                    <span class="brief-label"><i class="fas fa-shield-alt"></i> Disconfirmation Status</span>
-                    <h2>Quantitative Model Verdict: Favorable Risk-Adjusted Setup</h2>
-                    <p>Technicals are backed by strong cash flow yield. However, keep position sizes sized to current market regime parameters.</p>
-                </div>
-                <button class="btn btn-primary" id="btn-deep-dive"><i class="fas fa-arrow-right"></i> Open AI Screener</button>
-            </div>
-
         </main>
     </div>
 
@@ -245,7 +201,8 @@
                     
                     const navToScreener = () => window.location.href = 'screener-demo.html?ticker=' + stockData.ticker;
                     document.getElementById('btn-run-ai').onclick = navToScreener;
-                    document.getElementById('btn-deep-dive').onclick = navToScreener;
+                    const btnDeepDive = document.getElementById('btn-deep-dive');
+                    if (btnDeepDive) btnDeepDive.onclick = navToScreener;
                 } else {
                     document.getElementById('stock-report-title').innerHTML = ticker + ' <span style="font-size:0.95rem;color:var(--text-secondary);font-weight:normal;">Stock Report</span>';
                 }
@@ -285,8 +242,10 @@
                 });
                 
                 let mockData = [];
+                const cleanTicker = ticker.replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
+                
                 try {
-                    const apiResponse = await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=365`);
+                    const apiResponse = await fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/analysis?days=365`);
                     if (!apiResponse.ok) throw new Error(`Analysis API returned ${apiResponse.status}`);
                     window.investOPakAnalysis = await apiResponse.json();
                     mockData = (window.investOPakAnalysis.candles || []).map(c => ({
@@ -296,14 +255,35 @@
                     document.querySelectorAll('.badge.bullish-badge').forEach(b => {
                         b.innerHTML = '<i class="fas fa-circle" style="font-size:0.5rem;"></i> Historical PSX data';
                     });
+                    
+                    // Update price header from real API response if available
+                    if (window.investOPakAnalysis.last_close) {
+                        const lc = window.investOPakAnalysis.last_close;
+                        const ch = window.investOPakAnalysis.change_pct || 0;
+                        const isUp = ch >= 0;
+                        document.getElementById('stock-price-header').innerHTML = `Rs ${lc.toFixed(2)} <span class="${isUp ? 'bullish' : 'bearish'}" style="font-size:0.85rem;margin-left:0.5rem;font-weight:600;">${isUp ? '+' : ''}${ch.toFixed(2)}% Today</span>`;
+                    }
                 } catch (apiError) {
-                    console.error('Live analysis data unavailable:', apiError);
-                    chartContainer.innerHTML = `<div style="padding:1rem;color:var(--text-secondary);font-size:.85rem;">Backend analysis data is unavailable. Start the API and refresh this page. No simulated price candles are shown.</div>`;
-                    return;
+                    console.warn('Live analysis data fetch issue, checking cache:', apiError);
+                    // Check fallback stockData or market_data.json
+                    try {
+                        const mRes = await fetch('data/market_data.json?v=' + Date.now());
+                        const mJson = await mRes.json();
+                        if (mJson.stocks && mJson.stocks[cleanTicker]?.chart_data) {
+                            mockData = mJson.stocks[cleanTicker].chart_data;
+                        }
+                    } catch {}
+                    
+                    if (!mockData.length) {
+                        chartContainer.innerHTML = `<div style="padding:1rem;color:var(--text-secondary);font-size:.85rem;"><i class="fas fa-circle-info" style="color:var(--accent-color);margin-right:6px;"></i> Historical PSX price candles for <strong>${cleanTicker}</strong> are currently synchronizing. Please select another stock or refresh.</div>`;
+                        return;
+                    }
                 }
+                
                 window.investOPakChart = chart;
                 window.investOPakCandles = candlestickSeries;
                 candlestickSeries.setData(mockData);
+                chart.timeScale().fitContent();
 
                 window.addEventListener('resize', () => {
                     if(chartContainer.clientWidth > 0 && chart) {
@@ -318,18 +298,41 @@
                         e.target.classList.add('active');
 
                         const period = e.target.getAttribute('data-period');
-                        const timeScale = chart.timeScale();
+                        let filteredData = [...mockData];
                         
-                        if (period === 'ALL' || period === '3M') {
-                            timeScale.fitContent();
+                        if (period === 'ALL') {
+                            filteredData = mockData;
+                            window.investOPakVisibleStartTime = null;
+                            window.investOPakVisibleEndTime = null;
+                        } else if (period === '3M') {
+                            // Show strictly the last 3 months (~65 trading days)
+                            filteredData = mockData.slice(-65);
+                            window.investOPakVisibleStartTime = filteredData[0]?.time;
+                            window.investOPakVisibleEndTime = filteredData[filteredData.length - 1]?.time;
                         } else if (period === '1M') {
-                            const startData = mockData[Math.max(0, mockData.length - 30)];
-                            const endData = mockData[mockData.length - 1];
-                            timeScale.setVisibleRange({ from: startData.time, to: endData.time });
+                            // Show strictly the last 1 month (~22 trading days)
+                            filteredData = mockData.slice(-22);
+                            window.investOPakVisibleStartTime = filteredData[0]?.time;
+                            window.investOPakVisibleEndTime = filteredData[filteredData.length - 1]?.time;
                         } else if (period === '7D') {
-                            const startData = mockData[Math.max(0, mockData.length - 7)];
-                            const endData = mockData[mockData.length - 1];
-                            timeScale.setVisibleRange({ from: startData.time, to: endData.time });
+                            // Show strictly the last 7 trading days
+                            filteredData = mockData.slice(-7);
+                            window.investOPakVisibleStartTime = filteredData[0]?.time;
+                            window.investOPakVisibleEndTime = filteredData[filteredData.length - 1]?.time;
+                        }
+                        
+                        candlestickSeries.setData(filteredData);
+                        if (typeof window.investOPakReapplyIndicators === 'function') {
+                            window.investOPakReapplyIndicators();
+                        }
+                        chart.timeScale().fitContent();
+                        if (period !== 'ALL' && filteredData.length > 0) {
+                            try {
+                                chart.timeScale().setVisibleRange({
+                                    from: filteredData[0].time,
+                                    to: filteredData[filteredData.length - 1].time
+                                });
+                            } catch (err) {}
                         }
                     });
                 });
@@ -342,7 +345,7 @@
                     chart.resize(container.clientWidth, 320);
                     chart.timeScale().fitContent();
                 }
-            }, 100);
+            }, 80);
         });
     </script>
     <script src="js/adaptive-analysis.js"></script>

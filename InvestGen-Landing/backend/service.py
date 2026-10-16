@@ -64,11 +64,18 @@ def _arr(s: pd.Series):
     return [None if (v is None or (isinstance(v, float) and math.isnan(v))) else round(float(v), 4) for v in s.tolist()]
 
 
+_ANALYSIS_CACHE: dict = {}
+
+
 def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
             days: int = config.DEFAULT_WINDOW_DAYS) -> dict:
     if not isinstance(ticker, str) or not ticker.strip():
         raise KeyError(ticker)
     ticker = ticker.upper().strip()
+    clean_key = (ticker, goal, risk, days)
+    if clean_key in _ANALYSIS_CACHE:
+        return _ANALYSIS_CACHE[clean_key]
+
     df = data_loader.load_stock(ticker)                       # KeyError if unknown
     reg = regime.detect(ticker, df)                           # ValueError if too little history
 
@@ -120,7 +127,7 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
         except Exception:
             pass
 
-    return {
+    result = {
         "ticker": ticker,
         "as_of": df.index[-1].strftime("%Y-%m-%d"),
         "last_close": round(last, 2),
@@ -136,3 +143,5 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
         "indicators": series,
         "candles": candles,
     }
+    _ANALYSIS_CACHE[clean_key] = result
+    return result
