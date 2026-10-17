@@ -229,7 +229,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             try {
                 let candles = data.market_overview?.index_chart || [];
                 try {
-                    const kseRes = await fetch('/api/stocks/KSE100/analysis?days=0');
+                    const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+                    const kseRes = await fetch(`${apiBase}/api/stocks/KSE100/analysis?days=0`);
                     if (kseRes.ok) {
                         const kseJson = await kseRes.json();
                         if (kseJson.candles && kseJson.candles.length > 0) {

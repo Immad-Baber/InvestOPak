@@ -1078,7 +1078,8 @@
 
         // 1. Try Live Analysis API First (days=0 returns full historical dataset)
         try {
-            const apiRes = await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=0`);
+            const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+            const apiRes = await fetch(`${apiBase}/api/stocks/${encodeURIComponent(ticker)}/analysis?days=0`);
             if (apiRes.ok) {
                 const data = await apiRes.json();
                 if (data.candles && data.candles.length > 0) {

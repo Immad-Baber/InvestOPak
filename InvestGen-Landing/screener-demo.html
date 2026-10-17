@@ -1129,240 +1129,13 @@
         }
 
         // ── Clean candlestick appearance matching Market Overview and All Stocks ──
-        let activePatternsEnabled = true;
+        function ensureRegimeSeries() {}
+        function applyRegimeBands(data) {}
 
-        function ensureRegimeSeries() {
-            // Disabled: Avoid distracting background histogram stripes so candles remain crisp
-        }
-
-        function applyRegimeBands(data) {
-            // Disabled
-        }
-
-        // --- Candlestick Patterns Detection Engine (Matching Pattern Terminal) ---
-        function detectPatterns(candles) {
-            if (!candles || candles.length < 3) return [];
-            const patterns = [];
-
-            for (let i = 2; i < candles.length; i++) {
-                const c0 = candles[i - 2];
-                const c1 = candles[i - 1];
-                const c2 = candles[i];
-
-                const body0 = Math.abs(c0.close - c0.open);
-                const body1 = Math.abs(c1.close - c1.open);
-                const body2 = Math.abs(c2.close - c2.open);
-
-                const range2 = c2.high - c2.low;
-                const upperShadow2 = c2.high - Math.max(c2.open, c2.close);
-                const lowerShadow2 = Math.min(c2.open, c2.close) - c2.low;
-
-                const isGreen0 = c0.close >= c0.open;
-                const isRed0 = c0.close < c0.open;
-                const isGreen1 = c1.close >= c1.open;
-                const isRed1 = c1.close < c1.open;
-                const isGreen2 = c2.close >= c2.open;
-                const isRed2 = c2.close < c2.open;
-
-                // 1. Three Black Crows
-                if (isRed0 && isRed1 && isRed2 && c1.close < c0.close && c2.close < c1.close && body0 > 0.01 * c0.close && body1 > 0.01 * c1.close && body2 > 0.01 * c2.close) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Three Black Crows',
-                        type: 'bearish',
-                        signal: 'STRONG SELL',
-                        shape: 'arrowDown',
-                        position: 'aboveBar',
-                        color: '#ef4444',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 2. Three White Soldiers
-                if (isGreen0 && isGreen1 && isGreen2 && c1.close > c0.close && c2.close > c1.close && body0 > 0.01 * c0.close && body1 > 0.01 * c1.close && body2 > 0.01 * c2.close) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Three White Soldiers',
-                        type: 'bullish',
-                        signal: 'STRONG BUY',
-                        shape: 'arrowUp',
-                        position: 'belowBar',
-                        color: '#10b981',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 3. Evening Star
-                if (isGreen0 && (c0.close - c0.open) > (c0.high - c0.low) * 0.4 &&
-                    body1 < (c0.close - c0.open) * 0.35 &&
-                    isRed2 && c2.close < ((c0.open + c0.close) / 2)) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Evening Star',
-                        type: 'bearish',
-                        signal: 'STRONG SELL',
-                        shape: 'arrowDown',
-                        position: 'aboveBar',
-                        color: '#ef4444',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 4. Morning Star
-                if (isRed0 && (c0.open - c0.close) > (c0.high - c0.low) * 0.4 &&
-                    body1 < (c0.open - c0.close) * 0.35 &&
-                    isGreen2 && c2.close > ((c0.open + c0.close) / 2)) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Morning Star',
-                        type: 'bullish',
-                        signal: 'STRONG BUY',
-                        shape: 'arrowUp',
-                        position: 'belowBar',
-                        color: '#10b981',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 5. Bearish Engulfing
-                if (isGreen1 && isRed2 && c2.open >= (c1.close * 0.998) && c2.close <= (c1.open * 1.002) && body2 > body1) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Bearish Engulfing',
-                        type: 'bearish',
-                        signal: 'SELL',
-                        shape: 'arrowDown',
-                        position: 'aboveBar',
-                        color: '#ef4444',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 6. Bullish Engulfing
-                if (isRed1 && isGreen2 && c2.open <= (c1.close * 1.002) && c2.close >= (c1.open * 0.998) && body2 > body1) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Bullish Engulfing',
-                        type: 'bullish',
-                        signal: 'BUY',
-                        shape: 'arrowUp',
-                        position: 'belowBar',
-                        color: '#10b981',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 7. Dark Cloud Cover
-                if (isGreen1 && isRed2 && c2.open > c1.high && c2.close < ((c1.open + c1.close) / 2) && c2.close > c1.open) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Dark Cloud Cover',
-                        type: 'bearish',
-                        signal: 'SELL',
-                        shape: 'arrowDown',
-                        position: 'aboveBar',
-                        color: '#ef4444',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 8. Piercing Line
-                if (isRed1 && isGreen2 && c2.open < c1.low && c2.close > ((c1.open + c1.close) / 2) && c2.close < c1.open) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Piercing Line',
-                        type: 'bullish',
-                        signal: 'BUY',
-                        shape: 'arrowUp',
-                        position: 'belowBar',
-                        color: '#10b981',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 9. Hammer (Bullish Reversal)
-                if (range2 > 0 && lowerShadow2 >= (2.0 * body2) && upperShadow2 <= (0.2 * range2) && body2 > (0.05 * range2)) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Hammer',
-                        type: 'bullish',
-                        signal: 'BUY',
-                        shape: 'arrowUp',
-                        position: 'belowBar',
-                        color: '#10b981',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 10. Shooting Star (Bearish Reversal)
-                if (range2 > 0 && upperShadow2 >= (2.0 * body2) && lowerShadow2 <= (0.2 * range2) && body2 > (0.05 * range2)) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Shooting Star',
-                        type: 'bearish',
-                        signal: 'SELL',
-                        shape: 'arrowDown',
-                        position: 'aboveBar',
-                        color: '#ef4444',
-                        price: c2.close
-                    });
-                    continue;
-                }
-
-                // 11. Doji
-                if (body2 <= (0.08 * range2) && range2 > 0) {
-                    patterns.push({
-                        time: c2.time,
-                        name: 'Doji',
-                        type: 'neutral',
-                        signal: 'REVERSAL',
-                        shape: 'circle',
-                        position: 'aboveBar',
-                        color: '#f59e0b',
-                        price: c2.close
-                    });
-                }
-            }
-
-            return patterns;
-        }
-
-        function updatePatternMarkers(data) {
-            if (!candleSeries || !data || !data.length) return;
-            if (!activePatternsEnabled) {
-                candleSeries.setMarkers([]);
-                return;
-            }
-            const formations = detectPatterns(data);
-            if (formations && formations.length > 0) {
-                const markers = formations.map(pat => ({
-                    time: pat.time,
-                    position: pat.position,
-                    color: pat.color,
-                    shape: pat.shape,
-                    text: pat.name,
-                    size: 1
-                })).sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
-                candleSeries.setMarkers(markers);
-            } else {
-                candleSeries.setMarkers([]);
-            }
-        }
-
-        // Every change of candles updates series and pattern markers cleanly
+        // Set candles data on chart series
         function setCandles(data) {
             viewData = data;
             candleSeries.setData(data);
-            updatePatternMarkers(data);
             resetIndicatorSeries();
         }
 
@@ -1447,7 +1220,7 @@
             const el = document.getElementById('regime-badge');
             if (!el) return;
             try {
-                const res = await fetch('/api/market/regime');
+                const res = await fetch(`${API_BASE}/api/market/regime`);
                 if (!res.ok) return;
                 const data = await res.json();
                 window._marketRegime = data;
@@ -1486,12 +1259,15 @@
         function applyAnalysisToChart(a) {
             if (!chartInstance || !candleSeries) return;
             ingestAnalysis(a);
-            currentChartData = a.candles;
+            currentChartData = [...a.candles].sort((x, y) => new Date(x.time) - new Date(y.time));
             setCandles(currentChartData);
             setRegimeBadgeFromAnalysis(a);
             renderRegimeLegend(a);
             setBackendStatus(true, a);
             populateUnderTheHood(a);
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active', (b.getAttribute('data-period') || b.dataset.period) === 'ALL');
+            });
             setTimeout(() => {
                 chartInstance.timeScale().fitContent();
                 updateChartIndicators();
@@ -1627,9 +1403,10 @@
         }
 
         async function fetchMarketData() {
+            let loaded = false;
             try {
                 // Fetch real live KSE-100 candles from backend analysis endpoint (matching Market Overview)
-                const res = await fetch('/api/stocks/KSE100/analysis?days=0');
+                const res = await fetch(`${API_BASE}/api/stocks/KSE100/analysis?days=0`);
                 if (res.ok) {
                     const kseData = await res.json();
                     if (kseData.candles && kseData.candles.length > 0) {
@@ -1642,6 +1419,7 @@
                                 updateChartIndicators();
                                 updateScreenerLegend(currentChartData[currentChartData.length - 1]);
                             }
+                            loaded = true;
                             return;
                         }
                     }
@@ -1650,25 +1428,27 @@
                 console.warn("Could not fetch live KSE-100 analysis, falling back to local cache:", err);
             }
 
-            try {
-                const res = await fetch('data/market_data.json?t=' + Date.now());
-                if (res.ok) {
-                    currentMarketData = await res.json();
-                    if (currentMarketData?.market_overview?.index_chart?.length > 0) {
-                        const sortedIndex = [...currentMarketData.market_overview.index_chart].sort((a, b) => new Date(a.time) - new Date(b.time));
-                        if (!selectedStock) {
-                            currentChartData = sortedIndex;
-                            if (candleSeries && chartInstance) {
-                                setCandles(currentChartData);
-                                chartInstance.timeScale().fitContent();
-                                updateChartIndicators();
-                                updateScreenerLegend(currentChartData[currentChartData.length - 1]);
+            if (!loaded) {
+                try {
+                    const res = await fetch('data/market_data.json?t=' + Date.now());
+                    if (res.ok) {
+                        currentMarketData = await res.json();
+                        if (currentMarketData?.market_overview?.index_chart?.length > 0) {
+                            const sortedIndex = [...currentMarketData.market_overview.index_chart].sort((a, b) => new Date(a.time) - new Date(b.time));
+                            if (!selectedStock) {
+                                currentChartData = sortedIndex;
+                                if (candleSeries && chartInstance) {
+                                    setCandles(currentChartData);
+                                    chartInstance.timeScale().fitContent();
+                                    updateChartIndicators();
+                                    updateScreenerLegend(currentChartData[currentChartData.length - 1]);
+                                }
                             }
                         }
                     }
+                } catch (err) {
+                    console.warn("Could not fetch market_data.json:", err);
                 }
-            } catch (err) {
-                console.warn("Could not fetch market_data.json:", err);
             }
         }
 
@@ -1710,6 +1490,7 @@
                     rightOffset: 5,
                     barSpacing: 10,
                     minBarSpacing: 1,
+                    lockVisibleTimeRangeOnResize: false,
                 },
                 handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
                 handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
@@ -1763,13 +1544,14 @@
             // Keep chart canvas in sync with its container on any resize
             const chartContainer = document.getElementById('stockChartContainer');
             if (chartContainer && typeof ResizeObserver !== 'undefined') {
-                const ro = new ResizeObserver(() => {
-                    if (!chartInstance) return;
-                    const w = chartContainer.clientWidth;
-                    const h = chartContainer.clientHeight;
-                    if (w > 0 && h > 0) {
-                        chartInstance.resize(w, h);
-                        chartInstance.timeScale().fitContent();
+                let lastW = chartContainer.clientWidth;
+                const ro = new ResizeObserver(entries => {
+                    for (const entry of entries) {
+                        const newW = Math.floor(entry.contentRect.width);
+                        if (newW > 0 && Math.abs(newW - lastW) > 3) {
+                            lastW = newW;
+                            if (chartInstance) chartInstance.applyOptions({ width: newW });
+                        }
                     }
                 });
                 ro.observe(chartContainer);
@@ -1783,7 +1565,7 @@
             const regimeBadge = document.getElementById('regime-badge');
             
             try {
-                const res = await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=0`);
+                const res = await fetch(`${API_BASE}/api/stocks/${encodeURIComponent(ticker)}/analysis?days=0`);
                 if (res.ok) {
                     const data = await res.json();
                     if (data.candles && data.candles.length > 0) {
@@ -1793,6 +1575,13 @@
                 }
             } catch (apiErr) {
                 console.warn("Could not fetch analysis in fallback, trying market_data.json:", apiErr);
+            }
+
+            if (!currentMarketData) {
+                try {
+                    const mRes = await fetch('data/market_data.json?t=' + Date.now());
+                    if (mRes.ok) currentMarketData = await mRes.json();
+                } catch (e) {}
             }
 
             if (currentMarketData?.stocks?.[ticker]?.chart_data?.length > 0) {
@@ -1813,6 +1602,9 @@
                 }
             }
 
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active', (b.getAttribute('data-period') || b.dataset.period) === 'ALL');
+            });
             setTimeout(() => {
                 chartInstance.timeScale().fitContent();
                 updateChartIndicators();
@@ -1822,7 +1614,7 @@
             }, 80);
         }
 
-        // Setup chart time filters & pattern toggle
+        // Setup chart time filters matching Market Overview
         document.addEventListener('DOMContentLoaded', () => {
             fetchMarketData();
             fetchMarketRegime();
@@ -1830,12 +1622,15 @@
             const filterBtns = document.querySelectorAll('.filter-btn');
             filterBtns.forEach(btn => {
                 btn.addEventListener('click', (e) => {
+                    const targetBtn = e.target.closest('.filter-btn');
+                    if (!targetBtn) return;
+
                     filterBtns.forEach(b => b.classList.remove('active'));
-                    e.target.classList.add('active');
+                    targetBtn.classList.add('active');
                     
-                    if(!chartInstance || !candleSeries || currentChartData.length === 0) return;
+                    if(!chartInstance || !candleSeries || !currentChartData || currentChartData.length === 0) return;
                     
-                    const period = e.target.getAttribute('data-period');
+                    const period = (targetBtn.getAttribute('data-period') || targetBtn.dataset.period || '').toUpperCase();
                     const totalBars = currentChartData.length;
                     
                     if (period === 'ALL') {
@@ -1846,9 +1641,11 @@
                         else if (period === '1M') numBars = Math.min(22, totalBars);
                         else if (period === '3M') numBars = Math.min(66, totalBars);
                         
+                        const fromIdx = Math.max(0, totalBars - numBars);
+                        const toIdx = totalBars - 1;
                         chartInstance.timeScale().setVisibleLogicalRange({
-                            from: Math.max(0, totalBars - numBars),
-                            to: totalBars - 1
+                            from: fromIdx,
+                            to: toIdx
                         });
                     }
                     if (currentChartData.length > 0) {

@@ -266,7 +266,8 @@
                 const cleanTicker = ticker.replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
                 
                 try {
-                    const apiResponse = await fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/analysis?days=0`);
+                    const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+                    const apiResponse = await fetch(`${apiBase}/api/stocks/${encodeURIComponent(cleanTicker)}/analysis?days=0`);
                     if (!apiResponse.ok) throw new Error(`Analysis API returned ${apiResponse.status}`);
                     window.investOPakAnalysis = await apiResponse.json();
                     mockData = (window.investOPakAnalysis.candles || []).map(c => ({
