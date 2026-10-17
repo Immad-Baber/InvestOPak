@@ -263,8 +263,10 @@
                         time: c.time, open: c.open, high: c.high, low: c.low, close: c.close
                     }));
                     if (!mockData.length) throw new Error('No candle history returned');
+                    const startYr = mockData[0]?.time.substring(0, 4);
+                    const endYr = mockData[mockData.length - 1]?.time.substring(0, 4);
                     document.querySelectorAll('.badge.bullish-badge').forEach(b => {
-                        b.innerHTML = '<i class="fas fa-circle" style="font-size:0.5rem;"></i> Historical PSX data';
+                        b.innerHTML = `<i class="fas fa-circle" style="font-size:0.5rem;"></i> Inception ${startYr}–${endYr} (${mockData.length.toLocaleString()} sessions)`;
                     });
                     
                     // Update price header from real API response if available

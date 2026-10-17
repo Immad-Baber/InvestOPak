@@ -269,15 +269,7 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     clean_ticker = re.sub(r"^PSX:", "", raw_ticker).strip()
     base_ticker = re.sub(r"(NC|XD|XR|XB|SPOT)$", "", clean_ticker).strip()
 
-    if config.USE_DISK_CACHE:
-        store = _get_disk_store()
-        for t_cand in (clean_ticker, base_ticker, raw_ticker):
-            if (t_cand, None) in store:
-                return store[(t_cand, None)]
-            if t_cand in store:
-                return store[t_cand]
-
-    # Fast direct file check (avoids heavy scan of all multi-stock files)
+    # 1. Fast direct file check (always loads full per-stock CSV from inception: 2000, 2002, 2011, etc.)
     for t_cand in (clean_ticker, base_ticker):
         direct_file = config.DATA_DIR / f"{t_cand}.csv"
         if direct_file.is_file():
@@ -285,22 +277,21 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
                 df = _load_single(direct_file, t_cand)
                 if not df.empty:
                     if config.USE_DISK_CACHE:
-                        config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
-                        cache_path = config.CACHE_DIR / "prices_store.pkl"
-                        store_dict = {t_cand: df, (t_cand, None): df}
-                        if cache_path.exists():
-                            try:
-                                existing = pd.read_pickle(cache_path)
-                                if isinstance(existing, dict) and "store" in existing:
-                                    existing["store"].update(store_dict)
-                                    store_dict = existing["store"]
-                            except Exception:
-                                pass
-                        pd.to_pickle({"store": store_dict}, cache_path)
-                        _DISK_STORE = store_dict
+                        store = _get_disk_store()
+                        store[t_cand] = df
+                        store[(t_cand, None)] = df
                     return df
             except Exception:
                 pass
+
+    # 2. Disk store fallback
+    if config.USE_DISK_CACHE:
+        store = _get_disk_store()
+        for t_cand in (clean_ticker, base_ticker, raw_ticker):
+            if (t_cand, None) in store:
+                return store[(t_cand, None)]
+            if t_cand in store:
+                return store[t_cand]
 
     # If in production with disk cache enabled, fail fast on unknown tickers
     if config.USE_DISK_CACHE:

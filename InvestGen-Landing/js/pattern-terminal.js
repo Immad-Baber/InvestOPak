@@ -1183,7 +1183,11 @@
         const displayName = stockInfo?.name || foundInWatchlist?.name || `${ticker} Limited`;
 
         if (nameEl) nameEl.textContent = displayName;
-        if (sessionsEl) sessionsEl.textContent = `Overall Market View | ${allLoadedCandles.length} Sessions Analyzed`;
+        if (sessionsEl && allLoadedCandles.length > 0) {
+            const startYear = allLoadedCandles[0].time.substring(0, 4);
+            const endYear = allLoadedCandles[allLoadedCandles.length - 1].time.substring(0, 4);
+            sessionsEl.textContent = `Full Inception History: ${startYear}–${endYear} (${allLoadedCandles[0].time} to ${allLoadedCandles[allLoadedCandles.length - 1].time}) | ${allLoadedCandles.length.toLocaleString()} Sessions Analyzed`;
+        }
         if (priceEl) priceEl.textContent = `PKR ${lastCandle.close.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
         if (changeEl) {
             const isPos = changePct >= 0;

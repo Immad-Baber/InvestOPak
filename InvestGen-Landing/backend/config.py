@@ -18,7 +18,7 @@ MIN_REGIME_DAYS = 5                # shorter flips are merged into the neighbour
 RETURN_CLIP = 0.15                 # clip daily log-returns (guards against unadjusted splits/bonus issues)
 
 # API
-DEFAULT_WINDOW_DAYS = 1260         # about 5 trading years sent to the chart by default
+DEFAULT_WINDOW_DAYS = 0         # 0 = full history sent to the chart by default (from inception/scratch)
 
 # Data validation
 SYMBOL_PREFIX_STRIP = ("PSX:",)    # "PSX:FFC" is exposed as "FFC"
