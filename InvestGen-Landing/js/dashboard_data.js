@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             try {
                 let candles = data.market_overview?.index_chart || [];
                 try {
-                    const kseRes = await fetch('/api/stocks/KSE100/analysis?days=365');
+                    const kseRes = await fetch('/api/stocks/KSE100/analysis?days=0');
                     if (kseRes.ok) {
                         const kseJson = await kseRes.json();
                         if (kseJson.candles && kseJson.candles.length > 0) {
@@ -408,13 +408,13 @@ function renderChart(chartData, containerId) {
         },
         timeScale: {
             borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-            fixLeftEdge: true,
-            fixRightEdge: true,
+            fixLeftEdge: false,
+            fixRightEdge: false,
             rightOffset: 0,
-            lockVisibleTimeRangeOnResize: true,
+            lockVisibleTimeRangeOnResize: false,
         },
-        handleScroll: { mouseWheel: false, pressedMouseMove: true },
-        handleScale: { mouseWheel: false, pinch: false },
+        handleScroll: { mouseWheel: true, pressedMouseMove: true },
+        handleScale: { mouseWheel: true, pinch: true },
     });
 
     const candlestickSeries = chart.addSeries(LightweightCharts.CandlestickSeries, {

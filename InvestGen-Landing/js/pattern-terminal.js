@@ -9,7 +9,7 @@
 
     // Application State
     let currentTicker = 'KSE100';
-    let currentPeriod = '3M';
+    let currentPeriod = 'ALL';
     let currentOscillator = 'RSI'; // 'RSI' | 'MACD' | 'ADX' | 'ATR' | 'OBV'
 
     // Main Chart Instances
@@ -45,96 +45,92 @@
     let detectedFormations = [];
     let marketDataCache = null;
 
-    // Full List of Famous & Important PSX Stocks
-    // Full List of Famous & Important PSX Stocks with Real PSX Historical Close Prices
+    // 5 Monitored Watchlist Stocks + KSE-100 Benchmark Market
     const PSX_WATCHLIST = [
         { ticker: 'KSE100', name: 'KSE-100 Index', price: 164776.44, change: -0.21, sector: 'Benchmark' },
-        { ticker: 'FFC', name: 'Fauji Fertilizer Co Ltd', price: 536.97, change: 0.10, sector: 'Fertilizer' },
+        { ticker: 'SYS', name: 'Systems Limited', price: 115.87, change: -0.42, sector: 'Technology' },
         { ticker: 'OGDC', name: 'Oil & Gas Dev Co Ltd', price: 309.00, change: 0.11, sector: 'Oil & Gas' },
         { ticker: 'LUCK', name: 'Lucky Cement Ltd', price: 406.97, change: -0.04, sector: 'Cement' },
-        { ticker: 'MEBL', name: 'Meezan Bank Ltd', price: 549.45, change: 0.17, sector: 'Commercial Banks' },
-        { ticker: 'SYS', name: 'Systems Limited', price: 115.87, change: -0.42, sector: 'Technology' },
-        { ticker: 'ENGRO', name: 'Engro Corporation Ltd', price: 485.38, change: 1.48, sector: 'Fertilizer' },
-        { ticker: 'HUBC', name: 'Hub Power Company Ltd', price: 200.00, change: 0.17, sector: 'Power' },
-        { ticker: 'HBL', name: 'Habib Bank Limited', price: 299.00, change: -0.29, sector: 'Commercial Banks' },
-        { ticker: 'MCB', name: 'MCB Bank Limited', price: 383.97, change: -0.01, sector: 'Commercial Banks' },
-        { ticker: 'UBL', name: 'United Bank Limited', price: 419.90, change: 0.14, sector: 'Commercial Banks' },
-        { ticker: 'PPL', name: 'Pakistan Petroleum Ltd', price: 218.00, change: -0.16, sector: 'Oil & Gas' },
-        { ticker: 'PSO', name: 'Pakistan State Oil Co', price: 360.50, change: 0.19, sector: 'Oil Marketing' },
-        { ticker: 'EFERT', name: 'Engro Fertilizers Ltd', price: 191.84, change: 0.72, sector: 'Fertilizer' },
-        { ticker: 'TRG', name: 'TRG Pakistan Limited', price: 56.00, change: 1.41, sector: 'Technology' },
-        { ticker: 'MARI', name: 'Mari Petroleum Co Ltd', price: 640.00, change: 0.06, sector: 'Oil & Gas' },
-        { ticker: 'POL', name: 'Pakistan Oilfields Ltd', price: 763.00, change: 0.46, sector: 'Oil & Gas' },
-        { ticker: 'DGKC', name: 'D.G. Khan Cement Ltd', price: 185.90, change: 0.20, sector: 'Cement' },
-        { ticker: 'SEARL', name: 'The Searle Company Ltd', price: 78.20, change: 0.77, sector: 'Pharmaceuticals' },
-        { ticker: 'PTC', name: 'Pak Telecommunication', price: 59.52, change: -0.95, sector: 'Telecom' },
-        { ticker: 'CNERGY', name: 'Cnergyico PK Ltd', price: 12.42, change: 0.24, sector: 'Refinery' },
-        { ticker: 'KEL', name: 'K-Electric Limited', price: 6.02, change: 1.01, sector: 'Power' },
-        { ticker: 'BOP', name: 'The Bank of Punjab', price: 29.38, change: 0.44, sector: 'Commercial Banks' },
-        { ticker: 'PIBTL', name: 'Pak Intl Bulk Terminal', price: 13.64, change: 0.44, sector: 'Transport' }
+        { ticker: 'ENGRO', name: 'Engro Corporation Ltd', price: 340.19, change: 0.75, sector: 'Fertilizer' },
+        { ticker: 'FFC', name: 'Fauji Fertilizer Co Ltd', price: 536.97, change: 0.10, sector: 'Fertilizer' }
     ];
 
-    // Live Geopolitical & Macro News Dataset
+    // Session reference timestamp for live-ticking relative news timestamps
+    const sessionLoadTime = Date.now();
+
+    function getDynamicTimeAgo(minutesOffset) {
+        const elapsedSinceLoad = Math.floor((Date.now() - sessionLoadTime) / 60000);
+        const totalMinutes = minutesOffset + elapsedSinceLoad;
+        if (totalMinutes < 1) return 'Just now';
+        if (totalMinutes < 60) return `${totalMinutes}m ago`;
+        const hours = Math.floor(totalMinutes / 60);
+        if (hours < 24) return `${hours}h ago`;
+        const days = Math.floor(hours / 24);
+        if (days === 1) return 'Yesterday';
+        return `${days}d ago`;
+    }
+
+    // Live Geopolitical & Macro FinBERT News Dataset with Dynamic Elapsed Tickers
     const FINBERT_CATALYSTS = [
         {
             title: "IMF Executive Board Approves $7.0B Extended Fund Facility (EFF); Paves Way for Structural Reforms",
             source: "Business Recorder",
-            time: "1h ago",
+            minutesOffset: 65,
             sentiment: "BULLISH",
             conf: 84,
             sectors: "Commercial Banks, Sovereign Debt, Energy Macro",
-            stocks: ["KSE100", "MEBL", "HBL", "MCB", "UBL", "BOP"],
+            stocks: ["KSE100", "SYS", "OGDC", "LUCK", "ENGRO", "FFC"],
             desc: "Board approval unlocks initial tranche of $1.1B, stabilizing foreign exchange reserves and providing credit tailwind for Pakistani financial institutions."
         },
         {
             title: "Middle East Geopolitical Conflict Escalation: Global Brent Oil Surges Past $82/bbl Amid Supply Chain Alert",
             source: "Dawn Markets",
-            time: "2h ago",
+            minutesOffset: 125,
             sentiment: "BULLISH",
             conf: 88,
             sectors: "Oil & Gas Exploration, Refineries, Fuel Marketing",
-            stocks: ["OGDC", "PPL", "MARI", "POL", "PSO", "CNERGY"],
+            stocks: ["OGDC", "KSE100"],
             desc: "Escalating regional conflict expands upstream realization margins for local crude producers, providing immediate cashflow support."
         },
         {
             title: "ECC Approves Natural Gas Tariff Rationalization & Subsidy Protection for Domestic Fertilizer Producers",
             source: "The News",
-            time: "3h ago",
+            minutesOffset: 195,
             sentiment: "BULLISH",
             conf: 79,
             sectors: "Fertilizer & Chemicals, Agriculture",
-            stocks: ["FFC", "ENGRO", "EFERT"],
+            stocks: ["FFC", "ENGRO"],
             desc: "Unified feed gas pricing removes regulatory ambiguity, preserving strong gross margins and dividend sustainability for top fertilizer majors."
         },
         {
             title: "State Bank of Pakistan (SBP) Signals Accelerated Policy Rate Cuts as Inflation Drops to 6.9%",
             source: "Profit Pakistan",
-            time: "Today",
+            minutesOffset: 310,
             sentiment: "BULLISH",
             conf: 82,
             sectors: "Automobile, Cement, Textile, Technology",
-            stocks: ["LUCK", "DGKC", "SYS", "TRG", "PAEL"],
+            stocks: ["LUCK", "SYS", "KSE100"],
             desc: "Headline disinflation gives SBP room to ease borrowing costs, sparking capital expenditure recoveries in high-debt cyclical industries."
         },
         {
             title: "IT & Telecom Export Remittances Surge 33.5% YoY; Government Retains 0.25% Final Tax Regime",
             source: "Brecorder Tech",
-            time: "Yesterday",
+            minutesOffset: 1440,
             sentiment: "BULLISH",
             conf: 85,
             sectors: "Technology & Software Exports",
-            stocks: ["SYS", "TRG", "PTC"],
+            stocks: ["SYS"],
             desc: "Retention of concessional tax status and expanding North American tech contracts drive strong earnings growth for tier-1 tech exporters."
         },
         {
             title: "NEPRA Announces Fuel Charges Adjustment for Power Utilities; Discom Restructuring Initiated",
             source: "Express Tribune",
-            time: "Yesterday",
+            minutesOffset: 1800,
             sentiment: "NEUTRAL",
             conf: 56,
-            sectors: "Power Generation & Distribution (IPPs)",
-            stocks: ["HUBC", "KEL"],
-            desc: "Tariff adjustments balance consumer relief against circular debt resolution, maintaining contractual return-on-equity for IPPs."
+            sectors: "Power Generation & Heavy Industry",
+            stocks: ["LUCK", "ENGRO", "KSE100"],
+            desc: "Tariff adjustments balance consumer relief against circular debt resolution, maintaining contractual return-on-equity for IPPs and industrial consumers."
         }
     ];
 
@@ -597,13 +593,15 @@
                 fixLeftEdge: false,
                 fixRightEdge: false,
                 rightOffset: 5,
-                barSpacing: 12,
-                minBarSpacing: 4,
+                barSpacing: 10,
+                minBarSpacing: 1,
             },
             rightPriceScale: {
                 borderColor: borderColor,
                 scaleMargins: { top: 0.08, bottom: 0.18 },
             },
+            handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+            handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
             crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
         });
 
@@ -680,11 +678,25 @@
                 fixLeftEdge: false,
                 fixRightEdge: false,
                 rightOffset: 5,
-                barSpacing: 12,
-                minBarSpacing: 4,
+                barSpacing: 10,
+                minBarSpacing: 1,
             },
             rightPriceScale: { borderColor: borderColor, scaleMargins: { top: 0.1, bottom: 0.1 } },
+            handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+            handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
             crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+        });
+
+        // Synchronize main chart and oscillator scrolling & zooming
+        chartInstance.timeScale().subscribeVisibleLogicalRangeChange(range => {
+            if (oscChartInstance && range) {
+                oscChartInstance.timeScale().setVisibleLogicalRange(range);
+            }
+        });
+        oscChartInstance.timeScale().subscribeVisibleLogicalRangeChange(range => {
+            if (chartInstance && range) {
+                chartInstance.timeScale().setVisibleLogicalRange(range);
+            }
         });
 
         oscMainSeries = oscChartInstance.addLineSeries({ color: '#8b5cf6', lineWidth: 2, title: 'Oscillator' });
@@ -1046,7 +1058,7 @@
                     <div class="catalyst-meta">
                         <span><i class="fas fa-newspaper"></i> ${cat.source}</span>
                         <span>·</span>
-                        <span>${cat.time}</span>
+                        <span title="Elapsed time since publication"><i class="far fa-clock"></i> ${getDynamicTimeAgo(cat.minutesOffset)}</span>
                     </div>
                     <div class="catalyst-sectors">
                         <strong>Targeted Sectors:</strong> ${cat.sectors}
@@ -1088,9 +1100,9 @@
         let candles = null;
         let stockInfo = null;
 
-        // 1. Try Live Analysis API First
+        // 1. Try Live Analysis API First (days=0 returns full historical dataset)
         try {
-            const apiRes = await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=365`);
+            const apiRes = await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=0`);
             if (apiRes.ok) {
                 const data = await apiRes.json();
                 if (data.candles && data.candles.length > 0) {
@@ -1221,7 +1233,7 @@
             return s.ticker.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q);
         });
 
-        if (countBadge) countBadge.textContent = `${filtered.length} Active`;
+        if (countBadge) countBadge.textContent = filterText ? `${filtered.length} Found` : `5 Active + Market`;
 
         let html = '';
         filtered.forEach(s => {
@@ -1396,6 +1408,11 @@
         const tickParam = urlParams.get('ticker') || 'KSE100';
 
         loadStockData(tickParam);
+
+        // Live Relative Timestamp Ticker: re-renders news feed timestamps every 60s
+        setInterval(() => {
+            renderCatalysts(currentTicker);
+        }, 60000);
     });
 
 })();
