@@ -751,7 +751,6 @@
       <button class="tab-btn filter-btn" data-period="3M">3M</button>
       <button class="tab-btn filter-btn" data-period="1M">1M</button>
       <button class="tab-btn filter-btn" data-period="7D">7D</button>
-      <button class="tab-btn active" id="btn-toggle-patterns" title="Toggle Candlestick Patterns" style="font-size: 0.72rem; padding: 0.25rem 0.65rem;"><i class="fas fa-wand-magic-sparkles"></i> Patterns</button>
     </div>
   </div>
 
@@ -1857,16 +1856,6 @@
                     }
                 });
             });
-
-            // Candlestick Pattern Toggle Button
-            const btnPatterns = document.getElementById('btn-toggle-patterns');
-            if (btnPatterns) {
-                btnPatterns.addEventListener('click', () => {
-                    activePatternsEnabled = !activePatternsEnabled;
-                    btnPatterns.classList.toggle('active', activePatternsEnabled);
-                    updatePatternMarkers(currentChartData);
-                });
-            }
         });
         
         // Indicator Toggle Logic
