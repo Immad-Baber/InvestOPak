@@ -21,9 +21,11 @@
             overflow: hidden;
             gap: 16px;
             padding: 0;
-            max-width: 1400px;
-            margin: 0 auto;
+            max-width: 100%;
+            margin: 0;
             width: 100%;
+            box-sizing: border-box;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         /* Panels */
@@ -38,9 +40,14 @@
 
         /* ── Left Panel ─ Chat ── */
         .chat-container {
-            flex: 0 0 55%;
+            width: 440px;
+            min-width: 400px;
+            max-width: 450px;
+            flex: 0 0 440px;
+            flex-shrink: 0;
             position: relative;
             overflow: hidden;
+            transition: width 0.25s ease;
         }
 
         .chat-header {
@@ -251,12 +258,14 @@
 
         /* ── Right Panel ─ Canvas ── */
         .canvas-container {
-            flex: 1;
+            flex: 1 1 auto;
+            min-width: 0;
+            width: calc(100% - 456px);
             padding: 0;
             display: flex;
             flex-direction: column;
             overflow-y: auto;
-            min-width: 0;
+            transition: flex 0.25s ease, width 0.25s ease;
         }
         .canvas-container::-webkit-scrollbar { width: 5px; }
         .canvas-container::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
@@ -344,7 +353,7 @@
         .chart-box {
             background: var(--bg-primary);
             flex: 0 0 auto;
-            height: 330px;
+            height: 370px;
             position: relative;
             border-bottom: 1px solid var(--border-color);
             overflow: hidden;
@@ -668,6 +677,25 @@
         .frc-body ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 10px; }
         .frc-body li { margin-bottom: 5px; }
         .frc-footer { font-size: 0.72rem; color: var(--text-secondary); text-align: center; font-style: italic; }
+
+        @media (max-width: 992px) {
+            .demo-wrapper {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+            .chat-container {
+                width: 100%;
+                max-width: 100%;
+                height: 520px;
+                flex: 0 0 auto;
+            }
+            .canvas-container {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+            }
+        }
     </style>
 </head>
 <body class="dashboard-body">
@@ -693,7 +721,7 @@
 <div class="main-wrapper">
 <header class="top-nav">
 <div class="top-nav-left">
-<button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
+<button class="nav-sidebar-toggle" id="nav-sidebar-toggle" onclick="toggleSidebar()" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
 <i class="fas fa-bars"></i>
 </button>
 <div class="search-bar">
@@ -1537,25 +1565,78 @@
             }
         }
 
+        // Screener chart resize synchronizer (handles main chart + all active indicator subplots)
+        function resizeScreenerCharts() {
+            const chartContainer = document.getElementById('stockChartContainer');
+            if (!chartContainer) return;
+            const newW = chartContainer.clientWidth;
+            if (newW > 0) {
+                if (chartInstance) {
+                    chartInstance.applyOptions({ width: newW });
+                }
+                if (typeof oscillatorCharts !== 'undefined' && oscillatorCharts) {
+                    Object.values(oscillatorCharts).forEach(osc => {
+                        if (osc && osc.chart) {
+                            osc.chart.applyOptions({ width: newW });
+                        }
+                    });
+                }
+            }
+        }
+
+        // Animate resize smoothly during 250ms CSS sidebar slide transition
+        function animateScreenerResize() {
+            const start = performance.now();
+            const duration = 320;
+            function step(timestamp) {
+                resizeScreenerCharts();
+                if (timestamp - start < duration) {
+                    requestAnimationFrame(step);
+                } else {
+                    resizeScreenerCharts();
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // Hook into sidebar toggle to animate candlestick chart resizing
+        (function hookSidebarToggle() {
+            const originalToggle = window.toggleSidebar;
+            window.toggleSidebar = function() {
+                if (typeof originalToggle === 'function') {
+                    originalToggle();
+                } else {
+                    document.body.classList.toggle('sidebar-collapsed');
+                    const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+                    try { localStorage.setItem('investopak_sidebar_collapsed', isCollapsed ? 'true' : 'false'); } catch (e) {}
+                }
+                animateScreenerResize();
+            };
+        })();
+
         // Initialize the chart on window load so container has proper dimensions
         window.addEventListener('load', () => {
             initChart();
 
-            // Keep chart canvas in sync with its container on any resize
+            // Keep chart canvas in sync with its container on any layout resize
             const chartContainer = document.getElementById('stockChartContainer');
             if (chartContainer && typeof ResizeObserver !== 'undefined') {
                 let lastW = chartContainer.clientWidth;
                 const ro = new ResizeObserver(entries => {
                     for (const entry of entries) {
                         const newW = Math.floor(entry.contentRect.width);
-                        if (newW > 0 && Math.abs(newW - lastW) > 3) {
+                        if (newW > 0 && Math.abs(newW - lastW) > 2) {
                             lastW = newW;
-                            if (chartInstance) chartInstance.applyOptions({ width: newW });
+                            resizeScreenerCharts();
                         }
                     }
                 });
                 ro.observe(chartContainer);
             }
+
+            window.addEventListener('resize', resizeScreenerCharts);
+            const sidebarEl = document.querySelector('.sidebar');
+            if (sidebarEl) sidebarEl.addEventListener('transitionend', resizeScreenerCharts);
         });
         
         // Switch chart to specific stock (using real PSX data from backend API)
