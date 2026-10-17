@@ -185,7 +185,7 @@ a:hover {
   height: 100vh;
   flex-shrink: 0;
   z-index: 50;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .sidebar-header {
@@ -194,6 +194,54 @@ a:hover {
   align-items: center;
   padding: 0 1.25rem;
   border-bottom: 1px solid var(--border-color);
+}
+
+/* Collapsed State for Sidebar across ALL pages */
+body.sidebar-collapsed .sidebar {
+  margin-left: calc(-1 * var(--sidebar-width));
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.sidebar-collapsed .main-wrapper {
+  margin-left: 0;
+  width: 100%;
+}
+
+.top-nav-left {
+  display: flex;
+  align-items: center;
+}
+
+/* Single Universal Sidebar Toggle Button in Top Navigation */
+.nav-sidebar-toggle {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.95rem;
+  margin-right: 0.75rem;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.nav-sidebar-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+.nav-sidebar-toggle:active {
+  transform: translateY(0);
 }
 
 .logo {
@@ -682,6 +730,132 @@ a:hover {
   color: var(--accent-color);
   display: inline-block;
   margin-bottom: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Market Sentiment Widget (Sample Design)
+   -------------------------------------------------------------------------- */
+.sentiment-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sentiment-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.sentiment-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.sentiment-donut-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sentiment-donut-wrap svg {
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.sentiment-donut-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.sentiment-donut-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.sentiment-donut-val {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+.sentiment-breakdown {
+  flex: 1;
+  min-width: 135px;
+}
+
+.sentiment-breakdown-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.sentiment-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sentiment-breakdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.sentiment-breakdown-item .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sentiment-breakdown-item .label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-left: 0.55rem;
+}
+
+.sentiment-breakdown-item .pct {
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.sentiment-card-footer {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -1243,6 +1417,9 @@ footer {
 @media (max-width: 1024px) {
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard-grid-2col {
+    grid-template-columns: 1fr !important;
   }
 }
 

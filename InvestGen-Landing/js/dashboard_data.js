@@ -11,6 +11,90 @@ document.addEventListener('DOMContentLoaded', async () => {
         const response = await fetch('data/market_data.json?t=' + new Date().getTime());
         const data = await response.json();
         
+        // --- 0. Dashboard: Market Sentiment Card (Matches Sample Design with Live Current Market State) ---
+        function updateMarketSentiment(regimeData, fullData) {
+            const donutCircle = document.getElementById('sentiment-donut-circle');
+            const donutLabel = document.getElementById('sentiment-donut-label');
+            const donutVal = document.getElementById('sentiment-donut-val');
+            const pctPos = document.getElementById('sentiment-pct-positive');
+            const pctNeu = document.getElementById('sentiment-pct-neutral');
+            const pctNeg = document.getElementById('sentiment-pct-negative');
+            const summaryRegime = document.getElementById('sentiment-summary-regime');
+
+            if (!donutCircle || !donutVal) return;
+
+            // 1. Calculate market breadth from all PSX equities
+            const allStocks = fullData?.all_stocks || [];
+            let posCount = 0, negCount = 0, zeroCount = 0;
+            allStocks.forEach(s => {
+                const ch = Number(s.change) || 0;
+                if (ch > 0) posCount++;
+                else if (ch < 0) negCount++;
+                else zeroCount++;
+            });
+            const total = Math.max(1, allStocks.length);
+            const breadthPos = Math.round((posCount / total) * 100);
+            const breadthNeg = Math.round((negCount / total) * 100);
+            const breadthZero = Math.max(0, 100 - breadthPos - breadthNeg);
+
+            // 2. Read HMM Macro probabilities from /api/market/regime if available
+            const mReg = regimeData?.regime;
+            const probs = mReg?.probabilities;
+            
+            let pNeg = probs?.Bearish ? Math.round(probs.Bearish) : breadthNeg;
+            let pNeu = probs?.Sideways ? Math.round(probs.Sideways) : breadthZero;
+            let pPos = probs?.Bullish ? Math.round(probs.Bullish) : breadthPos;
+
+            // Ensure exact 100% total
+            const totalP = pNeg + pNeu + pPos;
+            if (totalP !== 100 && totalP > 0) {
+                pNeu = Math.max(0, 100 - pNeg - pPos);
+            }
+
+            // 3. Determine dominant sentiment & styling
+            const code = mReg?.code || (pNeg >= pPos && pNeg >= pNeu ? 'Bearish' : (pPos >= pNeg && pPos >= pNeu ? 'Bullish' : 'Sideways'));
+            let dominantLabel = 'Bearish';
+            let dominantPct = pNeg;
+            let dominantColor = '#ef4444'; // Red
+
+            if (code === 'Bullish' || (pPos > pNeg && pPos > pNeu)) {
+                dominantLabel = 'Bullish';
+                dominantPct = pPos;
+                dominantColor = '#10b981'; // Green
+            } else if (code === 'Sideways' || (pNeu > pPos && pNeu > pNeg)) {
+                dominantLabel = 'Neutral';
+                dominantPct = pNeu;
+                dominantColor = '#f59e0b'; // Amber
+            } else {
+                dominantLabel = 'Bearish';
+                dominantPct = pNeg;
+                dominantColor = '#ef4444'; // Red
+            }
+
+            // 4. Update SVG Donut (Circumference: 2 * PI * 48 ≈ 301.59)
+            const circumference = 301.59;
+            const offset = circumference * (1 - (dominantPct / 100));
+
+            donutCircle.style.stroke = dominantColor;
+            donutCircle.style.strokeDashoffset = offset.toFixed(2);
+
+            donutLabel.textContent = dominantLabel;
+            donutLabel.style.color = dominantColor;
+            donutVal.textContent = `${dominantPct}%`;
+
+            if (pctPos) pctPos.textContent = `${pPos}%`;
+            if (pctNeu) pctNeu.textContent = `${pNeu}%`;
+            if (pctNeg) pctNeg.textContent = `${pNeg}%`;
+
+            if (summaryRegime) {
+                summaryRegime.textContent = mReg?.label || `Trending ${dominantLabel}`;
+                summaryRegime.className = dominantLabel === 'Bullish' ? 'bullish' : (dominantLabel === 'Bearish' ? 'bearish' : 'sideways');
+            }
+        }
+
+        // Initialize with local stock data
+        updateMarketSentiment(null, data);
+        
         // --- 1. Dashboard: Top 5 Table ---
         const dashboardTableBody = document.querySelector('#dashboard-top-5-body');
         if (dashboardTableBody) {
@@ -125,6 +209,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                     if (valEl && !moVal) valEl.innerHTML = `${mData.last_close.toLocaleString()} <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.58rem;">LIVE</span>`;
                     if (subEl && !moSub) subEl.innerHTML = `<span class="${mData.change_pct >= 0 ? 'bullish' : 'bearish'}">${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}%</span> as of ${mData.as_of}`;
                 }
+
+                // Update Market Sentiment Card with live HMM probabilities and breadth
+                updateMarketSentiment(mData, data);
             }
         } catch (e) {
             console.warn('Live market regime fetch fallback:', e);

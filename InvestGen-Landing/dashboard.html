@@ -6,7 +6,7 @@
     <title>InvestOPak | Financial Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=15" rel="stylesheet"/>
+    <link href="css/style.css?v=20261017_3" rel="stylesheet"/>
     <style>
         .regime-status-pill, .regime-status-pill.has-tip, .market-status .has-tip, .market-status span.has-tip {
             border-bottom: none !important;
@@ -48,6 +48,7 @@
             <li><a class="active" href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
             <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
             <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
+            <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
             <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
             <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
             <li><a href="calibration.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
@@ -61,10 +62,15 @@
     <!-- Main Content Area -->
     <div class="main-wrapper">
         <header class="top-nav">
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input placeholder="Search ticker, company or sector..." type="text"/>
-                <span class="search-kbd">Ctrl K</span>
+            <div class="top-nav-left">
+                <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input placeholder="Search ticker, company or sector..." type="text"/>
+                    <span class="search-kbd">Ctrl K</span>
+                </div>
             </div>
             <div class="top-nav-actions">
                 <button aria-label="Toggle Theme" id="theme-toggle">
@@ -156,20 +162,88 @@
                 <button class="btn btn-primary" onclick="window.location.href='screener-demo.html'">View AI Analysis <i class="fas fa-arrow-right"></i></button>
             </div>
 
-            <!-- Content Grid: Holdings Quick-View & Top Movers -->
-            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+            <!-- Content Grid: Sentiment, Watchlist & Top Movers -->
+            <div class="dashboard-grid-2col" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.25rem; margin-bottom: 1.25rem;">
                 
-                <!-- Watchlist Quick Cards -->
-                <div class="widget-card" style="margin-bottom: 0;">
-                    <div class="widget-header">
-                        <h3><i class="fas fa-star" style="color: var(--neutral); font-size: 0.85rem;"></i> Active Watchlist</h3>
-                        <a href="watchlist.html" class="btn btn-secondary btn-sm">View All</a>
-                    </div>
-                    <div class="widget-body">
-                        <div id="dashboard-watchlist-grid" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                            <span style="color: var(--text-muted); font-size: 0.85rem;">Loading watchlist data...</span>
+                <!-- Left Column: Market Sentiment + Active Watchlist -->
+                <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                    
+                    <!-- Market Sentiment Card (Matches Sample Design with live current market data) -->
+                    <div class="widget-card sentiment-card" id="market-sentiment-card" style="margin-bottom: 0;">
+                        <div class="widget-header">
+                            <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-chart-pie" style="color: var(--accent-color); font-size: 0.85rem;"></i>
+                                Market Sentiment
+                            </h3>
+                            <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.62rem; padding: 2px 6px;">LIVE PSX</span>
+                        </div>
+                        <div class="widget-body" style="padding: 1.25rem;">
+                            <div class="sentiment-container">
+                                
+                                <!-- Left: Donut Progress Ring -->
+                                <div class="sentiment-donut-wrap">
+                                    <svg width="120" height="120" viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="48" fill="none" stroke="var(--border-color)" stroke-width="9" opacity="0.45"/>
+                                        <circle id="sentiment-donut-circle" cx="60" cy="60" r="48" fill="none" stroke="#ef4444" stroke-width="9" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="90.48" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;"/>
+                                    </svg>
+                                    <div class="sentiment-donut-text">
+                                        <span id="sentiment-donut-label" class="sentiment-donut-label" style="color: #ef4444;">Bearish</span>
+                                        <span id="sentiment-donut-val" class="sentiment-donut-val">70%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Right: Sentiment Breakdown -->
+                                <div class="sentiment-breakdown">
+                                    <div class="sentiment-breakdown-title">
+                                        Sentiment Breakdown
+                                    </div>
+                                    <div class="sentiment-breakdown-list">
+                                        <div class="sentiment-breakdown-item">
+                                            <div style="display: flex; align-items: center;">
+                                                <span class="dot" style="background: #10b981;"></span>
+                                                <span class="label">Positive</span>
+                                            </div>
+                                            <span class="pct" id="sentiment-pct-positive">15%</span>
+                                        </div>
+                                        <div class="sentiment-breakdown-item">
+                                            <div style="display: flex; align-items: center;">
+                                                <span class="dot" style="background: #f59e0b;"></span>
+                                                <span class="label">Neutral</span>
+                                            </div>
+                                            <span class="pct" id="sentiment-pct-neutral">15%</span>
+                                        </div>
+                                        <div class="sentiment-breakdown-item">
+                                            <div style="display: flex; align-items: center;">
+                                                <span class="dot" style="background: #ef4444;"></span>
+                                                <span class="label">Negative</span>
+                                            </div>
+                                            <span class="pct" id="sentiment-pct-negative">70%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            
+                            <div class="sentiment-card-footer">
+                                <span id="sentiment-summary-caption">PSX KSE-100 HMM &amp; 558 Equities</span>
+                                <span style="font-weight: 600;" id="sentiment-summary-regime" class="bearish">Trending Bearish</span>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- Watchlist Quick Cards -->
+                    <div class="widget-card" style="margin-bottom: 0;">
+                        <div class="widget-header">
+                            <h3><i class="fas fa-star" style="color: var(--neutral); font-size: 0.85rem;"></i> Active Watchlist</h3>
+                            <a href="watchlist.html" class="btn btn-secondary btn-sm">View All</a>
+                        </div>
+                        <div class="widget-body">
+                            <div id="dashboard-watchlist-grid" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                <span style="color: var(--text-muted); font-size: 0.85rem;">Loading watchlist data...</span>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
                 <!-- Today's Top 5 PSX Movers Table -->
@@ -205,7 +279,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=2"></script>
-    <script src="js/dashboard_data.js?v=2"></script>
+    <script src="js/main.js?v=20261017_2"></script>
+    <script src="js/dashboard_data.js?v=20261017_3"></script>
 </body>
 </html>
