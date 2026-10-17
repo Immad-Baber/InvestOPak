@@ -6,7 +6,7 @@
     <title>InvestOPak | Quantitative Model Calibration & POC Workbench</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=6" rel="stylesheet"/>
+    <link href="css/style.css?v=20261017_2" rel="stylesheet"/>
     <style>
         .poc-tabs-wrapper {
             display: flex;
@@ -115,6 +115,7 @@
             <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
             <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
             <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
+            <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
             <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
             <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
             <li><a class="active" href="calibration.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
@@ -128,10 +129,15 @@
     <!-- Main Content Area -->
     <div class="main-wrapper">
         <header class="top-nav">
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input placeholder="Search ticker, company or sector..." type="text"/>
-                <span class="search-kbd">Ctrl K</span>
+            <div class="top-nav-left">
+                <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input placeholder="Search ticker, company or sector..." type="text"/>
+                    <span class="search-kbd">Ctrl K</span>
+                </div>
             </div>
             <div class="top-nav-actions">
                 <button aria-label="Toggle Theme" id="theme-toggle">
@@ -953,7 +959,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=2"></script>
+    <script src="js/main.js?v=20261017_2"></script>
     <script src="js/poc_data.js?v=1"></script>
     <script src="js/calibration-poc.js?v=2"></script>
     <script src="js/calibration-live.js?v=2"></script>
