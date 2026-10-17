@@ -983,7 +983,7 @@
         const TONE_COLORS = { bullish: '#10b981', bearish: '#ef4444', neutral: '#f59e0b' };
 
         function loadAnalysis(ticker) {
-            const q = new URLSearchParams({ days: 1260 });
+            const q = new URLSearchParams({ days: 0 });
             if (prefs.goal) q.set('goal', prefs.goal);
             if (prefs.risk) q.set('risk', prefs.risk);
             const url = `${API_BASE}/api/stocks/${encodeURIComponent(ticker)}/analysis?${q}`;
@@ -1156,6 +1156,7 @@
         function disposeOscillator(id) {
             const o = oscillatorCharts[id];
             if (!o) return;
+            try { chartInstance.timeScale().unsubscribeVisibleLogicalRangeChange(o.mainSync); } catch (e) {}
             try { chartInstance.timeScale().unsubscribeVisibleTimeRangeChange(o.mainSync); } catch (e) {}
             try { o.chart.remove(); } catch (e) {}
             o.pane.remove();
@@ -1449,7 +1450,16 @@
                     horzLines: { color: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' },
                 },
                 rightPriceScale: { borderVisible: false },
-                timeScale: { borderVisible: false },
+                timeScale: {
+                    borderVisible: false,
+                    fixLeftEdge: false,
+                    fixRightEdge: false,
+                    rightOffset: 5,
+                    barSpacing: 10,
+                    minBarSpacing: 1,
+                },
+                handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+                handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
             });
 
             ensureRegimeSeries();
@@ -1599,25 +1609,24 @@
                     if(!chartInstance || !candleSeries || currentChartData.length === 0) return;
                     
                     const period = e.target.getAttribute('data-period');
-                    let filtered = [...currentChartData];
-                    if (period === '7D') filtered = currentChartData.slice(-7);
-                    else if (period === '1M') filtered = currentChartData.slice(-30);
-                    else if (period === '3M') filtered = currentChartData.slice(-90);
-                    else if (period === '1Y') filtered = currentChartData.slice(-252);
+                    const totalBars = currentChartData.length;
                     
-                    setCandles(filtered);
-                    chartInstance.timeScale().fitContent();
-                    if (period !== 'ALL' && filtered.length > 0) {
-                        try {
-                            chartInstance.timeScale().setVisibleRange({
-                                from: filtered[0].time,
-                                to: filtered[filtered.length - 1].time
-                            });
-                        } catch (err) {}
+                    if (period === 'ALL') {
+                        chartInstance.timeScale().fitContent();
+                    } else {
+                        let numBars = totalBars;
+                        if (period === '7D') numBars = Math.min(7, totalBars);
+                        else if (period === '1M') numBars = Math.min(22, totalBars);
+                        else if (period === '3M') numBars = Math.min(66, totalBars);
+                        else if (period === '1Y') numBars = Math.min(260, totalBars);
+                        
+                        chartInstance.timeScale().setVisibleLogicalRange({
+                            from: Math.max(0, totalBars - numBars),
+                            to: totalBars - 1
+                        });
                     }
-                    updateChartIndicators();
-                    if (filtered.length > 0) {
-                        updateScreenerLegend(filtered[filtered.length - 1]);
+                    if (currentChartData.length > 0) {
+                        updateScreenerLegend(currentChartData[currentChartData.length - 1]);
                     }
                 });
             });
@@ -1815,7 +1824,9 @@
                                 },
                                 rightPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.1, bottom: 0.1 } },
                                 leftPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.1, bottom: 0.1 } },
-                                timeScale: { borderVisible: false, visible: false },
+                                timeScale: { borderVisible: false, visible: false, fixLeftEdge: false, fixRightEdge: false },
+                                handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+                                handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
                             });
                             
                             // Add a faded candlestick series on the LEFT axis (price scale)
@@ -1850,11 +1861,11 @@
                                 series.createPriceLine({ price: 30, color: 'rgba(16, 185, 129, 0.5)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'OS' });
                             }
                             
-                            // Sync time scales
-                            const mainSync = range => { if (range) chart.timeScale().setVisibleRange(range); };
-                            chartInstance.timeScale().subscribeVisibleTimeRangeChange(mainSync);
-                            chart.timeScale().subscribeVisibleTimeRangeChange(range => {
-                                if (range) chartInstance.timeScale().setVisibleRange(range);
+                            // Sync time scales via logical range
+                            const mainSync = range => { if (range) try { chart.timeScale().setVisibleLogicalRange(range); } catch(e){} };
+                            chartInstance.timeScale().subscribeVisibleLogicalRangeChange(mainSync);
+                            chart.timeScale().subscribeVisibleLogicalRangeChange(range => {
+                                if (range) try { chartInstance.timeScale().setVisibleLogicalRange(range); } catch(e){}
                             });
                             
                             // Fit content to start

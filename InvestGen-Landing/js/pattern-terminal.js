@@ -762,11 +762,10 @@
     }
 
     // --- Render Active Oscillator ---
-    function renderActiveOscillator(filtered) {
-        if (!oscChartInstance || !filtered || !filtered.length) return;
+    function renderActiveOscillator() {
+        if (!oscChartInstance || !allLoadedCandles || !allLoadedCandles.length) return;
 
         const statEl = document.getElementById('terminal-active-osc-stat');
-        const filterTimes = new Set(filtered.map(f => f.time));
 
         // Clear sub-series
         oscMainSeries.setData([]);
@@ -776,7 +775,7 @@
         oscMinusDiSeries.setData([]);
 
         if (currentOscillator === 'RSI') {
-            const rsi = calculateRSI(allLoadedCandles, 14).filter(d => filterTimes.has(d.time));
+            const rsi = calculateRSI(allLoadedCandles, 14);
             oscMainSeries.applyOptions({ color: '#8b5cf6', title: 'RSI 14' });
             oscMainSeries.setData(rsi);
 
@@ -785,69 +784,51 @@
             if (statEl) statEl.innerHTML = `RSI(14): <strong>${lastRsi.toFixed(1)}</strong> <span style="font-size:0.68rem;color:var(--text-muted);">(${rsiStatus})</span>`;
         } else if (currentOscillator === 'MACD') {
             const macdObj = calculateMACD(allLoadedCandles, 12, 26, 9);
-            const mLine = macdObj.macd.filter(d => filterTimes.has(d.time));
-            const sLine = macdObj.signal.filter(d => filterTimes.has(d.time));
-            const hLine = macdObj.hist.filter(d => filterTimes.has(d.time));
-
             oscMainSeries.applyOptions({ color: '#3b82f6', title: 'MACD (12,26)' });
-            oscMainSeries.setData(mLine);
+            oscMainSeries.setData(macdObj.macd);
             oscSignalSeries.applyOptions({ color: '#f59e0b', title: 'Signal (9)' });
-            oscSignalSeries.setData(sLine);
-            oscHistSeries.setData(hLine);
+            oscSignalSeries.setData(macdObj.signal);
+            oscHistSeries.setData(macdObj.hist);
 
-            const lastHist = hLine.length ? hLine[hLine.length - 1].value : 0;
+            const lastHist = macdObj.hist.length ? macdObj.hist[macdObj.hist.length - 1].value : 0;
             if (statEl) statEl.innerHTML = `MACD: <strong>${lastHist >= 0 ? '+' : ''}${lastHist.toFixed(2)}</strong> <span style="font-size:0.68rem;color:${lastHist >= 0 ? '#10b981' : '#ef4444'};">(${lastHist >= 0 ? 'Bullish' : 'Bearish'} Momentum)</span>`;
         } else if (currentOscillator === 'ADX') {
             const adxObj = calculateADX(allLoadedCandles, 14);
-            const adxData = adxObj.adx.filter(d => filterTimes.has(d.time));
-            const pDiData = adxObj.plusDi.filter(d => filterTimes.has(d.time));
-            const mDiData = adxObj.minusDi.filter(d => filterTimes.has(d.time));
-
             oscMainSeries.applyOptions({ color: '#f59e0b', title: 'ADX (14)' });
-            oscMainSeries.setData(adxData);
-            oscPlusDiSeries.setData(pDiData);
-            oscMinusDiSeries.setData(mDiData);
+            oscMainSeries.setData(adxObj.adx);
+            oscPlusDiSeries.setData(adxObj.plusDi);
+            oscMinusDiSeries.setData(adxObj.minusDi);
 
-            const lastAdx = adxData.length ? adxData[adxData.length - 1].value : 20;
+            const lastAdx = adxObj.adx.length ? adxObj.adx[adxObj.adx.length - 1].value : 20;
             const trendStrength = lastAdx > 25 ? 'Strong Trend' : 'Weak / Ranging';
             if (statEl) statEl.innerHTML = `ADX(14): <strong>${lastAdx.toFixed(1)}</strong> <span style="font-size:0.68rem;color:var(--text-muted);">(${trendStrength})</span>`;
         } else if (currentOscillator === 'ATR') {
-            const atr = calculateATR(allLoadedCandles, 14).filter(d => filterTimes.has(d.time));
+            const atr = calculateATR(allLoadedCandles, 14);
             oscMainSeries.applyOptions({ color: '#ec4899', title: 'ATR (14)' });
             oscMainSeries.setData(atr);
 
             const lastAtr = atr.length ? atr[atr.length - 1].value : 0;
             if (statEl) statEl.innerHTML = `ATR(14): <strong>PKR ${lastAtr.toFixed(2)}</strong> <span style="font-size:0.68rem;color:var(--text-muted);">(Expected Daily Range)</span>`;
         } else if (currentOscillator === 'OBV') {
-            const obv = calculateOBV(allLoadedCandles).filter(d => filterTimes.has(d.time));
+            const obv = calculateOBV(allLoadedCandles);
             oscMainSeries.applyOptions({ color: '#06b6d4', title: 'OBV' });
             oscMainSeries.setData(obv);
 
             const lastObv = obv.length ? obv[obv.length - 1].value : 0;
             if (statEl) statEl.innerHTML = `OBV: <strong>${formatVolume(lastObv)}</strong> <span style="font-size:0.68rem;color:var(--text-muted);">(Volume Flow)</span>`;
         }
-
-        oscChartInstance.timeScale().fitContent();
     }
 
     // --- Filter & Apply Active Timeframe ---
     function applyTimeframeData() {
         if (!allLoadedCandles || allLoadedCandles.length === 0 || !candlestickSeries) return;
 
-        let filtered = [...allLoadedCandles];
-        if (currentPeriod === '1M') filtered = allLoadedCandles.slice(-22);
-        else if (currentPeriod === '3M') filtered = allLoadedCandles.slice(-66);
-        else if (currentPeriod === '6M') filtered = allLoadedCandles.slice(-132);
-        else if (currentPeriod === '1Y') filtered = allLoadedCandles.slice(-260);
-
-        if (filtered.length === 0) filtered = [...allLoadedCandles];
-
-        // 1. Candlesticks
-        candlestickSeries.setData(filtered);
+        // 1. Candlesticks (ALWAYS retain 100% full historical candles back to 2000-2002)
+        candlestickSeries.setData(allLoadedCandles);
 
         // 2. Volume
         if (volumeSeries) {
-            const volData = filtered.map(c => ({
+            const volData = allLoadedCandles.map(c => ({
                 time: c.time,
                 value: c.volume || 100000,
                 color: c.close >= c.open ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)'
@@ -855,25 +836,23 @@
             volumeSeries.setData(activeIndicators.volume ? volData : []);
         }
 
-        const filterTimes = new Set(filtered.map(f => f.time));
-
-        // 3. EMAs
+        // 3. EMAs across full history
         const ema20 = calculateEMA(allLoadedCandles, 20);
         const ema50 = calculateEMA(allLoadedCandles, 50);
         const ema200 = calculateEMA(allLoadedCandles, 200);
 
-        if (ema20Series) ema20Series.setData(activeIndicators.ema20 ? ema20.filter(d => filterTimes.has(d.time)) : []);
-        if (ema50Series) ema50Series.setData(activeIndicators.ema50 ? ema50.filter(d => filterTimes.has(d.time)) : []);
-        if (ema200Series) ema200Series.setData(activeIndicators.ema200 ? ema200.filter(d => filterTimes.has(d.time)) : []);
+        if (ema20Series) ema20Series.setData(activeIndicators.ema20 ? ema20 : []);
+        if (ema50Series) ema50Series.setData(activeIndicators.ema50 ? ema50 : []);
+        if (ema200Series) ema200Series.setData(activeIndicators.ema200 ? ema200 : []);
 
-        // 4. Bollinger Bands
+        // 4. Bollinger Bands across full history
         const bb = calculateBollinger(allLoadedCandles, 20, 2.0);
-        if (bbUpperSeries) bbUpperSeries.setData(activeIndicators.bb ? bb.upper.filter(d => filterTimes.has(d.time)) : []);
-        if (bbMidSeries) bbMidSeries.setData(activeIndicators.bb ? bb.mid.filter(d => filterTimes.has(d.time)) : []);
-        if (bbLowerSeries) bbLowerSeries.setData(activeIndicators.bb ? bb.lower.filter(d => filterTimes.has(d.time)) : []);
+        if (bbUpperSeries) bbUpperSeries.setData(activeIndicators.bb ? bb.upper : []);
+        if (bbMidSeries) bbMidSeries.setData(activeIndicators.bb ? bb.mid : []);
+        if (bbLowerSeries) bbLowerSeries.setData(activeIndicators.bb ? bb.lower : []);
 
         // 5. Candlestick Patterns
-        detectedFormations = detectPatterns(filtered);
+        detectedFormations = detectPatterns(allLoadedCandles);
         if (activeIndicators.patterns && detectedFormations.length > 0) {
             const markers = detectedFormations.map(pat => ({
                 time: pat.time,
@@ -889,11 +868,31 @@
             candlestickSeries.setMarkers([]);
         }
 
-        renderFormationsList(detectedFormations);
-        renderActiveOscillator(filtered);
+        renderFormationsList(detectedFormations.slice(-80));
+        renderActiveOscillator();
 
-        chartInstance.timeScale().fitContent();
-        if (filtered.length > 0) updateOHLCLegend(filtered[filtered.length - 1]);
+        // 6. Viewport Navigation / Zoom without slicing data
+        const totalBars = allLoadedCandles.length;
+        if (currentPeriod === 'ALL') {
+            chartInstance.timeScale().fitContent();
+            if (oscChartInstance) oscChartInstance.timeScale().fitContent();
+        } else {
+            let numBars = totalBars;
+            if (currentPeriod === '7D') numBars = Math.min(7, totalBars);
+            else if (currentPeriod === '1M') numBars = Math.min(22, totalBars);
+            else if (currentPeriod === '3M') numBars = Math.min(66, totalBars);
+            else if (currentPeriod === '6M') numBars = Math.min(132, totalBars);
+            else if (currentPeriod === '1Y') numBars = Math.min(260, totalBars);
+
+            const targetRange = {
+                from: Math.max(0, totalBars - numBars),
+                to: totalBars - 1
+            };
+            chartInstance.timeScale().setVisibleLogicalRange(targetRange);
+            if (oscChartInstance) oscChartInstance.timeScale().setVisibleLogicalRange(targetRange);
+        }
+
+        if (allLoadedCandles.length > 0) updateOHLCLegend(allLoadedCandles[allLoadedCandles.length - 1]);
     }
 
     // --- Render Formations in Right Panel ---
@@ -957,51 +956,28 @@
         }
         if (el) el.classList.add('formation-focused');
 
-        // Locate target candle index in current timeframe data
-        let targetIdx = currentChartData.findIndex(c => c.time === targetDate);
-        if (targetIdx === -1) {
-            // If date falls outside current timeframe slice, switch timeframe to ALL to ensure candle is visible
-            currentPeriod = 'ALL';
-            document.querySelectorAll('.term-btn[data-period]').forEach(b => {
-                b.classList.toggle('active', b.dataset.period === 'ALL');
-            });
-            applyTimeframeData();
-            targetIdx = currentChartData.findIndex(c => c.time === targetDate);
-        }
+        // Locate target candle index in loaded data
+        let targetIdx = allLoadedCandles.findIndex(c => c.time === targetDate);
 
         if (targetIdx !== -1) {
-            const candle = currentChartData[targetIdx];
+            const candle = allLoadedCandles[targetIdx];
             updateOHLCLegend(candle);
 
             // Center candle in viewport (14 candles before, 14 candles after)
             const windowRadius = 14;
             const fromIdx = Math.max(0, targetIdx - windowRadius);
-            const toIdx = Math.min(currentChartData.length - 1, targetIdx + windowRadius);
+            const toIdx = Math.min(allLoadedCandles.length - 1, targetIdx + windowRadius);
 
             if (chartInstance && chartInstance.timeScale()) {
                 try {
-                    chartInstance.timeScale().setVisibleRange({
-                        from: currentChartData[fromIdx].time,
-                        to: currentChartData[toIdx].time,
-                    });
-                } catch (e) {
-                    try {
-                        chartInstance.timeScale().setVisibleLogicalRange({ from: fromIdx, to: toIdx });
-                    } catch (err) {}
-                }
+                    chartInstance.timeScale().setVisibleLogicalRange({ from: fromIdx, to: toIdx });
+                } catch (err) {}
             }
 
             if (oscChartInstance && oscChartInstance.timeScale()) {
                 try {
-                    oscChartInstance.timeScale().setVisibleRange({
-                        from: currentChartData[fromIdx].time,
-                        to: currentChartData[toIdx].time,
-                    });
-                } catch (e) {
-                    try {
-                        oscChartInstance.timeScale().setVisibleLogicalRange({ from: fromIdx, to: toIdx });
-                    } catch (err) {}
-                }
+                    oscChartInstance.timeScale().setVisibleLogicalRange({ from: fromIdx, to: toIdx });
+                } catch (err) {}
             }
 
             // Flash toast indicator on OHLC legend
@@ -1307,12 +1283,7 @@
                 document.querySelectorAll('.osc-btn[data-osc]').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentOscillator = btn.dataset.osc;
-                let filtered = [...allLoadedCandles];
-                if (currentPeriod === '1M') filtered = allLoadedCandles.slice(-22);
-                else if (currentPeriod === '3M') filtered = allLoadedCandles.slice(-66);
-                else if (currentPeriod === '6M') filtered = allLoadedCandles.slice(-132);
-                else if (currentPeriod === '1Y') filtered = allLoadedCandles.slice(-260);
-                renderActiveOscillator(filtered);
+                renderActiveOscillator();
             });
         });
 

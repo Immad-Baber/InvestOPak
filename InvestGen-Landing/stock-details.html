@@ -244,7 +244,17 @@
                         horzLines: { color: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' },
                     },
                     rightPriceScale: { borderVisible: false },
-                    timeScale: { borderVisible: false, timeVisible: true },
+                    timeScale: {
+                        borderVisible: false,
+                        timeVisible: true,
+                        fixLeftEdge: false,
+                        fixRightEdge: false,
+                        rightOffset: 5,
+                        barSpacing: 10,
+                        minBarSpacing: 1,
+                    },
+                    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+                    handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
                 });
 
                 const candlestickSeries = chart.addCandlestickSeries({
@@ -311,41 +321,27 @@
                         e.target.classList.add('active');
 
                         const period = e.target.getAttribute('data-period');
-                        let filteredData = [...mockData];
+                        const totalBars = mockData.length;
                         
                         if (period === 'ALL') {
-                            filteredData = mockData;
+                            chart.timeScale().fitContent();
                             window.investOPakVisibleStartTime = null;
                             window.investOPakVisibleEndTime = null;
-                        } else if (period === '3M') {
-                            // Show strictly the last 3 months (~65 trading days)
-                            filteredData = mockData.slice(-65);
-                            window.investOPakVisibleStartTime = filteredData[0]?.time;
-                            window.investOPakVisibleEndTime = filteredData[filteredData.length - 1]?.time;
-                        } else if (period === '1M') {
-                            // Show strictly the last 1 month (~22 trading days)
-                            filteredData = mockData.slice(-22);
-                            window.investOPakVisibleStartTime = filteredData[0]?.time;
-                            window.investOPakVisibleEndTime = filteredData[filteredData.length - 1]?.time;
-                        } else if (period === '7D') {
-                            // Show strictly the last 7 trading days
-                            filteredData = mockData.slice(-7);
-                            window.investOPakVisibleStartTime = filteredData[0]?.time;
-                            window.investOPakVisibleEndTime = filteredData[filteredData.length - 1]?.time;
+                        } else {
+                            let numBars = totalBars;
+                            if (period === '7D') numBars = Math.min(7, totalBars);
+                            else if (period === '1M') numBars = Math.min(22, totalBars);
+                            else if (period === '3M') numBars = Math.min(66, totalBars);
+
+                            const fromIdx = Math.max(0, totalBars - numBars);
+                            const toIdx = totalBars - 1;
+                            chart.timeScale().setVisibleLogicalRange({ from: fromIdx, to: toIdx });
+                            window.investOPakVisibleStartTime = mockData[fromIdx]?.time;
+                            window.investOPakVisibleEndTime = mockData[toIdx]?.time;
                         }
                         
-                        candlestickSeries.setData(filteredData);
                         if (typeof window.investOPakReapplyIndicators === 'function') {
                             window.investOPakReapplyIndicators();
-                        }
-                        chart.timeScale().fitContent();
-                        if (period !== 'ALL' && filteredData.length > 0) {
-                            try {
-                                chart.timeScale().setVisibleRange({
-                                    from: filteredData[0].time,
-                                    to: filteredData[filteredData.length - 1].time
-                                });
-                            } catch (err) {}
                         }
                     });
                 });

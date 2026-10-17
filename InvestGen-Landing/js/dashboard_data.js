@@ -410,11 +410,13 @@ function renderChart(chartData, containerId) {
             borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
             fixLeftEdge: false,
             fixRightEdge: false,
-            rightOffset: 0,
+            rightOffset: 5,
+            barSpacing: 10,
+            minBarSpacing: 1,
             lockVisibleTimeRangeOnResize: false,
         },
-        handleScroll: { mouseWheel: true, pressedMouseMove: true },
-        handleScale: { mouseWheel: true, pinch: true },
+        handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+        handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
     });
 
     const candlestickSeries = chart.addSeries(LightweightCharts.CandlestickSeries, {
@@ -496,21 +498,20 @@ function renderChart(chartData, containerId) {
                 e.target.classList.add('active');
                 
                 const period = e.target.dataset.period;
-                let filteredData = [...sortedData];
+                const totalBars = sortedData.length;
                 
-                if (period === '7D') filteredData = sortedData.slice(-7);
-                else if (period === '1M') filteredData = sortedData.slice(-22);
-                else if (period === '3M') filteredData = sortedData.slice(-65);
-                
-                candlestickSeries.setData(filteredData);
-                chart.timeScale().fitContent();
-                if (period !== 'ALL' && filteredData.length > 0) {
-                    try {
-                        chart.timeScale().setVisibleRange({
-                            from: filteredData[0].time,
-                            to: filteredData[filteredData.length - 1].time
-                        });
-                    } catch (err) {}
+                if (period === 'ALL') {
+                    chart.timeScale().fitContent();
+                } else {
+                    let numBars = totalBars;
+                    if (period === '7D') numBars = Math.min(7, totalBars);
+                    else if (period === '1M') numBars = Math.min(22, totalBars);
+                    else if (period === '3M') numBars = Math.min(66, totalBars);
+                    
+                    chart.timeScale().setVisibleLogicalRange({
+                        from: Math.max(0, totalBars - numBars),
+                        to: totalBars - 1
+                    });
                 }
             });
         });
