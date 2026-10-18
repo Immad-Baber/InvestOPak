@@ -1,0 +1,131 @@
+{
+  "ticker": "ABSON",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true
+  },
+  "overall": {
+    "predictions": 41,
+    "resolved": 0
+  },
+  "by_year": [
+    {
+      "year": 2017,
+      "tickers": 1,
+      "days": 20,
+      "resolved": 0,
+      "pct_said_bearish": 0.0,
+      "pct_actual_bearish": null,
+      "pct_said_sideways": 1.0,
+      "pct_actual_sideways": null,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": null,
+      "mean_actual_year_return": 0.0,
+      "said_mostly": "Sideways",
+      "actually_mostly": null,
+      "actual_year_return": 0.0
+    },
+    {
+      "year": 2021,
+      "tickers": 1,
+      "days": 2,
+      "resolved": 0,
+      "pct_said_bearish": 0.0,
+      "pct_actual_bearish": null,
+      "pct_said_sideways": 1.0,
+      "pct_actual_sideways": null,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": null,
+      "mean_actual_year_return": 0.0,
+      "said_mostly": "Sideways",
+      "actually_mostly": null,
+      "actual_year_return": 0.0
+    },
+    {
+      "year": 2024,
+      "tickers": 1,
+      "days": 19,
+      "resolved": 0,
+      "pct_said_bearish": 0.0,
+      "pct_actual_bearish": null,
+      "pct_said_sideways": 1.0,
+      "pct_actual_sideways": null,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": null,
+      "mean_actual_year_return": 0.0,
+      "said_mostly": "Sideways",
+      "actually_mostly": null,
+      "actual_year_return": 0.0
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "ABSON",
+      "test_year": 2017,
+      "status": "ok",
+      "train_start": "2003-02-07",
+      "train_end": "2016-12-30",
+      "train_rows": 405,
+      "test_days": 20,
+      "models_used": 5,
+      "actual_year_return": 0.0,
+      "pct_said_bearish": 0.0,
+      "pct_said_sideways": 1.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.0,
+      "pct_actual_sideways": 0.0,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Sideways",
+      "actually_mostly": null
+    },
+    {
+      "ticker": "ABSON",
+      "test_year": 2021,
+      "status": "ok",
+      "train_start": "2003-02-07",
+      "train_end": "2017-01-27",
+      "train_rows": 425,
+      "test_days": 2,
+      "models_used": 5,
+      "actual_year_return": 0.0,
+      "pct_said_bearish": 0.0,
+      "pct_said_sideways": 1.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.0,
+      "pct_actual_sideways": 0.0,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Sideways",
+      "actually_mostly": null
+    },
+    {
+      "ticker": "ABSON",
+      "test_year": 2024,
+      "status": "ok",
+      "train_start": "2003-02-07",
+      "train_end": "2021-10-29",
+      "train_rows": 427,
+      "test_days": 19,
+      "models_used": 5,
+      "actual_year_return": 0.0,
+      "pct_said_bearish": 0.0,
+      "pct_said_sideways": 1.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.0,
+      "pct_actual_sideways": 0.0,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Sideways",
+      "actually_mostly": null
+    }
+  ]
+}

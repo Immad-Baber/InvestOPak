@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>InvestOPak | Signal Track Record</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="css/style.css?v=20261017_2" rel="stylesheet"/>
+    <style>
+        /* Chart colours: up / sideways / down. Sideways is a neutral gray (not amber) so it can
+           never be confused with "down" red; every segment is also labelled in text. */
+        :root { --tr-up:#059669; --tr-side:#94a3b8; --tr-down:#dc2626; }
+        [data-theme="dark"] { --tr-up:#0d9668; --tr-side:#64748b; --tr-down:#ef4444; }
+
+        .tr-intro { max-width: 760px; color: var(--text-secondary); font-size: .92rem; line-height: 1.6; margin: .35rem 0 0; }
+        .tr-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        .tr-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.1rem 1.2rem; box-shadow: var(--shadow-xs); min-width: 0; }
+        .tr-card h3 { margin: 0 0 .35rem; font-size: 1rem; }
+        .tr-section { margin: 1.5rem 0 .75rem; }
+        .tr-section h2 { font-size: 1.15rem; margin: 0 0 .25rem; }
+        .tr-section p { margin: 0; color: var(--text-secondary); font-size: .88rem; line-height: 1.55; }
+
+        .tr-hero { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+        @media (max-width: 760px) { .tr-hero { grid-template-columns: 1fr; } }
+        .tr-big { font-family: 'Outfit', sans-serif; font-size: 3rem; font-weight: 800; line-height: 1; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+        .tr-big small { font-size: 1.1rem; font-weight: 700; color: var(--text-secondary); }
+        .tr-compare { display: flex; flex-direction: column; gap: .7rem; }
+        .tr-bar-row { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem; gap: .6rem; align-items: center; font-size: .82rem; color: var(--text-secondary); }
+        .tr-bar-row .lbl { grid-column: 1 / -1; margin-bottom: -.35rem; }
+        .tr-track { height: 10px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; }
+        .tr-fill { height: 100%; background: var(--accent-color); border-radius: 0 4px 4px 0; }
+        .tr-fill.muted { background: var(--border-strong); }
+        .tr-val { text-align: right; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+        .tr-verdict { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem .9rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-primary); font-size: .88rem; line-height: 1.5; margin-top: 1rem; }
+        .tr-verdict i { margin-top: .2rem; }
+        .tr-verdict[data-level="useful"] { border-color: var(--bullish-border); background: var(--bullish-bg); }
+        .tr-verdict[data-level="slight"], .tr-verdict[data-level="no_edge"] { border-color: var(--neutral-border); background: var(--neutral-bg); }
+        .tr-pill { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-secondary); white-space: nowrap; }
+
+        .tr-signal { border-top: 4px solid var(--border-color); }
+        .tr-signal[data-code="Bullish"] { border-top-color: var(--tr-up); }
+        .tr-signal[data-code="Sideways"] { border-top-color: var(--tr-side); }
+        .tr-signal[data-code="Bearish"] { border-top-color: var(--tr-down); }
+        .tr-signal .pct { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .tr-signal .sub { font-size: .8rem; color: var(--text-secondary); line-height: 1.5; }
+
+        /* Year-by-year table with a stacked "what we said" bar per year */
+        .tr-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table.tr-years { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 640px; }
+        .tr-years th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; color: var(--text-muted); font-weight: 700; padding: .45rem .5rem; border-bottom: 1px solid var(--border-color); }
+        .tr-years td { padding: .5rem; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; font-variant-numeric: tabular-nums; }
+        .tr-years td.num, .tr-years th.num { text-align: right; }
+        .tr-years tr:hover td { background: var(--bg-hover); }
+        .tr-mix { display: flex; gap: 2px; height: 12px; min-width: 160px; }
+        .tr-mix + .tr-mix { margin-top: 3px; }
+        .tr-mixtag { font-size: .68rem; color: var(--text-muted); display: inline-block; width: 3.6rem; }
+        .tr-mix span { display: block; height: 100%; }
+        .tr-mix span:first-child { border-radius: 4px 0 0 4px; }
+        .tr-mix span:last-child { border-radius: 0 4px 4px 0; }
+        .tr-mix span:only-child { border-radius: 4px; }
+        .tr-mix .up { background: var(--tr-up); } .tr-mix .side { background: var(--tr-side); } .tr-mix .down { background: var(--tr-down); }
+        .tr-mixlbl { font-size: .72rem; color: var(--text-secondary); margin-top: 3px; white-space: nowrap; }
+        .tr-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .78rem; color: var(--text-secondary); margin: .5rem 0 .75rem; }
+        .tr-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+        .tr-arrow-up { color: var(--bullish); } .tr-arrow-down { color: var(--bearish); }
+
+        .tr-tip { position: fixed; z-index: 100; pointer-events: none; display: none; background: var(--bg-secondary); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); padding: 8px 10px; font-size: .78rem; line-height: 1.5; max-width: 260px; color: var(--text-primary); }
+
+        .tr-search { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+        .tr-search input { flex: 1 1 180px; max-width: 260px; text-transform: uppercase; }
+        .tr-note-list { margin: .25rem 0 0; padding-left: 1.1rem; color: var(--text-secondary); font-size: .86rem; line-height: 1.65; }
+        .tr-muted { color: var(--text-muted); font-size: .8rem; }
+        .tr-loading { color: var(--text-secondary); font-size: .9rem; padding: 2rem 0; }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a class="logo" href="index.html">Invest<span>OPak</span></a>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
+            <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
+            <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
+            <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+            <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
+            <li><a class="active" href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
+            <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-nav">
+            <div class="top-nav-left">
+                <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="top-nav-actions">
+                <button aria-label="Toggle Theme" id="theme-toggle"><i class="fas fa-moon"></i></button>
+                <a class="nav-icon-btn" href="notifications.html"><i class="fas fa-bell"></i><span class="badge">2</span></a>
+                <a class="user-profile" href="profile.html"><div class="avatar">IB</div><span>Immad Baber</span></a>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="welcome-header">
+                <div>
+                    <h1>How often is our market regime right?</h1>
+                    <p class="tr-intro" id="tr-method">We replayed PSX history as if the app had been running live, then checked every day's regime label against what prices show the market was really doing.</p>
+                </div>
+            </div>
+
+            <div id="tr-root" class="tr-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading the track record…</div>
+            <div id="tr-error" class="tr-card" style="display:none;"></div>
+
+            <div id="tr-content" style="display:none;">
+                <!-- 1. Headline for the whole market -->
+                <section class="tr-card" aria-labelledby="tr-hero-title">
+                    <div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:baseline;">
+                        <h3 id="tr-hero-title">KSE-100 index · <span id="tr-hero-period"></span></h3>
+                        <span class="tr-pill" id="tr-hero-days"></span>
+                    </div>
+                    <div class="tr-hero" style="margin-top:.75rem;">
+                        <div>
+                            <div class="tr-big" id="tr-hero-big"></div>
+                            <p style="margin:.5rem 0 0;font-size:.95rem;line-height:1.55;" id="tr-hero-text"></p>
+                        </div>
+                        <div class="tr-compare" id="tr-hero-compare" aria-label="Comparison with simple rules"></div>
+                    </div>
+                    <div class="tr-verdict" id="tr-hero-verdict"></div>
+                </section>
+
+                <!-- 2. Each regime -->
+                <div class="tr-section">
+                    <h2>When we named each regime, how often was it right? (KSE-100)</h2>
+                    <p>The gray line under each number shows how often the market was really in that regime anyway. A useful label should be clearly above its gray line.</p>
+                </div>
+                <div class="tr-grid" id="tr-signals"></div>
+
+                <!-- 3. Year by year -->
+                <div class="tr-section">
+                    <h2>Year by year: what we said vs what was really happening</h2>
+                    <p>For each year, the top bar shows how many days we called each regime and the bottom bar shows what the market was really doing on those days.</p>
+                </div>
+                <section class="tr-card">
+                    <div class="tr-legend" aria-hidden="true">
+                        <span><i style="background:var(--tr-up)"></i>Upward trend</span>
+                        <span><i style="background:var(--tr-side)"></i>Sideways</span>
+                        <span><i style="background:var(--tr-down)"></i>Downward trend</span>
+                    </div>
+                    <div class="tr-table-wrap"><table class="tr-years" id="tr-years-market"></table></div>
+                </section>
+
+                <!-- 4. Speed, consistency, risk + trust in the percentages -->
+                <div class="tr-grid" style="margin-top:1rem;">
+                    <section class="tr-card">
+                        <h3>How quickly does it notice a change?</h3>
+                        <div id="tr-speed" style="font-size:.88rem;line-height:1.65;"></div>
+                    </section>
+                    <section class="tr-card">
+                        <h3>Can you trust the percentages?</h3>
+                        <p class="tr-muted" style="margin:0 0 .8rem;">The model on its own sounds far more certain than it should. That is why stock pages show an <strong>adjusted chance</strong> that the label is right, learnt from these past results.</p>
+                        <div class="tr-compare" id="tr-confidence"></div>
+                    </section>
+                </div>
+
+                <!-- 5. Any stock -->
+                <div class="tr-section">
+                    <h2>Check a specific stock</h2>
+                    <p>Results for one stock rest on fewer days, so they vary more. Stocks with less than two years of price history can't be tested yet.</p>
+                </div>
+                <section class="tr-card">
+                    <form class="tr-search" id="tr-stock-form">
+                        <label for="tr-stock-input" class="tr-muted">Ticker</label>
+                        <input id="tr-stock-input" class="form-control" list="tr-ticker-list" placeholder="e.g. FFC" autocomplete="off"/>
+                        <datalist id="tr-ticker-list"></datalist>
+                        <button class="btn btn-primary btn-sm" type="submit">Show track record</button>
+                    </form>
+                    <div id="tr-stock" style="margin-top:1rem;"></div>
+                </section>
+
+                <!-- 6. All stocks -->
+                <div class="tr-section"><h2>Across all tested stocks</h2></div>
+                <section class="tr-card" id="tr-all"></section>
+
+                <!-- 7. What it means -->
+                <div class="tr-section"><h2>What this means for you</h2></div>
+                <section class="tr-card">
+                    <ul class="tr-note-list" id="tr-meaning">
+                        <li>The regime label is a quick summary of how the market has been behaving recently. Check it against the price chart; don't rely on it alone.</li>
+                        <li>Look at the <strong>adjusted chance</strong> on a stock's page rather than the pattern-match strength. The adjusted number is the one that matched reality in past tests.</li>
+                        <li>A new trend usually takes several trading days to show up in the label, so the label lags real turning points.</li>
+                        <li>Past results do not guarantee future results. Always combine these signals with your own research and risk limits.</li>
+                    </ul>
+                    <p class="tr-muted" style="margin:.9rem 0 0;" id="tr-limits"></p>
+                    <p class="tr-muted" style="margin:.4rem 0 0;">Researchers can find the full statistical detail on the <a href="calibration.html">technical calibration page</a>.</p>
+                </section>
+            </div>
+            <div class="tr-tip" id="tr-tip" role="tooltip"></div>
+        </main>
+    </div>
+
+    <script src="js/main.js?v=20261017_2"></script>
+    <script src="js/track-record.js?v=2"></script>
+    <script src="js/live-market.js?v=20261018_1"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "ticker": "GLAT",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 35,
+    "resolved": 25,
+    "period": "2015-01-01 to 2015-06-09",
+    "accuracy": {
+      "hmm": 0.64,
+      "simple_trend_rule": 0.68,
+      "always_most_common_regime": 1.0,
+      "most_common_regime": "Bearish"
+    },
+    "kappa": {
+      "hmm": 0.0,
+      "simple_trend_rule": 0.0
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 16,
+        "share_said": 0.64,
+        "actual_days": 25,
+        "share_actual": 1.0,
+        "right_when_said": 1.0,
+        "caught_when_true": 0.64,
+        "mean_confidence": 1.0
+      },
+      "Sideways": {
+        "said_days": 9,
+        "share_said": 0.36,
+        "actual_days": 0,
+        "share_actual": 0.0,
+        "right_when_said": 0.0,
+        "caught_when_true": null,
+        "mean_confidence": 0.9484
+      },
+      "Bullish": {
+        "said_days": 0,
+        "share_said": 0.0,
+        "actual_days": 0,
+        "share_actual": 0.0,
+        "right_when_said": null,
+        "caught_when_true": null,
+        "mean_confidence": null
+      }
+    },
+    "balanced_accuracy": 0.64,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 16,
+        "Sideways": 0,
+        "Bullish": 0
+      },
+      "Sideways": {
+        "Bearish": 9,
+        "Sideways": 0,
+        "Bullish": 0
+      },
+      "Bullish": {
+        "Bearish": 0,
+        "Sideways": 0,
+        "Bullish": 0
+      }
+    },
+    "hindsight_agreement": 0.84,
+    "hindsight_accuracy": 0.8,
+    "detection": {
+      "episodes": 1,
+      "caught_pct": 1.0,
+      "median_delay_days": 9.0,
+      "mean_delay_days": 9.0
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.5679,
+      "Sideways": 0.552
+    },
+    "raw_confidence": {
+      "brier": 0.3291,
+      "log_loss": 3.1109,
+      "ece": 0.3414,
+      "auc": 0.7847,
+      "mean_prob": 0.9814
+    },
+    "flips_per_100_days": 5.88
+  },
+  "by_year": [
+    {
+      "year": 2015,
+      "tickers": 1,
+      "days": 35,
+      "resolved": 25,
+      "hmm_accuracy": 0.64,
+      "simple_rule_accuracy": 0.68,
+      "kappa": 0.0,
+      "brier_raw": 0.3291,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.6857,
+      "pct_actual_bearish": 1.0,
+      "pct_said_sideways": 0.3143,
+      "pct_actual_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.0,
+      "mean_actual_year_return": -0.4873,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": -0.4873
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "GLAT",
+      "test_year": 2015,
+      "status": "ok",
+      "train_start": "2004-01-23",
+      "train_end": "2014-12-31",
+      "train_rows": 437,
+      "test_days": 35,
+      "models_used": 5,
+      "actual_year_return": -0.48731094591130475,
+      "pct_said_bearish": 0.6857142857142857,
+      "pct_said_sideways": 0.3142857142857143,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 1.0,
+      "pct_actual_sideways": 0.0,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish"
+    }
+  ]
+}

@@ -5,7 +5,9 @@
   let configured = defaults(), lineSeries = [];
   const fmt = (n, digits=2) => Number.isFinite(Number(n)) ? Number(n).toFixed(digits) : '—';
   const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const getCloses = () => (window.investOPakAnalysis?.candles || []).map(c => Number(c.close));
+  // Full price history comes from the fast /candles endpoint; the analysis payload now only carries the latest bar.
+  const getCandles = () => window.investOPakCandleData || window.investOPakAnalysis?.candles || [];
+  const getCloses = () => getCandles().map(c => Number(c.close));
   function sma(values, n) { return values.map((_,i) => i+1<n ? null : values.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n); }
   function ema(values,n) {
     const out=Array(values.length).fill(null); if(values.length<n)return out;
@@ -21,19 +23,17 @@
     return out;
   }
   function addLineData(id, period, key, values) {
-    if(!window.investOPakChart || !window.investOPakAnalysis) return;
-    const candles=window.investOPakAnalysis.candles || [];
-    const visibleStart = window.investOPakVisibleStartTime || null;
+    if(!window.investOPakChart) return;
+    const candles=getCandles();
     const series=window.investOPakChart.addLineSeries({color: key==='ema'?'#2563eb':key==='sma'?'#10b981':key==='bb'?'#8b5cf6':'#f59e0b',lineWidth:2,priceLineVisible:false,lastValueVisible:true});
     const points = values.map((v,i)=>v==null||!Number.isFinite(v)?null:{time:candles[i]?.time,value:v}).filter(Boolean);
-    const filteredPoints = visibleStart ? points.filter(p => p.time >= visibleStart) : points;
-    series.setData(filteredPoints);
+    series.setData(points);      // full history: the year-range filter only moves the visible window
     lineSeries.push(series);
   }
   function applyIndicators() {
     lineSeries.forEach(s=>{try{window.investOPakChart.removeSeries(s);}catch{}});
     lineSeries=[];
-    const closes=getCloses(), candles=window.investOPakAnalysis?.candles||[];
+    const closes=getCloses();
     if(!closes.length){byId('indicator-result-note').textContent='Waiting for real price history from the backend.';return;}
     const result=[];
     configured.forEach((item,index)=>{
@@ -83,6 +83,29 @@
     }));
     applyIndicators();
   }
+  // Past out-of-sample accuracy of the current signal for this stock (yearly walk-forward test).
+  async function renderTrackRecord(ticker, code) {
+    const el = byId('regime-track-record');
+    if (!el) return;
+    try {
+      const r = await fetch(`/api/track-record/${encodeURIComponent(ticker)}`);
+      if (!r.ok) { el.textContent = ''; return; }
+      const t = await r.json();
+      if (!t.available) {
+        el.innerHTML = '<span style="color:var(--text-muted);">Past accuracy: this stock has not been tested yet (it needs at least two years of price history).</span>';
+        return;
+      }
+      const s = t.signals?.[code];
+      const label = {good:'Reliable', fair:'Partly reliable', weak:'Weak', none:'Not reliable', not_enough_data:'Not enough data'}[t.verdict?.level] || '';
+      const line = s
+        ? `When we said “${safe(s.name)}” for ${safe(ticker)} (${t.tested_from}–${t.tested_to}), it was right <strong>${fmt(s.right_when_said_pct,0)}%</strong> of the time`
+          + (s.share_actual_pct != null ? ` (this regime happened on ${fmt(s.share_actual_pct,0)}% of days anyway).` : '.')
+        : `Overall the regime label was right on ${fmt(t.right_pct,0)}% of tested days (${t.tested_from}–${t.tested_to}).`;
+      el.innerHTML = `<div style="background:var(--bg-secondary);padding:.5rem .65rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+          <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;margin-bottom:2px;">Past accuracy · ${safe(label)}</div>
+          ${line} <a href="track-record.html?ticker=${encodeURIComponent(ticker)}">Year by year →</a></div>`;
+    } catch (e) { el.textContent = ''; }
+  }
   async function loadPanel() {
     const rawTicker=new URLSearchParams(location.search).get('ticker') || 'LUCK';
     const ticker=rawTicker.replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
@@ -90,7 +113,7 @@
     try {
       let a = window.investOPakAnalysis;
       if (!a) {
-        const r=await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=365`);
+        const r=await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=1`);
         if(!r.ok) throw new Error((await r.json()).detail || `Analysis API ${r.status}`);
         a=await r.json(); window.investOPakAnalysis=a;
       }
@@ -111,6 +134,7 @@
         }
       }
 
+      renderTrackRecord(ticker, reg.code);
       byId('hmm-probabilities').innerHTML=Object.entries(reg.probabilities||{}).map(([k,v])=>`<div>${safe(({bullish:'Upward-trend signals',bearish:'Downward-trend signals',sideways:'Sideways-market signals'}[String(k).toLowerCase()]||String(k).replace(/_/g,' ')))} <strong>${safe(v)}%</strong></div>`).join('')||'A detailed breakdown is not available for this stock.';
       byId('adaptive-api-status').textContent='Analysis ready';
       const g=await fetch(`/api/engine/ga/${encodeURIComponent(ticker)}`);

@@ -1,0 +1,145 @@
+{
+  "ticker": "HBLTETF",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 145,
+    "resolved": 135,
+    "period": "2025-01-01 to 2025-07-30",
+    "accuracy": {
+      "hmm": 0.9037,
+      "simple_trend_rule": 0.8593,
+      "always_most_common_regime": 0.8148,
+      "most_common_regime": "Sideways"
+    },
+    "kappa": {
+      "hmm": 0.6306,
+      "simple_trend_rule": 0.5229
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 16,
+        "share_said": 0.1185,
+        "actual_days": 24,
+        "share_actual": 0.1778,
+        "right_when_said": 0.875,
+        "caught_when_true": 0.5833,
+        "mean_confidence": 1.0
+      },
+      "Sideways": {
+        "said_days": 119,
+        "share_said": 0.8815,
+        "actual_days": 110,
+        "share_actual": 0.8148,
+        "right_when_said": 0.9076,
+        "caught_when_true": 0.9818,
+        "mean_confidence": 1.0
+      },
+      "Bullish": {
+        "said_days": 0,
+        "share_said": 0.0,
+        "actual_days": 1,
+        "share_actual": 0.0074,
+        "right_when_said": null,
+        "caught_when_true": 0.0,
+        "mean_confidence": null
+      }
+    },
+    "balanced_accuracy": 0.5217,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 14,
+        "Sideways": 2,
+        "Bullish": 0
+      },
+      "Sideways": {
+        "Bearish": 10,
+        "Sideways": 108,
+        "Bullish": 1
+      },
+      "Bullish": {
+        "Bearish": 0,
+        "Sideways": 0,
+        "Bullish": 0
+      }
+    },
+    "hindsight_agreement": 0.9259,
+    "hindsight_accuracy": 0.837,
+    "detection": {
+      "episodes": 2,
+      "caught_pct": 1.0,
+      "median_delay_days": 5.0,
+      "mean_delay_days": 5.0
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.2616,
+      "Sideways": 0.1446
+    },
+    "raw_confidence": {
+      "brier": 0.0963,
+      "log_loss": 1.5281,
+      "ece": 0.0963,
+      "auc": 0.6078,
+      "mean_prob": 1.0
+    },
+    "flips_per_100_days": 4.17
+  },
+  "by_year": [
+    {
+      "year": 2025,
+      "tickers": 1,
+      "days": 145,
+      "resolved": 135,
+      "hmm_accuracy": 0.9037,
+      "simple_rule_accuracy": 0.8593,
+      "kappa": 0.6306,
+      "brier_raw": 0.0963,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.1103,
+      "pct_actual_bearish": 0.1778,
+      "pct_said_sideways": 0.8897,
+      "pct_actual_sideways": 0.8148,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.0074,
+      "mean_actual_year_return": -0.071,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Sideways",
+      "actual_year_return": -0.071
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "HBLTETF",
+      "test_year": 2025,
+      "status": "ok",
+      "train_start": "2022-12-21",
+      "train_end": "2024-12-31",
+      "train_rows": 440,
+      "test_days": 145,
+      "models_used": 5,
+      "actual_year_return": -0.07103582830791066,
+      "pct_said_bearish": 0.1103448275862069,
+      "pct_said_sideways": 0.8896551724137931,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.17777777777777778,
+      "pct_actual_sideways": 0.8148148148148148,
+      "pct_actual_bullish": 0.007407407407407408,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Sideways"
+    }
+  ]
+}

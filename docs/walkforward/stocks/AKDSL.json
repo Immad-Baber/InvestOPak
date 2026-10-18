@@ -1,0 +1,146 @@
+{
+  "ticker": "AKDSL",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 186,
+    "resolved": 176,
+    "period": "2026-01-01 to 2026-09-25",
+    "accuracy": {
+      "hmm": 0.4602,
+      "simple_trend_rule": 0.4432,
+      "always_most_common_regime": 0.392,
+      "most_common_regime": "Bearish"
+    },
+    "kappa": {
+      "hmm": 0.1834,
+      "simple_trend_rule": 0.1637
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 67,
+        "share_said": 0.3807,
+        "actual_days": 69,
+        "share_actual": 0.392,
+        "right_when_said": 0.5224,
+        "caught_when_true": 0.5072,
+        "mean_confidence": 0.9741
+      },
+      "Sideways": {
+        "said_days": 45,
+        "share_said": 0.2557,
+        "actual_days": 51,
+        "share_actual": 0.2898,
+        "right_when_said": 0.3778,
+        "caught_when_true": 0.3333,
+        "mean_confidence": 0.904
+      },
+      "Bullish": {
+        "said_days": 64,
+        "share_said": 0.3636,
+        "actual_days": 56,
+        "share_actual": 0.3182,
+        "right_when_said": 0.4531,
+        "caught_when_true": 0.5179,
+        "mean_confidence": 0.9733
+      }
+    },
+    "balanced_accuracy": 0.4528,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 35,
+        "Sideways": 14,
+        "Bullish": 18
+      },
+      "Sideways": {
+        "Bearish": 19,
+        "Sideways": 17,
+        "Bullish": 9
+      },
+      "Bullish": {
+        "Bearish": 15,
+        "Sideways": 20,
+        "Bullish": 29
+      }
+    },
+    "hindsight_agreement": 0.7386,
+    "hindsight_accuracy": 0.5,
+    "detection": {
+      "episodes": 6,
+      "caught_pct": 1.0,
+      "median_delay_days": 10.0,
+      "mean_delay_days": 7.3
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.6085,
+      "Sideways": 0.4528,
+      "Bullish": 0.609
+    },
+    "raw_confidence": {
+      "brier": 0.4897,
+      "log_loss": 4.1408,
+      "ece": 0.4956,
+      "auc": 0.5652,
+      "mean_prob": 0.9559
+    },
+    "flips_per_100_days": 7.57
+  },
+  "by_year": [
+    {
+      "year": 2026,
+      "tickers": 1,
+      "days": 186,
+      "resolved": 176,
+      "hmm_accuracy": 0.4602,
+      "simple_rule_accuracy": 0.4432,
+      "kappa": 0.1834,
+      "brier_raw": 0.4897,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.414,
+      "pct_actual_bearish": 0.392,
+      "pct_said_sideways": 0.2419,
+      "pct_actual_sideways": 0.2898,
+      "pct_said_bullish": 0.3441,
+      "pct_actual_bullish": 0.3182,
+      "mean_actual_year_return": -0.0924,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": -0.0924
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "AKDSL",
+      "test_year": 2026,
+      "status": "ok",
+      "train_start": "2022-12-08",
+      "train_end": "2025-12-31",
+      "train_rows": 587,
+      "test_days": 186,
+      "models_used": 5,
+      "actual_year_return": -0.09241379310344833,
+      "pct_said_bearish": 0.41397849462365593,
+      "pct_said_sideways": 0.24193548387096775,
+      "pct_said_bullish": 0.34408602150537637,
+      "pct_actual_bearish": 0.39204545454545453,
+      "pct_actual_sideways": 0.2897727272727273,
+      "pct_actual_bullish": 0.3181818181818182,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish"
+    }
+  ]
+}

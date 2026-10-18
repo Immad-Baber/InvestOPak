@@ -1,0 +1,145 @@
+{
+  "ticker": "GAL",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true
+  },
+  "overall": {
+    "predictions": 186,
+    "resolved": 176,
+    "period": "2026-01-01 to 2026-09-25",
+    "accuracy": {
+      "hmm": 0.4261,
+      "simple_trend_rule": 0.5511,
+      "always_most_common_regime": 0.375,
+      "most_common_regime": "Bearish"
+    },
+    "kappa": {
+      "hmm": 0.1558,
+      "simple_trend_rule": 0.3261
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 53,
+        "share_said": 0.3011,
+        "actual_days": 66,
+        "share_actual": 0.375,
+        "right_when_said": 0.5472,
+        "caught_when_true": 0.4394,
+        "mean_confidence": 0.9419
+      },
+      "Sideways": {
+        "said_days": 83,
+        "share_said": 0.4716,
+        "actual_days": 47,
+        "share_actual": 0.267,
+        "right_when_said": 0.2771,
+        "caught_when_true": 0.4894,
+        "mean_confidence": 0.9876
+      },
+      "Bullish": {
+        "said_days": 40,
+        "share_said": 0.2273,
+        "actual_days": 63,
+        "share_actual": 0.358,
+        "right_when_said": 0.575,
+        "caught_when_true": 0.3651,
+        "mean_confidence": 0.9516
+      }
+    },
+    "balanced_accuracy": 0.4313,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 29,
+        "Sideways": 11,
+        "Bullish": 13
+      },
+      "Sideways": {
+        "Bearish": 33,
+        "Sideways": 23,
+        "Bullish": 27
+      },
+      "Bullish": {
+        "Bearish": 4,
+        "Sideways": 13,
+        "Bullish": 23
+      }
+    },
+    "hindsight_agreement": 0.9091,
+    "hindsight_accuracy": 0.4489,
+    "detection": {
+      "episodes": 6,
+      "caught_pct": 0.8333,
+      "median_delay_days": 11.0,
+      "mean_delay_days": 9.2
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.6802,
+      "Sideways": 0.4172,
+      "Bullish": 0.4183
+    },
+    "raw_confidence": {
+      "brier": 0.5508,
+      "log_loss": 4.1077,
+      "ece": 0.5427,
+      "auc": 0.522,
+      "mean_prob": 0.9657
+    },
+    "flips_per_100_days": 4.32
+  },
+  "by_year": [
+    {
+      "year": 2026,
+      "tickers": 1,
+      "days": 186,
+      "resolved": 176,
+      "hmm_accuracy": 0.4261,
+      "simple_rule_accuracy": 0.5511,
+      "kappa": 0.1558,
+      "brier_raw": 0.5508,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.2849,
+      "pct_actual_bearish": 0.375,
+      "pct_said_sideways": 0.5,
+      "pct_actual_sideways": 0.267,
+      "pct_said_bullish": 0.2151,
+      "pct_actual_bullish": 0.358,
+      "mean_actual_year_return": -0.0905,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Bearish",
+      "actual_year_return": -0.0905
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "GAL",
+      "test_year": 2026,
+      "status": "ok",
+      "train_start": "2023-06-15",
+      "train_end": "2025-12-31",
+      "train_rows": 630,
+      "test_days": 186,
+      "models_used": 5,
+      "actual_year_return": -0.09049897222272751,
+      "pct_said_bearish": 0.2849462365591398,
+      "pct_said_sideways": 0.5,
+      "pct_said_bullish": 0.21505376344086022,
+      "pct_actual_bearish": 0.375,
+      "pct_actual_sideways": 0.26704545454545453,
+      "pct_actual_bullish": 0.35795454545454547,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Bearish"
+    }
+  ]
+}

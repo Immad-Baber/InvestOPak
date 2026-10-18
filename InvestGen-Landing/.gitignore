@@ -1,8 +1,0 @@
-img/logos/
-
-# InvestOPak backend
-backend/data/stocks/*.csv
-backend/cache/
-backend/investopak.db
-__pycache__/
-.pytest_cache/

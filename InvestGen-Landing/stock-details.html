@@ -7,7 +7,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
     <link href="css/style.css?v=20261017_2" rel="stylesheet"/>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="js/chart-range.js?v=2"></script>
+    <script src="js/live-candle.js?v=1"></script>
 </head>
 <body class="dashboard-body">
 
@@ -23,7 +26,7 @@
             <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
             <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
             <li><a class="active" href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
-            <li><a href="calibration.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
+            <li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
             <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
         </ul>
         <div class="sidebar-footer">
@@ -38,11 +41,6 @@
                 <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
                     <i class="fas fa-bars"></i>
                 </button>
-                <div class="search-bar">
-                    <i class="fas fa-search"></i>
-                    <input placeholder="Search ticker, company or sector..." type="text"/>
-                    <span class="search-kbd">Ctrl K</span>
-                </div>
             </div>
             <div class="top-nav-actions">
                 <button aria-label="Toggle Theme" id="theme-toggle">
@@ -117,20 +115,22 @@
 
                             <!-- Confidence & Calibration Transparency Cards -->
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin:0.6rem 0;">
-                                <div style="background:var(--bg-secondary);padding:0.5rem 0.65rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);" title="Posterior probability of the latent HMM regime state. Indicates pattern-matching strength, not trade profitability.">
-                                    <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Regime Confidence</div>
+                                <div style="background:var(--bg-secondary);padding:0.5rem 0.65rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);" title="How closely recent price behaviour matches this kind of trend. It is not a chance of profit.">
+                                    <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Pattern match</div>
                                     <div id="raw-regime-conf" style="font-size:1rem;font-weight:700;color:var(--text-primary);margin:2px 0;">Loading…</div>
-                                    <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.2;">HMM state classification</div>
+                                    <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.2;">How clearly today fits this trend</div>
                                 </div>
-                                <div style="background:var(--bg-secondary);padding:0.5rem 0.65rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);" title="Calibrated probability of subsequent 20-trading-day return matching regime direction. Historical benchmark; not a guaranteed forecast.">
-                                    <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Outcome Probability</div>
+                                <div style="background:var(--bg-secondary);padding:0.5rem 0.65rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);" title="Based on how often this regime label was right in past tests that only used earlier data. Not a guarantee.">
+                                    <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Adjusted chance</div>
                                     <div id="calibrated-outcome-prob" style="font-size:1rem;font-weight:700;color:var(--text-primary);margin:2px 0;">Loading…</div>
-                                    <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.2;">Calibrated 20d benchmark</div>
+                                    <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.2;">That this market condition is right</div>
                                 </div>
                             </div>
-                            <div id="calibration-transparency-note" style="font-size:0.74rem;color:var(--text-secondary);background:var(--bg-secondary);padding:6px 9px;border-radius:var(--radius-sm);border:1px solid var(--border-color);margin:0.5rem 0;line-height:1.4;" title="Market regime confidence indicates how strongly the model identifies the current market state. Historical outcome probability is a separate benchmark and does not guarantee future returns.">
-                                <i class="fas fa-info-circle" style="color:var(--accent-color);margin-right:4px;"></i> Market regime confidence indicates how strongly the model identifies the current market state. Historical outcome probability is a separate benchmark and does not guarantee future returns.
+                            <div id="calibration-transparency-note" style="font-size:0.74rem;color:var(--text-secondary);background:var(--bg-secondary);padding:6px 9px;border-radius:var(--radius-sm);border:1px solid var(--border-color);margin:0.5rem 0;line-height:1.4;" title="Pattern match describes the present. Adjusted chance is learnt from past results and is the better guide to what may happen next.">
+                                <i class="fas fa-info-circle" style="color:var(--accent-color);margin-right:4px;"></i> A strong pattern match does not mean the label is certain. Use the <strong>adjusted chance</strong>, which reflects how often this label was actually right in past tests.
                             </div>
+
+                            <div id="regime-track-record" style="font-size:0.8rem;line-height:1.5;margin:0 0 .6rem;"></div>
 
                             <div id="hmm-probabilities" style="font-size:.85rem;line-height:1.8;"></div>
                         </div>
@@ -158,6 +158,16 @@
                     </div>
                     <div id="indicator-config-list" style="display:grid;gap:.6rem;"></div>
                     <div id="indicator-result-note" role="status" style="font-size:.82rem;color:var(--text-secondary);margin-top:.75rem;">Indicator values will appear when backend price data is available.</div>
+                </div>
+            </section>
+
+            <!-- Headlines that mention this company (backend/news.py) -->
+            <section class="widget-card" id="stock-news" style="margin-bottom:1.25rem;">
+                <div class="widget-header">
+                    <h3><i class="fas fa-newspaper" style="color:var(--accent-color);"></i> News</h3>
+                </div>
+                <div class="widget-body" style="padding:1rem;">
+                    <div data-news data-ticker="auto" data-limit="8"></div>
                 </div>
             </section>
 
@@ -244,17 +254,7 @@
                         horzLines: { color: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' },
                     },
                     rightPriceScale: { borderVisible: false },
-                    timeScale: {
-                        borderVisible: false,
-                        timeVisible: true,
-                        fixLeftEdge: false,
-                        fixRightEdge: false,
-                        rightOffset: 5,
-                        barSpacing: 10,
-                        minBarSpacing: 1,
-                    },
-                    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
-                    handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: true },
+                    timeScale: { borderVisible: false, timeVisible: true },
                 });
 
                 const candlestickSeries = chart.addCandlestickSeries({
@@ -266,22 +266,21 @@
                 const cleanTicker = ticker.replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
                 
                 try {
-                    const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
-                    const apiResponse = await fetch(`${apiBase}/api/stocks/${encodeURIComponent(cleanTicker)}/analysis?days=0`);
-                    if (!apiResponse.ok) throw new Error(`Analysis API returned ${apiResponse.status}`);
-                    window.investOPakAnalysis = await apiResponse.json();
-                    mockData = (window.investOPakAnalysis.candles || []).map(c => ({
+                    // Full history from the light endpoint: no regime model to wait for, so the chart draws at once.
+                    const apiResponse = await fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/candles`);
+                    if (!apiResponse.ok) throw new Error(`Candles API returned ${apiResponse.status}`);
+                    const candleJson = await apiResponse.json();
+                    window.investOPakCandleData = candleJson.candles || [];
+                    mockData = window.investOPakCandleData.map(c => ({
                         time: c.time, open: c.open, high: c.high, low: c.low, close: c.close
                     }));
                     if (!mockData.length) throw new Error('No candle history returned');
-                    const startYr = mockData[0]?.time.substring(0, 4);
-                    const endYr = mockData[mockData.length - 1]?.time.substring(0, 4);
                     document.querySelectorAll('.badge.bullish-badge').forEach(b => {
-                        b.innerHTML = `<i class="fas fa-circle" style="font-size:0.5rem;"></i> Inception ${startYr}–${endYr} (${mockData.length.toLocaleString()} sessions)`;
+                        b.innerHTML = '<i class="fas fa-circle" style="font-size:0.5rem;"></i> Historical PSX data';
                     });
                     
                     // Update price header from real API response if available
-                    if (window.investOPakAnalysis.last_close) {
+                    if (window.investOPakAnalysis && window.investOPakAnalysis.last_close) {
                         const lc = window.investOPakAnalysis.last_close;
                         const ch = window.investOPakAnalysis.change_pct || 0;
                         const isUp = ch >= 0;
@@ -295,6 +294,7 @@
                         const mJson = await mRes.json();
                         if (mJson.stocks && mJson.stocks[cleanTicker]?.chart_data) {
                             mockData = mJson.stocks[cleanTicker].chart_data;
+                            window.investOPakCandleData = mockData;
                         }
                     } catch {}
                     
@@ -308,6 +308,64 @@
                 window.investOPakCandles = candlestickSeries;
                 candlestickSeries.setData(mockData);
                 chart.timeScale().fitContent();
+                // Newest session as a live candle (display only; the CSV files are never written).
+                if (window.LiveCandle) LiveCandle.start({ series: candlestickSeries, symbol: () => cleanTicker, getLastCandle: () => mockData[mockData.length - 1] });
+
+                // The regime analysis (5 HMM fits) can take seconds on a cold stock. It loads in the background
+                // with days=1 (we already hold every candle), so it never blocks the chart.
+                fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/analysis?days=1`)
+                    .then(r => r.ok ? r.json() : null)
+                    .then(a => {
+                        if (!a) return;
+                        window.investOPakAnalysis = a;
+                        const hdr = document.getElementById('stock-price-header');
+                        if (a.last_close && hdr && !hdr.dataset.liveSet) {
+                            const ch = a.change_pct || 0, up = ch >= 0;
+                            hdr.innerHTML = `Rs ${a.last_close.toFixed(2)} <span class="${up ? 'bullish' : 'bearish'}" style="font-size:0.85rem;margin-left:0.5rem;font-weight:600;">${up ? '+' : ''}${ch.toFixed(2)}% Today</span>`;
+                        }
+                        if (typeof window.investOPakReapplyIndicators === 'function') window.investOPakReapplyIndicators();
+                        window.dispatchEvent(new CustomEvent('investopak:analysis', { detail: a }));
+                    })
+                    .catch(() => {});
+
+                // Overlay a verified provider quote without rewriting historical candles.
+                let livePriceLine = null;
+                let liveQuoteTimer = null;
+                const priceHeader = document.getElementById('stock-price-header');
+                const refreshLiveQuote = async () => {
+                    try {
+                        const quoteResponse = await fetch(`/api/market/quote/${encodeURIComponent(cleanTicker)}`, { cache: 'no-store' });
+                        const quote = await quoteResponse.json();
+                        if (!quoteResponse.ok || !Number.isFinite(Number(quote.last))) {
+                            throw new Error(quote.detail || 'No valid live quote returned');
+                        }
+                        const livePrice = Number(quote.last);
+                        const changePct = Number(quote.change_pct ?? 0);
+                        if (livePriceLine) candlestickSeries.removePriceLine(livePriceLine);
+                        livePriceLine = candlestickSeries.createPriceLine({
+                            price: livePrice,
+                            color: changePct >= 0 ? '#10b981' : '#ef4444',
+                            lineWidth: 2,
+                            lineStyle: LightweightCharts.LineStyle.Dashed,
+                            axisLabelVisible: true,
+                            title: 'LIVE'
+                        });
+                        if (priceHeader) {
+                            priceHeader.textContent = `Rs ${livePrice.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${changePct > 0 ? '+' : ''}${changePct.toFixed(2)}% today · LIVE`;
+                            priceHeader.classList.remove('bullish', 'bearish', 'sideways');
+                            priceHeader.classList.add(changePct > 0 ? 'bullish' : changePct < 0 ? 'bearish' : 'sideways');
+                            priceHeader.title = `Provider: ${quote.source || 'unknown'} · Timestamp: ${quote.timestamp || 'not supplied'}`;
+                        }
+                    } catch (err) {
+                        console.warn(`Live quote unavailable for ${cleanTicker}:`, err.message);
+                        if (priceHeader) priceHeader.title = `Live quote unavailable. Chart candles are historical. ${err.message}`;
+                    }
+                };
+                refreshLiveQuote();
+                liveQuoteTimer = window.setInterval(refreshLiveQuote, 15000);
+                window.addEventListener('beforeunload', () => {
+                    if (liveQuoteTimer) window.clearInterval(liveQuoteTimer);
+                }, { once: true });
 
                 window.addEventListener('resize', () => {
                     if(chartContainer.clientWidth > 0 && chart) {
@@ -315,37 +373,18 @@
                     }
                 });
 
-                const filterBtns = document.querySelectorAll('.filter-btn');
-                filterBtns.forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        filterBtns.forEach(b => b.classList.remove('active'));
-                        e.target.classList.add('active');
-
-                        const period = e.target.getAttribute('data-period');
-                        const totalBars = mockData.length;
-                        
-                        if (period === 'ALL') {
-                            chart.timeScale().fitContent();
-                            window.investOPakVisibleStartTime = null;
-                            window.investOPakVisibleEndTime = null;
-                        } else {
-                            let numBars = totalBars;
-                            if (period === '7D') numBars = Math.min(7, totalBars);
-                            else if (period === '1M') numBars = Math.min(22, totalBars);
-                            else if (period === '3M') numBars = Math.min(66, totalBars);
-
-                            const fromIdx = Math.max(0, totalBars - numBars);
-                            const toIdx = totalBars - 1;
-                            chart.timeScale().setVisibleLogicalRange({ from: fromIdx, to: toIdx });
-                            window.investOPakVisibleStartTime = mockData[fromIdx]?.time;
-                            window.investOPakVisibleEndTime = mockData[toIdx]?.time;
-                        }
-                        
-                        if (typeof window.investOPakReapplyIndicators === 'function') {
-                            window.investOPakReapplyIndicators();
-                        }
-                    });
+                // Shared range filter: presets (1M ... All) plus From/To year (e.g. 2000 - 2005).
+                // It only moves the visible window, so the data is never re-sliced or re-fetched.
+                const rangeMount = document.querySelector('.chart-filters, .tab-group[id], .tab-group');
+                window.investOPakRange = ChartRange.attach({
+                    chart,
+                    getCandles: () => window.investOPakCandleData || [],
+                    mount: document.querySelector('.filter-btn')?.parentElement || rangeMount,
+                    onChange: () => {
+                        if (typeof window.investOPakReapplyIndicators === 'function') window.investOPakReapplyIndicators();
+                    }
                 });
+                if (typeof window.investOPakReapplyIndicators === 'function') window.investOPakReapplyIndicators();
             }
             
             setTimeout(() => {
@@ -360,5 +399,6 @@
     </script>
     <script src="js/main.js?v=20261017_2"></script>
     <script src="js/adaptive-analysis.js"></script>
+    <script src="js/news.js?v=1"></script>
 </body>
 </html>

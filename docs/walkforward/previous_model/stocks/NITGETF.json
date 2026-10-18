@@ -1,0 +1,145 @@
+{
+  "ticker": "NITGETF",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true
+  },
+  "overall": {
+    "predictions": 139,
+    "resolved": 129,
+    "period": "2025-01-01 to 2025-07-30",
+    "accuracy": {
+      "hmm": 0.2713,
+      "simple_trend_rule": 0.6047,
+      "always_most_common_regime": 0.6899,
+      "most_common_regime": "Sideways"
+    },
+    "kappa": {
+      "hmm": -0.0807,
+      "simple_trend_rule": 0.1277
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 72,
+        "share_said": 0.5581,
+        "actual_days": 8,
+        "share_actual": 0.062,
+        "right_when_said": 0.0556,
+        "caught_when_true": 0.5,
+        "mean_confidence": 0.9844
+      },
+      "Sideways": {
+        "said_days": 53,
+        "share_said": 0.4109,
+        "actual_days": 89,
+        "share_actual": 0.6899,
+        "right_when_said": 0.5849,
+        "caught_when_true": 0.3483,
+        "mean_confidence": 0.9888
+      },
+      "Bullish": {
+        "said_days": 4,
+        "share_said": 0.031,
+        "actual_days": 32,
+        "share_actual": 0.2481,
+        "right_when_said": 0.0,
+        "caught_when_true": 0.0,
+        "mean_confidence": 0.9755
+      }
+    },
+    "balanced_accuracy": 0.2828,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 4,
+        "Sideways": 54,
+        "Bullish": 14
+      },
+      "Sideways": {
+        "Bearish": 4,
+        "Sideways": 31,
+        "Bullish": 18
+      },
+      "Bullish": {
+        "Bearish": 0,
+        "Sideways": 4,
+        "Bullish": 0
+      }
+    },
+    "hindsight_agreement": 0.876,
+    "hindsight_accuracy": 0.2016,
+    "detection": {
+      "episodes": 4,
+      "caught_pct": 0.25,
+      "median_delay_days": 9.0,
+      "mean_delay_days": 9.0
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.411,
+      "Sideways": 0.3604,
+      "Bullish": 0.4914
+    },
+    "raw_confidence": {
+      "brier": 0.7145,
+      "log_loss": 5.593,
+      "ece": 0.7194,
+      "auc": 0.6362,
+      "mean_prob": 0.9859
+    },
+    "flips_per_100_days": 6.52
+  },
+  "by_year": [
+    {
+      "year": 2025,
+      "tickers": 1,
+      "days": 139,
+      "resolved": 129,
+      "hmm_accuracy": 0.2713,
+      "simple_rule_accuracy": 0.6047,
+      "kappa": -0.0807,
+      "brier_raw": 0.7145,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.518,
+      "pct_actual_bearish": 0.062,
+      "pct_said_sideways": 0.4245,
+      "pct_actual_sideways": 0.6899,
+      "pct_said_bullish": 0.0576,
+      "pct_actual_bullish": 0.2481,
+      "mean_actual_year_return": 0.2693,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Sideways",
+      "actual_year_return": 0.2693
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "NITGETF",
+      "test_year": 2025,
+      "status": "ok",
+      "train_start": "2020-09-23",
+      "train_end": "2024-12-27",
+      "train_rows": 406,
+      "test_days": 139,
+      "models_used": 5,
+      "actual_year_return": 0.26930853214718975,
+      "pct_said_bearish": 0.5179856115107914,
+      "pct_said_sideways": 0.4244604316546763,
+      "pct_said_bullish": 0.05755395683453238,
+      "pct_actual_bearish": 0.06201550387596899,
+      "pct_actual_sideways": 0.689922480620155,
+      "pct_actual_bullish": 0.24806201550387597,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Sideways"
+    }
+  ]
+}

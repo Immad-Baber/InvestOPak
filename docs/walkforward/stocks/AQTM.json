@@ -1,0 +1,301 @@
+{
+  "ticker": "AQTM",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 73,
+    "resolved": 63,
+    "period": "2008-01-07 to 2011-05-23",
+    "accuracy": {
+      "hmm": 0.4444,
+      "simple_trend_rule": 0.4286,
+      "always_most_common_regime": 0.4603,
+      "most_common_regime": "Bearish"
+    },
+    "kappa": {
+      "hmm": 0.0601,
+      "simple_trend_rule": 0.0803
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 46,
+        "share_said": 0.7302,
+        "actual_days": 29,
+        "share_actual": 0.4603,
+        "right_when_said": 0.5,
+        "caught_when_true": 0.7931,
+        "mean_confidence": 0.9642
+      },
+      "Sideways": {
+        "said_days": 12,
+        "share_said": 0.1905,
+        "actual_days": 17,
+        "share_actual": 0.2698,
+        "right_when_said": 0.3333,
+        "caught_when_true": 0.2353,
+        "mean_confidence": 0.8303
+      },
+      "Bullish": {
+        "said_days": 5,
+        "share_said": 0.0794,
+        "actual_days": 17,
+        "share_actual": 0.2698,
+        "right_when_said": 0.2,
+        "caught_when_true": 0.0588,
+        "mean_confidence": 0.8648
+      }
+    },
+    "balanced_accuracy": 0.3624,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 23,
+        "Sideways": 10,
+        "Bullish": 13
+      },
+      "Sideways": {
+        "Bearish": 5,
+        "Sideways": 4,
+        "Bullish": 3
+      },
+      "Bullish": {
+        "Bearish": 1,
+        "Sideways": 3,
+        "Bullish": 1
+      }
+    },
+    "hindsight_agreement": 0.8571,
+    "hindsight_accuracy": 0.4762,
+    "detection": {
+      "episodes": 1,
+      "caught_pct": 1.0,
+      "median_delay_days": 0.0,
+      "mean_delay_days": 0.0
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 5.7409,
+      "Sideways": 5.9821,
+      "Bullish": null
+    },
+    "raw_confidence": {
+      "brier": 0.4923,
+      "log_loss": 2.8361,
+      "ece": 0.4863,
+      "auc": 0.6194,
+      "mean_prob": 0.9308
+    },
+    "flips_per_100_days": 15.28
+  },
+  "by_year": [
+    {
+      "year": 2008,
+      "tickers": 1,
+      "days": 23,
+      "resolved": 23,
+      "hmm_accuracy": 0.7826,
+      "simple_rule_accuracy": 0.7391,
+      "kappa": 0.0,
+      "brier_raw": 0.2174,
+      "brier_calibrated": null,
+      "pct_said_bearish": 1.0,
+      "pct_actual_bearish": 0.7826,
+      "pct_said_sideways": 0.0,
+      "pct_actual_sideways": 0.1739,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.0435,
+      "mean_actual_year_return": -0.5,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": -0.5
+    },
+    {
+      "year": 2009,
+      "tickers": 1,
+      "days": 10,
+      "resolved": 10,
+      "hmm_accuracy": 0.1,
+      "simple_rule_accuracy": 0.3,
+      "kappa": 0.0,
+      "brier_raw": 0.7756,
+      "brier_calibrated": null,
+      "pct_said_bearish": 1.0,
+      "pct_actual_bearish": 0.1,
+      "pct_said_sideways": 0.0,
+      "pct_actual_sideways": 0.4,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.5,
+      "mean_actual_year_return": 0.7,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bullish",
+      "actual_year_return": 0.7
+    },
+    {
+      "year": 2010,
+      "tickers": 1,
+      "days": 20,
+      "resolved": 20,
+      "hmm_accuracy": 0.35,
+      "simple_rule_accuracy": 0.3,
+      "kappa": 0.1216,
+      "brier_raw": 0.57,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.55,
+      "pct_actual_bearish": 0.35,
+      "pct_said_sideways": 0.45,
+      "pct_actual_sideways": 0.15,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.5,
+      "mean_actual_year_return": -0.1176,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bullish",
+      "actual_year_return": -0.1176
+    },
+    {
+      "year": 2011,
+      "tickers": 1,
+      "days": 16,
+      "resolved": 10,
+      "hmm_accuracy": 0.2,
+      "simple_rule_accuracy": 0.1,
+      "kappa": -0.1268,
+      "brier_raw": 0.6856,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.5,
+      "pct_actual_bearish": 0.3,
+      "pct_said_sideways": 0.1875,
+      "pct_actual_sideways": 0.6,
+      "pct_said_bullish": 0.3125,
+      "pct_actual_bullish": 0.1,
+      "mean_actual_year_return": -0.7333,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Sideways",
+      "actual_year_return": -0.7333
+    },
+    {
+      "year": 2012,
+      "tickers": 1,
+      "days": 4,
+      "resolved": 0,
+      "pct_said_bearish": 0.25,
+      "pct_actual_bearish": null,
+      "pct_said_sideways": 0.75,
+      "pct_actual_sideways": null,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": null,
+      "mean_actual_year_return": 2.275,
+      "said_mostly": "Sideways",
+      "actually_mostly": null,
+      "actual_year_return": 2.275
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "AQTM",
+      "test_year": 2008,
+      "status": "ok",
+      "train_start": "2002-05-06",
+      "train_end": "2007-12-17",
+      "train_rows": 411,
+      "test_days": 23,
+      "models_used": 5,
+      "actual_year_return": -0.5,
+      "pct_said_bearish": 1.0,
+      "pct_said_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.782608695652174,
+      "pct_actual_sideways": 0.17391304347826086,
+      "pct_actual_bullish": 0.043478260869565216,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish"
+    },
+    {
+      "ticker": "AQTM",
+      "test_year": 2009,
+      "status": "ok",
+      "train_start": "2002-05-06",
+      "train_end": "2008-11-13",
+      "train_rows": 434,
+      "test_days": 10,
+      "models_used": 5,
+      "actual_year_return": 0.7,
+      "pct_said_bearish": 1.0,
+      "pct_said_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.1,
+      "pct_actual_sideways": 0.4,
+      "pct_actual_bullish": 0.5,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bullish"
+    },
+    {
+      "ticker": "AQTM",
+      "test_year": 2010,
+      "status": "ok",
+      "train_start": "2002-05-06",
+      "train_end": "2009-12-15",
+      "train_rows": 444,
+      "test_days": 20,
+      "models_used": 5,
+      "actual_year_return": -0.11764705882352944,
+      "pct_said_bearish": 0.55,
+      "pct_said_sideways": 0.45,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.35,
+      "pct_actual_sideways": 0.15,
+      "pct_actual_bullish": 0.5,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bullish"
+    },
+    {
+      "ticker": "AQTM",
+      "test_year": 2011,
+      "status": "ok",
+      "train_start": "2002-05-06",
+      "train_end": "2010-12-01",
+      "train_rows": 464,
+      "test_days": 16,
+      "models_used": 5,
+      "actual_year_return": -0.7333333333333334,
+      "pct_said_bearish": 0.5,
+      "pct_said_sideways": 0.1875,
+      "pct_said_bullish": 0.3125,
+      "pct_actual_bearish": 0.3,
+      "pct_actual_sideways": 0.6,
+      "pct_actual_bullish": 0.1,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Sideways"
+    },
+    {
+      "ticker": "AQTM",
+      "test_year": 2012,
+      "status": "ok",
+      "train_start": "2002-05-06",
+      "train_end": "2011-11-03",
+      "train_rows": 480,
+      "test_days": 4,
+      "models_used": 5,
+      "actual_year_return": 2.275,
+      "pct_said_bearish": 0.25,
+      "pct_said_sideways": 0.75,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.0,
+      "pct_actual_sideways": 0.0,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Sideways",
+      "actually_mostly": null
+    }
+  ]
+}

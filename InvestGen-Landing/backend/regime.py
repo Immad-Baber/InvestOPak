@@ -1,7 +1,8 @@
 """Market-regime detection with an ensemble of Gaussian HMMs.
 
 Design (follows the ensemble-HMM idea in the proposal's literature review):
-  * features  : daily log-return, 10-day realised volatility, 20-day mean return (momentum)
+  * features  : 10- and 20-day mean return scaled by the stock's normal volatility
+                (config.HMM_FEATURES = "trend_scaled"; "legacy" = return, 10-day vol, 20-day momentum)
   * model     : 3-state Gaussian HMM, several random seeds
   * labelling : in each model the state with the highest mean momentum = Bullish,
                 lowest = Bearish, the other = Sideways
@@ -27,28 +28,51 @@ LABELS = ["Bearish", "Sideways", "Bullish"]
 _mem: Dict[str, dict] = {}
 
 
-def _features(df: pd.DataFrame) -> pd.DataFrame:
+def _features(df: pd.DataFrame, feature_set: str | None = None) -> pd.DataFrame:
+    """Daily inputs for the HMM (all look backwards only, so they are causal).
+
+    "trend_scaled" (default since the walk-forward regime test, Oct 2026):
+        mom10, mom20 = average daily return over the last 10 / 20 days, divided by the
+        stock's normal daily volatility over the past year. The HMM can then only separate
+        days by DIRECTION measured in "normal moves", which is what Bullish / Sideways /
+        Bearish means. In the walk-forward test this matched the regime seen in actual prices
+        on 55% of days (kappa 0.31) vs 42% (kappa 0.10) for "legacy".
+    "legacy": daily return, 10-day volatility, 20-day mean return (the original inputs).
+        The volatility inputs made the states mostly mean "calm" vs "shaky", not up/down.
+    The column holding the 20-day trend is always called "mom20": it is used to NAME states.
+    """
+    feature_set = feature_set or config.HMM_FEATURES
     r = np.log(df["close"]).diff().clip(-config.RETURN_CLIP, config.RETURN_CLIP)
-    f = pd.DataFrame({
-        "ret": r,
-        "vol10": r.rolling(10).std(),
-        "mom20": r.rolling(20).mean(),
-    })
-    return f.dropna()
+    if feature_set == "legacy":
+        f = pd.DataFrame({"ret": r, "vol10": r.rolling(10).std(), "mom20": r.rolling(20).mean()})
+    elif feature_set == "trend_scaled":
+        normal_vol = r.rolling(250, min_periods=60).std().replace(0, np.nan)   # flat prices: no scale
+        f = pd.DataFrame({"mom10": r.rolling(10).mean() / normal_vol, "mom20": r.rolling(20).mean() / normal_vol})
+    else:
+        raise ValueError(f"unknown HMM feature set: {feature_set}")
+    return f.replace([np.inf, -np.inf], np.nan).dropna()
+
+
+def _new_hmm(seed: int, n_states: int | None = None):
+    """Unfitted GaussianHMM with the project's settings (shared with walkforward.py so
+    the walk-forward test uses exactly the same model as the live app)."""
+    from hmmlearn.hmm import GaussianHMM
+
+    n = n_states or config.HMM_STATES
+    model = GaussianHMM(n_components=n, covariance_type="diag", n_iter=200, tol=1e-3,
+                        min_covar=1e-3, random_state=seed, init_params="mc", params="stmc")
+    # "sticky" prior: regimes are persistent
+    model.startprob_ = np.full(n, 1.0 / n)
+    trans = np.full((n, n), 0.1 / (n - 1))
+    np.fill_diagonal(trans, 0.9)
+    model.transmat_ = trans
+    return model
 
 
 def _fit_one(X: np.ndarray, mom: np.ndarray, seed: int):
     try:
-        from hmmlearn.hmm import GaussianHMM
-
         n = config.HMM_STATES
-        model = GaussianHMM(n_components=n, covariance_type="diag", n_iter=200, tol=1e-3,
-                            min_covar=1e-3, random_state=seed, init_params="mc", params="stmc")
-        # "sticky" prior: regimes are persistent
-        model.startprob_ = np.full(n, 1.0 / n)
-        trans = np.full((n, n), 0.1 / (n - 1))
-        np.fill_diagonal(trans, 0.9)
-        model.transmat_ = trans
+        model = _new_hmm(seed)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             model.fit(X)

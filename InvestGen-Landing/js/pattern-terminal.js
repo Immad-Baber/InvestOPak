@@ -10,6 +10,8 @@
     // Application State
     let currentTicker = 'KSE100';
     let currentPeriod = 'ALL';
+    let liveCtl = null;         // LiveCandle controller (js/live-candle.js)
+    let rangeCtl = null;        // shared ChartRange controller (js/chart-range.js)
     let currentOscillator = 'RSI'; // 'RSI' | 'MACD' | 'ADX' | 'ATR' | 'OBV'
 
     // Main Chart Instances
@@ -871,25 +873,25 @@
         renderFormationsList(detectedFormations.slice(-80));
         renderActiveOscillator();
 
-        // 6. Viewport Navigation / Zoom without slicing data
-        const totalBars = allLoadedCandles.length;
-        if (currentPeriod === 'ALL') {
-            chartInstance.timeScale().fitContent();
-            if (oscChartInstance) oscChartInstance.timeScale().fitContent();
-        } else {
-            let numBars = totalBars;
-            if (currentPeriod === '7D') numBars = Math.min(7, totalBars);
-            else if (currentPeriod === '1M') numBars = Math.min(22, totalBars);
-            else if (currentPeriod === '3M') numBars = Math.min(66, totalBars);
-            else if (currentPeriod === '6M') numBars = Math.min(132, totalBars);
-            else if (currentPeriod === '1Y') numBars = Math.min(260, totalBars);
+        // 6. Viewport: the shared range filter (presets + From/To year) only moves the visible window.
+        if (!rangeCtl && window.ChartRange) {
+            const zoomMount = document.querySelector('.timeframe-group');
+            if (zoomMount) {
+                rangeCtl = ChartRange.attach({
+                    chart: chartInstance,
+                    linked: oscChartInstance ? [oscChartInstance] : [],
+                    getCandles: () => allLoadedCandles,
+                    mount: zoomMount,
+                    onChange: info => { currentPeriod = info.key === 'YEARS' ? 'selected' : info.key; }
+                });
+            }
+        }
+        if (rangeCtl) rangeCtl.refresh(); else chartInstance.timeScale().fitContent();
 
-            const targetRange = {
-                from: Math.max(0, totalBars - numBars),
-                to: totalBars - 1
-            };
-            chartInstance.timeScale().setVisibleLogicalRange(targetRange);
-            if (oscChartInstance) oscChartInstance.timeScale().setVisibleLogicalRange(targetRange);
+        // Newest session as a live candle; setData above removed it, so redraw it now.
+        if (window.LiveCandle) {
+            if (!liveCtl) liveCtl = LiveCandle.start({ series: candlestickSeries, symbol: () => currentTicker, getLastCandle: () => allLoadedCandles[allLoadedCandles.length - 1] });
+            else liveCtl.tick();
         }
 
         if (allLoadedCandles.length > 0) updateOHLCLegend(allLoadedCandles[allLoadedCandles.length - 1]);
@@ -1076,21 +1078,25 @@
         let candles = null;
         let stockInfo = null;
 
-        // 1. Try Live Analysis API First (days=0 returns full historical dataset)
+        // 1. Full history from the fast candles endpoint, so the chart does not wait for the regime model.
+        //    The analysis (regime / confidence) loads right after the chart is drawn.
+        let lateAnalysis = false;
+        const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
         try {
-            const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
-            const apiRes = await fetch(`${apiBase}/api/stocks/${encodeURIComponent(ticker)}/analysis?days=0`);
+            const apiRes = await fetch(`${apiBase}/api/stocks/${encodeURIComponent(ticker)}/candles`);
             if (apiRes.ok) {
                 const data = await apiRes.json();
                 if (data.candles && data.candles.length > 0) {
                     candles = data.candles;
+                    const n = candles.length, last = candles[n - 1].close, prev = n > 1 ? candles[n - 2].close : last;
                     stockInfo = {
-                        name: data.name || (ticker === 'KSE100' ? 'KSE-100 Index (Pakistan Stock Exchange)' : ticker),
-                        price: data.candles[data.candles.length - 1].close,
-                        change: data.change_pct || 0,
-                        regime: data.regime?.label || 'Sideways',
-                        confidence: data.regime?.confidence || 70,
+                        name: ticker === 'KSE100' ? 'KSE-100 Index (Pakistan Stock Exchange)' : ticker,
+                        price: last,
+                        change: prev ? ((last - prev) / prev) * 100 : 0,
+                        regime: null,
+                        confidence: null
                     };
+                    lateAnalysis = true;
                 }
             }
         } catch (e) {
@@ -1175,7 +1181,7 @@
         // Update Top Banner KSE-100 price if on KSE100
         if (ticker === 'KSE100') {
             const topKsePrice = document.getElementById('terminal-kse100-price');
-            if (topKsePrice) {
+            if (topKsePrice && topKsePrice.dataset.live !== '1') {
                 const isPos = changePct >= 0;
                 topKsePrice.className = isPos ? 'bullish' : 'bearish';
                 topKsePrice.innerHTML = `${lastCandle.close.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${isPos ? '▲ +' : '▼ '}${changePct.toFixed(2)}% <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.62rem; margin-left: 4px;">LIVE PSX</span>`;
@@ -1183,11 +1189,28 @@
         }
 
         // Update AI Synthesis Card & FinBERT Catalysts Feed
-        updateAISynthesis(ticker, stockInfo);
+        if (!lateAnalysis) updateAISynthesis(ticker, stockInfo);
         renderCatalysts(ticker);
 
         // Update Chart
         applyTimeframeData();
+
+        if (lateAnalysis) {
+            fetch(`${apiBase}/api/stocks/${encodeURIComponent(ticker)}/analysis?days=1`)
+                .then(r => (r.ok ? r.json() : null))
+                .then(a => {
+                    if (currentTicker !== ticker) return;      // user already switched stock
+                    if (a && a.name && nameEl) nameEl.textContent = a.name;
+                    updateAISynthesis(ticker, a ? {
+                        ...stockInfo,
+                        name: a.name || stockInfo.name,
+                        change: a.change_pct ?? stockInfo.change,
+                        regime: a.regime?.label || 'Sideways',
+                        confidence: a.regime?.confidence || 70
+                    } : stockInfo);
+                })
+                .catch(() => { if (currentTicker === ticker) updateAISynthesis(ticker, stockInfo); });
+        }
 
         // Update Watchlist active class
         document.querySelectorAll('.watchlist-item').forEach(item => {
@@ -1247,15 +1270,7 @@
 
     // --- Setup Event Listeners ---
     function setupControls() {
-        // Timeframe Buttons
-        document.querySelectorAll('.term-btn[data-period]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.term-btn[data-period]').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentPeriod = btn.dataset.period;
-                applyTimeframeData();
-            });
-        });
+        // Timeframe / year-range buttons are built by ChartRange (see applyTimeframeData).
 
         // Main Indicator Toggle Buttons
         const toggles = [

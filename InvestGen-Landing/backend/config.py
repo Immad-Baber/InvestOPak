@@ -13,6 +13,7 @@ DB_PATH = Path(os.getenv("INVESTOPAK_DB", BASE_DIR / "investopak.db"))
 # Regime detection
 HMM_SEEDS = [0, 1, 2, 3, 4]        # ensemble of 5 HMMs (soft voting)
 HMM_STATES = 3                     # bullish / sideways / bearish
+HMM_FEATURES = "trend_scaled"      # see regime._features; "legacy" = original return/vol10/mom20 inputs
 MIN_HISTORY_ROWS = 250             # about one trading year
 MIN_REGIME_DAYS = 5                # shorter flips are merged into the neighbouring regime
 RETURN_CLIP = 0.15                 # clip daily log-returns (guards against unadjusted splits/bonus issues)
@@ -29,3 +30,12 @@ STALE_DAYS = 365                   # WARN if the last row is older than this
 # Price store: merged, de-duplicated prices cached on disk (first start builds it, about a minute)
 USE_DISK_CACHE = True
 DOCS_DIR = Path(os.getenv("INVESTOPAK_DOCS", PROJECT_DIR / "docs"))    # reports and saved results
+
+# Full-history charts: per-stock CSVs often start in 2020 while the yearly PSX_20XX_Full_Data.csv files
+# hold the same stock back to 2000-2004. When True, load_stock() joins the two (only if they agree on the
+# days they share, see data_loader._same_series). Set INVESTOPAK_STITCH_HISTORY=0 to get the old behaviour.
+STITCH_YEARLY_HISTORY = os.getenv("INVESTOPAK_STITCH_HISTORY", "1").strip().lower() not in {"0", "false", "no", "off"}
+
+# Tickers whose analysis is computed in the background right after the server starts, so the first
+# click on them is instant. Comma separated; empty disables warming (the API still works, just cold).
+WARM_TICKERS = [t.strip().upper() for t in os.getenv("INVESTOPAK_WARM_TICKERS", "KSE100,OGDC,HBL,LUCK,ENGRO,SYS").split(",") if t.strip()]

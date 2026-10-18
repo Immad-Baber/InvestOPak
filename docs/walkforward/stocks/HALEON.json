@@ -1,0 +1,146 @@
+{
+  "ticker": "HALEON",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 186,
+    "resolved": 176,
+    "period": "2026-01-01 to 2026-09-25",
+    "accuracy": {
+      "hmm": 0.5227,
+      "simple_trend_rule": 0.5227,
+      "always_most_common_regime": 0.4489,
+      "most_common_regime": "Bearish"
+    },
+    "kappa": {
+      "hmm": 0.2248,
+      "simple_trend_rule": 0.2674
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 108,
+        "share_said": 0.6136,
+        "actual_days": 79,
+        "share_actual": 0.4489,
+        "right_when_said": 0.5833,
+        "caught_when_true": 0.7975,
+        "mean_confidence": 0.9838
+      },
+      "Sideways": {
+        "said_days": 49,
+        "share_said": 0.2784,
+        "actual_days": 51,
+        "share_actual": 0.2898,
+        "right_when_said": 0.3265,
+        "caught_when_true": 0.3137,
+        "mean_confidence": 0.9399
+      },
+      "Bullish": {
+        "said_days": 19,
+        "share_said": 0.108,
+        "actual_days": 46,
+        "share_actual": 0.2614,
+        "right_when_said": 0.6842,
+        "caught_when_true": 0.2826,
+        "mean_confidence": 0.9745
+      }
+    },
+    "balanced_accuracy": 0.4646,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 63,
+        "Sideways": 31,
+        "Bullish": 14
+      },
+      "Sideways": {
+        "Bearish": 14,
+        "Sideways": 16,
+        "Bullish": 19
+      },
+      "Bullish": {
+        "Bearish": 2,
+        "Sideways": 4,
+        "Bullish": 13
+      }
+    },
+    "hindsight_agreement": 0.625,
+    "hindsight_accuracy": 0.6136,
+    "detection": {
+      "episodes": 4,
+      "caught_pct": 1.0,
+      "median_delay_days": 3.5,
+      "mean_delay_days": 4.8
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.3294,
+      "Sideways": 0.2613,
+      "Bullish": 0.234
+    },
+    "raw_confidence": {
+      "brier": 0.4358,
+      "log_loss": 3.1825,
+      "ece": 0.4479,
+      "auc": 0.7046,
+      "mean_prob": 0.9706
+    },
+    "flips_per_100_days": 5.95
+  },
+  "by_year": [
+    {
+      "year": 2026,
+      "tickers": 1,
+      "days": 186,
+      "resolved": 176,
+      "hmm_accuracy": 0.5227,
+      "simple_rule_accuracy": 0.5227,
+      "kappa": 0.2248,
+      "brier_raw": 0.4358,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.6344,
+      "pct_actual_bearish": 0.4489,
+      "pct_said_sideways": 0.2634,
+      "pct_actual_sideways": 0.2898,
+      "pct_said_bullish": 0.1022,
+      "pct_actual_bullish": 0.2614,
+      "mean_actual_year_return": -0.1923,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": -0.1923
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "HALEON",
+      "test_year": 2026,
+      "status": "ok",
+      "train_start": "2023-05-03",
+      "train_end": "2025-12-31",
+      "train_rows": 653,
+      "test_days": 186,
+      "models_used": 5,
+      "actual_year_return": -0.19231507704123274,
+      "pct_said_bearish": 0.6344086021505376,
+      "pct_said_sideways": 0.26344086021505375,
+      "pct_said_bullish": 0.10215053763440861,
+      "pct_actual_bearish": 0.44886363636363635,
+      "pct_actual_sideways": 0.2897727272727273,
+      "pct_actual_bullish": 0.26136363636363635,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish"
+    }
+  ]
+}

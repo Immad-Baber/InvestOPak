@@ -1,0 +1,461 @@
+{
+  "ticker": "SGF",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true
+  },
+  "overall": {
+    "predictions": 683,
+    "resolved": 673,
+    "period": "2024-01-01 to 2026-09-25",
+    "accuracy": {
+      "hmm": 0.5111,
+      "simple_trend_rule": 0.5275,
+      "always_most_common_regime": 0.4398,
+      "most_common_regime": "Sideways"
+    },
+    "kappa": {
+      "hmm": 0.2399,
+      "simple_trend_rule": 0.2671
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 148,
+        "share_said": 0.2199,
+        "actual_days": 155,
+        "share_actual": 0.2303,
+        "right_when_said": 0.3986,
+        "caught_when_true": 0.3806,
+        "mean_confidence": 0.9424
+      },
+      "Sideways": {
+        "said_days": 299,
+        "share_said": 0.4443,
+        "actual_days": 296,
+        "share_actual": 0.4398,
+        "right_when_said": 0.5284,
+        "caught_when_true": 0.5338,
+        "mean_confidence": 0.9505
+      },
+      "Bullish": {
+        "said_days": 226,
+        "share_said": 0.3358,
+        "actual_days": 222,
+        "share_actual": 0.3299,
+        "right_when_said": 0.5619,
+        "caught_when_true": 0.5721,
+        "mean_confidence": 0.9655
+      }
+    },
+    "balanced_accuracy": 0.4955,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 59,
+        "Sideways": 60,
+        "Bullish": 29
+      },
+      "Sideways": {
+        "Bearish": 75,
+        "Sideways": 158,
+        "Bullish": 66
+      },
+      "Bullish": {
+        "Bearish": 21,
+        "Sideways": 78,
+        "Bullish": 127
+      }
+    },
+    "hindsight_agreement": 0.8588,
+    "hindsight_accuracy": 0.5394,
+    "detection": {
+      "episodes": 20,
+      "caught_pct": 0.9,
+      "median_delay_days": 9.5,
+      "mean_delay_days": 6.5
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.4729,
+      "Sideways": 0.392,
+      "Bullish": 0.3909
+    },
+    "raw_confidence": {
+      "brier": 0.4409,
+      "log_loss": 2.9241,
+      "ece": 0.4459,
+      "auc": 0.6233,
+      "mean_prob": 0.9538
+    },
+    "calibration_comparison": {
+      "n": 428,
+      "period": "2025-01-01 to 2026-09-25",
+      "raw_hmm": {
+        "brier": 0.3867,
+        "log_loss": 2.6152,
+        "ece": 0.3848,
+        "auc": 0.6346,
+        "mean_prob": 0.9567
+      },
+      "base_rate": {
+        "brier": 0.2624,
+        "log_loss": 0.7181,
+        "ece": 0.1215,
+        "auc": 0.4849,
+        "mean_prob": 0.4533
+      },
+      "platt_scalar": {
+        "brier": 0.2516,
+        "log_loss": 0.6969,
+        "ece": 0.1153,
+        "auc": 0.5999,
+        "mean_prob": 0.4595
+      },
+      "platt_with_regime": {
+        "brier": 0.2854,
+        "log_loss": 0.7852,
+        "ece": 0.1659,
+        "auc": 0.5465,
+        "mean_prob": 0.429
+      },
+      "reliability_platt_with_regime": [
+        {
+          "bin_index": 1,
+          "bin_lower": 0.0,
+          "bin_upper": 0.1,
+          "bin_range": "0.0 - 0.1",
+          "count": 28,
+          "mean_confidence": 0.0895,
+          "observed_accuracy": 0.3571,
+          "calibration_gap": 0.2676
+        },
+        {
+          "bin_index": 2,
+          "bin_lower": 0.1,
+          "bin_upper": 0.2,
+          "bin_range": "0.1 - 0.2",
+          "count": 28,
+          "mean_confidence": 0.1286,
+          "observed_accuracy": 0.5714,
+          "calibration_gap": 0.4429
+        },
+        {
+          "bin_index": 3,
+          "bin_lower": 0.2,
+          "bin_upper": 0.3,
+          "bin_range": "0.2 - 0.3",
+          "count": 34,
+          "mean_confidence": 0.2745,
+          "observed_accuracy": 0.4706,
+          "calibration_gap": 0.1961
+        },
+        {
+          "bin_index": 4,
+          "bin_lower": 0.3,
+          "bin_upper": 0.4,
+          "bin_range": "0.3 - 0.4",
+          "count": 112,
+          "mean_confidence": 0.3369,
+          "observed_accuracy": 0.6429,
+          "calibration_gap": 0.306
+        },
+        {
+          "bin_index": 5,
+          "bin_lower": 0.4,
+          "bin_upper": 0.5,
+          "bin_range": "0.4 - 0.5",
+          "count": 66,
+          "mean_confidence": 0.4414,
+          "observed_accuracy": 0.5303,
+          "calibration_gap": 0.0889
+        },
+        {
+          "bin_index": 6,
+          "bin_lower": 0.5,
+          "bin_upper": 0.6,
+          "bin_range": "0.5 - 0.6",
+          "count": 50,
+          "mean_confidence": 0.5435,
+          "observed_accuracy": 0.52,
+          "calibration_gap": 0.0235
+        },
+        {
+          "bin_index": 7,
+          "bin_lower": 0.6,
+          "bin_upper": 0.7,
+          "bin_range": "0.6 - 0.7",
+          "count": 110,
+          "mean_confidence": 0.674,
+          "observed_accuracy": 0.6455,
+          "calibration_gap": 0.0285
+        },
+        {
+          "bin_index": 8,
+          "bin_lower": 0.7,
+          "bin_upper": 0.8,
+          "bin_range": "0.7 - 0.8",
+          "count": 0,
+          "mean_confidence": null,
+          "observed_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_index": 9,
+          "bin_lower": 0.8,
+          "bin_upper": 0.9,
+          "bin_range": "0.8 - 0.9",
+          "count": 0,
+          "mean_confidence": null,
+          "observed_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_index": 10,
+          "bin_lower": 0.9,
+          "bin_upper": 1.0,
+          "bin_range": "0.9 - 1.0",
+          "count": 0,
+          "mean_confidence": null,
+          "observed_accuracy": null,
+          "calibration_gap": null
+        }
+      ],
+      "reliability_raw_hmm": [
+        {
+          "bin_index": 1,
+          "bin_lower": 0.0,
+          "bin_upper": 0.1,
+          "bin_range": "0.0 - 0.1",
+          "count": 0,
+          "mean_confidence": null,
+          "observed_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_index": 2,
+          "bin_lower": 0.1,
+          "bin_upper": 0.2,
+          "bin_range": "0.1 - 0.2",
+          "count": 0,
+          "mean_confidence": null,
+          "observed_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_index": 3,
+          "bin_lower": 0.2,
+          "bin_upper": 0.3,
+          "bin_range": "0.2 - 0.3",
+          "count": 0,
+          "mean_confidence": null,
+          "observed_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_index": 4,
+          "bin_lower": 0.3,
+          "bin_upper": 0.4,
+          "bin_range": "0.3 - 0.4",
+          "count": 1,
+          "mean_confidence": 0.3904,
+          "observed_accuracy": 1.0,
+          "calibration_gap": 0.6096
+        },
+        {
+          "bin_index": 5,
+          "bin_lower": 0.4,
+          "bin_upper": 0.5,
+          "bin_range": "0.4 - 0.5",
+          "count": 0,
+          "mean_confidence": null,
+          "observed_accuracy": null,
+          "calibration_gap": null
+        },
+        {
+          "bin_index": 6,
+          "bin_lower": 0.5,
+          "bin_upper": 0.6,
+          "bin_range": "0.5 - 0.6",
+          "count": 10,
+          "mean_confidence": 0.5578,
+          "observed_accuracy": 0.4,
+          "calibration_gap": 0.1578
+        },
+        {
+          "bin_index": 7,
+          "bin_lower": 0.6,
+          "bin_upper": 0.7,
+          "bin_range": "0.6 - 0.7",
+          "count": 12,
+          "mean_confidence": 0.6375,
+          "observed_accuracy": 0.5,
+          "calibration_gap": 0.1375
+        },
+        {
+          "bin_index": 8,
+          "bin_lower": 0.7,
+          "bin_upper": 0.8,
+          "bin_range": "0.7 - 0.8",
+          "count": 10,
+          "mean_confidence": 0.7521,
+          "observed_accuracy": 0.3,
+          "calibration_gap": 0.4521
+        },
+        {
+          "bin_index": 9,
+          "bin_lower": 0.8,
+          "bin_upper": 0.9,
+          "bin_range": "0.8 - 0.9",
+          "count": 26,
+          "mean_confidence": 0.8594,
+          "observed_accuracy": 0.2692,
+          "calibration_gap": 0.5902
+        },
+        {
+          "bin_index": 10,
+          "bin_lower": 0.9,
+          "bin_upper": 1.0,
+          "bin_range": "0.9 - 1.0",
+          "count": 369,
+          "mean_confidence": 0.9918,
+          "observed_accuracy": 0.6098,
+          "calibration_gap": 0.3821
+        }
+      ]
+    },
+    "flips_per_100_days": 6.16
+  },
+  "by_year": [
+    {
+      "year": 2024,
+      "tickers": 1,
+      "days": 245,
+      "resolved": 245,
+      "hmm_accuracy": 0.4,
+      "simple_rule_accuracy": 0.4408,
+      "kappa": 0.0479,
+      "brier_raw": 0.5356,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.1306,
+      "pct_actual_bearish": 0.2041,
+      "pct_said_sideways": 0.498,
+      "pct_actual_sideways": 0.3755,
+      "pct_said_bullish": 0.3714,
+      "pct_actual_bullish": 0.4204,
+      "mean_actual_year_return": 0.656,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Bullish",
+      "actual_year_return": 0.656
+    },
+    {
+      "year": 2025,
+      "tickers": 1,
+      "days": 252,
+      "resolved": 252,
+      "hmm_accuracy": 0.5873,
+      "simple_rule_accuracy": 0.5794,
+      "kappa": 0.3397,
+      "brier_raw": 0.3761,
+      "brier_calibrated": 0.3169,
+      "pct_said_bearish": 0.2222,
+      "pct_actual_bearish": 0.2063,
+      "pct_said_sideways": 0.4722,
+      "pct_actual_sideways": 0.5198,
+      "pct_said_bullish": 0.3056,
+      "pct_actual_bullish": 0.2738,
+      "mean_actual_year_return": 0.1707,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Sideways",
+      "actual_year_return": 0.1707
+    },
+    {
+      "year": 2026,
+      "tickers": 1,
+      "days": 186,
+      "resolved": 176,
+      "hmm_accuracy": 0.5568,
+      "simple_rule_accuracy": 0.5739,
+      "kappa": 0.3356,
+      "brier_raw": 0.4019,
+      "brier_calibrated": 0.2403,
+      "pct_said_bearish": 0.3602,
+      "pct_actual_bearish": 0.3011,
+      "pct_said_sideways": 0.328,
+      "pct_actual_sideways": 0.4148,
+      "pct_said_bullish": 0.3118,
+      "pct_actual_bullish": 0.2841,
+      "mean_actual_year_return": -0.1043,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Sideways",
+      "actual_year_return": -0.1043
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "SGF",
+      "test_year": 2024,
+      "status": "ok",
+      "train_start": "2021-08-20",
+      "train_end": "2023-12-29",
+      "train_rows": 582,
+      "test_days": 245,
+      "models_used": 5,
+      "actual_year_return": 0.6560013262599469,
+      "pct_said_bearish": 0.1306122448979592,
+      "pct_said_sideways": 0.49795918367346936,
+      "pct_said_bullish": 0.37142857142857144,
+      "pct_actual_bearish": 0.20408163265306123,
+      "pct_actual_sideways": 0.37551020408163266,
+      "pct_actual_bullish": 0.4204081632653061,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Bullish"
+    },
+    {
+      "ticker": "SGF",
+      "test_year": 2025,
+      "status": "ok",
+      "train_start": "2021-08-20",
+      "train_end": "2024-12-31",
+      "train_rows": 827,
+      "test_days": 252,
+      "models_used": 5,
+      "actual_year_return": 0.17068775653218538,
+      "pct_said_bearish": 0.2222222222222222,
+      "pct_said_sideways": 0.4722222222222222,
+      "pct_said_bullish": 0.3055555555555556,
+      "pct_actual_bearish": 0.20634920634920634,
+      "pct_actual_sideways": 0.5198412698412699,
+      "pct_actual_bullish": 0.27380952380952384,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Sideways"
+    },
+    {
+      "ticker": "SGF",
+      "test_year": 2026,
+      "status": "ok",
+      "train_start": "2021-08-20",
+      "train_end": "2025-12-31",
+      "train_rows": 1079,
+      "test_days": 186,
+      "models_used": 5,
+      "actual_year_return": -0.10432700530186423,
+      "pct_said_bearish": 0.3602150537634409,
+      "pct_said_sideways": 0.3279569892473118,
+      "pct_said_bullish": 0.3118279569892473,
+      "pct_actual_bearish": 0.30113636363636365,
+      "pct_actual_sideways": 0.4147727272727273,
+      "pct_actual_bullish": 0.2840909090909091,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Sideways"
+    }
+  ]
+}

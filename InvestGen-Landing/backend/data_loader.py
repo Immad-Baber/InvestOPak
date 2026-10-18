@@ -8,8 +8,9 @@ Column names are matched case-insensitively and a few common aliases are accepte
 from __future__ import annotations
 
 import re
+import threading
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -51,6 +52,9 @@ def reset_cache() -> None:
     _multi_loaded.clear()
     _chosen.clear()
     _duplicates.clear()
+    _single_cache.clear()
+    _stitched_cache.clear()
+    _yearly["sig"], _yearly["store"] = None, {}
 
 
 def duplicates() -> Dict[str, list]:
@@ -166,11 +170,7 @@ def _scan() -> dict:
 
 
 def list_tickers() -> List[str]:
-    if config.USE_DISK_CACHE:
-        store = _get_disk_store()
-        if store:
-            cleaned = {re.sub(r"^PSX:", "", k[0] if isinstance(k, tuple) else k).strip() for k in store.keys()}
-            return sorted([t for t in cleaned if t and not t.startswith("PSX:")])
+    # Always from the CSV files: the disk cache is filled lazily, so it may hold only some tickers.
     keys = _scan()["map"].keys()
     cleaned = {re.sub(r"^PSX:", "", k).strip() for k in keys if not k.startswith("PSX:")}
     return sorted(cleaned)
@@ -245,20 +245,172 @@ def _load_multi(path: Path, symcol: str, sig: tuple) -> None:
 _DISK_STORE: Optional[dict] = None
 
 
+def _data_signature() -> tuple:
+    """Names, sizes and modification times of every CSV. If any file changes, the
+    on-disk price cache is stale and must be rebuilt (a stale cache once hid 2002-2019
+    history for most stocks)."""
+    files = sorted(config.DATA_DIR.rglob("*.csv")) if config.DATA_DIR.exists() else []
+    return tuple((p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in files)
+
+
+def _save_to_disk_store(entries: dict) -> None:
+    global _DISK_STORE
+    config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_path = config.CACHE_DIR / "prices_store.pkl"
+    store = dict(_get_disk_store())
+    store.update(entries)
+    pd.to_pickle({"store": store, "sig": _data_signature()}, cache_path)
+    _DISK_STORE = store
+
+
 def _get_disk_store() -> dict:
     global _DISK_STORE
     if _DISK_STORE is not None:
         return _DISK_STORE
     cache_path = config.CACHE_DIR / "prices_store.pkl"
+    _DISK_STORE = {}
     if config.USE_DISK_CACHE and cache_path.exists():
         try:
             blob = pd.read_pickle(cache_path)
-            _DISK_STORE = blob.get("store", {}) if isinstance(blob, dict) else {}
+            # Ignore a cache built from different data files (or from an older version without a signature).
+            if isinstance(blob, dict) and blob.get("sig") == _data_signature():
+                _DISK_STORE = blob.get("store", {})
         except Exception:
             _DISK_STORE = {}
-    else:
-        _DISK_STORE = {}
     return _DISK_STORE
+
+
+# ---------------------------------------------------------------------------------------------
+# Full-history stitching + load caching
+#
+# Why: most per-stock files (OGDC.csv, HBL.csv ...) start in 2020, while the yearly multi-stock files
+# (PSX_2002_Full_Data.csv ... PSX_2026_Full_Data.csv) hold the same stocks back to 2002-2004. The old
+# "fast direct file" path returned only the short file, so charts and models silently lost up to 22
+# years. We now join the two, but ONLY when they agree on the days they share (_same_series), so a
+# split-adjusted file is never glued to an unadjusted one (that would create a fake price jump).
+#
+# Speed: parsing the yearly files with the generic loader takes ~50 s, so they are parsed once with a
+# vectorised reader (~6 s), pickled to backend/cache/yearly_history.pkl and reloaded in ~0.1 s.
+# Parsed single files and the final stitched frames are memoised by file signature.
+# ---------------------------------------------------------------------------------------------
+_single_cache: Dict[str, tuple] = {}            # csv path -> (signature, frame)
+_stitched_cache: Dict[str, tuple] = {}          # ticker   -> (signature, frame)
+_yearly: dict = {"sig": None, "store": {}}      # symbol ("PSX:OGDC") -> cleaned frame from the yearly files
+_yearly_lock = threading.RLock()
+
+
+def _yearly_paths() -> List[Path]:
+    # Many-stocks-per-file price CSVs are named PSX_<year>_Full_Data.csv (or PSX_<anything>.csv); a file without a
+    # Symbol column is skipped when the store is built, so extra PSX_* files are harmless.
+    return sorted(config.DATA_DIR.glob("PSX_*.csv")) if config.DATA_DIR.exists() else []
+
+
+def _yearly_signature() -> tuple:
+    return tuple((p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in _yearly_paths())
+
+
+def _read_yearly_file(path: Path) -> pd.DataFrame:
+    """Vectorised read of one many-stocks-in-one-file CSV -> long frame (sym, date, open..volume)."""
+    head = pd.read_csv(path, nrows=0, dtype=str).columns
+    c = {k: _find_col(head, k) for k in ALIASES}
+    symcol = _find_col(head, "symbol", SYMBOL_ALIASES)
+    if symcol is None or c["date"] is None or c["close"] is None:
+        raise DataError(f"{path.name}: needs Symbol, Date and Close columns")
+    use = [x for x in dict.fromkeys([symcol, *c.values()]) if x]
+    raw = pd.read_csv(path, usecols=use, skipinitialspace=True, dtype={symcol: str, c["date"]: str})
+    out = pd.DataFrame({"sym": raw[symcol].astype(str).str.strip().str.upper()})
+    # Dates in these files are ISO (YYYY-MM-DD, sometimes with a time part); anything else uses the generic parser.
+    ds = raw[c["date"]].astype(str).str.strip().str[:10]
+    d = pd.to_datetime(ds, format="%Y-%m-%d", errors="coerce")
+    if d.isna().mean() > 0.2:
+        d = _parse_dates(raw[c["date"]])
+    _check_dates(int(d.isna().sum()), len(raw), path.name)
+    out["date"] = d
+    for k in ("open", "high", "low", "close", "volume"):
+        col = c[k]
+        if col is None:
+            out[k] = np.nan
+        else:
+            s = raw[col]
+            out[k] = s if pd.api.types.is_numeric_dtype(s) else _num(s)     # commas / % signs
+    return out
+
+
+def _build_yearly_store() -> Dict[str, pd.DataFrame]:
+    parts: Dict[str, list] = {}
+    for p in _yearly_paths():
+        try:
+            long = _read_yearly_file(p)
+        except Exception:                                   # one bad file must not hide the rest
+            continue
+        for sym, g in long.groupby("sym"):
+            parts.setdefault(sym, []).append(g.drop(columns="sym"))
+    return {sym: _finish(pd.concat(gs, ignore_index=True), sym) for sym, gs in parts.items()}
+
+
+def _get_yearly_store() -> Dict[str, pd.DataFrame]:
+    """Symbol -> full history from the yearly files. Rebuilt only when those files change."""
+    with _yearly_lock:
+        sig = _yearly_signature()
+        if _yearly["sig"] == sig and _yearly["store"]:
+            return _yearly["store"]
+        cache_path = config.CACHE_DIR / "yearly_history.pkl"
+        if config.USE_DISK_CACHE and cache_path.exists():
+            try:
+                blob = pd.read_pickle(cache_path)
+                if isinstance(blob, dict) and blob.get("sig") == sig:
+                    _yearly["sig"], _yearly["store"] = sig, blob["store"]
+                    return _yearly["store"]
+            except Exception:
+                pass
+        store = _build_yearly_store() if sig else {}
+        _yearly["sig"], _yearly["store"] = sig, store
+        if config.USE_DISK_CACHE and store:
+            try:
+                config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                pd.to_pickle({"sig": sig, "store": store}, cache_path)
+            except OSError:
+                pass
+        return store
+
+
+def warm_history() -> int:
+    """Load (or build) the yearly-history store now, e.g. at server start. Returns the number of symbols."""
+    return len(_get_yearly_store())
+
+
+def _load_single_cached(path: Path, ticker: str) -> pd.DataFrame:
+    st = path.stat()
+    sig = (st.st_mtime_ns, st.st_size)
+    hit = _single_cache.get(str(path))
+    if hit and hit[0] == sig:
+        return hit[1]
+    df = _load_single(path, ticker)
+    _single_cache[str(path)] = (sig, df)
+    return df
+
+
+def _with_full_history(ticker: str, df: pd.DataFrame, path: Path) -> pd.DataFrame:
+    """Join a per-stock frame with the same stock's history from the yearly files (if they agree)."""
+    if not config.STITCH_YEARLY_HISTORY or df.empty:
+        return df
+    st = path.stat()
+    sig = (st.st_mtime_ns, st.st_size, _yearly["sig"] if _yearly["store"] else _yearly_signature())
+    hit = _stitched_cache.get(ticker)
+    if hit and hit[0] == sig:
+        return hit[1]
+    store = _get_yearly_store()
+    older = store.get("PSX:" + ticker)
+    if older is None:
+        older = store.get(ticker)
+    out = df
+    if older is not None and not older.empty and _same_series(df, older):
+        # The per-stock file wins on shared days; the yearly files only fill days it does not have.
+        out = df.combine_first(older).sort_index()
+        out.index.name = "date"
+    _stitched_cache[ticker] = ((st.st_mtime_ns, st.st_size, _yearly["sig"]), out)
+    return out
+
 
 
 def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
@@ -274,13 +426,14 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
         direct_file = config.DATA_DIR / f"{t_cand}.csv"
         if direct_file.is_file():
             try:
-                df = _load_single(direct_file, t_cand)
+                df = _load_single_cached(direct_file, t_cand)
                 if not df.empty:
+                    df = _with_full_history(t_cand, df, direct_file)
                     if config.USE_DISK_CACHE:
                         store = _get_disk_store()
                         store[t_cand] = df
                         store[(t_cand, None)] = df
-                    return df
+                    return df.copy()        # callers may modify their copy; the cached frame stays clean
             except Exception:
                 pass
 
@@ -351,22 +504,31 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     winning_raw = ranked[0][2]
     winning_df = ranked[0][3]
     _chosen[clean_ticker] = winning_raw
+    # e.g. OGDC.csv (2020-2026) and PSX:OGDC in the yearly files (2004-2026) are the same series:
+    # join them so the older history is kept. The winner's values are used on overlapping days.
+    for _, _, raw_sym, other in ranked[1:]:
+        if _same_series(winning_df, other):
+            winning_df = winning_df.combine_first(other).sort_index()
 
     if config.USE_DISK_CACHE:
-        config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        cache_path = config.CACHE_DIR / "prices_store.pkl"
-        store_dict = {clean_ticker: winning_df, (clean_ticker, None): winning_df}
-        if cache_path.exists():
-            try:
-                existing = pd.read_pickle(cache_path)
-                if isinstance(existing, dict) and "store" in existing:
-                    existing["store"].update(store_dict)
-                    store_dict = existing["store"]
-            except Exception:
-                pass
-        pd.to_pickle({"store": store_dict}, cache_path)
+        _save_to_disk_store({clean_ticker: winning_df, (clean_ticker, None): winning_df})
 
     return winning_df
+
+
+STITCH_MIN_OVERLAP = 20         # trading days both sources must share
+STITCH_MAX_DIFF = 0.01          # median close-price difference allowed on those days (1%)
+
+
+def _same_series(a: pd.DataFrame, b: pd.DataFrame) -> bool:
+    """True if two sources are the same stock's prices (they agree on the days they share).
+    Two sources with no overlap, or with different price levels (e.g. one adjusted for
+    splits and one not), are NOT joined, because that would create a fake price jump."""
+    common = a.index.intersection(b.index)
+    if len(common) < STITCH_MIN_OVERLAP:
+        return False
+    ratio = a.loc[common, "close"] / b.loc[common, "close"]
+    return bool(np.isfinite(ratio).all() and (ratio - 1).abs().median() <= STITCH_MAX_DIFF)
 
 
 def data_quality(df: Optional[pd.DataFrame]) -> dict:

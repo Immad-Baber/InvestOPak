@@ -1,10 +1,12 @@
 """Builds the full analysis payload the frontend needs for one stock."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import math
-from typing import Optional
+import threading
+from typing import Optional, Tuple
 
 import pandas as pd
 
@@ -65,6 +67,14 @@ def _arr(s: pd.Series):
 
 
 _ANALYSIS_CACHE: dict = {}
+_ANALYSIS_CACHE_MAX = 48                      # bounded: full-history payloads are a few MB each
+_TICKER_LOCKS: dict = {}
+_TICKER_LOCKS_GUARD = threading.Lock()
+
+
+def _ticker_lock(ticker: str) -> threading.Lock:
+    with _TICKER_LOCKS_GUARD:
+        return _TICKER_LOCKS.setdefault(ticker, threading.Lock())
 
 
 def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
@@ -75,7 +85,20 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
     clean_key = (ticker, goal, risk, days)
     if clean_key in _ANALYSIS_CACHE:
         return _ANALYSIS_CACHE[clean_key]
+    # Single flight: if the chart page and the analysis panel ask for the same ticker at the same time,
+    # the second request waits for the first instead of fitting the five HMMs a second time.
+    with _ticker_lock(ticker):
+        if clean_key in _ANALYSIS_CACHE:
+            return _ANALYSIS_CACHE[clean_key]
+        result = _compute_analysis(ticker, goal, risk, days)
+        while len(_ANALYSIS_CACHE) >= _ANALYSIS_CACHE_MAX:
+            _ANALYSIS_CACHE.pop(next(iter(_ANALYSIS_CACHE)))
+        _ANALYSIS_CACHE[clean_key] = result
+        return result
 
+
+def _compute_analysis(ticker: str, goal: Optional[str], risk: Optional[str], days: int) -> dict:
+    clean_key = (ticker, goal, risk, days)
     df = data_loader.load_stock(ticker)                       # KeyError if unknown
     reg = regime.detect(ticker, df)                           # ValueError if too little history
 
@@ -143,5 +166,51 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
         "indicators": series,
         "candles": candles,
     }
-    _ANALYSIS_CACHE[clean_key] = result
     return result
+
+
+# ---- Light-weight price history for charts (no HMM, no indicators) --------------------------------
+# The chart only needs OHLCV. Waiting for the full analysis (5 HMM fits) before drawing a chart was the
+# main source of lag, so charts load from here and the analysis panel loads separately.
+_CANDLE_CACHE: dict = {}
+
+
+def _candle_body(ticker: str, df: pd.DataFrame, from_year: Optional[int], to_year: Optional[int]) -> dict:
+    if from_year is not None or to_year is not None:
+        lo = pd.Timestamp(year=from_year, month=1, day=1) if from_year is not None else df.index[0]
+        hi = pd.Timestamp(year=to_year, month=12, day=31) if to_year is not None else df.index[-1]
+        df = df.loc[(df.index >= lo) & (df.index <= hi)]
+    times = df.index.strftime("%Y-%m-%d").tolist()
+    rows = zip(times, df["open"].round(2).tolist(), df["high"].round(2).tolist(),
+               df["low"].round(2).tolist(), df["close"].round(2).tolist(),
+               df["volume"].astype("int64").tolist())
+    candles = [{"time": t, "open": o, "high": h, "low": l, "close": c, "volume": v} for t, o, h, l, c, v in rows]
+    return {
+        "ticker": ticker,
+        "rows": len(candles),
+        "first_date": times[0] if times else None,
+        "last_date": times[-1] if times else None,
+        "candles": candles,
+    }
+
+
+def candles_json(ticker: str, from_year: Optional[int] = None, to_year: Optional[int] = None) -> Tuple[bytes, str]:
+    """Return (JSON bytes, ETag) of the OHLCV history. KeyError if the ticker is unknown.
+
+    The unfiltered full history is serialised once and reused until the data changes, so repeat visits
+    cost a dictionary lookup (and a 304 when the browser already holds the same ETag).
+    """
+    ticker = ticker.upper().strip()
+    df = data_loader.load_stock(ticker)
+    sig = (len(df), str(df.index[-1]), float(df["close"].iloc[-1]), float(df["close"].iloc[0]))
+    key = (ticker, from_year, to_year)
+    hit = _CANDLE_CACHE.get(key)
+    if hit and hit[0] == sig:
+        return hit[1], hit[2]
+    payload = _candle_body(ticker, df, from_year, to_year)
+    body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    etag = '"' + hashlib.md5(body).hexdigest() + '"'
+    while len(_CANDLE_CACHE) >= 64:
+        _CANDLE_CACHE.pop(next(iter(_CANDLE_CACHE)))
+    _CANDLE_CACHE[key] = (sig, body, etag)
+    return body, etag

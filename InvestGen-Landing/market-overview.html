@@ -36,6 +36,7 @@
             border-top-color: transparent !important;
         }
     </style>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body class="dashboard-body">
@@ -52,7 +53,7 @@
             <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
             <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
             <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
-            <li><a href="calibration.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
+            <li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
             <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
         </ul>
         <div class="sidebar-footer">
@@ -67,11 +68,6 @@
                 <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
                     <i class="fas fa-bars"></i>
                 </button>
-                <div class="search-bar">
-                    <i class="fas fa-search"></i>
-                    <input placeholder="Search ticker, company or sector..." type="text"/>
-                    <span class="search-kbd">Ctrl K</span>
-                </div>
             </div>
             <div class="top-nav-actions">
                 <button aria-label="Toggle Theme" id="theme-toggle">
@@ -110,10 +106,10 @@
                 <div class="metric-card" style="padding: 0.75rem 1rem; border-left: 3px solid var(--accent-color);">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span class="metric-label" style="font-size: 0.7rem; font-weight: 700;">KSE-100</span>
-                        <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.55rem; padding: 1px 4px;">LIVE</span>
+                        <span id="mo-kse100-badge" class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.55rem; padding: 1px 4px;">…</span>
                     </div>
-                    <div class="metric-value" id="mo-kse100-val" style="font-size: 1.15rem; margin: 2px 0;">164,776</div>
-                    <div class="metric-sub" id="mo-kse100-sub" style="font-size: 0.72rem;"><span class="bearish">▼ -0.21%</span> as of Oct 2026</div>
+                    <div class="metric-value" id="mo-kse100-val" style="font-size: 1.15rem; margin: 2px 0;">…</div>
+                    <div class="metric-sub" id="mo-kse100-sub" style="font-size: 0.72rem;"></div>
                 </div>
                 <div class="metric-card" style="padding: 0.75rem 1rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -283,6 +279,9 @@
     </div>
 
     <script src="js/main.js?v=20261017_2"></script>
+    <script src="js/chart-range.js?v=2"></script>
+    <script src="js/live-candle.js?v=1"></script>
+    <script src="js/live-market.js?v=20261018_2"></script>
     <script src="js/dashboard_data.js?v=20261017_4"></script>
 </body>
 </html>

@@ -1,0 +1,146 @@
+{
+  "ticker": "EFGH",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 177,
+    "resolved": 167,
+    "period": "2024-01-01 to 2024-11-08",
+    "accuracy": {
+      "hmm": 0.6587,
+      "simple_trend_rule": 0.6168,
+      "always_most_common_regime": 0.5689,
+      "most_common_regime": "Bullish"
+    },
+    "kappa": {
+      "hmm": 0.4343,
+      "simple_trend_rule": 0.3619
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 31,
+        "share_said": 0.1856,
+        "actual_days": 29,
+        "share_actual": 0.1737,
+        "right_when_said": 0.3871,
+        "caught_when_true": 0.4138,
+        "mean_confidence": 0.8686
+      },
+      "Sideways": {
+        "said_days": 53,
+        "share_said": 0.3174,
+        "actual_days": 43,
+        "share_actual": 0.2575,
+        "right_when_said": 0.4528,
+        "caught_when_true": 0.5581,
+        "mean_confidence": 0.9235
+      },
+      "Bullish": {
+        "said_days": 83,
+        "share_said": 0.497,
+        "actual_days": 95,
+        "share_actual": 0.5689,
+        "right_when_said": 0.8916,
+        "caught_when_true": 0.7789,
+        "mean_confidence": 0.9939
+      }
+    },
+    "balanced_accuracy": 0.5836,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 12,
+        "Sideways": 13,
+        "Bullish": 6
+      },
+      "Sideways": {
+        "Bearish": 14,
+        "Sideways": 24,
+        "Bullish": 15
+      },
+      "Bullish": {
+        "Bearish": 3,
+        "Sideways": 6,
+        "Bullish": 74
+      }
+    },
+    "hindsight_agreement": 0.8263,
+    "hindsight_accuracy": 0.6647,
+    "detection": {
+      "episodes": 4,
+      "caught_pct": 1.0,
+      "median_delay_days": 7.0,
+      "mean_delay_days": 6.2
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.7038,
+      "Sideways": 0.6764,
+      "Bullish": 0.8103
+    },
+    "raw_confidence": {
+      "brier": 0.2917,
+      "log_loss": 1.6512,
+      "ece": 0.2896,
+      "auc": 0.785,
+      "mean_prob": 0.9483
+    },
+    "flips_per_100_days": 8.52
+  },
+  "by_year": [
+    {
+      "year": 2024,
+      "tickers": 1,
+      "days": 177,
+      "resolved": 167,
+      "hmm_accuracy": 0.6587,
+      "simple_rule_accuracy": 0.6168,
+      "kappa": 0.4343,
+      "brier_raw": 0.2917,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.1751,
+      "pct_actual_bearish": 0.1737,
+      "pct_said_sideways": 0.2994,
+      "pct_actual_sideways": 0.2575,
+      "pct_said_bullish": 0.5254,
+      "pct_actual_bullish": 0.5689,
+      "mean_actual_year_return": 4.9575,
+      "said_mostly": "Bullish",
+      "actually_mostly": "Bullish",
+      "actual_year_return": 4.9575
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "EFGH",
+      "test_year": 2024,
+      "status": "ok",
+      "train_start": "2020-11-11",
+      "train_end": "2023-12-28",
+      "train_rows": 512,
+      "test_days": 177,
+      "models_used": 5,
+      "actual_year_return": 4.9575137686860735,
+      "pct_said_bearish": 0.1751412429378531,
+      "pct_said_sideways": 0.2994350282485876,
+      "pct_said_bullish": 0.5254237288135594,
+      "pct_actual_bearish": 0.17365269461077845,
+      "pct_actual_sideways": 0.25748502994011974,
+      "pct_actual_bullish": 0.5688622754491018,
+      "said_mostly": "Bullish",
+      "actually_mostly": "Bullish"
+    }
+  ]
+}

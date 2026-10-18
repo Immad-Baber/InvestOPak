@@ -1,3 +1,12 @@
+img/logos/
+
+# InvestOPak backend
+backend/data/stocks/*.csv
+backend/cache/
+backend/investopak.db
+__pycache__/
+.pytest_cache/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -26,3 +35,11 @@ htmlcov/
 # Operating System artifacts
 .DS_Store
 Thumbs.db
+
+# walk-forward test: resume cache and full daily predictions are large and regenerable
+InvestGen-Landing/docs/walkforward/**/cache/
+InvestGen-Landing/docs/walkforward/**/predictions.csv.gz
+
+.env
+.env.*
+!.env.example

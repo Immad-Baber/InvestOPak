@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "target": "probability that the regime label matches the regime seen in actual prices",
+  "trained_on": "1569937 resolved walk-forward predictions, 2006-01-02 to 2026-09-25",
+  "pooled_scalar": {
+    "status": "fitted",
+    "method": "pooled_scalar",
+    "sample_count": 1569937,
+    "base_rate": 0.4455,
+    "intercept": -0.7563,
+    "slope": 0.0983
+  },
+  "pooled_regime": {
+    "status": "fitted",
+    "method": "pooled_regime",
+    "sample_count": 1569937,
+    "base_rate": 0.4455,
+    "intercept": -0.4898,
+    "slope": 0.0941,
+    "bullish_effect": -0.3228,
+    "bearish_effect": -0.5662
+  }
+}

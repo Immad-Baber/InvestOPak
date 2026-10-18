@@ -1,0 +1,265 @@
+{
+  "ticker": "NINA",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true
+  },
+  "overall": {
+    "predictions": 70,
+    "resolved": 60,
+    "period": "2008-01-04 to 2024-09-11",
+    "accuracy": {
+      "hmm": 0.7,
+      "simple_trend_rule": 0.7,
+      "always_most_common_regime": 0.8667,
+      "most_common_regime": "Bearish"
+    },
+    "kappa": {
+      "hmm": 0.1346,
+      "simple_trend_rule": 0.129
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 44,
+        "share_said": 0.7333,
+        "actual_days": 52,
+        "share_actual": 0.8667,
+        "right_when_said": 0.9545,
+        "caught_when_true": 0.8077,
+        "mean_confidence": 0.9878
+      },
+      "Sideways": {
+        "said_days": 8,
+        "share_said": 0.1333,
+        "actual_days": 8,
+        "share_actual": 0.1333,
+        "right_when_said": 0.0,
+        "caught_when_true": 0.0,
+        "mean_confidence": 0.9451
+      },
+      "Bullish": {
+        "said_days": 8,
+        "share_said": 0.1333,
+        "actual_days": 0,
+        "share_actual": 0.0,
+        "right_when_said": 0.0,
+        "caught_when_true": null,
+        "mean_confidence": 0.9325
+      }
+    },
+    "balanced_accuracy": 0.4038,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 42,
+        "Sideways": 2,
+        "Bullish": 0
+      },
+      "Sideways": {
+        "Bearish": 8,
+        "Sideways": 0,
+        "Bullish": 0
+      },
+      "Bullish": {
+        "Bearish": 2,
+        "Sideways": 6,
+        "Bullish": 0
+      }
+    },
+    "hindsight_agreement": 0.9167,
+    "hindsight_accuracy": 0.7167,
+    "detection": {
+      "episodes": 1,
+      "caught_pct": 1.0,
+      "median_delay_days": 10.0,
+      "mean_delay_days": 10.0
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 3.3269,
+      "Sideways": 1.786,
+      "Bullish": 1.0961
+    },
+    "raw_confidence": {
+      "brier": 0.2734,
+      "log_loss": 1.9663,
+      "ece": 0.2832,
+      "auc": 0.6429,
+      "mean_prob": 0.9747
+    },
+    "flips_per_100_days": 2.9
+  },
+  "by_year": [
+    {
+      "year": 2008,
+      "tickers": 1,
+      "days": 15,
+      "resolved": 15,
+      "hmm_accuracy": 0.0,
+      "simple_rule_accuracy": 0.0,
+      "kappa": -0.2295,
+      "brier_raw": 0.9127,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.0,
+      "pct_actual_bearish": 0.6,
+      "pct_said_sideways": 0.4667,
+      "pct_actual_sideways": 0.4,
+      "pct_said_bullish": 0.5333,
+      "pct_actual_bullish": 0.0,
+      "mean_actual_year_return": -0.082,
+      "said_mostly": "Bullish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": -0.082
+    },
+    {
+      "year": 2009,
+      "tickers": 1,
+      "days": 34,
+      "resolved": 34,
+      "hmm_accuracy": 0.9706,
+      "simple_rule_accuracy": 0.9706,
+      "kappa": 0.0,
+      "brier_raw": 0.019,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.9706,
+      "pct_actual_bearish": 1.0,
+      "pct_said_sideways": 0.0294,
+      "pct_actual_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.0,
+      "mean_actual_year_return": -0.914,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": -0.914
+    },
+    {
+      "year": 2021,
+      "tickers": 1,
+      "days": 2,
+      "resolved": 2,
+      "hmm_accuracy": 1.0,
+      "simple_rule_accuracy": 1.0,
+      "kappa": null,
+      "brier_raw": 0.0,
+      "brier_calibrated": null,
+      "pct_said_bearish": 1.0,
+      "pct_actual_bearish": 1.0,
+      "pct_said_sideways": 0.0,
+      "pct_actual_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.0,
+      "mean_actual_year_return": 0.0,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": 0.0
+    },
+    {
+      "year": 2024,
+      "tickers": 1,
+      "days": 19,
+      "resolved": 9,
+      "hmm_accuracy": 0.7778,
+      "simple_rule_accuracy": 0.7778,
+      "kappa": 0.0,
+      "brier_raw": 0.2294,
+      "brier_calibrated": null,
+      "pct_said_bearish": 1.0,
+      "pct_actual_bearish": 0.7778,
+      "pct_said_sideways": 0.0,
+      "pct_actual_sideways": 0.2222,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.0,
+      "mean_actual_year_return": 0.0,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": 0.0
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "NINA",
+      "test_year": 2008,
+      "status": "ok",
+      "train_start": "2001-06-12",
+      "train_end": "2007-12-12",
+      "train_rows": 402,
+      "test_days": 15,
+      "models_used": 5,
+      "actual_year_return": -0.08203125,
+      "pct_said_bearish": 0.0,
+      "pct_said_sideways": 0.4666666666666667,
+      "pct_said_bullish": 0.5333333333333333,
+      "pct_actual_bearish": 0.6,
+      "pct_actual_sideways": 0.4,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Bullish",
+      "actually_mostly": "Bearish"
+    },
+    {
+      "ticker": "NINA",
+      "test_year": 2009,
+      "status": "ok",
+      "train_start": "2001-06-12",
+      "train_end": "2008-05-21",
+      "train_rows": 417,
+      "test_days": 34,
+      "models_used": 5,
+      "actual_year_return": -0.9140425531914893,
+      "pct_said_bearish": 0.9705882352941176,
+      "pct_said_sideways": 0.029411764705882353,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 1.0,
+      "pct_actual_sideways": 0.0,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish"
+    },
+    {
+      "ticker": "NINA",
+      "test_year": 2021,
+      "status": "ok",
+      "train_start": "2001-06-12",
+      "train_end": "2009-10-23",
+      "train_rows": 451,
+      "test_days": 2,
+      "models_used": 5,
+      "actual_year_return": 0.0,
+      "pct_said_bearish": 1.0,
+      "pct_said_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 1.0,
+      "pct_actual_sideways": 0.0,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish"
+    },
+    {
+      "ticker": "NINA",
+      "test_year": 2024,
+      "status": "ok",
+      "train_start": "2001-06-12",
+      "train_end": "2021-10-29",
+      "train_rows": 453,
+      "test_days": 19,
+      "models_used": 5,
+      "actual_year_return": 0.0,
+      "pct_said_bearish": 1.0,
+      "pct_said_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 0.7777777777777778,
+      "pct_actual_sideways": 0.2222222222222222,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "ticker": "GSKCH",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 21,
+    "resolved": 11,
+    "period": "2023-01-02 to 2023-01-16",
+    "accuracy": {
+      "hmm": 1.0,
+      "simple_trend_rule": 1.0,
+      "always_most_common_regime": 1.0,
+      "most_common_regime": "Bearish"
+    },
+    "kappa": {
+      "hmm": null,
+      "simple_trend_rule": null
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 11,
+        "share_said": 1.0,
+        "actual_days": 11,
+        "share_actual": 1.0,
+        "right_when_said": 1.0,
+        "caught_when_true": 1.0,
+        "mean_confidence": 1.0
+      },
+      "Sideways": {
+        "said_days": 0,
+        "share_said": 0.0,
+        "actual_days": 0,
+        "share_actual": 0.0,
+        "right_when_said": null,
+        "caught_when_true": null,
+        "mean_confidence": null
+      },
+      "Bullish": {
+        "said_days": 0,
+        "share_said": 0.0,
+        "actual_days": 0,
+        "share_actual": 0.0,
+        "right_when_said": null,
+        "caught_when_true": null,
+        "mean_confidence": null
+      }
+    },
+    "balanced_accuracy": 1.0,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 11,
+        "Sideways": 0,
+        "Bullish": 0
+      },
+      "Sideways": {
+        "Bearish": 0,
+        "Sideways": 0,
+        "Bullish": 0
+      },
+      "Bullish": {
+        "Bearish": 0,
+        "Sideways": 0,
+        "Bullish": 0
+      }
+    },
+    "hindsight_agreement": 1.0,
+    "hindsight_accuracy": 1.0,
+    "detection": {
+      "episodes": 1,
+      "caught_pct": 1.0,
+      "median_delay_days": 0.0,
+      "mean_delay_days": 0.0
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.385
+    },
+    "raw_confidence": {
+      "brier": 0.0,
+      "log_loss": 0.0,
+      "ece": 0.0,
+      "auc": null,
+      "mean_prob": 1.0
+    },
+    "flips_per_100_days": 0.0
+  },
+  "by_year": [
+    {
+      "year": 2023,
+      "tickers": 1,
+      "days": 21,
+      "resolved": 11,
+      "hmm_accuracy": 1.0,
+      "simple_rule_accuracy": 1.0,
+      "kappa": null,
+      "brier_raw": 0.0,
+      "brier_calibrated": null,
+      "pct_said_bearish": 1.0,
+      "pct_actual_bearish": 1.0,
+      "pct_said_sideways": 0.0,
+      "pct_actual_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bullish": 0.0,
+      "mean_actual_year_return": -0.2664,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish",
+      "actual_year_return": -0.2664
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "GSKCH",
+      "test_year": 2023,
+      "status": "ok",
+      "train_start": "2020-11-10",
+      "train_end": "2022-12-30",
+      "train_rows": 519,
+      "test_days": 21,
+      "models_used": 5,
+      "actual_year_return": -0.2664429530201342,
+      "pct_said_bearish": 1.0,
+      "pct_said_sideways": 0.0,
+      "pct_said_bullish": 0.0,
+      "pct_actual_bearish": 1.0,
+      "pct_actual_sideways": 0.0,
+      "pct_actual_bullish": 0.0,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Bearish"
+    }
+  ]
+}

@@ -167,9 +167,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Update Dashboard header status
                 const dashPrice = document.querySelector('.market-status span.bullish, .market-status span.bearish, #dashboard-kse100-price');
                 const dashPill = document.querySelector('#dashboard-regime-pill');
-                if (dashPrice) {
+                if (dashPrice && !dashPrice.dataset.owner) {   // live-market.js owns this value once it has answered
                     dashPrice.className = mData.change_pct >= 0 ? 'bullish' : 'bearish';
-                    dashPrice.innerHTML = `${mData.last_close.toLocaleString()} ${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}% <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.62rem; margin-left: 4px;">LIVE PSX</span>`;
+                    dashPrice.innerHTML = `${mData.last_close.toLocaleString()} ${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}% <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.62rem; margin-left: 4px;">LAST CLOSE</span>`;
                 }
                 if (dashPill) {
                     dashPill.className = `regime-status-pill ${badgeClass} has-tip`;
@@ -199,14 +199,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Update Multi-Asset Bar KSE-100 card
                 const moVal = document.querySelector('#mo-kse100-val');
                 const moSub = document.querySelector('#mo-kse100-sub');
-                if (moVal) moVal.innerHTML = `${mData.last_close.toLocaleString()}`;
-                if (moSub) moSub.innerHTML = `<span class="${mData.change_pct >= 0 ? 'bullish' : 'bearish'}">${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}%</span> as of ${mData.as_of}`;
+                if (moVal && !moVal.dataset.owner) moVal.innerHTML = `${mData.last_close.toLocaleString()}`;
+                if (moSub && !moSub.dataset.owner) moSub.innerHTML = `<span class="${mData.change_pct >= 0 ? 'bullish' : 'bearish'}">${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}%</span> as of ${mData.as_of}`;
 
                 const kseMetricCard = document.querySelector('.metric-card');
                 if (kseMetricCard && kseMetricCard.innerText.includes('KSE-100')) {
                     const valEl = kseMetricCard.querySelector('.metric-value');
                     const subEl = kseMetricCard.querySelector('.metric-sub');
-                    if (valEl && !moVal) valEl.innerHTML = `${mData.last_close.toLocaleString()} <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.58rem;">LIVE</span>`;
+                    if (valEl && !moVal) valEl.innerHTML = `${mData.last_close.toLocaleString()} <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.58rem;">LAST CLOSE</span>`;
                     if (subEl && !moSub) subEl.innerHTML = `<span class="${mData.change_pct >= 0 ? 'bullish' : 'bearish'}">${mData.change_pct >= 0 ? '▲ +' : '▼ '}${mData.change_pct}%</span> as of ${mData.as_of}`;
                 }
 
@@ -230,7 +230,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 let candles = data.market_overview?.index_chart || [];
                 try {
                     const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
-                    const kseRes = await fetch(`${apiBase}/api/stocks/KSE100/analysis?days=0`);
+                    // Light endpoint: full 2002-today history without waiting for the regime model.
+                     const kseRes = await fetch(`${apiBase}/api/stocks/KSE100/candles`);
                     if (kseRes.ok) {
                         const kseJson = await kseRes.json();
                         if (kseJson.candles && kseJson.candles.length > 0) {
@@ -241,7 +242,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     console.warn("Could not fetch live KSE100 analysis, using pre-cached real data:", apiErr);
                 }
                 if (candles && candles.length > 0) {
-                    renderChart(candles, 'index-chart-container');
+                    renderChart(candles, 'index-chart-container', 'KSE100');
                 }
             } catch(e) { 
                 console.error("Index Chart Error:", e);
@@ -357,7 +358,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Render Chart
                 if (window.LightweightCharts && stock.chart_data) {
                     try {
-                        renderChart(stock.chart_data, 'lightweight-chart-container');
+                        renderChart(stock.chart_data, 'lightweight-chart-container', currentTicker);
+                        // The cached JSON can be shorter than the real history: swap in the full series when it arrives.
+                        fetchFullCandles(currentTicker).then(full => {
+                            if (full && full.length > stock.chart_data.length) renderChart(full, 'lightweight-chart-container', currentTicker);
+                        });
                     } catch(e) { console.error("Stock Chart Error:", e); }
                 }
             }
@@ -374,7 +379,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
-function renderChart(chartData, containerId) {
+// Full OHLCV history for a ticker from the backend (null if the API is not reachable).
+async function fetchFullCandles(ticker) {
+    try {
+        const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+        const r = await fetch(`${apiBase}/api/stocks/${encodeURIComponent(ticker)}/candles`);
+        if (!r.ok) return null;
+        const j = await r.json();
+        return j.candles && j.candles.length ? j.candles : null;
+    } catch (e) { return null; }
+}
+
+function renderChart(chartData, containerId, liveSymbol) {
     if (!window.LightweightCharts) {
         console.warn("LightweightCharts library not loaded.");
         return;
@@ -487,34 +503,14 @@ function renderChart(chartData, containerId) {
         }
     });
 
-    // Add filter logic if buttons exist
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    if (filterBtns.length > 0) {
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                filterBtns.forEach(b => {
-                    b.classList.remove('active');
-                    b.classList.remove('btn-primary');
-                });
-                e.target.classList.add('active');
-                
-                const period = e.target.dataset.period;
-                const totalBars = sortedData.length;
-                
-                if (period === 'ALL') {
-                    chart.timeScale().fitContent();
-                } else {
-                    let numBars = totalBars;
-                    if (period === '7D') numBars = Math.min(7, totalBars);
-                    else if (period === '1M') numBars = Math.min(22, totalBars);
-                    else if (period === '3M') numBars = Math.min(66, totalBars);
-                    
-                    chart.timeScale().setVisibleLogicalRange({
-                        from: Math.max(0, totalBars - numBars),
-                        to: totalBars - 1
-                    });
-                }
-            });
-        });
+    if (liveSymbol && window.LiveCandle) {
+        LiveCandle.start({ series: candlestickSeries, symbol: () => liveSymbol, getLastCandle: () => sortedData[sortedData.length - 1] });
+    }
+
+    // Shared range filter (presets + From/To year). Moves the visible window only: no re-slicing, no re-fetch.
+    const firstFilterBtn = document.querySelector('.filter-btn');
+    const rangeMount = document.getElementById('chart-filters-container') || (firstFilterBtn && firstFilterBtn.parentElement);
+    if (rangeMount && window.ChartRange) {
+        ChartRange.attach({ chart, getCandles: () => sortedData, mount: rangeMount });
     }
 }

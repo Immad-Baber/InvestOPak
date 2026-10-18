@@ -1,0 +1,145 @@
+{
+  "ticker": "KHYT",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true
+  },
+  "overall": {
+    "predictions": 177,
+    "resolved": 167,
+    "period": "2026-01-01 to 2026-09-25",
+    "accuracy": {
+      "hmm": 0.2096,
+      "simple_trend_rule": 0.5749,
+      "always_most_common_regime": 0.5449,
+      "most_common_regime": "Sideways"
+    },
+    "kappa": {
+      "hmm": -0.0057,
+      "simple_trend_rule": 0.292
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 163,
+        "share_said": 0.976,
+        "actual_days": 35,
+        "share_actual": 0.2096,
+        "right_when_said": 0.2086,
+        "caught_when_true": 0.9714,
+        "mean_confidence": 0.9958
+      },
+      "Sideways": {
+        "said_days": 2,
+        "share_said": 0.012,
+        "actual_days": 91,
+        "share_actual": 0.5449,
+        "right_when_said": 0.0,
+        "caught_when_true": 0.0,
+        "mean_confidence": 0.7088
+      },
+      "Bullish": {
+        "said_days": 2,
+        "share_said": 0.012,
+        "actual_days": 41,
+        "share_actual": 0.2455,
+        "right_when_said": 0.5,
+        "caught_when_true": 0.0244,
+        "mean_confidence": 0.7612
+      }
+    },
+    "balanced_accuracy": 0.3319,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 34,
+        "Sideways": 91,
+        "Bullish": 38
+      },
+      "Sideways": {
+        "Bearish": 0,
+        "Sideways": 0,
+        "Bullish": 2
+      },
+      "Bullish": {
+        "Bearish": 1,
+        "Sideways": 0,
+        "Bullish": 1
+      }
+    },
+    "hindsight_agreement": 0.9162,
+    "hindsight_accuracy": 0.2156,
+    "detection": {
+      "episodes": 5,
+      "caught_pct": 0.4,
+      "median_delay_days": 5.0,
+      "mean_delay_days": 5.0
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.5037,
+      "Sideways": 0.4053,
+      "Bullish": 0.4208
+    },
+    "raw_confidence": {
+      "brier": 0.774,
+      "log_loss": 6.4625,
+      "ece": 0.78,
+      "auc": 0.4747,
+      "mean_prob": 0.9895
+    },
+    "flips_per_100_days": 2.84
+  },
+  "by_year": [
+    {
+      "year": 2026,
+      "tickers": 1,
+      "days": 177,
+      "resolved": 167,
+      "hmm_accuracy": 0.2096,
+      "simple_rule_accuracy": 0.5749,
+      "kappa": -0.0057,
+      "brier_raw": 0.774,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.9774,
+      "pct_actual_bearish": 0.2096,
+      "pct_said_sideways": 0.0113,
+      "pct_actual_sideways": 0.5449,
+      "pct_said_bullish": 0.0113,
+      "pct_actual_bullish": 0.2455,
+      "mean_actual_year_return": -0.0229,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Sideways",
+      "actual_year_return": -0.0229
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "KHYT",
+      "test_year": 2026,
+      "status": "ok",
+      "train_start": "2008-01-24",
+      "train_end": "2025-12-31",
+      "train_rows": 472,
+      "test_days": 177,
+      "models_used": 5,
+      "actual_year_return": -0.022905027932960897,
+      "pct_said_bearish": 0.9774011299435028,
+      "pct_said_sideways": 0.011299435028248588,
+      "pct_said_bullish": 0.011299435028248588,
+      "pct_actual_bearish": 0.20958083832335328,
+      "pct_actual_sideways": 0.5449101796407185,
+      "pct_actual_bullish": 0.24550898203592814,
+      "said_mostly": "Bearish",
+      "actually_mostly": "Sideways"
+    }
+  ]
+}

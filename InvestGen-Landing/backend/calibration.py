@@ -784,9 +784,37 @@ def get_calibration_metrics(
     return res
 
 
+_walkforward_calibrator_cache: Dict[str, Any] = {}
+
+
+def load_walkforward_calibrator() -> Optional[PlattCalibrator]:
+    """Platt calibrator saved by `python -m backend.walkforward` (fitted on every resolved
+    out-of-sample prediction since 2006). Returns None if that run has not been done yet."""
+    path = config.DOCS_DIR / "walkforward" / "stocks" / "calibrator.json"
+    key = str(path)
+    if key in _walkforward_calibrator_cache:
+        return _walkforward_calibrator_cache[key]
+    cal = None
+    try:
+        import json
+        info = json.loads(path.read_text(encoding="utf-8"))["pooled_regime"]
+        if info.get("status") == "fitted":
+            cal = PlattCalibrator(method="pooled_regime")
+            cal.weights = np.array([info["intercept"], info["slope"], info["bullish_effect"], info["bearish_effect"]])
+            cal.base_rate, cal.n_samples, cal.fitted = info["base_rate"], info["sample_count"], True
+    except Exception:
+        cal = None
+    _walkforward_calibrator_cache[key] = cal
+    return cal
+
+
 def calibrate_regime_prediction(confidence: float, regime: str, calibrator: Optional[PlattCalibrator] = None) -> dict:
     """Calibrate a single prediction's confidence into a forward-outcome probability."""
     p_raw = float(np.clip(confidence, 0.0, 1.0))
+    from_walkforward = calibrator is None
+    if calibrator is None:
+        calibrator = load_walkforward_calibrator()      # full-history walk-forward calibrator if available
+        from_walkforward = calibrator is not None
     if calibrator is not None and calibrator.fitted:
         p_cal = float(calibrator.predict_proba(p_raw, regimes=regime))
     else:
@@ -799,5 +827,8 @@ def calibrate_regime_prediction(confidence: float, regime: str, calibrator: Opti
         "raw_state_confidence_pct": round(p_raw * 100, 1),
         "calibrated_outcome_prob": round(p_cal, 4),
         "calibrated_outcome_prob_pct": round(p_cal * 100, 1),
-        "target_event": "Probability that subsequent 20-day return conforms to regime outcome rule",
+        "target_event": ("Probability that this regime label matches the regime seen in actual prices "
+                         "(trend from 10 trading days before to 10 after, scaled by the stock's volatility)"
+                         if from_walkforward else
+                         "Probability that subsequent 20-day return conforms to regime outcome rule"),
     }

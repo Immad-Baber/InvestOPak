@@ -1,0 +1,146 @@
+{
+  "ticker": "JSMFETF",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 152,
+    "resolved": 142,
+    "period": "2025-01-01 to 2025-07-30",
+    "accuracy": {
+      "hmm": 0.6268,
+      "simple_trend_rule": 0.5493,
+      "always_most_common_regime": 0.5493,
+      "most_common_regime": "Sideways"
+    },
+    "kappa": {
+      "hmm": 0.2666,
+      "simple_trend_rule": 0.1886
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 39,
+        "share_said": 0.2746,
+        "actual_days": 57,
+        "share_actual": 0.4014,
+        "right_when_said": 0.641,
+        "caught_when_true": 0.4386,
+        "mean_confidence": 0.9871
+      },
+      "Sideways": {
+        "said_days": 98,
+        "share_said": 0.6901,
+        "actual_days": 78,
+        "share_actual": 0.5493,
+        "right_when_said": 0.6531,
+        "caught_when_true": 0.8205,
+        "mean_confidence": 0.9655
+      },
+      "Bullish": {
+        "said_days": 5,
+        "share_said": 0.0352,
+        "actual_days": 7,
+        "share_actual": 0.0493,
+        "right_when_said": 0.0,
+        "caught_when_true": 0.0,
+        "mean_confidence": 0.9756
+      }
+    },
+    "balanced_accuracy": 0.4197,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 25,
+        "Sideways": 14,
+        "Bullish": 0
+      },
+      "Sideways": {
+        "Bearish": 27,
+        "Sideways": 64,
+        "Bullish": 7
+      },
+      "Bullish": {
+        "Bearish": 5,
+        "Sideways": 0,
+        "Bullish": 0
+      }
+    },
+    "hindsight_agreement": 0.9296,
+    "hindsight_accuracy": 0.6761,
+    "detection": {
+      "episodes": 5,
+      "caught_pct": 1.0,
+      "median_delay_days": 7.0,
+      "mean_delay_days": 5.8
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.3639,
+      "Sideways": 0.2957,
+      "Bullish": 0.7049
+    },
+    "raw_confidence": {
+      "brier": 0.3384,
+      "log_loss": 1.6159,
+      "ece": 0.345,
+      "auc": 0.7479,
+      "mean_prob": 0.9718
+    },
+    "flips_per_100_days": 3.31
+  },
+  "by_year": [
+    {
+      "year": 2025,
+      "tickers": 1,
+      "days": 152,
+      "resolved": 142,
+      "hmm_accuracy": 0.6268,
+      "simple_rule_accuracy": 0.5493,
+      "kappa": 0.2666,
+      "brier_raw": 0.3384,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.2566,
+      "pct_actual_bearish": 0.4014,
+      "pct_said_sideways": 0.7105,
+      "pct_actual_sideways": 0.5493,
+      "pct_said_bullish": 0.0329,
+      "pct_actual_bullish": 0.0493,
+      "mean_actual_year_return": -0.3675,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Sideways",
+      "actual_year_return": -0.3675
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "JSMFETF",
+      "test_year": 2025,
+      "status": "ok",
+      "train_start": "2022-04-15",
+      "train_end": "2024-12-31",
+      "train_rows": 494,
+      "test_days": 152,
+      "models_used": 5,
+      "actual_year_return": -0.36746302616609783,
+      "pct_said_bearish": 0.2565789473684211,
+      "pct_said_sideways": 0.7105263157894737,
+      "pct_said_bullish": 0.03289473684210526,
+      "pct_actual_bearish": 0.4014084507042254,
+      "pct_actual_sideways": 0.5492957746478874,
+      "pct_actual_bullish": 0.04929577464788732,
+      "said_mostly": "Sideways",
+      "actually_mostly": "Sideways"
+    }
+  ]
+}

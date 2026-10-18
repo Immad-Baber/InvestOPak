@@ -1,0 +1,145 @@
+{
+  "ticker": "SFLL",
+  "settings": {
+    "first_test_year": 2006,
+    "min_train_years": 2,
+    "window_years": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "half_window": 10,
+    "k": 0.5,
+    "hindsight": true,
+    "features": "trend_scaled"
+  },
+  "overall": {
+    "predictions": 31,
+    "resolved": 21,
+    "period": "2019-04-04 to 2019-07-22",
+    "accuracy": {
+      "hmm": 0.4762,
+      "simple_trend_rule": 0.4762,
+      "always_most_common_regime": 0.619,
+      "most_common_regime": "Bullish"
+    },
+    "kappa": {
+      "hmm": 0.061,
+      "simple_trend_rule": -0.2623
+    },
+    "per_regime": {
+      "Bearish": {
+        "said_days": 6,
+        "share_said": 0.2857,
+        "actual_days": 0,
+        "share_actual": 0.0,
+        "right_when_said": 0.0,
+        "caught_when_true": null,
+        "mean_confidence": 0.8939
+      },
+      "Sideways": {
+        "said_days": 0,
+        "share_said": 0.0,
+        "actual_days": 8,
+        "share_actual": 0.381,
+        "right_when_said": null,
+        "caught_when_true": 0.0,
+        "mean_confidence": null
+      },
+      "Bullish": {
+        "said_days": 15,
+        "share_said": 0.7143,
+        "actual_days": 13,
+        "share_actual": 0.619,
+        "right_when_said": 0.6667,
+        "caught_when_true": 0.7692,
+        "mean_confidence": 0.9258
+      }
+    },
+    "balanced_accuracy": 0.3846,
+    "confusion_matrix": {
+      "Bearish": {
+        "Bearish": 0,
+        "Sideways": 3,
+        "Bullish": 3
+      },
+      "Sideways": {
+        "Bearish": 0,
+        "Sideways": 0,
+        "Bullish": 0
+      },
+      "Bullish": {
+        "Bearish": 0,
+        "Sideways": 5,
+        "Bullish": 10
+      }
+    },
+    "hindsight_agreement": 0.0476,
+    "hindsight_accuracy": 0.381,
+    "detection": {
+      "episodes": 1,
+      "caught_pct": 1.0,
+      "median_delay_days": 3.0,
+      "mean_delay_days": 3.0
+    },
+    "next_20d_volatility_by_label": {
+      "Bearish": 0.3418,
+      "Bullish": 0.011
+    },
+    "raw_confidence": {
+      "brier": 0.3809,
+      "log_loss": 1.2607,
+      "ece": 0.4405,
+      "auc": 1.0,
+      "mean_prob": 0.9167
+    },
+    "flips_per_100_days": 10.0
+  },
+  "by_year": [
+    {
+      "year": 2019,
+      "tickers": 1,
+      "days": 31,
+      "resolved": 21,
+      "hmm_accuracy": 0.4762,
+      "simple_rule_accuracy": 0.4762,
+      "kappa": 0.061,
+      "brier_raw": 0.3809,
+      "brier_calibrated": null,
+      "pct_said_bearish": 0.2903,
+      "pct_actual_bearish": 0.0,
+      "pct_said_sideways": 0.2258,
+      "pct_actual_sideways": 0.381,
+      "pct_said_bullish": 0.4839,
+      "pct_actual_bullish": 0.619,
+      "mean_actual_year_return": 0.1228,
+      "said_mostly": "Bullish",
+      "actually_mostly": "Bullish",
+      "actual_year_return": 0.1228
+    }
+  ],
+  "folds": [
+    {
+      "ticker": "SFLL",
+      "test_year": 2019,
+      "status": "ok",
+      "train_start": "2014-03-19",
+      "train_end": "2018-12-14",
+      "train_rows": 410,
+      "test_days": 31,
+      "models_used": 5,
+      "actual_year_return": 0.12280701754385959,
+      "pct_said_bearish": 0.2903225806451613,
+      "pct_said_sideways": 0.22580645161290322,
+      "pct_said_bullish": 0.4838709677419355,
+      "pct_actual_bearish": 0.0,
+      "pct_actual_sideways": 0.38095238095238093,
+      "pct_actual_bullish": 0.6190476190476191,
+      "said_mostly": "Bullish",
+      "actually_mostly": "Bullish"
+    }
+  ]
+}
