@@ -1,0 +1,118 @@
+"""PostgreSQL Connection & Lifecycle Manager for InvestOPak."""
+from __future__ import annotations
+
+import logging
+import os
+import sys
+from pathlib import Path
+from typing import Optional
+
+from sqlalchemy import create_engine, text
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+logger = logging.getLogger("investopak.db")
+
+SCHEMA_FILE = Path(__file__).resolve().parent / "schema.sql"
+
+# Get connection string from environment or config
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+engine = None
+SessionLocal = None
+Base = declarative_base()
+
+if DATABASE_URL:
+    try:
+        # Normalize postgres:// to postgresql:// for SQLAlchemy compatibility
+        if DATABASE_URL.startswith("postgres://"):
+            DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
+        engine = create_engine(
+            DATABASE_URL,
+            pool_size=10,
+            max_overflow=20,
+            pool_pre_ping=True,
+            connect_args={"connect_timeout": 5}
+        )
+        SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+        logger.info("PostgreSQL engine configured.")
+    except Exception as exc:
+        logger.warning("Could not initialize PostgreSQL engine: %s", exc)
+        engine = None
+        SessionLocal = None
+
+
+def is_postgres_available() -> bool:
+    """Return True if PostgreSQL is configured and responsive to ping."""
+    if engine is None:
+        return False
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return True
+    except Exception as exc:
+        logger.debug("PostgreSQL ping failed: %s", exc)
+        return False
+
+
+def get_db():
+    """Dependency helper for FastAPI endpoints."""
+    if SessionLocal is None:
+        raise RuntimeError("PostgreSQL database is not configured. Set DATABASE_URL in environment.")
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+def init_db(target_engine=None) -> bool:
+    """Execute schema.sql against PostgreSQL database."""
+    eng = target_engine or engine
+    if eng is None:
+        print("[ERROR] No PostgreSQL engine available. Please set DATABASE_URL.")
+        return False
+
+    if not SCHEMA_FILE.exists():
+        print(f"[ERROR] Schema file not found: {SCHEMA_FILE}")
+        return False
+
+    sql_content = SCHEMA_FILE.read_text(encoding="utf-8")
+    print(f"Applying schema ({len(sql_content.splitlines())} lines) to PostgreSQL...")
+
+    try:
+        # Use raw connection to execute multi-statement SQL script with extensions & triggers
+        raw_conn = eng.raw_connection()
+        try:
+            cursor = raw_conn.cursor()
+            cursor.execute(sql_content)
+            raw_conn.commit()
+            print("[SUCCESS] InvestOPak PostgreSQL schema successfully applied!")
+            return True
+        finally:
+            raw_conn.close()
+    except Exception as e:
+        print(f"[ERROR] Failed to execute schema.sql: {e}")
+        return False
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="InvestOPak Database Utility")
+    parser.add_argument("--check", action="store_true", help="Check PostgreSQL connection status")
+    parser.add_argument("--init", action="store_true", help="Initialize database tables with schema.sql")
+    parser.add_argument("--url", type=str, default=None, help="Optional database URL override")
+
+    args = parser.parse_args()
+
+    if args.url:
+        os.environ["DATABASE_URL"] = args.url
+        DATABASE_URL = args.url
+        engine = create_engine(DATABASE_URL)
+
+    if args.init:
+        init_db()
+    elif args.check or True:
+        status = is_postgres_available()
+        print(f"PostgreSQL Configured URL: {DATABASE_URL or '(not set)'}")
+        print(f"PostgreSQL Active Connection: {'ONLINE' if status else 'OFFLINE (SQLite fallback active)'}")

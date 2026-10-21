@@ -10,7 +10,7 @@ FRONTEND_DIR = PROJECT_DIR / "frontend" if (PROJECT_DIR / "frontend").exists() e
 DATA_DIR = Path(os.getenv("STOCK_DATA_DIR", BASE_DIR / "data" / "stocks"))
 CACHE_DIR = BASE_DIR / "cache"
 DB_PATH = Path(os.getenv("INVESTOPAK_DB", BASE_DIR / "investopak.db"))
-
+DATABASE_URL = os.getenv("DATABASE_URL", None)  # PostgreSQL connection string e.g. postgresql://user:pass@localhost:5432/investopak
 # Regime detection
 HMM_SEEDS = [0, 1, 2, 3, 4]        # ensemble of 5 HMMs (soft voting)
 HMM_STATES = 3                     # bullish / sideways / bearish
