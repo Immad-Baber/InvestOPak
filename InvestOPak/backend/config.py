@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = BASE_DIR.parent                      # InvestGen-Landing/
+PROJECT_DIR = BASE_DIR.parent                      # InvestOPak/
 FRONTEND_DIR = PROJECT_DIR / "frontend" if (PROJECT_DIR / "frontend").exists() else PROJECT_DIR
 
 # Put your per-stock CSV files here (one file per ticker, e.g. LUCK.csv).

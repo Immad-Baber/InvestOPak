@@ -1,8 +1,8 @@
 # INVESTOPAK - Enterprise Relational Database Design & Architecture
 **Target RDBMS:** PostgreSQL 15+  
 **Project:** InvestOPak AI Decision-Support Platform for Pakistan Stock Exchange (PSX)  
-**Schema Specification File:** [`database/schema.sql`](file:///c:/Users/FastComputer/Downloads/psx%20prototype/PSX-prototype-/database/schema.sql)  
-**Backend DB Module:** [`InvestGen-Landing/backend/db/`](file:///c:/Users/FastComputer/Downloads/psx%20prototype/PSX-prototype-/InvestGen-Landing/backend/db/)
+**Schema Specification File:** [`InvestOPak/backend/db/schema.sql`](file:///c:/Users/FastComputer/Downloads/psx%20prototype/PSX-prototype-/InvestOPak/backend/db/schema.sql)  
+**Backend DB Module:** [`InvestOPak/backend/db/`](file:///c:/Users/FastComputer/Downloads/psx%20prototype/PSX-prototype-/InvestOPak/backend/db/)
 
 ---
 
