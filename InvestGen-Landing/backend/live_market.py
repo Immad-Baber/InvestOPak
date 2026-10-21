@@ -12,12 +12,16 @@ Notes:
 """
 from __future__ import annotations
 
+import http.client
 import importlib.util
 import json
 import os
+import socket
+import ssl
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -427,11 +431,133 @@ def market_is_open(now: Optional[datetime] = None) -> bool:
     return 9 * 60 + 15 <= minutes <= end
 
 
+# ---- PSX portal node selection ---------------------------------------------------------------
+# dps.psx.com.pk is served by several machines behind one rotating DNS record. Some of them answer EVERY data
+# route (/timeseries/..., /market-watch ...) with a styled 404 page while serving ordinary pages normally, so
+# a plain request is a coin flip that looks exactly like "PSX removed the API" (it is not the User-Agent and
+# not blocking). We therefore try the candidate machines, pin the first that really returns JSON, and
+# re-probe if it later fails. TLS is still verified against the real hostname (SNI), so pinning by IP costs
+# nothing in security. Candidate sources: INVESTOPAK_PORTAL_NODES (comma separated IPs, optional), the last
+# working node (backend/cache/psx_node.json), what DNS says right now, and a built-in seed.
+# Write-up of the discovery: https://github.com/umairsandhu/psx-dps/blob/main/docs/DISCOVERY.md
+_PORTAL_HOST = urllib.parse.urlparse(_PORTAL).hostname or "dps.psx.com.pk"
+_PORTAL_PINNING = _PORTAL_HOST == "dps.psx.com.pk"
+_PORTAL_SEED_NODES = ("52.128.23.16",)        # served the data routes in Sept 2026; may change, so never relied on alone
+_portal_pin: Optional[str] = None
+_portal_bad: dict[str, float] = {}
+
+
+def _node_file():
+    from . import config
+    return config.CACHE_DIR / "psx_node.json"
+
+
+def _load_saved_node() -> Optional[str]:
+    try:
+        return json.loads(_node_file().read_text(encoding="utf-8")).get("ip")
+    except Exception:
+        return None
+
+
+def _save_node(ip: str) -> None:
+    try:
+        _node_file().parent.mkdir(parents=True, exist_ok=True)
+        _node_file().write_text(json.dumps({"ip": ip}), encoding="utf-8")
+    except OSError:
+        pass
+
+
+class _PinnedHTTPS(http.client.HTTPSConnection):
+    """HTTPS to one specific IP while verifying the certificate for the real hostname."""
+    def __init__(self, host: str, ip: str, timeout: float):
+        self._tls = ssl.create_default_context()
+        super().__init__(host, 443, timeout=timeout, context=self._tls)
+        self._pin_ip = ip
+
+    def connect(self):
+        sock = socket.create_connection((self._pin_ip, 443), self.timeout)
+        self.sock = self._tls.wrap_socket(sock, server_hostname=self.host)
+
+
+def _fetch_from_node(ip: str, path: str, timeout: float = 5.0) -> tuple[int, bytes]:
+    conn = _PinnedHTTPS(_PORTAL_HOST, ip, timeout)
+    try:
+        conn.request("GET", path, headers={
+            "User-Agent": "InvestOPak-FYP/1.0 (academic project; low-rate cached index poll)",
+            "Accept": "application/json,text/plain,*/*", "Connection": "close"})
+        resp = conn.getresponse()
+        return resp.status, resp.read(8_000_000)
+    finally:
+        conn.close()
+
+
+def _portal_candidates() -> list[str]:
+    out: list[str] = []
+
+    def add(ip):
+        if ip and ip not in out:
+            out.append(ip)
+
+    add(_portal_pin)
+    for ip in os.getenv("INVESTOPAK_PORTAL_NODES", "").replace(";", ",").split(","):
+        add(ip.strip())
+    add(_load_saved_node())
+    try:
+        for info in socket.getaddrinfo(_PORTAL_HOST, 443, socket.AF_INET, socket.SOCK_STREAM):
+            add(info[4][0])
+    except OSError:
+        pass
+    for ip in _PORTAL_SEED_NODES:
+        add(ip)
+    now = time.monotonic()
+    return [ip for ip in out if _portal_bad.get(ip, 0) < now]
+
+
+def _portal_get_json(path: str) -> Any:
+    global _portal_pin, _portal_block_until
+    notes: list[str] = []
+    deadline = time.monotonic() + 15
+    for ip in _portal_candidates()[:6]:
+        if time.monotonic() > deadline:
+            break
+        now = time.monotonic()
+        try:
+            status, body = _fetch_from_node(ip, path)
+        except (OSError, http.client.HTTPException) as exc:        # includes ssl.SSLError and timeouts
+            notes.append(f"{ip}: {type(exc).__name__}")
+            _portal_bad[ip] = now + 120
+            continue
+        if status in (429, 503):
+            _portal_block_until = now + 300
+            raise ProviderError(f"PSX Data Portal asked us to slow down (HTTP {status}); pausing for a few minutes.")
+        if status == 200:
+            try:
+                data = json.loads(body.decode("utf-8", "replace"))
+            except ValueError:
+                notes.append(f"{ip}: HTTP 200 but not JSON")
+                _portal_bad[ip] = now + 600
+                continue
+            if _portal_pin != ip:
+                _portal_pin = ip
+                _save_node(ip)
+            return data
+        notes.append(f"{ip}: HTTP {status}")
+        _portal_bad[ip] = now + 600
+        if ip == _portal_pin:
+            _portal_pin = None
+    raise ProviderError(
+        f"PSX Data Portal: no server returned data for {path} ({'; '.join(notes) or 'no candidate servers'}). "
+        "PSX runs several servers and some do not serve data; retry in a few minutes, or set "
+        "INVESTOPAK_PORTAL_NODES=<ip> to pin one that works.")
+
+
 def _http_json(url: str, timeout: float = 6.0) -> Any:
     """GET a JSON document from the portal. 429/503 start a 5 minute cooldown (we stand down, never retry)."""
     global _portal_block_until
     if time.monotonic() < _portal_block_until:
         raise ProviderError("PSX Data Portal asked us to slow down; pausing requests for a few minutes.")
+    if _PORTAL_PINNING and url.startswith(_PORTAL + "/"):
+        return _portal_get_json(url[len(_PORTAL):])
     req = urllib.request.Request(url, headers={
         "User-Agent": "InvestOPak-FYP/1.0 (academic project; low-rate cached index poll)",
         "Accept": "application/json,text/plain,*/*",
@@ -442,7 +568,7 @@ def _http_json(url: str, timeout: float = 6.0) -> Any:
     except urllib.error.HTTPError as exc:
         if exc.code in (429, 503):
             _portal_block_until = time.monotonic() + 300
-        raise ProviderError(f"PSX Data Portal returned HTTP {exc.code} for {url.rsplit('/', 3)[-3]}.") from exc
+        raise ProviderError(f"PSX Data Portal returned HTTP {exc.code} for /timeseries/{url.split('/timeseries/')[-1]}") from exc
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         raise ProviderError(f"PSX Data Portal is not reachable: {exc}") from exc
 
@@ -479,23 +605,35 @@ def _epoch_to_instant(ts: float, now_utc: datetime) -> datetime:
     return dt
 
 
-def _previous_close(index: str, session_day) -> Optional[float]:
-    """Last official close before the session day: portal EOD series, else the local daily CSV."""
+def _eod_rows(index: str) -> list:
+    """Daily series from the portal: sorted [(date, close, open_or_None)], cached for an hour.
+    Rows look like [epoch, close, volume, open]."""
     now = time.monotonic()
     cached = _eod_cache.get(index)
-    rows = cached[1] if cached and now - cached[0] < _EOD_TTL else None
-    if rows is None:
-        try:
-            parsed = []
-            for r in _rows(_http_json(f"{_PORTAL}/timeseries/eod/{index}")):
-                tv = _row_ts_value(r, ("close", "price", "value"))
-                if tv:
-                    parsed.append((datetime.fromtimestamp(tv[0], tz=timezone.utc).date(), tv[1]))
-            rows = sorted(parsed)
-            _eod_cache[index] = (now, rows)
-        except ProviderError:
-            rows = []
-    prior = [v for d, v in rows if d < session_day]
+    if cached and now - cached[0] < _EOD_TTL:
+        return cached[1]
+    parsed = []
+    for r in _rows(_http_json(f"{_PORTAL}/timeseries/eod/{index}")):
+        tv = _row_ts_value(r, ("close", "price", "value"))
+        if not tv:
+            continue
+        opn = None
+        if isinstance(r, (list, tuple)) and len(r) > 3:
+            opn = _as_number(r[3])
+        elif isinstance(r, Mapping):
+            opn = _as_number(r.get("open"))
+        parsed.append((datetime.fromtimestamp(tv[0], tz=timezone.utc).date(), tv[1], opn if opn and opn > 0 else None))
+    rows = sorted(parsed)
+    _eod_cache[index] = (now, rows)
+    return rows
+
+
+def _previous_close(index: str, session_day) -> Optional[float]:
+    """Last official close before the session day: portal EOD series, else the local daily CSV."""
+    try:
+        prior = [c for d, c, _ in _eod_rows(index) if d < session_day]
+    except ProviderError:
+        prior = []
     if prior:
         return prior[-1]
     # Local fallback: only trust the CSV if its newest row is the previous trading day (within a long weekend).
@@ -510,11 +648,34 @@ def _previous_close(index: str, session_day) -> Optional[float]:
     return None
 
 
+def _portal_eod_quote(index: str, why: str) -> dict[str, Any]:
+    """Latest completed session from the portal's daily series. Used when there are no intraday ticks
+    (weekend, holiday, before the open, or the portal answering 404 for today's ticks). Never marked live."""
+    rows = _eod_rows(index)
+    if not rows:
+        raise ProviderError(f"PSX Data Portal returned no daily rows for {index}.")
+    day, last, opn = rows[-1]
+    prev = rows[-2][1] if len(rows) > 1 else None
+    change = (last - prev) if prev else None
+    return {
+        "symbol": index, "last": last, "open": opn, "high": None, "low": None,   # daily rows carry no high/low
+        "previous_close": prev, "change": change, "change_pct": (change / prev * 100) if prev else None,
+        "timestamp": None, "as_of_date": day.isoformat(), "is_live": False, "status": "last_close",
+        "market_open": market_is_open(), "source": "PSX Data Portal (daily close)", "is_index": True,
+        "ohlc_complete": False, "live_error": f"No intraday ticks available ({why}); showing the latest daily close.",
+    }
+
+
 def _portal_index_quote(index: str) -> dict[str, Any]:
-    raw = _rows(_http_json(f"{_PORTAL}/timeseries/int/{index}"))
-    ticks = [tv for tv in (_row_ts_value(r, ("price", "value", "close", "last")) for r in raw) if tv]
-    if not ticks:
-        raise ProviderError(f"PSX Data Portal returned no intraday ticks for {index}.")
+    try:
+        raw = _rows(_http_json(f"{_PORTAL}/timeseries/int/{index}"))
+        ticks = [tv for tv in (_row_ts_value(r, ("price", "value", "close", "last")) for r in raw) if tv]
+        if not ticks:
+            raise ProviderError("no intraday ticks returned")
+    except ProviderError as exc:
+        # Intraday is "today's ticks": empty or 404 on weekends/holidays/pre-open. The daily series still
+        # has the latest official close, which beats showing nothing.
+        return _portal_eod_quote(index, str(exc))
     ticks.sort(key=lambda t: t[0])
     now_utc = datetime.now(timezone.utc)
     last_ts, last = ticks[-1]

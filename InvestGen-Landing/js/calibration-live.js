@@ -30,7 +30,11 @@
         if (contentEl) contentEl.style.display = 'none';
 
         try {
-            const res = await fetch('/api/calibration?bins=10');
+            // Works when the page is opened through the backend (localhost:8000) AND from Live Server / file://.
+            const base = (location.protocol === 'file:' || (location.port && location.port !== '8000')) ? 'http://localhost:8000' : '';
+            const apiLink = document.querySelector('a[href="/api/calibration"]');
+            if (apiLink) apiLink.href = base + '/api/calibration';
+            const res = await fetch(base + '/api/calibration?bins=10');
             if (!res.ok) {
                 const errData = await res.json().catch(() => ({}));
                 throw new Error(errData.detail || `Calibration API error (HTTP ${res.status})`);
@@ -48,7 +52,9 @@
             if (errorEl) {
                 errorEl.style.display = 'block';
                 const msgEl = document.getElementById('calibration-error-msg');
-                if (msgEl) msgEl.textContent = err.message || 'Could not connect to calibration API endpoint.';
+                if (msgEl) msgEl.textContent = (err && err.message === 'Failed to fetch')
+                    ? 'Could not reach the backend. Start it (uvicorn backend.main:app --port 8000) and open http://localhost:8000/calibration.html'
+                    : (err.message || 'Could not connect to calibration API endpoint.');
             }
         }
     }

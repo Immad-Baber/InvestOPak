@@ -1,6 +1,11 @@
 /* "How often is our market regime right?" page.
  * Data: GET /api/track-record (market + all stocks) and GET /api/track-record/{ticker},
  * produced by the yearly walk-forward regime test (backend/walkforward.py). */
+// Works when the page is opened through the backend (localhost:8000) AND from Live Server / another port / file://.
+function trApiBase() {
+  return (location.protocol === 'file:' || (location.port && location.port !== '8000')) ? 'http://localhost:8000' : '';
+}
+
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -144,7 +149,7 @@
     if (!ticker) return;
     box.innerHTML = '<p class="tr-muted"><i class="fas fa-circle-notch fa-spin"></i> Loading…</p>';
     try {
-      const r = await fetch(`/api/track-record/${encodeURIComponent(ticker)}`);
+      const r = await fetch(`${trApiBase()}/api/track-record/${encodeURIComponent(ticker)}`);
       const s = await r.json();
       if (!s.available) {
         box.innerHTML = `<p style="margin:0;font-size:.9rem;"><strong>${esc(ticker)}</strong>: ${esc(s.reason || 'Not tested yet.')}</p>`;
@@ -173,7 +178,7 @@
 
   async function init() {
     try {
-      const r = await fetch('/api/track-record');
+      const r = await fetch(`${trApiBase()}/api/track-record`);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const data = await r.json();
       const m = data.market;

@@ -40,6 +40,10 @@ def _warm_up() -> None:
         data_loader.warm_history()
     except Exception as exc:                                  # noqa
         print(f"InvestOPak: history warm-up skipped: {exc}")
+    try:
+        calibration.get_calibration_metrics(n_bins=10)      # calibration page: ~5 s cold, instant once cached
+    except Exception as exc:                                  # noqa
+        print(f"InvestOPak: calibration warm-up skipped: {exc}")
     for ticker in config.WARM_TICKERS:
         try:
             service.analyze(ticker, None, None, 1)
