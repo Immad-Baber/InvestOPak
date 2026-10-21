@@ -344,5 +344,5 @@ def market_intraday(ticker: str, period: str = Query("1d", pattern="^(1d|2d|5d)$
 
 
 # Static frontend (must be mounted last so it does not shadow /api)
-
-app.mount("/", StaticFiles(directory=config.PROJECT_DIR, html=True), name="frontend")
+static_dir = getattr(config, "FRONTEND_DIR", config.PROJECT_DIR)
+app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")
