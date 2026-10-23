@@ -368,9 +368,20 @@ def market_intraday(ticker: str, period: str = Query("1d", pattern="^(1d|2d|5d)$
 def trigger_live_market_sync():
     """Manually or programmatically trigger live market sync from Sarmaaya into CSV and DB."""
     try:
-        return live_market.sync_sarmaaya_market()
+        res = live_market.sync_sarmaaya_market()
+        service.clear_cache()
+        data_loader.reset_cache()
+        return res
     except Exception as exc:
         raise HTTPException(500, detail=f"Live market sync failed: {exc}")
+
+
+@app.api_route("/api/cache/clear", methods=["GET", "POST"])
+def clear_backend_cache():
+    """Clear all in-memory analysis, candle, and data loader caches."""
+    service.clear_cache()
+    data_loader.reset_cache()
+    return {"status": "ok", "message": "All backend caches purged"}
 
 
 @app.get("/api/market/sync-status")

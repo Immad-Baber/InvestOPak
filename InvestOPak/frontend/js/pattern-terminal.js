@@ -47,14 +47,20 @@
     let detectedFormations = [];
     let marketDataCache = null;
 
-    // 5 Monitored Watchlist Stocks + KSE-100 Benchmark Market
-    const PSX_WATCHLIST = [
-        { ticker: 'KSE100', name: 'KSE-100 Index', price: 164776.44, change: -0.21, sector: 'Benchmark' },
-        { ticker: 'SYS', name: 'Systems Limited', price: 115.87, change: -0.42, sector: 'Technology' },
-        { ticker: 'OGDC', name: 'Oil & Gas Dev Co Ltd', price: 309.00, change: 0.11, sector: 'Oil & Gas' },
-        { ticker: 'LUCK', name: 'Lucky Cement Ltd', price: 406.97, change: -0.04, sector: 'Cement' },
-        { ticker: 'ENGRO', name: 'Engro Corporation Ltd', price: 340.19, change: 0.75, sector: 'Fertilizer' },
-        { ticker: 'FFC', name: 'Fauji Fertilizer Co Ltd', price: 536.97, change: 0.10, sector: 'Fertilizer' }
+    // 10 Monitored Core Watchlist Stocks + Benchmark (Dynamically expanded with full PSX from market_data.json)
+    let PSX_WATCHLIST = [
+        { ticker: 'KSE100', name: 'KSE-100 Index', price: 162374.88, change: -0.95, sector: 'Benchmark' },
+        { ticker: 'OGDC', name: 'Oil & Gas Dev Co Ltd', price: 298.12, change: -0.79, sector: 'Oil & Gas' },
+        { ticker: 'SYS', name: 'Systems Limited', price: 110.55, change: -2.11, sector: 'Technology' },
+        { ticker: 'LUCK', name: 'Lucky Cement Ltd', price: 386.16, change: -1.98, sector: 'Cement' },
+        { ticker: 'FFC', name: 'Fauji Fertilizer Co Ltd', price: 534.73, change: 0.42, sector: 'Fertilizer' },
+        { ticker: 'HUBC', name: 'Hub Power Company Ltd', price: 187.86, change: -1.46, sector: 'Power' },
+        { ticker: 'MEBL', name: 'Meezan Bank Ltd', price: 534.35, change: -1.96, sector: 'Banking' },
+        { ticker: 'EFERT', name: 'Engro Fertilizers Ltd', price: 194.06, change: -0.01, sector: 'Fertilizer' },
+        { ticker: 'PSO', name: 'Pakistan State Oil Co', price: 345.07, change: -1.57, sector: 'Oil & Gas' },
+        { ticker: 'MCB', name: 'MCB Bank Limited', price: 373.60, change: -1.60, sector: 'Banking' },
+        { ticker: 'UBL', name: 'United Bank Limited', price: 399.23, change: 0.14, sector: 'Banking' },
+        { ticker: 'MARI', name: 'Mari Petroleum Co Ltd', price: 627.78, change: 0.06, sector: 'Oil & Gas' }
     ];
 
     // Session reference timestamp for live-ticking relative news timestamps
@@ -311,7 +317,7 @@
         return { adx: adxArray, plusDi: plusDiArray, minusDi: minusDiArray };
     }
 
-    // --- Candlestick Pattern Recognition ---
+    // --- Candlestick Pattern Recognition Engine (18 Formations) ---
     function detectPatterns(candles) {
         const patterns = [];
         if (!candles || candles.length < 3) return patterns;
@@ -322,10 +328,13 @@
             const body2 = Math.abs(c2.close - c2.open);
             const isGreen2 = c2.close >= c2.open;
             const isRed2 = c2.close < c2.open;
+            const upperWick2 = c2.high - Math.max(c2.open, c2.close);
+            const lowerWick2 = Math.min(c2.open, c2.close) - c2.low;
 
+            const range1 = Math.max(0.001, c1.high - c1.low);
+            const body1 = Math.abs(c1.close - c1.open);
             const isGreen1 = c1.close >= c1.open;
             const isRed1 = c1.close < c1.open;
-            const body1 = Math.abs(c1.close - c1.open);
 
             const isGreen0 = c0.close >= c0.open;
             const isRed0 = c0.close < c0.open;
@@ -345,7 +354,7 @@
                     position: 'aboveBar',
                     color: '#ef4444',
                     price: c2.close,
-                    desc: '3 consecutive declining red candles closing near daily lows: aggressive selling pressure.'
+                    desc: '3 consecutive declining red candles closing near daily lows: aggressive institutional selling.'
                 });
                 continue;
             }
@@ -442,7 +451,41 @@
                 continue;
             }
 
-            // 7. Bullish Harami
+            // 7. Piercing Line
+            if (isRed1 && isGreen2 && c2.open < c1.close && c2.close > (c1.open + c1.close) / 2 && c2.close < c1.open) {
+                patterns.push({
+                    time: c2.time,
+                    name: 'Piercing Line',
+                    type: 'bullish',
+                    signal: 'BUY',
+                    badgeClass: 'badge-buy',
+                    shape: 'arrowUp',
+                    position: 'belowBar',
+                    color: '#10b981',
+                    price: c2.close,
+                    desc: 'Bullish 2-bar reversal: open pierces below yesterday low but closes well above midpoint.'
+                });
+                continue;
+            }
+
+            // 8. Dark Cloud Cover
+            if (isGreen1 && isRed2 && c2.open > c1.close && c2.close < (c1.open + c1.close) / 2 && c2.close > c1.open) {
+                patterns.push({
+                    time: c2.time,
+                    name: 'Dark Cloud Cover',
+                    type: 'bearish',
+                    signal: 'SELL',
+                    badgeClass: 'badge-sell',
+                    shape: 'arrowDown',
+                    position: 'aboveBar',
+                    color: '#ef4444',
+                    price: c2.close,
+                    desc: 'Bearish 2-bar reversal: open gaps higher but sellers push close below 50% of previous candle.'
+                });
+                continue;
+            }
+
+            // 9. Bullish Harami
             if (isRed1 && isGreen2 && c2.open > c1.close && c2.close < c1.open && body2 < (body1 * 0.6)) {
                 patterns.push({
                     time: c2.time,
@@ -459,7 +502,7 @@
                 continue;
             }
 
-            // 8. Bearish Harami
+            // 10. Bearish Harami
             if (isGreen1 && isRed2 && c2.open < c1.close && c2.close > c1.open && body2 < (body1 * 0.6)) {
                 patterns.push({
                     time: c2.time,
@@ -476,9 +519,41 @@
                 continue;
             }
 
-            // 9. Hammer
-            const lowerWick2 = Math.min(c2.open, c2.close) - c2.low;
-            const upperWick2 = c2.high - Math.max(c2.open, c2.close);
+            // 11. Bullish Marubozu
+            if (isGreen2 && body2 >= (0.85 * range2) && range2 > 0) {
+                patterns.push({
+                    time: c2.time,
+                    name: 'Bullish Marubozu',
+                    type: 'bullish',
+                    signal: 'STRONG BUY',
+                    badgeClass: 'badge-strong-buy',
+                    shape: 'arrowUp',
+                    position: 'belowBar',
+                    color: '#10b981',
+                    price: c2.close,
+                    desc: 'Full-bodied expansion candle closing at highs without wicks: supreme institutional buying power.'
+                });
+                continue;
+            }
+
+            // 12. Bearish Marubozu
+            if (isRed2 && body2 >= (0.85 * range2) && range2 > 0) {
+                patterns.push({
+                    time: c2.time,
+                    name: 'Bearish Marubozu',
+                    type: 'bearish',
+                    signal: 'STRONG SELL',
+                    badgeClass: 'badge-strong-sell',
+                    shape: 'arrowDown',
+                    position: 'aboveBar',
+                    color: '#ef4444',
+                    price: c2.close,
+                    desc: 'Full-bodied red candle closing at lows without wicks: supreme institutional liquidation.'
+                });
+                continue;
+            }
+
+            // 13. Hammer
             if (lowerWick2 >= (2.0 * body2) && upperWick2 <= (0.25 * range2) && body2 >= (0.1 * range2)) {
                 patterns.push({
                     time: c2.time,
@@ -495,11 +570,53 @@
                 continue;
             }
 
-            // 10. Shooting Star
+            // 14. Inverted Hammer / Shooting Star
             if (upperWick2 >= (2.0 * body2) && lowerWick2 <= (0.25 * range2) && body2 >= (0.1 * range2)) {
+                const isAfterUp = c1.close > c0.close;
+                const patName = isAfterUp ? 'Shooting Star' : 'Inverted Hammer';
+                const patType = isAfterUp ? 'bearish' : 'bullish';
+                const patSignal = isAfterUp ? 'SELL' : 'BUY';
+                const patBadge = isAfterUp ? 'badge-sell' : 'badge-buy';
+                const patColor = isAfterUp ? '#ef4444' : '#10b981';
                 patterns.push({
                     time: c2.time,
-                    name: 'Shooting Star',
+                    name: patName,
+                    type: patType,
+                    signal: patSignal,
+                    badgeClass: patBadge,
+                    shape: isAfterUp ? 'arrowDown' : 'arrowUp',
+                    position: isAfterUp ? 'aboveBar' : 'belowBar',
+                    color: patColor,
+                    price: c2.close,
+                    desc: isAfterUp
+                        ? 'Rejection of higher prices: long upper shadow shows sellers aggressively fading rally.'
+                        : 'Bullish reversal test: buyers probed higher levels, signaling bottoming accumulation.'
+                });
+                continue;
+            }
+
+            // 15. Dragonfly Doji
+            if (body2 <= (0.05 * range2) && lowerWick2 >= (0.7 * range2) && range2 > 0) {
+                patterns.push({
+                    time: c2.time,
+                    name: 'Dragonfly Doji',
+                    type: 'bullish',
+                    signal: 'BUY',
+                    badgeClass: 'badge-buy',
+                    shape: 'arrowUp',
+                    position: 'belowBar',
+                    color: '#10b981',
+                    price: c2.close,
+                    desc: 'Open and close near highs with long lower shadow: aggressive buyer rejection of discount.'
+                });
+                continue;
+            }
+
+            // 16. Gravestone Doji
+            if (body2 <= (0.05 * range2) && upperWick2 >= (0.7 * range2) && range2 > 0) {
+                patterns.push({
+                    time: c2.time,
+                    name: 'Gravestone Doji',
                     type: 'bearish',
                     signal: 'SELL',
                     badgeClass: 'badge-sell',
@@ -507,12 +624,12 @@
                     position: 'aboveBar',
                     color: '#ef4444',
                     price: c2.close,
-                    desc: 'Rejection of higher prices: long upper shadow shows sellers aggressively fading rally.'
+                    desc: 'Open and close near lows with tall upper shadow: rally completely rejected by bears.'
                 });
                 continue;
             }
 
-            // 11. Doji
+            // 17. Standard Doji
             if (body2 <= (0.08 * range2) && range2 > 0) {
                 patterns.push({
                     time: c2.time,
@@ -525,6 +642,23 @@
                     color: '#f59e0b',
                     price: c2.close,
                     desc: 'Extreme market equilibrium: buyers and sellers in stalemate; warns of imminent trend pivot.'
+                });
+                continue;
+            }
+
+            // 18. Spinning Top
+            if (body2 > (0.08 * range2) && body2 <= (0.35 * range2) && upperWick2 >= body2 && lowerWick2 >= body2) {
+                patterns.push({
+                    time: c2.time,
+                    name: 'Spinning Top',
+                    type: 'neutral',
+                    signal: 'REVERSAL',
+                    badgeClass: 'badge-reversal',
+                    shape: 'circle',
+                    position: 'aboveBar',
+                    color: '#f59e0b',
+                    price: c2.close,
+                    desc: 'Indecision candle with tight body and symmetric wicks: momentum slowing ahead of pivot.'
                 });
             }
         }
@@ -1231,13 +1365,19 @@
         const countBadge = document.getElementById('terminal-active-stocks-count') || document.getElementById('terminal-watchlist-count');
         if (!listEl) return;
 
-        const filtered = PSX_WATCHLIST.filter(s => {
+        let filtered = PSX_WATCHLIST.filter(s => {
             if (!filterText) return true;
             const q = filterText.toLowerCase();
-            return s.ticker.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q);
+            return s.ticker.toLowerCase().includes(q) || (s.name && s.name.toLowerCase().includes(q)) || (s.sector && s.sector.toLowerCase().includes(q));
         });
 
-        if (countBadge) countBadge.textContent = filterText ? `${filtered.length} Found` : `5 Active + Market`;
+        if (!filterText) {
+            filtered = filtered.slice(0, 12);
+            if (countBadge) countBadge.textContent = `${filtered.length} Monitored + Full PSX`;
+        } else {
+            filtered = filtered.slice(0, 40);
+            if (countBadge) countBadge.textContent = `${filtered.length} Found`;
+        }
 
         let html = '';
         filtered.forEach(s => {
@@ -1385,7 +1525,28 @@
     document.addEventListener('DOMContentLoaded', async () => {
         try {
             const res = await fetch('data/market_data.json?t=' + Date.now());
-            if (res.ok) marketDataCache = await res.json();
+            if (res.ok) {
+                marketDataCache = await res.json();
+                if (marketDataCache.all_stocks && marketDataCache.all_stocks.length > 0) {
+                    const existingTicks = new Set(PSX_WATCHLIST.map(s => s.ticker));
+                    marketDataCache.all_stocks.forEach(stock => {
+                        const existing = PSX_WATCHLIST.find(s => s.ticker === stock.ticker);
+                        if (existing) {
+                            existing.price = stock.price;
+                            existing.change = stock.change;
+                            if (stock.name) existing.name = stock.name;
+                        } else if (!existingTicks.has(stock.ticker)) {
+                            PSX_WATCHLIST.push({
+                                ticker: stock.ticker,
+                                name: stock.name,
+                                price: stock.price,
+                                change: stock.change,
+                                sector: stock.sector || 'Equities'
+                            });
+                        }
+                    });
+                }
+            }
         } catch (e) {
             console.warn('Failed to load market_data.json:', e);
         }

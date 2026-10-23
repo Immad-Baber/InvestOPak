@@ -72,6 +72,13 @@ _TICKER_LOCKS: dict = {}
 _TICKER_LOCKS_GUARD = threading.Lock()
 
 
+def clear_cache():
+    """Clear all in-memory analysis and candle caches."""
+    with _TICKER_LOCKS_GUARD:
+        _ANALYSIS_CACHE.clear()
+        _CANDLE_CACHE.clear()
+
+
 def _ticker_lock(ticker: str) -> threading.Lock:
     with _TICKER_LOCKS_GUARD:
         return _TICKER_LOCKS.setdefault(ticker, threading.Lock())
@@ -82,24 +89,28 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
     if not isinstance(ticker, str) or not ticker.strip():
         raise KeyError(ticker)
     ticker = ticker.upper().strip()
+    df = data_loader.load_stock(ticker)
+    sig = (len(df), str(df.index[-1]), float(df["close"].iloc[-1]))
     clean_key = (ticker, goal, risk, days)
-    if clean_key in _ANALYSIS_CACHE:
-        return _ANALYSIS_CACHE[clean_key]
+    hit = _ANALYSIS_CACHE.get(clean_key)
+    if hit and hit[0] == sig:
+        return hit[1]
     # Single flight: if the chart page and the analysis panel ask for the same ticker at the same time,
     # the second request waits for the first instead of fitting the five HMMs a second time.
     with _ticker_lock(ticker):
-        if clean_key in _ANALYSIS_CACHE:
-            return _ANALYSIS_CACHE[clean_key]
-        result = _compute_analysis(ticker, goal, risk, days)
+        hit = _ANALYSIS_CACHE.get(clean_key)
+        if hit and hit[0] == sig:
+            return hit[1]
+        result = _compute_analysis(ticker, goal, risk, days, df=df)
         while len(_ANALYSIS_CACHE) >= _ANALYSIS_CACHE_MAX:
             _ANALYSIS_CACHE.pop(next(iter(_ANALYSIS_CACHE)))
-        _ANALYSIS_CACHE[clean_key] = result
+        _ANALYSIS_CACHE[clean_key] = (sig, result)
         return result
 
 
-def _compute_analysis(ticker: str, goal: Optional[str], risk: Optional[str], days: int) -> dict:
-    clean_key = (ticker, goal, risk, days)
-    df = data_loader.load_stock(ticker)                       # KeyError if unknown
+def _compute_analysis(ticker: str, goal: Optional[str], risk: Optional[str], days: int, df: Optional[pd.DataFrame] = None) -> dict:
+    if df is None:
+        df = data_loader.load_stock(ticker)                       # KeyError if unknown
     reg = regime.detect(ticker, df)                           # ValueError if too little history
 
     genome = _load_ga_genome(ticker)

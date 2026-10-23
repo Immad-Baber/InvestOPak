@@ -1156,11 +1156,115 @@
         function ensureRegimeSeries() {}
         function applyRegimeBands(data) {}
 
+        // ── Candlestick Pattern Detection for Screener Chart ──
+        function detectScreenerPatterns(candles) {
+            const patterns = [];
+            if (!candles || candles.length < 3) return patterns;
+            for (let i = 2; i < candles.length; i++) {
+                const c0 = candles[i - 2], c1 = candles[i - 1], c2 = candles[i];
+                const range2 = Math.max(0.001, c2.high - c2.low);
+                const body2 = Math.abs(c2.close - c2.open);
+                const isGreen2 = c2.close >= c2.open;
+                const isRed2 = c2.close < c2.open;
+                const upperWick2 = c2.high - Math.max(c2.open, c2.close);
+                const lowerWick2 = Math.min(c2.open, c2.close) - c2.low;
+
+                const body1 = Math.abs(c1.close - c1.open);
+                const isGreen1 = c1.close >= c1.open;
+                const isRed1 = c1.close < c1.open;
+
+                const isGreen0 = c0.close >= c0.open;
+                const isRed0 = c0.close < c0.open;
+
+                if (isRed0 && isRed1 && isRed2 && c2.close < c1.close && c1.close < c0.close) {
+                    patterns.push({ time: c2.time, name: '3 Black Crows', shape: 'arrowDown', position: 'aboveBar', color: '#ef4444' });
+                    continue;
+                }
+                if (isGreen0 && isGreen1 && isGreen2 && c2.close > c1.close && c1.close > c0.close) {
+                    patterns.push({ time: c2.time, name: '3 White Soldiers', shape: 'arrowUp', position: 'belowBar', color: '#10b981' });
+                    continue;
+                }
+                if (isGreen0 && body1 < (c0.close - c0.open) * 0.35 && isRed2 && c2.close < ((c0.open + c0.close) / 2)) {
+                    patterns.push({ time: c2.time, name: 'Evening Star', shape: 'arrowDown', position: 'aboveBar', color: '#ef4444' });
+                    continue;
+                }
+                if (isRed0 && body1 < (c0.open - c0.close) * 0.35 && isGreen2 && c2.close > ((c0.open + c0.close) / 2)) {
+                    patterns.push({ time: c2.time, name: 'Morning Star', shape: 'arrowUp', position: 'belowBar', color: '#10b981' });
+                    continue;
+                }
+                if (isGreen1 && isRed2 && c2.open >= (c1.close * 0.998) && c2.close <= (c1.open * 1.002) && body2 > body1) {
+                    patterns.push({ time: c2.time, name: 'Bearish Engulfing', shape: 'arrowDown', position: 'aboveBar', color: '#ef4444' });
+                    continue;
+                }
+                if (isRed1 && isGreen2 && c2.open <= (c1.close * 1.002) && c2.close >= (c1.open * 0.998) && body2 > body1) {
+                    patterns.push({ time: c2.time, name: 'Bullish Engulfing', shape: 'arrowUp', position: 'belowBar', color: '#10b981' });
+                    continue;
+                }
+                if (isRed1 && isGreen2 && c2.open < c1.close && c2.close > (c1.open + c1.close) / 2 && c2.close < c1.open) {
+                    patterns.push({ time: c2.time, name: 'Piercing Line', shape: 'arrowUp', position: 'belowBar', color: '#10b981' });
+                    continue;
+                }
+                if (isGreen1 && isRed2 && c2.open > c1.close && c2.close < (c1.open + c1.close) / 2 && c2.close > c1.open) {
+                    patterns.push({ time: c2.time, name: 'Dark Cloud Cover', shape: 'arrowDown', position: 'aboveBar', color: '#ef4444' });
+                    continue;
+                }
+                if (isGreen2 && body2 >= (0.85 * range2) && range2 > 0) {
+                    patterns.push({ time: c2.time, name: 'Bullish Marubozu', shape: 'arrowUp', position: 'belowBar', color: '#10b981' });
+                    continue;
+                }
+                if (isRed2 && body2 >= (0.85 * range2) && range2 > 0) {
+                    patterns.push({ time: c2.time, name: 'Bearish Marubozu', shape: 'arrowDown', position: 'aboveBar', color: '#ef4444' });
+                    continue;
+                }
+                if (lowerWick2 >= (2.0 * body2) && upperWick2 <= (0.25 * range2) && body2 >= (0.1 * range2)) {
+                    patterns.push({ time: c2.time, name: 'Hammer', shape: 'arrowUp', position: 'belowBar', color: '#10b981' });
+                    continue;
+                }
+                if (upperWick2 >= (2.0 * body2) && lowerWick2 <= (0.25 * range2) && body2 >= (0.1 * range2)) {
+                    const isAfterUp = c1.close > c0.close;
+                    patterns.push({ time: c2.time, name: isAfterUp ? 'Shooting Star' : 'Inverted Hammer', shape: isAfterUp ? 'arrowDown' : 'arrowUp', position: isAfterUp ? 'aboveBar' : 'belowBar', color: isAfterUp ? '#ef4444' : '#10b981' });
+                    continue;
+                }
+                if (body2 <= (0.05 * range2) && lowerWick2 >= (0.7 * range2)) {
+                    patterns.push({ time: c2.time, name: 'Dragonfly Doji', shape: 'arrowUp', position: 'belowBar', color: '#10b981' });
+                    continue;
+                }
+                if (body2 <= (0.05 * range2) && upperWick2 >= (0.7 * range2)) {
+                    patterns.push({ time: c2.time, name: 'Gravestone Doji', shape: 'arrowDown', position: 'aboveBar', color: '#ef4444' });
+                    continue;
+                }
+                if (body2 <= (0.08 * range2) && range2 > 0) {
+                    patterns.push({ time: c2.time, name: 'Doji', shape: 'circle', position: 'aboveBar', color: '#f59e0b' });
+                    continue;
+                }
+                if (body2 > (0.08 * range2) && body2 <= (0.35 * range2) && upperWick2 >= body2 && lowerWick2 >= body2) {
+                    patterns.push({ time: c2.time, name: 'Spinning Top', shape: 'circle', position: 'aboveBar', color: '#f59e0b' });
+                }
+            }
+            return patterns;
+        }
+
         // Set candles data on chart series
         function setCandles(data) {
             viewData = data;
             candleSeries.setData(data);
             resetIndicatorSeries();
+            if (data && data.length >= 3) {
+                const patterns = detectScreenerPatterns(data);
+                if (patterns.length > 0) {
+                    const markers = patterns.slice(-30).map(p => ({
+                        time: p.time,
+                        position: p.position,
+                        color: p.color,
+                        shape: p.shape,
+                        text: p.name,
+                        size: 1
+                    })).sort((a, b) => new Date(a.time) - new Date(b.time));
+                    candleSeries.setMarkers(markers);
+                } else {
+                    candleSeries.setMarkers([]);
+                }
+            }
         }
 
         function disposeOscillator(id) {

@@ -684,6 +684,45 @@ def sync_sarmaaya_market() -> dict[str, Any]:
             if h >= o and h >= c and h >= l and l <= o and l <= c and l > 0 and h > 0 and o > 0 and c > 0:
                 db_rows.append((stock_map[sym], bar_date, 'raw', source_id, o, h, l, c, v))
 
+    # Also fetch indices (KSE100, etc.) from Sarmaaya
+    try:
+        url_idx = "https://beta-restapi.sarmaaya.pk/api/indices"
+        req_idx = urllib.request.Request(url_idx, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json"
+        })
+        with urllib.request.urlopen(req_idx, timeout=12, context=ctx) as resp_idx:
+            indices_resp = json.loads(resp_idx.read().decode("utf-8", "replace")).get("response", {})
+            indices_data = indices_resp.get("data", []) if isinstance(indices_resp, dict) else []
+            for idx_item in indices_data:
+                idx_sym = str(idx_item.get("symbol") or "").upper().strip()
+                if idx_sym in ("KSE100", "ALLSHR"):
+                    curr = _as_number(idx_item.get("curr"))
+                    ch = _as_number(idx_item.get("change")) or 0.0
+                    vol = int(_as_number(idx_item.get("volume")) or 0)
+                    if curr and curr > 0:
+                        prev = curr - ch
+                        o = round(prev, 2)
+                        c = round(curr, 2)
+                        h = round(max(o, c), 2)
+                        l = round(min(o, c), 2)
+                        csv_p = config.DATA_DIR / f"{idx_sym}.csv"
+                        if csv_p.exists():
+                            df_idx = pd.read_csv(csv_p)
+                            df_idx.columns = [col.strip().lower() for col in df_idx.columns]
+                            if "date" in df_idx.columns:
+                                mask = df_idx["date"].astype(str) == bar_date
+                                if mask.any():
+                                    df_idx.loc[mask, ["open", "high", "low", "close", "volume"]] = [o, h, l, c, vol]
+                                else:
+                                    new_row = pd.DataFrame([{"date": bar_date, "open": o, "high": h, "low": l, "close": c, "volume": vol}])
+                                    df_idx = pd.concat([df_idx, new_row], ignore_index=True)
+                                df_idx[["date", "open", "high", "low", "close", "volume"]].to_csv(csv_p, index=False)
+                        if idx_sym in stock_map:
+                            db_rows.append((stock_map[idx_sym], bar_date, 'raw', source_id, o, h, l, c, vol))
+    except Exception:
+        pass
+
     updated_db = 0
     if db_rows and database.is_postgres_available() and database.engine is not None:
         from psycopg2.extras import execute_values
@@ -710,12 +749,13 @@ def sync_sarmaaya_market() -> dict[str, Any]:
         finally:
             raw_conn.close()
 
-    cache_file = config.BASE_DIR / "cache" / "prices_store.pkl"
-    if cache_file.exists():
-        try:
-            cache_file.unlink()
-        except OSError:
-            pass
+    for cache_name in ("prices_store.pkl", "yearly_history.pkl"):
+        cache_file = config.BASE_DIR / "cache" / cache_name
+        if cache_file.exists():
+            try:
+                cache_file.unlink()
+            except OSError:
+                pass
 
     return {
         "status": "success",
