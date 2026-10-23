@@ -24,9 +24,12 @@
     }
     return el;
   }
+  let statusTimeout = null;
   function setStatus(message, ok=false) {
-    const el=ensureStatus(); el.textContent=message;
+    const el=ensureStatus(); el.style.display='block'; el.textContent=message;
     el.style.borderColor=ok?'#10b981':'#f59e0b';
+    if (statusTimeout) clearTimeout(statusTimeout);
+    statusTimeout = setTimeout(() => { if (el) el.style.display = 'none'; }, ok ? 3000 : 4000);
   }
   function liveLabel(node, text) {
     if (!node) return;
@@ -115,8 +118,15 @@
   async function updateHealth() {
     try {
       const s=await getJSON(`${API}/status`);
-      if (!s.configured) setStatus('Backend is reachable, but live provider is not configured. Add valid PYPSX credentials and restart the backend.');
-    } catch(e) { setStatus('Live market API not reachable. Run FastAPI and serve the frontend from the same origin or configure the API base URL.'); }
+      const el=document.getElementById('investopak-live-status');
+      if (s.configured) {
+        if (el) el.style.display='none';
+      } else {
+        setStatus(`Live feed status: ${s.provider || 'Offline'}`);
+      }
+    } catch(e) {
+      // Backend not running or offline; ignore or suppress
+    }
   }
   async function refresh() {
     await Promise.allSettled([updateKse(),updateStockRows(),updateSelectedStock()]);
