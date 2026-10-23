@@ -295,19 +295,36 @@ def get_quote(symbol: str) -> dict[str, Any]:
         if failed:
             _error_cache.pop(symbol, None)
 
-    sdk = _provider()
+    quote = None
     try:
+        sdk = _provider()
         raw = sdk.get_quote(symbol)
         if os.getenv("INVESTOPAK_DEBUG_QUOTES", "").strip().lower() in {"1", "true", "yes", "on"}:
             print(f"[pyPSX DEBUG] symbol={symbol}, type={type(raw).__name__}, response={raw!r}")
         quote = _normalise_quote(symbol, raw)
     except ProviderNotConfigured:
-        raise
+        try:
+            quote = fetch_sarmaaya_quote(symbol)
+        except Exception as exc:
+            message = str(exc) if isinstance(exc, ProviderError) else f"Could not fetch quote for {symbol}: {exc}"
+            with _lock:
+                _error_cache[symbol] = (time.monotonic(), message)
+            raise ProviderError(message) from exc
     except Exception as exc:
-        message = str(exc) if isinstance(exc, ProviderError) else f"Could not fetch quote for {symbol}: {exc}"
-        with _lock:
-            _error_cache[symbol] = (time.monotonic(), message)
-        raise ProviderError(message) from exc
+        try:
+            quote = fetch_sarmaaya_quote(symbol)
+        except Exception:
+            message = str(exc) if isinstance(exc, ProviderError) else f"Could not fetch quote for {symbol}: {exc}"
+            with _lock:
+                _error_cache[symbol] = (time.monotonic(), message)
+            raise ProviderError(message) from exc
+
+    # Persist live quote automatically to CSV and PostgreSQL database
+    try:
+        persist_quote_to_csv_and_db(symbol, quote)
+    except Exception as exc:
+        if os.getenv("INVESTOPAK_DEBUG_QUOTES", "").strip().lower() in {"1", "true", "yes", "on"}:
+            print(f"InvestOPak: persist quote error for {symbol}: {exc}")
 
     with _lock:
         _cache[symbol] = (time.monotonic(), quote)
@@ -318,7 +335,6 @@ def get_quote(symbol: str) -> dict[str, Any]:
 def get_quotes(symbols: list[str]) -> dict[str, Any]:
     # Deduplicate while preserving order; callers should keep batches bounded.
     symbols = list(dict.fromkeys(s.strip().upper() for s in symbols if s.strip()))
-    _provider()  # fail fast if credentials/SDK are missing
     quotes, errors = {}, {}
     futures = {_executor.submit(get_quote, symbol): symbol for symbol in symbols}
     for future in as_completed(futures):
@@ -332,7 +348,382 @@ def get_quotes(symbols: list[str]) -> dict[str, Any]:
         "errors": errors,
         "requested": symbols,
         "received_at": datetime.now(timezone.utc).isoformat(),
-        "source": "pyPSX",
+        "source": "Sarmaaya Live API / pyPSX",
+        "market_open_now": market_is_open(),
+    }
+
+
+_sarmaaya_feed_cache: dict[str, Any] = {}
+_sarmaaya_feed_time = 0.0
+_sarmaaya_cooldown_until = 0.0
+
+
+def _get_sarmaaya_feed() -> dict[str, Any]:
+    global _sarmaaya_feed_cache, _sarmaaya_feed_time, _sarmaaya_cooldown_until
+    now = time.monotonic()
+    if now < _sarmaaya_cooldown_until:
+        return _sarmaaya_feed_cache
+    if _sarmaaya_feed_cache and (now - _sarmaaya_feed_time < 60):
+        return _sarmaaya_feed_cache
+
+    url = "https://beta-restapi.sarmaaya.pk/api/stocks"
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept": "application/json"
+    })
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    try:
+        with urllib.request.urlopen(req, timeout=8, context=ctx) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+            stocks = data.get("response", [])
+            _sarmaaya_feed_cache = {str(s.get("symbol") or "").upper(): s for s in stocks if s.get("symbol")}
+            _sarmaaya_feed_time = now
+            return _sarmaaya_feed_cache
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            _sarmaaya_cooldown_until = now + 60
+        if _sarmaaya_feed_cache:
+            return _sarmaaya_feed_cache
+        raise
+    except Exception:
+        if _sarmaaya_feed_cache:
+            return _sarmaaya_feed_cache
+        raise
+
+
+def _db_last_quote(symbol: str) -> dict[str, Any]:
+    """Retrieve the latest price bar from PostgreSQL or CSV when provider is offline or rate-limited."""
+    from . import config
+    from .db import database
+    import pandas as pd
+
+    # 1. Check PostgreSQL
+    if database.is_postgres_available() and database.engine is not None:
+        from sqlalchemy import text
+        try:
+            with database.engine.connect() as conn:
+                row = conn.execute(text("""
+                    SELECT pb.bar_date::text, pb.open_price, pb.high_price, pb.low_price, pb.close_price, pb.volume
+                    FROM market.price_bars pb
+                    JOIN market.stocks s ON pb.stock_id = s.stock_id
+                    WHERE s.symbol = :sym
+                    ORDER BY pb.bar_date DESC
+                    LIMIT 1;
+                """), {"sym": symbol}).mappings().first()
+                if row:
+                    c = float(row["close_price"])
+                    o = float(row["open_price"])
+                    return {
+                        "symbol": symbol,
+                        "last": c,
+                        "bid": None,
+                        "ask": None,
+                        "change": round(c - o, 2),
+                        "change_pct": round(((c - o) / o) * 100, 2) if o > 0 else 0.0,
+                        "volume": int(row["volume"] or 0),
+                        "high": float(row["high_price"]),
+                        "low": float(row["low_price"]),
+                        "open": o,
+                        "as_of_date": str(row["bar_date"])[:10],
+                        "timestamp": f"{row['bar_date']}T00:00:00Z",
+                        "source": "InvestOPak Database (Historical)",
+                        "is_live": False,
+                        "status": "last_close"
+                    }
+        except Exception:
+            pass
+
+    # 2. Check local CSV
+    csv_path = config.DATA_DIR / f"{symbol}.csv"
+    if csv_path.exists():
+        try:
+            df = pd.read_csv(csv_path)
+            df.columns = [c.strip().lower() for c in df.columns]
+            if not df.empty and "close" in df.columns and "date" in df.columns:
+                last_row = df.iloc[-1]
+                c = float(last_row["close"])
+                o = float(last_row.get("open", c))
+                return {
+                    "symbol": symbol,
+                    "last": c,
+                    "bid": None,
+                    "ask": None,
+                    "change": round(c - o, 2),
+                    "change_pct": round(((c - o) / o) * 100, 2) if o > 0 else 0.0,
+                    "volume": int(last_row.get("volume", 0)),
+                    "high": float(last_row.get("high", c)),
+                    "low": float(last_row.get("low", c)),
+                    "open": o,
+                    "as_of_date": str(last_row["date"])[:10],
+                    "timestamp": f"{last_row['date']}T00:00:00Z",
+                    "source": "InvestOPak Local CSV",
+                    "is_live": False,
+                    "status": "last_close"
+                }
+        except Exception:
+            pass
+
+    raise ProviderError(f"No market data available for {symbol}.")
+
+
+def fetch_sarmaaya_quote(symbol: str) -> dict[str, Any]:
+    """Fetch real-time stock quote directly from Sarmaaya API, with DB fallback."""
+    symbol = symbol.strip().upper()
+    item = None
+    try:
+        feed = _get_sarmaaya_feed()
+        item = feed.get(symbol)
+    except Exception:
+        item = None
+
+    if item:
+        close_p = _as_number(item.get("close"))
+        if close_p and close_p > 0:
+            open_p = _as_number(item.get("open")) or close_p
+            raw_h = _as_number(item.get("high")) or max(open_p, close_p)
+            raw_l = _as_number(item.get("low")) or min(open_p, close_p)
+            vol = _as_number(item.get("volume")) or 0.0
+            change = _as_number(item.get("change")) or 0.0
+            change_pct = _as_number(item.get("changepercentage", item.get("change_percentage"))) or 0.0
+            raw_date = str(item.get("date") or "")
+            as_of = raw_date[:10] if len(raw_date) >= 10 else _pkt_now().date().isoformat()
+            
+            return {
+                "symbol": symbol,
+                "last": close_p,
+                "bid": None,
+                "ask": None,
+                "change": change,
+                "change_pct": change_pct,
+                "volume": vol,
+                "high": max(raw_h, open_p, close_p),
+                "low": min(raw_l, open_p, close_p),
+                "open": open_p,
+                "as_of_date": as_of,
+                "timestamp": item.get("date") or datetime.now(timezone.utc).isoformat(),
+                "source": "Sarmaaya Live API",
+                "is_live": True,
+            }
+
+    # Fallback to local DB / CSV if feed unavailable
+    return _db_last_quote(symbol)
+
+
+def persist_quote_to_csv_and_db(symbol: str, quote: dict[str, Any]) -> None:
+    """Auto-persist live quote to local CSV and PostgreSQL database."""
+    as_of = quote.get("as_of_date")
+    last = quote.get("last")
+    if not as_of or last is None or last <= 0:
+        return
+
+    open_p = round(float(quote.get("open") or last), 2)
+    close_p = round(float(last), 2)
+    high_p = round(max(float(quote.get("high") or last), open_p, close_p), 2)
+    low_p = round(min(float(quote.get("low") or last), open_p, close_p), 2)
+    vol_p = max(0, int(quote.get("volume") or 0))
+
+    # 1. Update CSV file
+    try:
+        from . import config
+        import pandas as pd
+        csv_path = config.DATA_DIR / f"{symbol}.csv"
+        if csv_path.exists():
+            df = pd.read_csv(csv_path)
+            df.columns = [c.strip().lower() for c in df.columns]
+            if "date" in df.columns and "close" in df.columns:
+                mask = df["date"].astype(str) == as_of
+                if mask.any():
+                    df.loc[mask, ["open", "high", "low", "close", "volume"]] = [
+                        open_p, high_p, low_p, close_p, vol_p
+                    ]
+                else:
+                    new_row = pd.DataFrame([{
+                        "date": as_of,
+                        "open": open_p,
+                        "high": high_p,
+                        "low": low_p,
+                        "close": close_p,
+                        "volume": vol_p
+                    }])
+                    df = pd.concat([df, new_row], ignore_index=True)
+                df = df.sort_values("date").drop_duplicates("date", keep="last")
+                cols = ["date", "open", "high", "low", "close", "volume"]
+                for c in cols:
+                    if c not in df.columns:
+                        df[c] = 0
+                df[cols].to_csv(csv_path, index=False)
+    except Exception:
+        pass
+
+    # 2. Update PostgreSQL database
+    try:
+        from .db import database
+        from sqlalchemy import text
+        if database.is_postgres_available() and database.engine is not None:
+            with database.engine.begin() as conn:
+                stk = conn.execute(
+                    text("SELECT stock_id FROM market.stocks WHERE symbol = :s"),
+                    {"s": symbol}
+                ).fetchone()
+                if stk:
+                    stock_id = stk[0]
+                    src = conn.execute(
+                        text("SELECT source_id FROM market.data_sources WHERE source_name = 'PSX_Historical_CSV' LIMIT 1")
+                    ).fetchone()
+                    source_id = src[0] if src else 1
+                    
+                    conn.execute(text("""
+                        INSERT INTO market.price_bars (
+                            stock_id, bar_date, series_type, source_id,
+                            open_price, high_price, low_price, close_price, volume
+                        ) VALUES (
+                            :stock_id, :bar_date, 'raw', :source_id,
+                            :open_price, :high_price, :low_price, :close_price, :volume
+                        )
+                        ON CONFLICT (stock_id, bar_date, series_type, source_id)
+                        DO UPDATE SET
+                            open_price = EXCLUDED.open_price,
+                            high_price = EXCLUDED.high_price,
+                            low_price = EXCLUDED.low_price,
+                            close_price = EXCLUDED.close_price,
+                            volume = EXCLUDED.volume,
+                            ingested_at = CURRENT_TIMESTAMP;
+                    """), {
+                        "stock_id": stock_id,
+                        "bar_date": as_of,
+                        "source_id": source_id,
+                        "open_price": open_p,
+                        "high_price": high_p,
+                        "low_price": low_p,
+                        "close_price": close_p,
+                        "volume": vol_p
+                    })
+    except Exception:
+        pass
+
+
+def sync_sarmaaya_market() -> dict[str, Any]:
+    """Sync all live PSX stock prices from Sarmaaya API into CSV files and PostgreSQL."""
+    from . import config
+    from .db import database
+    import pandas as pd
+
+    url = "https://beta-restapi.sarmaaya.pk/api/stocks"
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept": "application/json"
+    })
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    
+    with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
+        stocks = json.loads(resp.read().decode("utf-8", "replace")).get("response", [])
+    
+    if not stocks:
+        return {"status": "error", "message": "No stocks returned by Sarmaaya API."}
+
+    today_str = _pkt_now().date().isoformat()
+    updated_csvs = 0
+    db_rows = []
+
+    stock_map = {}
+    source_id = 1
+    if database.is_postgres_available() and database.engine is not None:
+        from sqlalchemy import text
+        with database.engine.connect() as conn:
+            stock_map = {r[0]: r[1] for r in conn.execute(text("SELECT symbol, stock_id FROM market.stocks")).fetchall()}
+            src = conn.execute(text("SELECT source_id FROM market.data_sources WHERE source_name = 'PSX_Historical_CSV' LIMIT 1")).fetchone()
+            if src:
+                source_id = src[0]
+
+    for item in stocks:
+        sym = str(item.get("symbol") or "").upper().strip()
+        if not sym:
+            continue
+        c = _as_number(item.get("close"))
+        if c is None or c <= 0:
+            continue
+        o = _as_number(item.get("open")) or c
+        raw_h = _as_number(item.get("high")) or max(o, c)
+        raw_l = _as_number(item.get("low")) or min(o, c)
+        h = round(max(raw_h, o, c), 2)
+        l = round(min(raw_l, o, c), 2)
+        o = round(o, 2)
+        c = round(c, 2)
+        v = 0
+        
+        date_raw = str(item.get("date") or "")
+        bar_date = date_raw[:10] if len(date_raw) >= 10 else today_str
+
+        # Update CSV
+        csv_path = config.DATA_DIR / f"{sym}.csv"
+        if csv_path.exists():
+            try:
+                df = pd.read_csv(csv_path)
+                df.columns = [col.strip().lower() for col in df.columns]
+                if "date" in df.columns:
+                    mask = df["date"].astype(str) == bar_date
+                    if mask.any():
+                        df.loc[mask, ["open", "high", "low", "close"]] = [o, h, l, c]
+                    else:
+                        new_row = pd.DataFrame([{"date": bar_date, "open": o, "high": h, "low": l, "close": c, "volume": v}])
+                        df = pd.concat([df, new_row], ignore_index=True)
+                    cols = ["date", "open", "high", "low", "close", "volume"]
+                    for col in cols:
+                        if col not in df.columns:
+                            df[col] = 0
+                    df[cols].to_csv(csv_path, index=False)
+                    updated_csvs += 1
+            except Exception:
+                pass
+
+        if sym in stock_map:
+            if h >= o and h >= c and h >= l and l <= o and l <= c and l > 0 and h > 0 and o > 0 and c > 0:
+                db_rows.append((stock_map[sym], bar_date, 'raw', source_id, o, h, l, c, v))
+
+    updated_db = 0
+    if db_rows and database.is_postgres_available() and database.engine is not None:
+        from psycopg2.extras import execute_values
+        raw_conn = database.engine.raw_connection()
+        try:
+            cur = raw_conn.cursor()
+            upsert_sql = """
+                INSERT INTO market.price_bars (
+                    stock_id, bar_date, series_type, source_id,
+                    open_price, high_price, low_price, close_price, volume
+                ) VALUES %s
+                ON CONFLICT (stock_id, bar_date, series_type, source_id)
+                DO UPDATE SET
+                    open_price = EXCLUDED.open_price,
+                    high_price = EXCLUDED.high_price,
+                    low_price = EXCLUDED.low_price,
+                    close_price = EXCLUDED.close_price,
+                    volume = EXCLUDED.volume,
+                    ingested_at = CURRENT_TIMESTAMP;
+            """
+            execute_values(cur, upsert_sql, db_rows, page_size=2000)
+            raw_conn.commit()
+            updated_db = len(db_rows)
+        finally:
+            raw_conn.close()
+
+    cache_file = config.BASE_DIR / "cache" / "prices_store.pkl"
+    if cache_file.exists():
+        try:
+            cache_file.unlink()
+        except OSError:
+            pass
+
+    return {
+        "status": "success",
+        "total_feed_stocks": len(stocks),
+        "csv_updated": updated_csvs,
+        "db_bars_upserted": updated_db,
+        "as_of_date": today_str,
+        "synced_at": datetime.now(timezone.utc).isoformat()
     }
 
 

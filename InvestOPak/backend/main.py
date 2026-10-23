@@ -52,11 +52,31 @@ def _warm_up() -> None:
             print(f"InvestOPak: warm-up skipped for {ticker}: {exc}")
 
 
+def _live_sync_worker() -> None:
+    """Continuously and automatically sync live market prices to CSV and PostgreSQL."""
+    import time
+    time.sleep(3)
+    try:
+        live_market.sync_sarmaaya_market()
+    except Exception as exc:
+        print(f"InvestOPak: startup live sync skipped: {exc}")
+
+    while True:
+        time.sleep(900)  # every 15 minutes
+        try:
+            if live_market.market_is_open():
+                res = live_market.sync_sarmaaya_market()
+                print(f"InvestOPak: automated live sync finished: {res.get('csv_updated')} CSVs, {res.get('db_bars_upserted')} DB bars")
+        except Exception as exc:
+            print(f"InvestOPak: background live sync error: {exc}")
+
+
 @app.on_event("startup")
 def start_live_market_feed():
     # A single shared WebSocket; configure the subscribed symbols via environment.
     live_market.start_stream()
     threading.Thread(target=_warm_up, name="investopak-warmup", daemon=True).start()
+    threading.Thread(target=_live_sync_worker, name="investopak-live-sync", daemon=True).start()
 
 
 @app.on_event("shutdown")
@@ -342,6 +362,40 @@ def market_intraday(ticker: str, period: str = Query("1d", pattern="^(1d|2d|5d)$
         raise HTTPException(503, detail=str(exc))
     except live_market.ProviderError as exc:
         raise HTTPException(502, detail=str(exc))
+
+
+@app.post("/api/market/sync-live")
+def trigger_live_market_sync():
+    """Manually or programmatically trigger live market sync from Sarmaaya into CSV and DB."""
+    try:
+        return live_market.sync_sarmaaya_market()
+    except Exception as exc:
+        raise HTTPException(500, detail=f"Live market sync failed: {exc}")
+
+
+@app.get("/api/market/sync-status")
+def live_market_sync_status():
+    """Status of the automated live market ingestion engine."""
+    from .db import database
+    from sqlalchemy import text
+    db_ok = database.is_postgres_available()
+    latest_db_date = None
+    if db_ok and database.engine is not None:
+        try:
+            with database.engine.connect() as conn:
+                r = conn.execute(text("SELECT MAX(bar_date)::text FROM market.price_bars")).fetchone()
+                latest_db_date = r[0] if r else None
+        except Exception:
+            pass
+
+    return {
+        "status": "active",
+        "provider": "Sarmaaya Live Market Feed",
+        "market_open_now": live_market.market_is_open(),
+        "latest_db_bar_date": latest_db_date,
+        "auto_sync_interval_seconds": 900,
+        "auto_save_destinations": ["backend/data/stocks/*.csv", "market.price_bars (PostgreSQL)"],
+    }
 
 
 class OptimizationRequest(BaseModel):
