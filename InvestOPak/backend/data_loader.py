@@ -415,11 +415,20 @@ def _with_full_history(ticker: str, df: pd.DataFrame, path: Path) -> pd.DataFram
 
 def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     """Return a clean OHLCV DataFrame indexed by date (ascending)."""
-    if not isinstance(ticker, str) or not ticker.strip():
-        raise KeyError(ticker)
     raw_ticker = ticker.upper().strip()
     clean_ticker = re.sub(r"^PSX:", "", raw_ticker).strip()
     base_ticker = re.sub(r"(NC|XD|XR|XB|SPOT)$", "", clean_ticker).strip()
+
+    # 0. Fetch directly from PostgreSQL market.price_bars in production runtime
+    if config.DATA_DIR == config.BASE_DIR / "data" / "stocks":
+        try:
+            from .db.load_historical_data import fetch_stock_prices_from_postgres
+            for t_cand in (clean_ticker, base_ticker, raw_ticker):
+                pg_df = fetch_stock_prices_from_postgres(t_cand)
+                if pg_df is not None and not pg_df.empty:
+                    return pg_df.copy()
+        except Exception:
+            pass
 
     # 1. Fast direct file check (per-stock CSV from inception)
     for t_cand in (clean_ticker, base_ticker):

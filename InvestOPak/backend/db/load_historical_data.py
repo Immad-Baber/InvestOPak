@@ -23,6 +23,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from .database import engine, is_postgres_available
 from .seed import seed_database, seed_data_sources
+from backend import config
 
 logger = logging.getLogger("investopak.ingestion")
 
@@ -193,6 +194,8 @@ def load_csv_data_to_postgres(
             chosen = all_discovered
         tickers = chosen
 
+    from psycopg2.extras import execute_values
+
     # Fetch stock_id mapping
     stock_ids: Dict[str, int] = {}
     with engine.connect() as conn:
@@ -204,15 +207,11 @@ def load_csv_data_to_postgres(
     total_inserted = 0
     total_skipped = 0
 
-    upsert_sql = text("""
+    execute_values_sql = """
         INSERT INTO market.price_bars (
             stock_id, bar_date, series_type, source_id,
             open_price, high_price, low_price, close_price, volume
-        )
-        VALUES (
-            :stock_id, :bar_date, :series_type, :source_id,
-            :open_price, :high_price, :low_price, :close_price, :volume
-        )
+        ) VALUES %s
         ON CONFLICT (stock_id, bar_date, series_type, source_id)
         DO UPDATE SET
             open_price = EXCLUDED.open_price,
@@ -221,38 +220,87 @@ def load_csv_data_to_postgres(
             close_price = EXCLUDED.close_price,
             volume = EXCLUDED.volume,
             ingested_at = CURRENT_TIMESTAMP;
-    """)
+    """
 
     print(f"[INGEST] Processing {len(tickers)} stocks into market.price_bars (Run #{run_id})...")
     start_t = time.time()
 
-    for ticker in tickers:
-        stock_id = stock_ids.get(ticker.upper())
-        if not stock_id:
-            continue
-
-        try:
-            df = data_loader.load_stock(ticker)
-            if df is None or df.empty:
+    raw_conn = engine.raw_connection()
+    try:
+        cur = raw_conn.cursor()
+        for idx, ticker in enumerate(tickers, 1):
+            stock_id = stock_ids.get(ticker.upper())
+            if not stock_id:
                 continue
 
-            records, r_read, r_skip = validate_and_sanitize_bars(df, stock_id, source_id)
-            total_read += r_read
-            total_skipped += r_skip
+            try:
+                # Direct CSV load is fastest
+                csv_path = config.DATA_DIR / f"{ticker.upper()}.csv"
+                if csv_path.is_file():
+                    df = pd.read_csv(csv_path)
+                else:
+                    df = data_loader.load_stock(ticker)
 
-            if records:
-                # Batch in chunks of 5000
-                chunk_size = 5000
-                for i in range(0, len(records), chunk_size):
-                    chunk = records[i:i + chunk_size]
-                    with engine.begin() as conn:
-                        conn.execute(upsert_sql, chunk)
+                if df is None or df.empty:
+                    continue
 
-                total_inserted += len(records)
-                print(f"  -> {ticker:8s}: Ingested {len(records):5d} bars (Date range: {records[0]['bar_date']} to {records[-1]['bar_date']})")
-        except Exception as e:
-            print(f"  -> {ticker:8s}: Error ingesting: {e}")
-            total_skipped += 1
+                # Standardize columns
+                col_map = {str(c).lower().strip(): c for c in df.columns}
+                date_col = col_map.get("date", col_map.get("day", col_map.get("time")))
+                close_col = col_map.get("close", col_map.get("price"))
+                open_col = col_map.get("open")
+                high_col = col_map.get("high")
+                low_col = col_map.get("low")
+                vol_col = col_map.get("volume", col_map.get("vol"))
+
+                if date_col is None or close_col is None:
+                    continue
+
+                tuples = []
+                read_count = len(df)
+                total_read += read_count
+
+                # Clean and sanitize rows
+                df = df.dropna(subset=[date_col, close_col])
+                for _, row in df.iterrows():
+                    try:
+                        c_val = float(str(row[close_col]).replace(",", ""))
+                        if c_val <= 0:
+                            total_skipped += 1
+                            continue
+
+                        d_str = str(row[date_col]).strip()[:10]
+                        o_val = float(str(row[open_col]).replace(",", "")) if open_col and pd.notna(row[open_col]) and float(str(row[open_col]).replace(",", "") or 0) > 0 else c_val
+                        h_val = float(str(row[high_col]).replace(",", "")) if high_col and pd.notna(row[high_col]) and float(str(row[high_col]).replace(",", "") or 0) > 0 else max(o_val, c_val)
+                        l_val = float(str(row[low_col]).replace(",", "")) if low_col and pd.notna(row[low_col]) and float(str(row[low_col]).replace(",", "") or 0) > 0 else min(o_val, c_val)
+                        v_val = int(float(str(row[vol_col]).replace(",", "") or 0)) if vol_col and pd.notna(row[vol_col]) else 0
+
+                        h_val = max(h_val, o_val, c_val)
+                        l_val = min(l_val, o_val, c_val)
+                        v_val = max(0, v_val)
+
+                        tuples.append((
+                            stock_id, d_str, "raw", source_id,
+                            round(o_val, 4), round(h_val, 4), round(l_val, 4), round(c_val, 4), v_val
+                        ))
+                    except Exception:
+                        total_skipped += 1
+
+                if tuples:
+                    execute_values(cur, execute_values_sql, tuples, page_size=5000)
+                    total_inserted += len(tuples)
+
+                if idx % 25 == 0 or idx == len(tickers):
+                    raw_conn.commit()
+                    print(f"  [{idx:3d}/{len(tickers)}] Processed: total {total_inserted:,} bars stored...")
+            except Exception as e:
+                logger.debug("Error ingesting %s: %s", ticker, e)
+                total_skipped += 1
+
+        raw_conn.commit()
+        cur.close()
+    finally:
+        raw_conn.close()
 
     elapsed = time.time() - start_t
     finish_ingestion_run(run_id, "completed", total_read, total_inserted, 0, total_skipped)
