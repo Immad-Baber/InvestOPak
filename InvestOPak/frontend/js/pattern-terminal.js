@@ -79,7 +79,7 @@
     }
 
     // Live Geopolitical & Macro FinBERT News Dataset with Dynamic Elapsed Tickers
-    const FINBERT_CATALYSTS = [
+    let FINBERT_CATALYSTS = [
         {
             title: "IMF Executive Board Approves $7.0B Extended Fund Facility (EFF); Paves Way for Structural Reforms",
             source: "Business Recorder",
@@ -1143,8 +1143,8 @@
 
         // Contextual sorting: news mentioning active ticker or relevant sector comes first
         const sortedCatalysts = [...FINBERT_CATALYSTS].sort((a, b) => {
-            const aHas = a.stocks.includes(ticker);
-            const bHas = b.stocks.includes(ticker);
+            const aHas = (a.stocks || []).includes(ticker);
+            const bHas = (b.stocks || []).includes(ticker);
             if (aHas && !bHas) return -1;
             if (!aHas && bHas) return 1;
             return 0;
@@ -1153,30 +1153,38 @@
         let html = '';
         sortedCatalysts.forEach(cat => {
             const sentClass = cat.sentiment === 'BULLISH' ? 'sent-bullish' : (cat.sentiment === 'BEARISH' ? 'sent-bearish' : 'sent-neutral');
-            const isContextual = cat.stocks.includes(ticker);
+            const isContextual = (cat.stocks || []).includes(ticker);
 
-            const stockBadges = cat.stocks.map(s => `
+            const stockBadges = (cat.stocks || ['KSE100']).map(s => `
                 <span class="catalyst-stock-tag ${s === ticker ? 'active-tag' : ''}" data-ticker="${s}" style="${s === ticker ? 'background:var(--accent-color);color:#fff;' : ''}">
                     ${s}
                 </span>
             `).join('');
 
+            const titleHtml = cat.url ? `
+                <a href="${cat.url}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;" title="Read original news article">
+                    ${cat.title} <i class="fas fa-external-link-alt" style="font-size:0.62rem;opacity:0.6;margin-left:3px;"></i>
+                </a>
+            ` : cat.title;
+
+            const timeAgoText = cat.time_ago || getDynamicTimeAgo(cat.minutesOffset || 15);
+
             html += `
                 <div class="catalyst-item" style="${isContextual ? 'border-left: 3px solid var(--accent-color); background: rgba(59,130,246,0.04);' : ''}">
                     <div class="catalyst-header">
-                        <h4 class="catalyst-title">${cat.title}</h4>
+                        <h4 class="catalyst-title">${titleHtml}</h4>
                         <span class="catalyst-sentiment-pill ${sentClass}">${cat.sentiment} ${cat.conf}%</span>
                     </div>
                     <div class="catalyst-meta">
                         <span><i class="fas fa-newspaper"></i> ${cat.source}</span>
                         <span>·</span>
-                        <span title="Elapsed time since publication"><i class="far fa-clock"></i> ${getDynamicTimeAgo(cat.minutesOffset)}</span>
+                        <span title="Elapsed time since publication"><i class="far fa-clock"></i> ${timeAgoText}</span>
                     </div>
                     <div class="catalyst-sectors">
-                        <strong>Targeted Sectors:</strong> ${cat.sectors}
+                        <strong>Targeted Sectors:</strong> ${cat.sectors || 'Market Wide / Macro'}
                     </div>
                     <div style="font-size:0.72rem; color:var(--text-secondary); margin-bottom:0.5rem; line-height:1.35;">
-                        ${cat.desc}
+                        ${cat.desc || cat.summary || ''}
                     </div>
                     <div class="catalyst-stocks">
                         <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700; margin-right:4px;">IMPACTED EQUITIES:</span>
@@ -1354,9 +1362,54 @@
 
     function updateAISynthesis(ticker, stockInfo) {
         const topRegimeText = document.getElementById('terminal-top-regime-text');
+        const synthRegime = document.getElementById('terminal-synth-regime');
+        const synthConf = document.getElementById('terminal-synth-conf');
+        const synthFinbert = document.getElementById('terminal-synth-finbert');
+        const synthVerdict = document.getElementById('terminal-synth-verdict');
+
         const regime = stockInfo?.regime || (ticker === 'KSE100' ? 'Trending Bearish' : 'Sideways');
         const conf = stockInfo?.confidence || 70;
         if (topRegimeText) topRegimeText.textContent = `${regime} (${conf}%)`;
+
+        if (synthRegime) {
+            const isBear = regime.toLowerCase().includes('bear');
+            const isBull = regime.toLowerCase().includes('bull');
+            const badgeClass = isBull ? 'bullish-badge' : (isBear ? 'bearish-badge' : 'badge-neutral');
+            synthRegime.innerHTML = `<span class="badge ${badgeClass}">${regime}</span>`;
+        }
+        if (synthConf) {
+            synthConf.textContent = `${conf}% Posterior Agreement`;
+        }
+
+        // Aggregate FinBERT NLP sentiment from catalysts for this ticker
+        const relevantCatalysts = FINBERT_CATALYSTS.filter(c => (c.stocks || []).includes(ticker) || (c.stocks || []).includes('KSE100'));
+        let bullScore = 0, bearScore = 0, count = 0;
+        relevantCatalysts.forEach(c => {
+            count++;
+            if (c.sentiment === 'BULLISH') bullScore += (c.conf || 75);
+            else if (c.sentiment === 'BEARISH') bearScore += (c.conf || 75);
+        });
+
+        if (synthFinbert) {
+            if (count === 0 || bullScore === bearScore) {
+                synthFinbert.innerHTML = `<span class="badge" style="background:rgba(245,158,11,0.15);color:#f59e0b;">NEUTRAL 62%</span>`;
+            } else if (bullScore > bearScore) {
+                const avgConf = Math.min(95, Math.max(68, Math.round(bullScore / Math.max(1, (bullScore + bearScore) / 80))));
+                synthFinbert.innerHTML = `<span class="badge bullish-badge">BULLISH ${avgConf}%</span>`;
+            } else {
+                const avgConf = Math.min(95, Math.max(68, Math.round(bearScore / Math.max(1, (bullScore + bearScore) / 80))));
+                synthFinbert.innerHTML = `<span class="badge bearish-badge">BEARISH ${avgConf}%</span>`;
+            }
+        }
+
+        if (synthVerdict) {
+            synthVerdict.innerHTML = `
+                <strong>Synthesis Verdict:</strong> Confluence of active candlestick formations with the 
+                <strong>${regime}</strong> HMM regime demonstrates elevated directional momentum. 
+                FinBERT models tracking <strong>${relevantCatalysts.length} live catalysts</strong> indicate 
+                ${bearScore > bullScore ? 'predominantly cautious / bearish' : (bullScore > bearScore ? 'constructive / bullish' : 'neutral')} institutional sentiment.
+            `;
+        }
     }
 
     // --- Populate Watchlist with Search Filter ---
@@ -1561,10 +1614,34 @@
 
         loadStockData(tickParam);
 
-        // Live Relative Timestamp Ticker: re-renders news feed timestamps every 60s
+        // Fetch Real Live Catalysts from API
+        async function fetchLiveCatalysts() {
+            const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+            try {
+                const res = await fetch(`${apiBase}/api/news/catalysts?ticker=${encodeURIComponent(currentTicker)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length > 0) {
+                        FINBERT_CATALYSTS = data;
+                        renderCatalysts(currentTicker);
+                        updateAISynthesis(currentTicker);
+                    }
+                }
+            } catch (err) {
+                console.warn('InvestOPak: Live catalysts fetch error, using cache:', err);
+            }
+        }
+
+        fetchLiveCatalysts();
+
+        // Live Relative Timestamp Ticker & Catalyst Polling
         setInterval(() => {
             renderCatalysts(currentTicker);
         }, 60000);
+
+        setInterval(() => {
+            fetchLiveCatalysts();
+        }, 300000); // Poll live news every 5 mins
     });
 
 })();

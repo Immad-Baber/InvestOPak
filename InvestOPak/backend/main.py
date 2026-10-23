@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import calibration, config, data_loader, recommender, regime, service, storage, track_record, live_market, ga_worker
+from . import calibration, config, data_loader, recommender, regime, service, storage, track_record, live_market, ga_worker, news
 from .db import database
 
 
@@ -53,13 +53,17 @@ def _warm_up() -> None:
 
 
 def _live_sync_worker() -> None:
-    """Continuously and automatically sync live market prices to CSV and PostgreSQL."""
+    """Continuously and automatically sync live market prices and news to CSV and PostgreSQL."""
     import time
     time.sleep(3)
     try:
         live_market.sync_sarmaaya_market()
     except Exception as exc:
         print(f"InvestOPak: startup live sync skipped: {exc}")
+    try:
+        news.sync_live_news_to_db()
+    except Exception as exc:
+        print(f"InvestOPak: startup news sync skipped: {exc}")
 
     while True:
         time.sleep(900)  # every 15 minutes
@@ -69,6 +73,11 @@ def _live_sync_worker() -> None:
                 print(f"InvestOPak: automated live sync finished: {res.get('csv_updated')} CSVs, {res.get('db_bars_upserted')} DB bars")
         except Exception as exc:
             print(f"InvestOPak: background live sync error: {exc}")
+        try:
+            nres = news.sync_live_news_to_db()
+            print(f"InvestOPak: automated news sync finished: {nres.get('live_articles_fetched')} live articles")
+        except Exception as exc:
+            print(f"InvestOPak: background news sync error: {exc}")
 
 
 @app.on_event("startup")
@@ -505,6 +514,28 @@ def get_optimization_run(run_id: int):
             raise HTTPException(404, detail=f"Optimization run #{run_id} not found.")
 
         return dict(run)
+
+
+@app.get("/api/news/live")
+def get_live_news_endpoint(
+    limit: int = Query(15, ge=1, le=100),
+    source: Optional[str] = Query(None),
+    sector: Optional[str] = Query(None)
+):
+    """Return latest live Pakistan business, market and geopolitical news."""
+    return news.get_live_news(limit=limit, source=source, sector=sector)
+
+
+@app.get("/api/news/catalysts")
+def get_news_catalysts_endpoint(ticker: Optional[str] = Query(None)):
+    """Return live FinBERT news catalysts for Pattern Terminal."""
+    return news.get_live_catalysts(ticker=ticker)
+
+
+@app.post("/api/news/sync")
+def trigger_news_sync():
+    """Trigger immediate live news sync from Business Recorder, Tribune & Dawn into DB."""
+    return news.sync_live_news_to_db()
 
 
 # Static frontend (must be mounted last so it does not shadow /api)
