@@ -89,11 +89,19 @@
                             <button class="tab-btn filter-btn" data-period="7D">7D</button>
                         </div>
                     </div>
-                    <span class="badge bullish-badge"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Live PSX Data</span>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <button class="btn btn-secondary btn-sm active" id="btn-sd-engine-native" style="font-size: 0.72rem; padding: 2px 8px;"><i class="fas fa-chart-line"></i> Native</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-sd-engine-tv" style="font-size: 0.72rem; padding: 2px 8px; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);"><i class="fas fa-chart-candlestick"></i> TradingView Pro</button>
+                        <span class="badge bullish-badge"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Live PSX Data</span>
+                    </div>
                 </div>
                 <div class="widget-body" style="padding: 0.75rem;">
-                    <div id="lightweight-chart-container" style="height: 320px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center;">
+                    <div id="lightweight-chart-container" style="height: 380px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center;">
                         <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fas fa-circle-notch fa-spin"></i> Loading Technical Chart...</span>
+                    </div>
+                    <!-- Official TradingView Advanced Chart -->
+                    <div id="sd-tv-wrapper" style="display: none; height: 450px; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-primary);">
+                        <div id="sd_tv_chart" style="height: 100%; width: 100%;"></div>
                     </div>
                 </div>
             </div>
@@ -396,9 +404,64 @@
                 }
             }, 80);
         });
+
+        // Official TradingView Advanced Real-Time Chart Integration
+        let sdTvInitialized = false;
+        function initSdTv(sym) {
+            if (!window.TradingView || sdTvInitialized) return;
+            const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+            const clean = (sym || 'KSE100').replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
+            new window.TradingView.widget({
+                "autosize": true,
+                "symbol": `PSX:${clean}`,
+                "interval": "D",
+                "timezone": "Asia/Karachi",
+                "theme": isDark ? "dark" : "light",
+                "style": "1",
+                "locale": "en",
+                "toolbar_bg": isDark ? "#111827" : "#f1f5f9",
+                "enable_publishing": false,
+                "allow_symbol_change": true,
+                "container_id": "sd_tv_chart",
+                "studies": [
+                    "CandlestickPattern@tv-basicstudies",
+                    "MASimple@tv-basicstudies"
+                ]
+            });
+            sdTvInitialized = true;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnNative = document.getElementById('btn-sd-engine-native');
+            const btnTv = document.getElementById('btn-sd-engine-tv');
+            const nativeCont = document.getElementById('lightweight-chart-container');
+            const tvWrapper = document.getElementById('sd-tv-wrapper');
+            const params = new URLSearchParams(window.location.search);
+            const sym = params.get('ticker') || 'KSE100';
+
+            if (btnTv && btnNative) {
+                btnTv.addEventListener('click', () => {
+                    btnTv.classList.add('active');
+                    btnNative.classList.remove('active');
+                    if (nativeCont) nativeCont.style.display = 'none';
+                    if (tvWrapper) {
+                        tvWrapper.style.display = 'block';
+                        initSdTv(sym);
+                    }
+                });
+                btnNative.addEventListener('click', () => {
+                    btnNative.classList.add('active');
+                    btnTv.classList.remove('active');
+                    if (nativeCont) nativeCont.style.display = 'flex';
+                    if (tvWrapper) tvWrapper.style.display = 'none';
+                });
+            }
+        });
     </script>
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
     <script src="js/main.js?v=20261017_2"></script>
     <script src="js/adaptive-analysis.js"></script>
     <script src="js/news.js?v=1"></script>
+    <script src="js/live-market.js?v=20261024_1"></script>
 </body>
 </html>

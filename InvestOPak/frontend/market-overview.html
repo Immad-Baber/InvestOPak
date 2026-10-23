@@ -166,13 +166,19 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 0.5rem; align-items: center;">
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">Volume: <strong>342.8M shares</strong></span>
+                        <button class="btn btn-secondary btn-sm active" id="btn-mo-engine-native" style="font-size: 0.72rem; padding: 2px 8px;"><i class="fas fa-chart-line"></i> Native</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-mo-engine-tv" style="font-size: 0.72rem; padding: 2px 8px; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);"><i class="fas fa-chart-candlestick"></i> TradingView Pro</button>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 6px;">Volume: <strong>342.8M shares</strong></span>
                     </div>
                 </div>
                 <div class="widget-body" style="padding: 0.75rem;">
                     <div id="index-chart-legend" style="display: flex; gap: 12px; align-items: center; font-size: 0.75rem; color: var(--text-muted); padding: 4px 8px; margin-bottom: 6px; border-radius: 4px; min-height: 24px;"></div>
                     <div id="index-chart-container" style="height: 380px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center;">
                         <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fas fa-circle-notch fa-spin"></i> Loading Index Chart...</span>
+                    </div>
+                    <!-- Official TradingView Advanced Chart -->
+                    <div id="mo-tv-wrapper" style="display: none; height: 440px; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-primary);">
+                        <div id="mo_tv_chart" style="height: 100%; width: 100%;"></div>
                     </div>
                 </div>
             </div>
@@ -278,10 +284,60 @@
         </main>
     </div>
 
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
     <script src="js/main.js?v=20261017_2"></script>
     <script src="js/chart-range.js?v=2"></script>
     <script src="js/live-candle.js?v=1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
     <script src="js/dashboard_data.js?v=20261017_4"></script>
+    <script>
+        let moTvInitialized = false;
+        function initMoTradingView() {
+            if (!window.TradingView || moTvInitialized) return;
+            const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+            new window.TradingView.widget({
+                "autosize": true,
+                "symbol": "PSX:KSE100",
+                "interval": "D",
+                "timezone": "Asia/Karachi",
+                "theme": isDark ? "dark" : "light",
+                "style": "1",
+                "locale": "en",
+                "toolbar_bg": isDark ? "#111827" : "#f1f5f9",
+                "enable_publishing": false,
+                "allow_symbol_change": true,
+                "container_id": "mo_tv_chart",
+                "studies": ["CandlestickPattern@tv-basicstudies"]
+            });
+            moTvInitialized = true;
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnNative = document.getElementById('btn-mo-engine-native');
+            const btnTv = document.getElementById('btn-mo-engine-tv');
+            const nativeContainer = document.getElementById('index-chart-container');
+            const legend = document.getElementById('index-chart-legend');
+            const tvWrapper = document.getElementById('mo-tv-wrapper');
+
+            if (btnTv && btnNative) {
+                btnTv.addEventListener('click', () => {
+                    btnTv.classList.add('active');
+                    btnNative.classList.remove('active');
+                    if (nativeContainer) nativeContainer.style.display = 'none';
+                    if (legend) legend.style.display = 'none';
+                    if (tvWrapper) {
+                        tvWrapper.style.display = 'block';
+                        initMoTradingView();
+                    }
+                });
+                btnNative.addEventListener('click', () => {
+                    btnNative.classList.add('active');
+                    btnTv.classList.remove('active');
+                    if (nativeContainer) nativeContainer.style.display = 'flex';
+                    if (legend) legend.style.display = 'flex';
+                    if (tvWrapper) tvWrapper.style.display = 'none';
+                });
+            }
+        });
+    </script>
 </body>
 </html>
