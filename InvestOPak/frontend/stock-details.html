@@ -208,9 +208,9 @@
                         'HUBC': { sector: 'Power Generation', industry: 'Energy', ceo: 'Kamran Kamal' },
                         'SYS': { sector: 'Technology', industry: 'Software', ceo: 'Asif Peer' }
                     };
-                    const details = mockDetails[stockData.ticker] || { sector: 'Miscellaneous', industry: 'General', ceo: 'N/A' };
-                    document.getElementById('comp-sector').innerText = details.sector;
-                    document.getElementById('comp-industry').innerText = details.industry;
+                    const details = mockDetails[stockData.ticker] || { sector: stockData.sector || 'Miscellaneous', industry: stockData.sector || 'Equities', ceo: 'N/A' };
+                    document.getElementById('comp-sector').innerText = stockData.sector || details.sector || 'Miscellaneous';
+                    document.getElementById('comp-industry').innerText = details.industry || stockData.sector || 'General';
                     document.getElementById('comp-ceo').innerText = details.ceo;
                     const low = (stockData.price * 0.7).toFixed(2);
                     const high = (stockData.price * 1.4).toFixed(2);

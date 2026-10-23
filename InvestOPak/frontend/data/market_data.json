@@ -49235,7 +49235,7 @@
       "high": 20.99,
       "low": 20.06,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Inv. Banks / Inv. Cos. / Securities Cos.",
       "date": "2026-10-23",
       "raw_ticker": "786"
     },
@@ -49249,7 +49249,7 @@
       "high": 748.0,
       "low": 690.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "AABS"
     },
@@ -49263,7 +49263,7 @@
       "high": 50.97,
       "low": 43.52,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Spinning",
       "date": "2026-10-23",
       "raw_ticker": "AATM"
     },
@@ -49277,7 +49277,7 @@
       "high": 170.44,
       "low": 167.08,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "ABL"
     },
@@ -49291,7 +49291,7 @@
       "high": 945.0,
       "low": 924.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Pharmaceuticals",
       "date": "2026-10-23",
       "raw_ticker": "ABOT"
     },
@@ -49305,7 +49305,7 @@
       "high": 15.5,
       "low": 15.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Exchange Traded Funds",
       "date": "2026-10-23",
       "raw_ticker": "ACIETF"
     },
@@ -49319,7 +49319,7 @@
       "high": 241.5,
       "low": 234.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "ACPL"
     },
@@ -49333,7 +49333,7 @@
       "high": 65.95,
       "low": 64.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "ADAMS"
     },
@@ -49347,7 +49347,7 @@
       "high": 50.97,
       "low": 49.03,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ADMM"
     },
@@ -49361,7 +49361,7 @@
       "high": 6.48,
       "low": 6.28,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Engineering",
       "date": "2026-10-23",
       "raw_ticker": "AGHA"
     },
@@ -49375,7 +49375,7 @@
       "high": 40.9,
       "low": 36.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "AGIC"
     },
@@ -49389,7 +49389,7 @@
       "high": 139.49,
       "low": 131.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Automobile Parts & Accessories",
       "date": "2026-10-23",
       "raw_ticker": "AGIL"
     },
@@ -49403,7 +49403,7 @@
       "high": 44.75,
       "low": 42.4,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Fertilizer",
       "date": "2026-10-23",
       "raw_ticker": "AGL"
     },
@@ -49417,7 +49417,7 @@
       "high": 158.0,
       "low": 154.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Pharmaceuticals",
       "date": "2026-10-23",
       "raw_ticker": "AGP"
     },
@@ -49431,7 +49431,7 @@
       "high": 9.24,
       "low": 8.86,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "AGSML"
     },
@@ -49445,7 +49445,7 @@
       "high": 358.0,
       "low": 345.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Automobile Assembler",
       "date": "2026-10-23",
       "raw_ticker": "AGTL"
     },
@@ -49459,7 +49459,7 @@
       "high": 13.55,
       "low": 13.29,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Fertilizer",
       "date": "2026-10-23",
       "raw_ticker": "AHCL"
     },
@@ -49473,7 +49473,7 @@
       "high": 108.99,
       "low": 104.15,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "AHL"
     },
@@ -49487,7 +49487,7 @@
       "high": 92.01,
       "low": 92.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "AHTM"
     },
@@ -49501,7 +49501,7 @@
       "high": 94.0,
       "low": 89.15,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "AICL"
     },
@@ -49515,7 +49515,7 @@
       "high": 117.84,
       "low": 116.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "date": "2026-10-23",
       "raw_ticker": "AIRLINK"
     },
@@ -49529,7 +49529,7 @@
       "high": 107.47,
       "low": 103.31,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "AKBL"
     },
@@ -49543,7 +49543,7 @@
       "high": 146.99,
       "low": 131.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "AKDHL"
     },
@@ -49557,7 +49557,7 @@
       "high": 31.75,
       "low": 30.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Inv. Banks / Inv. Cos. / Securities Cos.",
       "date": "2026-10-23",
       "raw_ticker": "AKDSL"
     },
@@ -49571,7 +49571,7 @@
       "high": 55.99,
       "low": 54.21,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "AKGL"
     },
@@ -49585,7 +49585,7 @@
       "high": 23.74,
       "low": 22.06,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ALAC"
     },
@@ -49599,7 +49599,7 @@
       "high": 30.5,
       "low": 30.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ALIFE"
     },
@@ -49613,7 +49613,7 @@
       "high": 118.88,
       "low": 108.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "ALNRS"
     },
@@ -49627,7 +49627,7 @@
       "high": 6.66,
       "low": 6.38,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "ALTN"
     },
@@ -49641,7 +49641,7 @@
       "high": 19.75,
       "low": 19.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "AMBL"
     },
@@ -49655,7 +49655,7 @@
       "high": 3.93,
       "low": 3.75,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "AMTEX"
     },
@@ -49669,7 +49669,7 @@
       "high": 8.89,
       "low": 8.56,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ANL"
     },
@@ -49683,7 +49683,7 @@
       "high": 9.23,
       "low": 7.32,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ANLNV"
     },
@@ -49697,7 +49697,7 @@
       "high": 22.06,
       "low": 19.06,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "ANSM"
     },
@@ -49711,7 +49711,7 @@
       "high": 69.0,
       "low": 64.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "ANTM"
     },
@@ -49725,7 +49725,7 @@
       "high": 530.1,
       "low": 521.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "APL"
     },
@@ -49739,7 +49739,7 @@
       "high": 80.9,
       "low": 77.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "ARCTM"
     },
@@ -49753,7 +49753,7 @@
       "high": 53.19,
       "low": 45.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ARMG"
     },
@@ -49767,7 +49767,7 @@
       "high": 130.8,
       "low": 115.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ARPAK"
     },
@@ -49781,7 +49781,7 @@
       "high": 380.0,
       "low": 377.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ARPL"
     },
@@ -49795,7 +49795,7 @@
       "high": 9.7,
       "low": 9.15,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ARUJ"
     },
@@ -49809,7 +49809,7 @@
       "high": 7.9,
       "low": 7.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ASC"
     },
@@ -49823,7 +49823,7 @@
       "high": 39.49,
       "low": 35.18,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "ASHT"
     },
@@ -49837,7 +49837,7 @@
       "high": 36.04,
       "low": 30.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "ASIC"
     },
@@ -49851,7 +49851,7 @@
       "high": 14.0,
       "low": 13.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ASL"
     },
@@ -49865,7 +49865,7 @@
       "high": 83.6,
       "low": 70.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ASLCPS"
     },
@@ -49879,7 +49879,7 @@
       "high": 22.27,
       "low": 19.75,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ASLPS"
     },
@@ -49893,7 +49893,7 @@
       "high": 16.96,
       "low": 16.51,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ASTL"
     },
@@ -49907,7 +49907,7 @@
       "high": 61.4,
       "low": 55.15,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "ASTM"
     },
@@ -49921,7 +49921,7 @@
       "high": 162.0,
       "low": 155.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ATBA"
     },
@@ -49935,7 +49935,7 @@
       "high": 77.0,
       "low": 74.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "ATIL"
     },
@@ -49949,7 +49949,7 @@
       "high": 1570.0,
       "low": 1555.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ATLH"
     },
@@ -49963,7 +49963,7 @@
       "high": 1105.0,
       "low": 1053.16,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Refinery",
       "date": "2026-10-23",
       "raw_ticker": "ATRL"
     },
@@ -49977,7 +49977,7 @@
       "high": 26.78,
       "low": 25.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "AVN"
     },
@@ -49991,7 +49991,7 @@
       "high": 1450.0,
       "low": 1450.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-13",
       "raw_ticker": "AWTX"
     },
@@ -50005,7 +50005,7 @@
       "high": 55.7,
       "low": 55.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "BAFL"
     },
@@ -50019,7 +50019,7 @@
       "high": 430.0,
       "low": 426.99,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "BAFS"
     },
@@ -50033,7 +50033,7 @@
       "high": 150.74,
       "low": 147.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "BAHL"
     },
@@ -50047,7 +50047,7 @@
       "high": 20.1,
       "low": 18.62,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BAPL"
     },
@@ -50061,7 +50061,7 @@
       "high": 9.62,
       "low": 9.62,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BAPLR1"
     },
@@ -50075,7 +50075,7 @@
       "high": 849.98,
       "low": 825.51,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BATA"
     },
@@ -50089,7 +50089,7 @@
       "high": 38.2,
       "low": 36.27,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Food & Personal Care Products",
       "date": "2026-10-23",
       "raw_ticker": "BBFL"
     },
@@ -50103,7 +50103,7 @@
       "high": 75.24,
       "low": 66.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BCL"
     },
@@ -50117,7 +50117,7 @@
       "high": 4.09,
       "low": 3.95,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BECO"
     },
@@ -50131,7 +50131,7 @@
       "high": 67.96,
       "low": 59.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Automobile Assembler",
       "date": "2026-10-23",
       "raw_ticker": "BELA"
     },
@@ -50145,7 +50145,7 @@
       "high": 110.5,
       "low": 106.21,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BERG"
     },
@@ -50159,7 +50159,7 @@
       "high": 31.34,
       "low": 28.07,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BFAGRO"
     },
@@ -50173,7 +50173,7 @@
       "high": 124.99,
       "low": 122.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BFBIO"
     },
@@ -50187,7 +50187,7 @@
       "high": 22.89,
       "low": 21.56,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "BFMOD"
     },
@@ -50201,7 +50201,7 @@
       "high": 8.94,
       "low": 8.71,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Glass & Ceramics",
       "date": "2026-10-23",
       "raw_ticker": "BGL"
     },
@@ -50215,7 +50215,7 @@
       "high": 800.0,
       "low": 800.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-22",
       "raw_ticker": "BHAT"
     },
@@ -50229,7 +50229,7 @@
       "high": 101.4,
       "low": 99.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BIFO"
     },
@@ -50243,7 +50243,7 @@
       "high": 24.5,
       "low": 23.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BIPL"
     },
@@ -50257,7 +50257,7 @@
       "high": 5.59,
       "low": 5.16,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BLUEX"
     },
@@ -50271,7 +50271,7 @@
       "high": 59.0,
       "low": 56.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "BML"
     },
@@ -50285,7 +50285,7 @@
       "high": 5.1,
       "low": 4.8,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BNL"
     },
@@ -50299,7 +50299,7 @@
       "high": 61.99,
       "low": 60.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BNWM"
     },
@@ -50313,7 +50313,7 @@
       "high": 28.0,
       "low": 23.27,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "BOK"
     },
@@ -50327,7 +50327,7 @@
       "high": 28.0,
       "low": 27.21,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "BOP"
     },
@@ -50341,7 +50341,7 @@
       "high": 44.84,
       "low": 43.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BPL"
     },
@@ -50355,7 +50355,7 @@
       "high": 38.8,
       "low": 36.57,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BRRG"
     },
@@ -50369,7 +50369,7 @@
       "high": 756.65,
       "low": 756.63,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-20",
       "raw_ticker": "BTL"
     },
@@ -50383,7 +50383,7 @@
       "high": 342.33,
       "low": 326.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BUXL"
     },
@@ -50397,7 +50397,7 @@
       "high": 453.99,
       "low": 445.56,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "BWCL"
     },
@@ -50411,7 +50411,7 @@
       "high": 216.0,
       "low": 214.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "BWHL"
     },
@@ -50425,7 +50425,7 @@
       "high": 41.0,
       "low": 39.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "CCM"
     },
@@ -50439,7 +50439,7 @@
       "high": 33.9,
       "low": 30.87,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "CENI"
     },
@@ -50453,7 +50453,7 @@
       "high": 20.0,
       "low": 19.15,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "CENIR"
     },
@@ -50467,7 +50467,7 @@
       "high": 25.47,
       "low": 24.56,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Paper, Board & Packaging",
       "date": "2026-10-23",
       "raw_ticker": "CEPB"
     },
@@ -50481,7 +50481,7 @@
       "high": 66.8,
       "low": 60.83,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "CFL"
     },
@@ -50495,7 +50495,7 @@
       "high": 94.49,
       "low": 80.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "CHAS"
     },
@@ -50509,7 +50509,7 @@
       "high": 9.18,
       "low": 8.73,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "CHBL"
     },
@@ -50523,7 +50523,7 @@
       "high": 263.89,
       "low": 260.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "CHCC"
     },
@@ -50537,7 +50537,7 @@
       "high": 24.0,
       "low": 21.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "CHWC"
     },
@@ -50551,7 +50551,7 @@
       "high": 14.99,
       "low": 14.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Jute",
       "date": "2026-10-23",
       "raw_ticker": "CJPL"
     },
@@ -50565,7 +50565,7 @@
       "high": 3.47,
       "low": 3.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "CLCPS"
     },
@@ -50579,7 +50579,7 @@
       "high": 5.6,
       "low": 5.4,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "CLOV"
     },
@@ -50593,7 +50593,7 @@
       "high": 29.68,
       "low": 25.75,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Transport",
       "date": "2026-10-23",
       "raw_ticker": "CLVL"
     },
@@ -50607,7 +50607,7 @@
       "high": 12.45,
       "low": 12.23,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Refinery",
       "date": "2026-10-23",
       "raw_ticker": "CNERGY"
     },
@@ -50621,7 +50621,7 @@
       "high": 1115.0,
       "low": 1097.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Food & Personal Care Products",
       "date": "2026-10-23",
       "raw_ticker": "COLG"
     },
@@ -50635,7 +50635,7 @@
       "high": 60.79,
       "low": 58.91,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Pharmaceuticals",
       "date": "2026-10-23",
       "raw_ticker": "CPHL"
     },
@@ -50649,7 +50649,7 @@
       "high": 90.5,
       "low": 87.32,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Paper, Board & Packaging",
       "date": "2026-10-23",
       "raw_ticker": "CPPL"
     },
@@ -50663,7 +50663,7 @@
       "high": 74.77,
       "low": 68.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "CRTM"
     },
@@ -50677,7 +50677,7 @@
       "high": 86.58,
       "low": 85.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Engineering",
       "date": "2026-10-23",
       "raw_ticker": "CSAP"
     },
@@ -50691,7 +50691,7 @@
       "high": 5.27,
       "low": 5.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "CSIL"
     },
@@ -50705,7 +50705,7 @@
       "high": 6.3,
       "low": 6.09,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Spinning",
       "date": "2026-10-23",
       "raw_ticker": "CTM"
     },
@@ -50719,7 +50719,7 @@
       "high": 120.88,
       "low": 109.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Chemical",
       "date": "2026-10-23",
       "raw_ticker": "DAAG"
     },
@@ -50733,7 +50733,7 @@
       "high": 183.85,
       "low": 170.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Engineering",
       "date": "2026-10-23",
       "raw_ticker": "DADX"
     },
@@ -50747,7 +50747,7 @@
       "high": 10.29,
       "low": 9.77,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "DBCI"
     },
@@ -50761,7 +50761,7 @@
       "high": 8.88,
       "low": 8.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "DCL"
     },
@@ -50775,7 +50775,7 @@
       "high": 39.59,
       "low": 39.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Real Estate Investment Trust",
       "date": "2026-10-23",
       "raw_ticker": "DCR"
     },
@@ -50789,7 +50789,7 @@
       "high": 17.48,
       "low": 15.17,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Inv. Banks / Inv. Cos. / Securities Cos.",
       "date": "2026-10-23",
       "raw_ticker": "DEL"
     },
@@ -50803,7 +50803,7 @@
       "high": 16.3,
       "low": 15.75,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Automobile Assembler",
       "date": "2026-10-23",
       "raw_ticker": "DFML"
     },
@@ -50817,7 +50817,7 @@
       "high": 14.9,
       "low": 14.35,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Spinning",
       "date": "2026-10-23",
       "raw_ticker": "DFSM"
     },
@@ -50831,7 +50831,7 @@
       "high": 178.65,
       "low": 174.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "DGKC"
     },
@@ -50845,7 +50845,7 @@
       "high": 96.27,
       "low": 80.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "DIIL"
     },
@@ -50859,7 +50859,7 @@
       "high": 57.0,
       "low": 56.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Spinning",
       "date": "2026-10-23",
       "raw_ticker": "DINT"
     },
@@ -50873,7 +50873,7 @@
       "high": 42.79,
       "low": 41.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "DLL"
     },
@@ -50887,7 +50887,7 @@
       "high": 173.4,
       "low": 148.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "DMC"
     },
@@ -50901,7 +50901,7 @@
       "high": 26.25,
       "low": 22.16,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "DNCC"
     },
@@ -50915,7 +50915,7 @@
       "high": 28.98,
       "low": 27.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "DOL"
     },
@@ -50929,7 +50929,7 @@
       "high": 30.75,
       "low": 27.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "DSIL"
     },
@@ -50943,7 +50943,7 @@
       "high": 4.2,
       "low": 4.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "DSL"
     },
@@ -50957,7 +50957,7 @@
       "high": 22.98,
       "low": 20.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Automobile Assembler",
       "date": "2026-10-23",
       "raw_ticker": "DWAE"
     },
@@ -50971,7 +50971,7 @@
       "high": 8.04,
       "low": 7.56,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "DWSM"
     },
@@ -50985,7 +50985,7 @@
       "high": 10.24,
       "low": 9.19,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "DWTM"
     },
@@ -50999,7 +50999,7 @@
       "high": 308.0,
       "low": 277.14,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "DYNO"
     },
@@ -51013,7 +51013,7 @@
       "high": 42.94,
       "low": 41.04,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ECOP"
     },
@@ -51027,7 +51027,7 @@
       "high": 195.2,
       "low": 192.51,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "EFERT"
     },
@@ -51041,7 +51041,7 @@
       "high": 124.72,
       "low": 120.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "EFUG"
     },
@@ -51055,7 +51055,7 @@
       "high": 122.98,
       "low": 113.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "EFUL"
     },
@@ -51069,7 +51069,7 @@
       "high": 100.0,
       "low": 96.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-20",
       "raw_ticker": "EFULR"
     },
@@ -51083,7 +51083,7 @@
       "high": 233.0,
       "low": 220.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ELCM"
     },
@@ -51097,7 +51097,7 @@
       "high": 190.0,
       "low": 172.65,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "ELSM"
     },
@@ -51111,7 +51111,7 @@
       "high": 38.89,
       "low": 34.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "EMCO"
     },
@@ -51125,7 +51125,7 @@
       "high": 251.99,
       "low": 245.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ENGROH"
     },
@@ -51139,7 +51139,7 @@
       "high": 31.63,
       "low": 31.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "EPCL"
     },
@@ -51153,7 +51153,7 @@
       "high": 13.99,
       "low": 13.99,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "EPCLPS"
     },
@@ -51167,7 +51167,7 @@
       "high": 24.02,
       "low": 23.76,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "EPQL"
     },
@@ -51181,7 +51181,7 @@
       "high": 13.78,
       "low": 12.4,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "ESBL"
     },
@@ -51195,7 +51195,7 @@
       "high": 54.18,
       "low": 54.18,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "EWIC"
     },
@@ -51209,7 +51209,7 @@
       "high": 428.0,
       "low": 411.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "EXIDE"
     },
@@ -51223,7 +51223,7 @@
       "high": 90.64,
       "low": 89.79,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "FABL"
     },
@@ -51237,7 +51237,7 @@
       "high": 10.0,
       "low": 9.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FANM"
     },
@@ -51251,7 +51251,7 @@
       "high": 288.87,
       "low": 271.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-22",
       "raw_ticker": "FASM"
     },
@@ -51265,7 +51265,7 @@
       "high": 134.79,
       "low": 131.92,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Fertilizer",
       "date": "2026-10-23",
       "raw_ticker": "FATIMA"
     },
@@ -51279,7 +51279,7 @@
       "high": 50.5,
       "low": 49.21,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "FCCL"
     },
@@ -51293,7 +51293,7 @@
       "high": 4.85,
       "low": 4.36,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FCEL"
     },
@@ -51307,7 +51307,7 @@
       "high": 129.0,
       "low": 125.16,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FCEPL"
     },
@@ -51321,7 +51321,7 @@
       "high": 81.71,
       "low": 72.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "FCIBL"
     },
@@ -51335,7 +51335,7 @@
       "high": 23.89,
       "low": 23.39,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FCL"
     },
@@ -51349,7 +51349,7 @@
       "high": 4.99,
       "low": 4.8,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FCSC"
     },
@@ -51363,7 +51363,7 @@
       "high": 4.36,
       "low": 4.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FDPL"
     },
@@ -51377,7 +51377,7 @@
       "high": 18.45,
       "low": 17.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FECM"
     },
@@ -51391,7 +51391,7 @@
       "high": 88.67,
       "low": 85.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "FECTC"
     },
@@ -51405,7 +51405,7 @@
       "high": 12.35,
       "low": 11.52,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FEM"
     },
@@ -51419,7 +51419,7 @@
       "high": 328.0,
       "low": 312.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Pharmaceuticals",
       "date": "2026-10-23",
       "raw_ticker": "FEROZ"
     },
@@ -51433,7 +51433,7 @@
       "high": 535.9,
       "low": 531.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Fertilizer",
       "date": "2026-10-23",
       "raw_ticker": "FFC"
     },
@@ -51447,7 +51447,7 @@
       "high": 13.63,
       "low": 13.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Food & Personal Care Products",
       "date": "2026-10-23",
       "raw_ticker": "FFL"
     },
@@ -51461,7 +51461,7 @@
       "high": 12.1,
       "low": 11.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Leasing Companies",
       "date": "2026-10-23",
       "raw_ticker": "FFLM"
     },
@@ -51475,7 +51475,7 @@
       "high": 27.19,
       "low": 26.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FHAM"
     },
@@ -51489,7 +51489,7 @@
       "high": 16.0,
       "low": 15.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FIBLM"
     },
@@ -51503,7 +51503,7 @@
       "high": 420.0,
       "low": 366.4,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FIL"
     },
@@ -51517,7 +51517,7 @@
       "high": 211.0,
       "low": 201.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FIMM"
     },
@@ -51531,7 +51531,7 @@
       "high": 31.92,
       "low": 30.55,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "FLYNG"
     },
@@ -51545,7 +51545,7 @@
       "high": 42.94,
       "low": 38.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FML"
     },
@@ -51559,7 +51559,7 @@
       "high": 1.13,
       "low": 1.06,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FNEL"
     },
@@ -51573,7 +51573,7 @@
       "high": 18.95,
       "low": 18.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FPJM"
     },
@@ -51587,7 +51587,7 @@
       "high": 12.23,
       "low": 10.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FPRM"
     },
@@ -51601,7 +51601,7 @@
       "high": 71.0,
       "low": 68.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Glass & Ceramics",
       "date": "2026-10-23",
       "raw_ticker": "FRCL"
     },
@@ -51615,7 +51615,7 @@
       "high": 42.0,
       "low": 39.52,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "FRSM"
     },
@@ -51629,7 +51629,7 @@
       "high": 197.8,
       "low": 164.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FSWL"
     },
@@ -51643,7 +51643,7 @@
       "high": 20.48,
       "low": 19.06,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FTMM"
     },
@@ -51657,7 +51657,7 @@
       "high": 30.0,
       "low": 27.94,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "FTSM"
     },
@@ -51671,7 +51671,7 @@
       "high": 263.98,
       "low": 250.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "FZCM"
     },
@@ -51685,7 +51685,7 @@
       "high": 280.0,
       "low": 272.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "GADT"
     },
@@ -51699,7 +51699,7 @@
       "high": 485.05,
       "low": 474.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Automobile Assembler",
       "date": "2026-10-23",
       "raw_ticker": "GAL"
     },
@@ -51713,7 +51713,7 @@
       "high": 18.7,
       "low": 17.66,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GAMON"
     },
@@ -51727,7 +51727,7 @@
       "high": 82.0,
       "low": 80.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GATI"
     },
@@ -51741,7 +51741,7 @@
       "high": 20.94,
       "low": 20.31,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "GATM"
     },
@@ -51755,7 +51755,7 @@
       "high": 31.34,
       "low": 30.66,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Chemical",
       "date": "2026-10-23",
       "raw_ticker": "GCIL"
     },
@@ -51769,7 +51769,7 @@
       "high": 12.1,
       "low": 11.87,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GCWL"
     },
@@ -51783,7 +51783,7 @@
       "high": 109.99,
       "low": 97.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-16",
       "raw_ticker": "GCWLPRS"
     },
@@ -51797,7 +51797,7 @@
       "high": 18.8,
       "low": 18.48,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GDL"
     },
@@ -51811,7 +51811,7 @@
       "high": 11.8,
       "low": 11.8,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-16",
       "raw_ticker": "GEMBCEM"
     },
@@ -51825,7 +51825,7 @@
       "high": 34.51,
       "low": 34.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "GEMMEL"
     },
@@ -51839,7 +51839,7 @@
       "high": 24.0,
       "low": 24.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GEMNETS"
     },
@@ -51853,7 +51853,7 @@
       "high": 39.0,
       "low": 39.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-22",
       "raw_ticker": "GEMPACRA"
     },
@@ -51867,7 +51867,7 @@
       "high": 9.9,
       "low": 9.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Paper, Board & Packaging",
       "date": "2026-10-23",
       "raw_ticker": "GEMPAPL"
     },
@@ -51881,7 +51881,7 @@
       "high": 26.08,
       "low": 25.83,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GFIL"
     },
@@ -51895,7 +51895,7 @@
       "high": 7.49,
       "low": 7.34,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Glass & Ceramics",
       "date": "2026-10-23",
       "raw_ticker": "GGGL"
     },
@@ -51909,7 +51909,7 @@
       "high": 19.19,
       "low": 18.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GGL"
     },
@@ -51923,7 +51923,7 @@
       "high": 38.93,
       "low": 37.8,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Glass & Ceramics",
       "date": "2026-10-23",
       "raw_ticker": "GHGL"
     },
@@ -51937,7 +51937,7 @@
       "high": 1006.0,
       "low": 965.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GHNI"
     },
@@ -51951,7 +51951,7 @@
       "high": 313.9,
       "low": 307.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GLAXO"
     },
@@ -51965,7 +51965,7 @@
       "high": 229.98,
       "low": 205.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GOC"
     },
@@ -51979,7 +51979,7 @@
       "high": 17.0,
       "low": 16.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GRR"
     },
@@ -51993,7 +51993,7 @@
       "high": 35.75,
       "low": 30.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Leasing Companies",
       "date": "2026-10-23",
       "raw_ticker": "GRYL"
     },
@@ -52007,7 +52007,7 @@
       "high": 8.63,
       "low": 7.51,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "GSPM"
     },
@@ -52021,7 +52021,7 @@
       "high": 24.69,
       "low": 24.13,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "GTYR"
     },
@@ -52035,7 +52035,7 @@
       "high": 8.11,
       "low": 8.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "GUSM"
     },
@@ -52049,7 +52049,7 @@
       "high": 51.48,
       "low": 49.41,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Glass & Ceramics",
       "date": "2026-10-23",
       "raw_ticker": "GVGL"
     },
@@ -52063,7 +52063,7 @@
       "high": 45.84,
       "low": 43.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "GWLC"
     },
@@ -52077,7 +52077,7 @@
       "high": 81.98,
       "low": 79.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "HABSM"
     },
@@ -52091,7 +52091,7 @@
       "high": 25.95,
       "low": 23.24,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HAEL"
     },
@@ -52105,7 +52105,7 @@
       "high": 475.0,
       "low": 430.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HAFL"
     },
@@ -52119,7 +52119,7 @@
       "high": 683.99,
       "low": 665.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HALEON"
     },
@@ -52133,7 +52133,7 @@
       "high": 16.83,
       "low": 16.03,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "HASCOL"
     },
@@ -52147,7 +52147,7 @@
       "high": 287.99,
       "low": 280.52,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "HBL"
     },
@@ -52161,7 +52161,7 @@
       "high": 107.18,
       "low": 96.65,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HBLTETF"
     },
@@ -52175,7 +52175,7 @@
       "high": 200.0,
       "low": 195.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HCAR"
     },
@@ -52189,7 +52189,7 @@
       "high": 13.48,
       "low": 13.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HGFA"
     },
@@ -52203,7 +52203,7 @@
       "high": 7.95,
       "low": 7.7,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "HICL"
     },
@@ -52217,7 +52217,7 @@
       "high": 4.88,
       "low": 4.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HIFA"
     },
@@ -52231,7 +52231,7 @@
       "high": 305.0,
       "low": 285.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HINO"
     },
@@ -52245,7 +52245,7 @@
       "high": 935.0,
       "low": 920.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Pharmaceuticals",
       "date": "2026-10-23",
       "raw_ticker": "HINOON"
     },
@@ -52259,7 +52259,7 @@
       "high": 5.24,
       "low": 4.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "HIRAT"
     },
@@ -52273,7 +52273,7 @@
       "high": 96.75,
       "low": 94.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "HMB"
     },
@@ -52287,7 +52287,7 @@
       "high": 4100.0,
       "low": 3901.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HPL"
     },
@@ -52301,7 +52301,7 @@
       "high": 18.8,
       "low": 17.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HRPL"
     },
@@ -52315,7 +52315,7 @@
       "high": 34.4,
       "low": 32.55,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "date": "2026-10-23",
       "raw_ticker": "HTL"
     },
@@ -52329,7 +52329,7 @@
       "high": 191.48,
       "low": 186.8,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "HUBC"
     },
@@ -52343,7 +52343,7 @@
       "high": 8.48,
       "low": 8.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HUMNL"
     },
@@ -52357,7 +52357,7 @@
       "high": 49.49,
       "low": 46.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "HUSI"
     },
@@ -52371,7 +52371,7 @@
       "high": 18.74,
       "low": 17.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "HWQS"
     },
@@ -52385,7 +52385,7 @@
       "high": 250.0,
       "low": 235.37,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IBFL"
     },
@@ -52399,7 +52399,7 @@
       "high": 40.6,
       "low": 39.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IBLHL"
     },
@@ -52413,7 +52413,7 @@
       "high": 15.59,
       "low": 15.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ICCI"
     },
@@ -52427,7 +52427,7 @@
       "high": 16.8,
       "low": 16.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "ICIBL"
     },
@@ -52441,7 +52441,7 @@
       "high": 132.0,
       "low": 123.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ICL"
     },
@@ -52455,7 +52455,7 @@
       "high": 59.47,
       "low": 49.92,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IDEAL"
     },
@@ -52469,7 +52469,7 @@
       "high": 35.0,
       "low": 31.39,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "IDRT"
     },
@@ -52483,7 +52483,7 @@
       "high": 134.9,
       "low": 127.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IDYM"
     },
@@ -52497,7 +52497,7 @@
       "high": 228.99,
       "low": 226.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IGIHL"
     },
@@ -52511,7 +52511,7 @@
       "high": 18.99,
       "low": 18.99,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "IGIL"
     },
@@ -52525,7 +52525,7 @@
       "high": 93.0,
       "low": 90.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ILP"
     },
@@ -52539,7 +52539,7 @@
       "high": 24.0,
       "low": 23.65,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IMAGE"
     },
@@ -52553,7 +52553,7 @@
       "high": 23.97,
       "low": 20.61,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IML"
     },
@@ -52567,7 +52567,7 @@
       "high": 17.0,
       "low": 16.41,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IMS"
     },
@@ -52581,7 +52581,7 @@
       "high": 1789.9,
       "low": 1770.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Automobile Assembler",
       "date": "2026-10-23",
       "raw_ticker": "INDU"
     },
@@ -52595,7 +52595,7 @@
       "high": 154.0,
       "low": 152.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "INIL"
     },
@@ -52609,7 +52609,7 @@
       "high": 105.69,
       "low": 94.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "INKL"
     },
@@ -52623,7 +52623,7 @@
       "high": 29.75,
       "low": 29.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Paper, Board & Packaging",
       "date": "2026-10-23",
       "raw_ticker": "IPAK"
     },
@@ -52637,7 +52637,7 @@
       "high": 7.75,
       "low": 7.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "IREIT"
     },
@@ -52651,7 +52651,7 @@
       "high": 1800.1,
       "low": 1800.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ISIL"
     },
@@ -52665,7 +52665,7 @@
       "high": 76.9,
       "low": 73.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ISL"
     },
@@ -52679,7 +52679,7 @@
       "high": 36.49,
       "low": 36.49,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "date": "2026-10-23",
       "raw_ticker": "ITANZ"
     },
@@ -52693,7 +52693,7 @@
       "high": 7.93,
       "low": 7.59,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ITTEFAQ"
     },
@@ -52707,7 +52707,7 @@
       "high": 55.86,
       "low": 48.32,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "JATM"
     },
@@ -52721,7 +52721,7 @@
       "high": 108.49,
       "low": 104.13,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "JDMT"
     },
@@ -52735,7 +52735,7 @@
       "high": 915.98,
       "low": 856.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "JDWS"
     },
@@ -52749,7 +52749,7 @@
       "high": 76.5,
       "low": 75.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "JGICL"
     },
@@ -52763,7 +52763,7 @@
       "high": 440.0,
       "low": 385.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "JKSM"
     },
@@ -52777,7 +52777,7 @@
       "high": 102.3,
       "low": 99.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "JLICL"
     },
@@ -52791,7 +52791,7 @@
       "high": 12.35,
       "low": 12.06,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "JSBL"
     },
@@ -52805,7 +52805,7 @@
       "high": 21.96,
       "low": 20.55,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "JSCL"
     },
@@ -52819,7 +52819,7 @@
       "high": 37.26,
       "low": 37.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "JSGBETF"
     },
@@ -52833,7 +52833,7 @@
       "high": 133.0,
       "low": 123.65,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "JSGCL"
     },
@@ -52847,7 +52847,7 @@
       "high": 33.49,
       "low": 32.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "JSIL"
     },
@@ -52861,7 +52861,7 @@
       "high": 10.24,
       "low": 10.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "JSMFETF"
     },
@@ -52875,7 +52875,7 @@
       "high": 49.5,
       "low": 45.31,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "JSML"
     },
@@ -52889,7 +52889,7 @@
       "high": 11.62,
       "low": 10.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "JSRR"
     },
@@ -52903,7 +52903,7 @@
       "high": 42.99,
       "low": 41.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "JUBS"
     },
@@ -52917,7 +52917,7 @@
       "high": 128.88,
       "low": 123.55,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "JVDC"
     },
@@ -52931,7 +52931,7 @@
       "high": 50.0,
       "low": 50.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "JVDCPS"
     },
@@ -52945,7 +52945,7 @@
       "high": 25.49,
       "low": 23.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "KAPCO"
     },
@@ -52959,7 +52959,7 @@
       "high": 176.0,
       "low": 156.91,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Glass & Ceramics",
       "date": "2026-10-21",
       "raw_ticker": "KCL"
     },
@@ -52973,7 +52973,7 @@
       "high": 5.7,
       "low": 5.51,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "KEL"
     },
@@ -52987,7 +52987,7 @@
       "high": 256.0,
       "low": 241.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Tobacco",
       "date": "2026-10-23",
       "raw_ticker": "KHTC"
     },
@@ -53001,7 +53001,7 @@
       "high": 1645.88,
       "low": 1560.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "KHYT"
     },
@@ -53015,7 +53015,7 @@
       "high": 8.37,
       "low": 7.95,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "KML"
     },
@@ -53029,7 +53029,7 @@
       "high": 82.47,
       "low": 79.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "KOHC"
     },
@@ -53043,7 +53043,7 @@
       "high": 17.41,
       "low": 16.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "KOHE"
     },
@@ -53057,7 +53057,7 @@
       "high": 22.89,
       "low": 19.87,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "KOHP"
     },
@@ -53071,7 +53071,7 @@
       "high": 93.5,
       "low": 91.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "KOHTM"
     },
@@ -53085,7 +53085,7 @@
       "high": 36.98,
       "low": 35.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "KOIL"
     },
@@ -53099,7 +53099,7 @@
       "high": 5.17,
       "low": 5.03,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "KOSM"
     },
@@ -53113,7 +53113,7 @@
       "high": 1876.0,
       "low": 1555.35,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "KPUS"
     },
@@ -53127,7 +53127,7 @@
       "high": 209.98,
       "low": 204.61,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "KSBP"
     },
@@ -53141,7 +53141,7 @@
       "high": 12.87,
       "low": 12.28,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "KSTM"
     },
@@ -53155,7 +53155,7 @@
       "high": 40.5,
       "low": 38.35,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "KTML"
     },
@@ -53169,7 +53169,7 @@
       "high": 193.95,
       "low": 189.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "LCI"
     },
@@ -53183,7 +53183,7 @@
       "high": 64.7,
       "low": 56.99,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "LEUL"
     },
@@ -53197,7 +53197,7 @@
       "high": 30.59,
       "low": 29.31,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Pharmaceuticals",
       "date": "2026-10-23",
       "raw_ticker": "LIVEN"
     },
@@ -53211,7 +53211,7 @@
       "high": 11.75,
       "low": 11.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "LOADS"
     },
@@ -53225,7 +53225,7 @@
       "high": 23.95,
       "low": 22.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Chemical",
       "date": "2026-10-23",
       "raw_ticker": "LOTCHEM"
     },
@@ -53239,7 +53239,7 @@
       "high": 71.0,
       "low": 66.66,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "LPGL"
     },
@@ -53253,7 +53253,7 @@
       "high": 18.0,
       "low": 17.21,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "LPL"
     },
@@ -53267,7 +53267,7 @@
       "high": 5.25,
       "low": 4.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "LSECL"
     },
@@ -53281,7 +53281,7 @@
       "high": 2.33,
       "low": 1.94,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "LSEFSL"
     },
@@ -53295,7 +53295,7 @@
       "high": 0.95,
       "low": 0.58,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "LSEFSLR"
     },
@@ -53309,7 +53309,7 @@
       "high": 12.05,
       "low": 11.68,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "LSEVL"
     },
@@ -53323,7 +53323,7 @@
       "high": 394.1,
       "low": 383.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "LUCK"
     },
@@ -53337,7 +53337,7 @@
       "high": 63.75,
       "low": 59.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MACFL"
     },
@@ -53351,7 +53351,7 @@
       "high": 243.99,
       "low": 232.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MACTER"
     },
@@ -53365,7 +53365,7 @@
       "high": 631.0,
       "low": 626.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MARI"
     },
@@ -53379,7 +53379,7 @@
       "high": 381.69,
       "low": 371.81,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "MCB"
     },
@@ -53393,7 +53393,7 @@
       "high": 142.0,
       "low": 123.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MCBIM"
     },
@@ -53407,7 +53407,7 @@
       "high": 6.47,
       "low": 6.12,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MDTL"
     },
@@ -53421,7 +53421,7 @@
       "high": 545.0,
       "low": 531.99,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "MEBL"
     },
@@ -53435,7 +53435,7 @@
       "high": 126.49,
       "low": 120.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "MEHT"
     },
@@ -53449,7 +53449,7 @@
       "high": 9.09,
       "low": 8.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Paper, Board & Packaging",
       "date": "2026-10-23",
       "raw_ticker": "MERIT"
     },
@@ -53463,7 +53463,7 @@
       "high": 164.01,
       "low": 155.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MFFL"
     },
@@ -53477,7 +53477,7 @@
       "high": 43.95,
       "low": 42.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Food & Personal Care Products",
       "date": "2026-10-23",
       "raw_ticker": "MFL"
     },
@@ -53491,7 +53491,7 @@
       "high": 15.56,
       "low": 15.39,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MIIETF"
     },
@@ -53505,7 +53505,7 @@
       "high": 31.0,
       "low": 29.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "MIRKS"
     },
@@ -53519,7 +53519,7 @@
       "high": 87.5,
       "low": 85.52,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "MLCF"
     },
@@ -53533,7 +53533,7 @@
       "high": 27.99,
       "low": 24.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "MQTM"
     },
@@ -53547,7 +53547,7 @@
       "high": 60.5,
       "low": 58.26,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "MRNS"
     },
@@ -53561,7 +53561,7 @@
       "high": 22.6,
       "low": 20.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MSCL"
     },
@@ -53575,7 +53575,7 @@
       "high": 173.98,
       "low": 156.58,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "MSOT"
     },
@@ -53589,7 +53589,7 @@
       "high": 286.49,
       "low": 276.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MTL"
     },
@@ -53603,7 +53603,7 @@
       "high": 61.55,
       "low": 59.64,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MUGHAL"
     },
@@ -53617,7 +53617,7 @@
       "high": 64.98,
       "low": 64.98,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MUGHALC"
     },
@@ -53631,7 +53631,7 @@
       "high": 901.0,
       "low": 890.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MUREB"
     },
@@ -53645,7 +53645,7 @@
       "high": 79.7,
       "low": 69.51,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MWMP"
     },
@@ -53659,7 +53659,7 @@
       "high": 17.02,
       "low": 16.63,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "MZNPETF"
     },
@@ -53673,7 +53673,7 @@
       "high": 79.0,
       "low": 79.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NAGC"
     },
@@ -53687,7 +53687,7 @@
       "high": 316.7,
       "low": 311.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Food & Personal Care Products",
       "date": "2026-10-23",
       "raw_ticker": "NATF"
     },
@@ -53701,7 +53701,7 @@
       "high": 70.0,
       "low": 64.26,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "NATM"
     },
@@ -53715,7 +53715,7 @@
       "high": 153.53,
       "low": 149.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "NBP"
     },
@@ -53729,7 +53729,7 @@
       "high": 25.45,
       "low": 25.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NBPGETF"
     },
@@ -53743,7 +53743,7 @@
       "high": 45.5,
       "low": 42.08,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NCL"
     },
@@ -53757,7 +53757,7 @@
       "high": 15.7,
       "low": 15.7,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NCML"
     },
@@ -53771,7 +53771,7 @@
       "high": 49.0,
       "low": 47.7,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "NCPL"
     },
@@ -53785,7 +53785,7 @@
       "high": 7097.89,
       "low": 6995.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NESTLE"
     },
@@ -53799,7 +53799,7 @@
       "high": 119.0,
       "low": 116.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "date": "2026-10-23",
       "raw_ticker": "NETSOL"
     },
@@ -53813,7 +53813,7 @@
       "high": 19.0,
       "low": 16.55,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NEXT"
     },
@@ -53827,7 +53827,7 @@
       "high": 268.9,
       "low": 261.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NICL"
     },
@@ -53841,7 +53841,7 @@
       "high": 33.5,
       "low": 32.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NITGETF"
     },
@@ -53855,7 +53855,7 @@
       "high": 123.15,
       "low": 117.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NML"
     },
@@ -53869,7 +53869,7 @@
       "high": 21.29,
       "low": 20.81,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NNAR"
     },
@@ -53883,7 +53883,7 @@
       "high": 83.99,
       "low": 81.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "NONS"
     },
@@ -53897,7 +53897,7 @@
       "high": 54.54,
       "low": 52.56,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "NPL"
     },
@@ -53911,7 +53911,7 @@
       "high": 579.0,
       "low": 553.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Refinery",
       "date": "2026-10-23",
       "raw_ticker": "NRL"
     },
@@ -53925,7 +53925,7 @@
       "high": 33.95,
       "low": 30.86,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NRSL"
     },
@@ -53939,7 +53939,7 @@
       "high": 198.41,
       "low": 181.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "NSRM"
     },
@@ -53953,7 +53953,7 @@
       "high": 15.28,
       "low": 14.95,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "OBOY"
     },
@@ -53967,7 +53967,7 @@
       "high": 26.65,
       "low": 26.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "OCTOPUS"
     },
@@ -53981,7 +53981,7 @@
       "high": 301.45,
       "low": 297.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "OGDC"
     },
@@ -53995,7 +53995,7 @@
       "high": 46.0,
       "low": 45.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "OLPL"
     },
@@ -54009,7 +54009,7 @@
       "high": 23.95,
       "low": 22.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "OLPM"
     },
@@ -54023,7 +54023,7 @@
       "high": 74.17,
       "low": 63.27,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "OML"
     },
@@ -54037,7 +54037,7 @@
       "high": 10.65,
       "low": 10.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ORM"
     },
@@ -54051,7 +54051,7 @@
       "high": 379.95,
       "low": 357.71,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "OTSU"
     },
@@ -54065,7 +54065,7 @@
       "high": 94.99,
       "low": 90.99,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PABC"
     },
@@ -54079,7 +54079,7 @@
       "high": 9.38,
       "low": 9.18,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PACE"
     },
@@ -54093,7 +54093,7 @@
       "high": 32.89,
       "low": 32.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PAEL"
     },
@@ -54107,7 +54107,7 @@
       "high": 120.0,
       "low": 115.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PAKD"
     },
@@ -54121,7 +54121,7 @@
       "high": 51.0,
       "low": 46.65,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PAKL"
     },
@@ -54135,7 +54135,7 @@
       "high": 354.5,
       "low": 345.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PAKOXY"
     },
@@ -54149,7 +54149,7 @@
       "high": 15.5,
       "low": 14.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PAKQATAR"
     },
@@ -54163,7 +54163,7 @@
       "high": 16.2,
       "low": 15.53,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PAKRI"
     },
@@ -54177,7 +54177,7 @@
       "high": 1415.89,
       "low": 1390.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Tobacco",
       "date": "2026-10-23",
       "raw_ticker": "PAKT"
     },
@@ -54191,7 +54191,7 @@
       "high": 3.42,
       "low": 2.98,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PASL"
     },
@@ -54205,7 +54205,7 @@
       "high": 10.68,
       "low": 9.19,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "PASM"
     },
@@ -54219,7 +54219,7 @@
       "high": 134.99,
       "low": 127.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PCAL"
     },
@@ -54233,7 +54233,7 @@
       "high": 824.07,
       "low": 750.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Engineering",
       "date": "2026-10-23",
       "raw_ticker": "PECO"
     },
@@ -54247,7 +54247,7 @@
       "high": 13.45,
       "low": 12.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Leasing Companies",
       "date": "2026-10-23",
       "raw_ticker": "PGLC"
     },
@@ -54261,7 +54261,7 @@
       "high": 22.8,
       "low": 22.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PIAHCLA"
     },
@@ -54275,7 +54275,7 @@
       "high": 14499.98,
       "low": 13504.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PIAHCLB"
     },
@@ -54289,7 +54289,7 @@
       "high": 12.86,
       "low": 12.49,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PIBTL"
     },
@@ -54303,7 +54303,7 @@
       "high": 43.46,
       "low": 40.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PICT"
     },
@@ -54317,7 +54317,7 @@
       "high": 4.97,
       "low": 4.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "PIL"
     },
@@ -54331,7 +54331,7 @@
       "high": 128.65,
       "low": 105.26,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "PIM"
     },
@@ -54345,7 +54345,7 @@
       "high": 9.5,
       "low": 9.13,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "PINL"
     },
@@ -54359,7 +54359,7 @@
       "high": 227.0,
       "low": 222.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "PIOC"
     },
@@ -54373,7 +54373,7 @@
       "high": 22.9,
       "low": 20.16,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "PKGI"
     },
@@ -54387,7 +54387,7 @@
       "high": 30.94,
       "low": 29.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "PKGP"
     },
@@ -54401,7 +54401,7 @@
       "high": 694.99,
       "low": 670.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PKGS"
     },
@@ -54415,7 +54415,7 @@
       "high": 380.96,
       "low": 351.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "PMRS"
     },
@@ -54429,7 +54429,7 @@
       "high": 535.0,
       "low": 514.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PNSC"
     },
@@ -54443,7 +54443,7 @@
       "high": 670.0,
       "low": 662.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "POL"
     },
@@ -54457,7 +54457,7 @@
       "high": 162.34,
       "low": 143.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "POML"
     },
@@ -54471,7 +54471,7 @@
       "high": 21.19,
       "low": 20.75,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "POWER"
     },
@@ -54485,7 +54485,7 @@
       "high": 28.6,
       "low": 23.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "POWERPS"
     },
@@ -54499,7 +54499,7 @@
       "high": 214.2,
       "low": 208.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "PPL"
     },
@@ -54513,7 +54513,7 @@
       "high": 126.5,
       "low": 122.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Paper, Board & Packaging",
       "date": "2026-10-23",
       "raw_ticker": "PPP"
     },
@@ -54527,7 +54527,7 @@
       "high": 16.44,
       "low": 15.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PPVC"
     },
@@ -54541,7 +54541,7 @@
       "high": 12.47,
       "low": 12.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PQGTL"
     },
@@ -54555,7 +54555,7 @@
       "high": 31.74,
       "low": 29.62,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PREMA"
     },
@@ -54569,7 +54569,7 @@
       "high": 530.0,
       "low": 491.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "PRET"
     },
@@ -54583,7 +54583,7 @@
       "high": 97.25,
       "low": 92.85,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Refinery",
       "date": "2026-10-23",
       "raw_ticker": "PRL"
     },
@@ -54597,7 +54597,7 @@
       "high": 56.39,
       "low": 52.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "PRWM"
     },
@@ -54611,7 +54611,7 @@
       "high": 1049.98,
       "low": 950.08,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PSEL"
     },
@@ -54625,7 +54625,7 @@
       "high": 350.49,
       "low": 344.15,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "PSO"
     },
@@ -54639,7 +54639,7 @@
       "high": 40.7,
       "low": 39.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PSX"
     },
@@ -54653,7 +54653,7 @@
       "high": 204.0,
       "low": 177.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PSYL"
     },
@@ -54667,7 +54667,7 @@
       "high": 47.08,
       "low": 44.85,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PTC"
     },
@@ -54681,7 +54681,7 @@
       "high": 45.49,
       "low": 43.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "PTL"
     },
@@ -54695,7 +54695,7 @@
       "high": 33.88,
       "low": 32.2,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "date": "2026-10-23",
       "raw_ticker": "QTECH"
     },
@@ -54709,7 +54709,7 @@
       "high": 14.39,
       "low": 14.14,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "QUET"
     },
@@ -54723,7 +54723,7 @@
       "high": 26.7,
       "low": 25.53,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Food & Personal Care Products",
       "date": "2026-10-23",
       "raw_ticker": "QUICE"
     },
@@ -54737,7 +54737,7 @@
       "high": 27.99,
       "low": 27.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "REDCO"
     },
@@ -54751,7 +54751,7 @@
       "high": 168.0,
       "low": 151.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "REWM"
     },
@@ -54765,7 +54765,7 @@
       "high": 12.25,
       "low": 11.71,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "RICL"
     },
@@ -54779,7 +54779,7 @@
       "high": 8549.0,
       "low": 8411.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "RMPL"
     },
@@ -54793,7 +54793,7 @@
       "high": 14.78,
       "low": 14.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "RPL"
     },
@@ -54807,7 +54807,7 @@
       "high": 19.66,
       "low": 18.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "RUBY"
     },
@@ -54821,7 +54821,7 @@
       "high": 29.4,
       "low": 27.52,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "RUPL"
     },
@@ -54835,7 +54835,7 @@
       "high": 37.49,
       "low": 36.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "SAIF"
     },
@@ -54849,7 +54849,7 @@
       "high": 116.61,
       "low": 116.61,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-22",
       "raw_ticker": "SANSM"
     },
@@ -54863,7 +54863,7 @@
       "high": 1707.83,
       "low": 1400.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "SAPT"
     },
@@ -54877,7 +54877,7 @@
       "high": 70.99,
       "low": 66.31,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Chemical",
       "date": "2026-10-23",
       "raw_ticker": "SARC"
     },
@@ -54891,7 +54891,7 @@
       "high": 300.0,
       "low": 300.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "SASML"
     },
@@ -54905,7 +54905,7 @@
       "high": 1455.0,
       "low": 1405.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Engineering",
       "date": "2026-10-23",
       "raw_ticker": "SAZEW"
     },
@@ -54919,7 +54919,7 @@
       "high": 13.49,
       "low": 13.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "SBL"
     },
@@ -54933,7 +54933,7 @@
       "high": 59.78,
       "low": 59.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "SCBPL"
     },
@@ -54947,7 +54947,7 @@
       "high": 76.06,
       "low": 74.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SEARL"
     },
@@ -54961,7 +54961,7 @@
       "high": 24.46,
       "low": 22.12,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "SEL"
     },
@@ -54975,7 +54975,7 @@
       "high": 27.5,
       "low": 26.27,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "date": "2026-10-23",
       "raw_ticker": "SELECT"
     },
@@ -54989,7 +54989,7 @@
       "high": 131.4,
       "low": 120.15,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Paper, Board & Packaging",
       "date": "2026-10-23",
       "raw_ticker": "SEPL"
     },
@@ -55003,7 +55003,7 @@
       "high": 36.76,
       "low": 35.25,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "SERT"
     },
@@ -55017,7 +55017,7 @@
       "high": 999.98,
       "low": 945.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SFL"
     },
@@ -55031,7 +55031,7 @@
       "high": 110.95,
       "low": 105.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SGF"
     },
@@ -55045,7 +55045,7 @@
       "high": 23.4,
       "low": 22.26,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-22",
       "raw_ticker": "SGPL"
     },
@@ -55059,7 +55059,7 @@
       "high": 73.1,
       "low": 68.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SHCM"
     },
@@ -55073,7 +55073,7 @@
       "high": 45.65,
       "low": 43.92,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "SHDT"
     },
@@ -55087,7 +55087,7 @@
       "high": 277.0,
       "low": 259.8,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SHEZ"
     },
@@ -55101,7 +55101,7 @@
       "high": 451.0,
       "low": 426.71,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SHFA"
     },
@@ -55115,7 +55115,7 @@
       "high": 150.0,
       "low": 146.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "SHJS"
     },
@@ -55129,7 +55129,7 @@
       "high": 8.34,
       "low": 7.92,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "SHNI"
     },
@@ -55143,7 +55143,7 @@
       "high": 369.88,
       "low": 343.17,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "SHSML"
     },
@@ -55157,7 +55157,7 @@
       "high": 6.87,
       "low": 6.17,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "SIBL"
     },
@@ -55171,7 +55171,7 @@
       "high": 1590.0,
       "low": 1551.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Engineering",
       "date": "2026-10-23",
       "raw_ticker": "SIEM"
     },
@@ -55185,7 +55185,7 @@
       "high": 64.8,
       "low": 56.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "SINDM"
     },
@@ -55199,7 +55199,7 @@
       "high": 629.98,
       "low": 589.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Chemical",
       "date": "2026-10-23",
       "raw_ticker": "SITC"
     },
@@ -55213,7 +55213,7 @@
       "high": 20.3,
       "low": 19.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "SKRS"
     },
@@ -55227,7 +55227,7 @@
       "high": 15.9,
       "low": 14.75,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Transport",
       "date": "2026-10-23",
       "raw_ticker": "SLGL"
     },
@@ -55241,7 +55241,7 @@
       "high": 22.0,
       "low": 21.4,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SLM"
     },
@@ -55255,7 +55255,7 @@
       "high": 15.8,
       "low": 13.35,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "SLYT"
     },
@@ -55269,7 +55269,7 @@
       "high": 36.45,
       "low": 35.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SMCPL"
     },
@@ -55283,7 +55283,7 @@
       "high": 95.95,
       "low": 95.95,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SML"
     },
@@ -55297,7 +55297,7 @@
       "high": 36.0,
       "low": 33.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SNAI"
     },
@@ -55311,7 +55311,7 @@
       "high": 18.89,
       "low": 18.37,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "SNBL"
     },
@@ -55325,7 +55325,7 @@
       "high": 91.23,
       "low": 89.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "SNGP"
     },
@@ -55339,7 +55339,7 @@
       "high": 28.95,
       "low": 28.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SOYASUP"
     },
@@ -55353,7 +55353,7 @@
       "high": 21.28,
       "low": 19.85,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-19",
       "raw_ticker": "SPAC1"
     },
@@ -55367,7 +55367,7 @@
       "high": 16.0,
       "low": 15.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SPAC2"
     },
@@ -55381,7 +55381,7 @@
       "high": 41.86,
       "low": 39.52,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SPEL"
     },
@@ -55395,7 +55395,7 @@
       "high": 50.9,
       "low": 45.03,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SPL"
     },
@@ -55409,7 +55409,7 @@
       "high": 13.92,
       "low": 13.52,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "SPSL"
     },
@@ -55423,7 +55423,7 @@
       "high": 8.35,
       "low": 8.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "SPWL"
     },
@@ -55437,7 +55437,7 @@
       "high": 17.5,
       "low": 17.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SRR"
     },
@@ -55451,7 +55451,7 @@
       "high": 176.5,
       "low": 168.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SRVI"
     },
@@ -55465,7 +55465,7 @@
       "high": 22.69,
       "low": 22.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "SSGC"
     },
@@ -55479,7 +55479,7 @@
       "high": 18.69,
       "low": 17.31,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "SSML"
     },
@@ -55493,7 +55493,7 @@
       "high": 423.26,
       "low": 380.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "date": "2026-10-23",
       "raw_ticker": "SSOM"
     },
@@ -55507,7 +55507,7 @@
       "high": 8.69,
       "low": 8.35,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Glass & Ceramics",
       "date": "2026-10-23",
       "raw_ticker": "STCL"
     },
@@ -55521,7 +55521,7 @@
       "high": 134.9,
       "low": 114.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "STJT"
     },
@@ -55535,7 +55535,7 @@
       "high": 22.67,
       "low": 22.4,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "date": "2026-10-23",
       "raw_ticker": "STL"
     },
@@ -55549,7 +55549,7 @@
       "high": 51.13,
       "low": 43.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "STML"
     },
@@ -55563,7 +55563,7 @@
       "high": 7.48,
       "low": 7.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "STPL"
     },
@@ -55577,7 +55577,7 @@
       "high": 46.0,
       "low": 42.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "STYLERS"
     },
@@ -55591,7 +55591,7 @@
       "high": 175.0,
       "low": 169.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Jute",
       "date": "2026-10-23",
       "raw_ticker": "SUHJ"
     },
@@ -55605,7 +55605,7 @@
       "high": 124.0,
       "low": 120.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SURC"
     },
@@ -55619,7 +55619,7 @@
       "high": 113.85,
       "low": 107.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "SUTM"
     },
@@ -55633,7 +55633,7 @@
       "high": 12.1,
       "low": 11.4,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "SYM"
     },
@@ -55647,7 +55647,7 @@
       "high": 113.3,
       "low": 109.91,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "date": "2026-10-23",
       "raw_ticker": "SYS"
     },
@@ -55661,7 +55661,7 @@
       "high": 132.52,
       "low": 108.42,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "SZTM"
     },
@@ -55675,7 +55675,7 @@
       "high": 140.01,
       "low": 138.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "TATM"
     },
@@ -55689,7 +55689,7 @@
       "high": 8.96,
       "low": 8.63,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TBL"
     },
@@ -55703,7 +55703,7 @@
       "high": 19.25,
       "low": 18.21,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TCORP"
     },
@@ -55717,7 +55717,7 @@
       "high": 6.92,
       "low": 6.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TELE"
     },
@@ -55731,7 +55731,7 @@
       "high": 155.71,
       "low": 152.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Glass & Ceramics",
       "date": "2026-10-23",
       "raw_ticker": "TGL"
     },
@@ -55745,7 +55745,7 @@
       "high": 500.0,
       "low": 490.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "THALL"
     },
@@ -55759,7 +55759,7 @@
       "high": 73.08,
       "low": 64.86,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Cement",
       "date": "2026-10-23",
       "raw_ticker": "THCCL"
     },
@@ -55773,7 +55773,7 @@
       "high": 820.0,
       "low": 740.02,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TICL"
     },
@@ -55787,7 +55787,7 @@
       "high": 4.87,
       "low": 4.54,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TISL"
     },
@@ -55801,7 +55801,7 @@
       "high": 28.44,
       "low": 26.81,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TOMCL"
     },
@@ -55815,7 +55815,7 @@
       "high": 121.97,
       "low": 119.11,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TOWL"
     },
@@ -55829,7 +55829,7 @@
       "high": 21.88,
       "low": 20.4,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TPL"
     },
@@ -55843,7 +55843,7 @@
       "high": 73.1,
       "low": 62.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "TPLI"
     },
@@ -55857,7 +55857,7 @@
       "high": 18.98,
       "low": 18.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "TPLL"
     },
@@ -55871,7 +55871,7 @@
       "high": 11.77,
       "low": 11.27,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TPLP"
     },
@@ -55885,7 +55885,7 @@
       "high": 8.96,
       "low": 8.6,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TPLRF1"
     },
@@ -55899,7 +55899,7 @@
       "high": 39.0,
       "low": 36.07,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TPLT"
     },
@@ -55913,7 +55913,7 @@
       "high": 22.99,
       "low": 22.12,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TREET"
     },
@@ -55927,7 +55927,7 @@
       "high": 54.9,
       "low": 52.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TRG"
     },
@@ -55941,7 +55941,7 @@
       "high": 120.0,
       "low": 116.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TRIPF"
     },
@@ -55955,7 +55955,7 @@
       "high": 13.9,
       "low": 13.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "TRSM"
     },
@@ -55969,7 +55969,7 @@
       "high": 2.29,
       "low": 2.14,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TSBL"
     },
@@ -55983,7 +55983,7 @@
       "high": 16.87,
       "low": 14.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "TSMF"
     },
@@ -55997,7 +55997,7 @@
       "high": 449.98,
       "low": 430.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Sugar & Allied Industries",
       "date": "2026-10-23",
       "raw_ticker": "TSML"
     },
@@ -56011,7 +56011,7 @@
       "high": 14.65,
       "low": 13.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "TSPL"
     },
@@ -56025,7 +56025,7 @@
       "high": 24.0,
       "low": 23.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "UBDL"
     },
@@ -56039,7 +56039,7 @@
       "high": 401.9,
       "low": 381.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "date": "2026-10-23",
       "raw_ticker": "UBL"
     },
@@ -56053,7 +56053,7 @@
       "high": 27.45,
       "low": 27.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "UBLPETF"
     },
@@ -56067,7 +56067,7 @@
       "high": 19.44,
       "low": 15.9,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "UCAPM"
     },
@@ -56081,7 +56081,7 @@
       "high": 15.99,
       "low": 15.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "UDLI"
     },
@@ -56095,7 +56095,7 @@
       "high": 100.0,
       "low": 95.62,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "UDPL"
     },
@@ -56109,7 +56109,7 @@
       "high": 11.32,
       "low": 10.88,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-23",
       "raw_ticker": "UNIC"
     },
@@ -56123,7 +56123,7 @@
       "high": 7.78,
       "low": 7.54,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Food & Personal Care Products",
       "date": "2026-10-23",
       "raw_ticker": "UNITY"
     },
@@ -56137,7 +56137,7 @@
       "high": 29200.0,
       "low": 26192.89,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Food & Personal Care Products",
       "date": "2026-10-23",
       "raw_ticker": "UPFL"
     },
@@ -56151,7 +56151,7 @@
       "high": 18.5,
       "low": 17.5,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Insurance",
       "date": "2026-10-21",
       "raw_ticker": "UVIC"
     },
@@ -56165,7 +56165,7 @@
       "high": 152.0,
       "low": 141.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "date": "2026-10-23",
       "raw_ticker": "WAFI"
     },
@@ -56179,7 +56179,7 @@
       "high": 14.38,
       "low": 13.01,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "WAHDAT"
     },
@@ -56193,7 +56193,7 @@
       "high": 225.0,
       "low": 219.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "WAHN"
     },
@@ -56207,7 +56207,7 @@
       "high": 6.4,
       "low": 6.1,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Modarabas",
       "date": "2026-10-23",
       "raw_ticker": "WASL"
     },
@@ -56221,7 +56221,7 @@
       "high": 8.59,
       "low": 8.05,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "WAVES"
     },
@@ -56235,7 +56235,7 @@
       "high": 6.95,
       "low": 6.66,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "WAVESAPP"
     },
@@ -56249,7 +56249,7 @@
       "high": 0.91,
       "low": 0.87,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "WTL"
     },
@@ -56263,7 +56263,7 @@
       "high": 4.5,
       "low": 4.3,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "YOUW"
     },
@@ -56277,7 +56277,7 @@
       "high": 62.0,
       "low": 55.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "ZAHID"
     },
@@ -56291,7 +56291,7 @@
       "high": 37.25,
       "low": 35.16,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ZAL"
     },
@@ -56305,7 +56305,7 @@
       "high": 327.0,
       "low": 285.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ZIL"
     },
@@ -56319,7 +56319,7 @@
       "high": 16.25,
       "low": 15.0,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Textile Composite",
       "date": "2026-10-23",
       "raw_ticker": "ZTL"
     },
@@ -56333,7 +56333,7 @@
       "high": 29.1,
       "low": 27.65,
       "volume": 0,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "date": "2026-10-23",
       "raw_ticker": "ZUMA"
     }
@@ -56346,7 +56346,7 @@
       "change": -0.95,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Benchmark",
+      "sector": "Benchmark Index",
       "chart_data": [
         {
           "time": "2002-01-01",
@@ -105437,7 +105437,7 @@
       "change": -0.79,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -118888,7 +118888,7 @@
       "change": -2.11,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Technology & Communication",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -132323,7 +132323,7 @@
       "change": -1.98,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Cement",
       "chart_data": [
         {
           "time": "2002-01-01",
@@ -180886,7 +180886,7 @@
       "change": 0.42,
       "regime": "Trending Bullish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Fertilizer",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -194337,7 +194337,7 @@
       "change": -1.46,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Power Generation & Distribution",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -207716,7 +207716,7 @@
       "change": -1.96,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -221167,7 +221167,7 @@
       "change": -0.01,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -234618,7 +234618,7 @@
       "change": -1.57,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -248069,7 +248069,7 @@
       "change": -1.6,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -261520,7 +261520,7 @@
       "change": -0.2,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -274971,7 +274971,7 @@
       "change": -0.7,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -288422,7 +288422,7 @@
       "change": 0.21,
       "regime": "Trending Bullish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -301873,7 +301873,7 @@
       "change": -1.88,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Oil & Gas Exploration Companies",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -315324,7 +315324,7 @@
       "change": -1.48,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Cement",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -328775,7 +328775,7 @@
       "change": -1.92,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -342226,7 +342226,7 @@
       "change": -0.87,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Commercial Banks",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -355677,7 +355677,7 @@
       "change": -4.0,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "chart_data": [
         {
           "time": "2020-01-01",
@@ -369128,7 +369128,7 @@
       "change": 0.0,
       "regime": "Trending Bearish",
       "confidence": 75,
-      "sector": "Equities",
+      "sector": "Miscellaneous",
       "chart_data": [
         {
           "time": "2000-08-15",

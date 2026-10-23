@@ -51,6 +51,16 @@ if kse_csv.exists():
         })
 print(f"   KSE-100 candles: {len(kse_candles)}, last: {kse_candles[-1] if kse_candles else None}")
 
+# Load authentic sector mappings
+sectors_file = BASE_DIR / "backend" / "data" / "stock_sectors.json"
+sectors_map = {}
+if sectors_file.exists():
+    try:
+        with open(sectors_file, "r", encoding="utf-8") as sf:
+            sectors_map = json.load(sf)
+    except Exception:
+        pass
+
 # Build all_stocks list
 all_stocks = []
 for item in stocks_list:
@@ -67,6 +77,8 @@ for item in stocks_list:
     ch = float(item.get("change") or 0.0)
     date_str = str(item.get("date") or "2026-10-23")[:10]
     name = str(item.get("name") or sym)
+    clean_sym = sym.replace("(NC)", "").replace("(XD)", "").strip().upper()
+    stock_sector = sectors_map.get(clean_sym, "Miscellaneous")
 
     all_stocks.append({
         "ticker": sym,
@@ -78,7 +90,7 @@ for item in stocks_list:
         "high": round(h, 2),
         "low": round(l, 2),
         "volume": 0,
-        "sector": "Equities",
+        "sector": stock_sector,
         "date": date_str,
         "raw_ticker": sym
     })

@@ -194,6 +194,22 @@
                 
                 if (data.all_stocks && data.all_stocks.length > 0) {
                     allStocksData = data.all_stocks;
+
+                    // Populate sector dropdown dynamically with authentic PSX sectors & counts
+                    const sectorCounts = {};
+                    allStocksData.forEach(s => {
+                        const sec = s.sector || 'Miscellaneous';
+                        sectorCounts[sec] = (sectorCounts[sec] || 0) + 1;
+                    });
+                    const sortedSectors = Object.keys(sectorCounts).sort();
+                    sectorFilter.innerHTML = `<option value="">All Sectors (${allStocksData.length} Equities)</option>`;
+                    sortedSectors.forEach(sec => {
+                        const opt = document.createElement('option');
+                        opt.value = sec;
+                        opt.textContent = `${sec} (${sectorCounts[sec]})`;
+                        sectorFilter.appendChild(opt);
+                    });
+
                     applyFiltersAndRender();
                 } else {
                     tableBody.innerHTML = '<tr><td colspan="8" class="text-center" style="color: var(--bearish); padding: 2rem;">No stocks found in dataset.</td></tr>';
@@ -213,6 +229,7 @@
                         stock.name.toLowerCase().includes(term);
                     
                     const matchesSector = !sector || 
+                        stock.sector === sector ||
                         (stock.sector && stock.sector.toLowerCase().includes(sector.toLowerCase()));
 
                     return matchesSearch && matchesSector;
