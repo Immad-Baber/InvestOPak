@@ -10,12 +10,21 @@ from typing import Optional
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
+try:
+    from dotenv import load_dotenv
+    # Load .env from backend or project root
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+    load_dotenv(Path(__file__).resolve().parent.parent.parent / ".env")
+except ImportError:
+    pass
+
 logger = logging.getLogger("investopak.db")
 
 SCHEMA_FILE = Path(__file__).resolve().parent / "schema.sql"
 
-# Get connection string from environment or config
-DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+# Get connection string from environment or default to local PostgreSQL
+DEFAULT_DB_URL = "postgresql+psycopg2://postgres:admin@localhost:5432/investopak"
+DATABASE_URL = os.getenv("DATABASE_URL", DEFAULT_DB_URL).strip()
 
 engine = None
 SessionLocal = None
@@ -23,9 +32,11 @@ Base = declarative_base()
 
 if DATABASE_URL:
     try:
-        # Normalize postgres:// to postgresql:// for SQLAlchemy compatibility
+        # Normalize postgres:// and postgresql:// to postgresql+psycopg2:// for SQLAlchemy compatibility
         if DATABASE_URL.startswith("postgres://"):
-            DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+            DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
+        elif DATABASE_URL.startswith("postgresql://") and not DATABASE_URL.startswith("postgresql+"):
+            DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
 
         engine = create_engine(
             DATABASE_URL,
@@ -35,7 +46,7 @@ if DATABASE_URL:
             connect_args={"connect_timeout": 5}
         )
         SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-        logger.info("PostgreSQL engine configured.")
+        logger.info("PostgreSQL engine configured successfully.")
     except Exception as exc:
         logger.warning("Could not initialize PostgreSQL engine: %s", exc)
         engine = None

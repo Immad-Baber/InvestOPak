@@ -123,27 +123,35 @@ def test_per_regime_aggregation():
 
 
 def test_isolated_database_retrieval(monkeypatch):
-    with tempfile.TemporaryDirectory() as td:
-        db_file = pathlib.Path(td) / "test_calibration.db"
-        monkeypatch.setattr(config, "DB_PATH", db_file)
+    monkeypatch.setattr(config, "USE_DISK_CACHE", False)
+    calibration.clear_calibration_cache()
 
-        # Log some walkforward predictions
-        storage.log_prediction("LUCK", "2024-01-01", "Bullish", 0.8, fwd_return_20d=0.05, hit=1, resolved=1, source="walkforward")
-        storage.log_prediction("LUCK", "2024-02-01", "Bullish", 0.7, fwd_return_20d=-0.02, hit=0, resolved=1, source="walkforward")
-        storage.log_prediction("OGDC", "2024-01-01", "Bearish", 0.9, fwd_return_20d=-0.04, hit=1, resolved=1, source="walkforward")
-        # Unresolved prediction should not be included
-        storage.log_prediction("SYS", "2024-03-01", "Sideways", 0.6, fwd_return_20d=None, hit=None, resolved=0, source="live")
+    records = [
+        {"id": 1, "ticker": "LUCK", "as_of": "2024-01-01", "regime": "Bullish", "confidence": 0.8, "fwd_return_20d": 0.05, "hit": 1, "resolved": 1, "source": "walkforward"},
+        {"id": 2, "ticker": "LUCK", "as_of": "2024-02-01", "regime": "Bullish", "confidence": 0.7, "fwd_return_20d": -0.02, "hit": 0, "resolved": 1, "source": "walkforward"},
+        {"id": 3, "ticker": "OGDC", "as_of": "2024-01-01", "regime": "Bearish", "confidence": 0.9, "fwd_return_20d": -0.04, "hit": 1, "resolved": 1, "source": "walkforward"},
+    ]
 
-        metrics_all = calibration.get_calibration_metrics()
-        assert metrics_all["status"] == "ok"
-        assert metrics_all["resolved_count"] == 3
-        assert metrics_all["per_regime"]["Bullish"]["count"] == 2
-        assert metrics_all["per_regime"]["Bearish"]["count"] == 1
+    def mock_list(ticker=None, source=None, limit=10000):
+        res = records
+        if ticker:
+            res = [r for r in res if r["ticker"] == ticker.upper()]
+        if source:
+            res = [r for r in res if r["source"] == source]
+        return res
 
-        # Test filter by ticker
-        metrics_luck = calibration.get_calibration_metrics(ticker="LUCK")
-        assert metrics_luck["resolved_count"] == 2
-        assert metrics_luck["hit_rate"] == 0.5
+    monkeypatch.setattr(storage, "list_resolved_predictions", mock_list)
+
+    metrics_all = calibration.get_calibration_metrics()
+    assert metrics_all["status"] == "ok"
+    assert metrics_all["resolved_count"] == 3
+    assert metrics_all["per_regime"]["Bullish"]["count"] == 2
+    assert metrics_all["per_regime"]["Bearish"]["count"] == 1
+
+    # Test filter by ticker
+    metrics_luck = calibration.get_calibration_metrics(ticker="LUCK")
+    assert metrics_luck["resolved_count"] == 2
+    assert metrics_luck["hit_rate"] == 0.5
 
 
 def test_log_loss_known_calculation():

@@ -1,13 +1,18 @@
-"""Historical CSV to PostgreSQL Data Loader & Query Interface.
+"""PSX Historical CSV Data Ingestion & Query Interface.
 
-Reads PSX historical CSV data and inserts into PostgreSQL `price_bars` table,
-and provides helper functions to query price data directly from PostgreSQL.
+Provides robust validation, envelope bounds checking, duplicate handling,
+source tracking via market.ingestion_runs, and high-performance upserts into
+market.price_bars.
 """
 from __future__ import annotations
 
+import logging
 import sys
+import time
+from datetime import datetime, date
 from pathlib import Path
-from typing import List, Optional, Dict, Any
+from typing import Dict, List, Optional, Tuple, Any
+
 import pandas as pd
 from sqlalchemy import text
 
@@ -17,53 +22,209 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from .database import engine, is_postgres_available
-from .seed import seed_database
+from .seed import seed_database, seed_data_sources
+
+logger = logging.getLogger("investopak.ingestion")
 
 
-def load_csv_data_to_postgres(tickers: Optional[List[str]] = None, max_stocks: int = 10) -> int:
-    """Load historical price data from CSV files into PostgreSQL price_bars table."""
+def get_or_create_source_id(source_name: str = "PSX_Historical_CSV") -> int:
+    """Return the source_id for the given data provider."""
+    seed_data_sources()
+    with engine.connect() as conn:
+        res = conn.execute(
+            text("SELECT source_id FROM market.data_sources WHERE source_name = :name"),
+            {"name": source_name}
+        ).fetchone()
+        if res:
+            return res[0]
+        # Fallback insert
+        ins = conn.execute(
+            text("INSERT INTO market.data_sources (source_name, source_type, source_url) "
+                 "VALUES (:name, 'price_provider', 'local://backend/data/stocks') RETURNING source_id"),
+            {"name": source_name}
+        ).fetchone()
+        conn.commit()
+        return ins[0]
+
+
+def start_ingestion_run(source_id: int, dataset_type: str = "daily_prices") -> int:
+    """Register a new ingestion run in market.ingestion_runs."""
+    with engine.begin() as conn:
+        res = conn.execute(
+            text("""
+                INSERT INTO market.ingestion_runs (source_id, dataset_type, status, started_at)
+                VALUES (:source_id, :dataset_type, 'running', CURRENT_TIMESTAMP)
+                RETURNING ingestion_run_id;
+            """),
+            {"source_id": source_id, "dataset_type": dataset_type}
+        ).fetchone()
+        return res[0]
+
+
+def finish_ingestion_run(
+    run_id: int,
+    status: str,
+    read: int,
+    inserted: int,
+    updated: int,
+    skipped: int,
+    error: Optional[str] = None
+) -> None:
+    """Finalize the ingestion run metrics."""
+    with engine.begin() as conn:
+        conn.execute(
+            text("""
+                UPDATE market.ingestion_runs
+                SET status = :status,
+                    records_read = :read,
+                    records_inserted = :inserted,
+                    records_updated = :updated,
+                    records_skipped = :skipped,
+                    error_message = :error,
+                    finished_at = CURRENT_TIMESTAMP
+                WHERE ingestion_run_id = :run_id;
+            """),
+            {
+                "run_id": run_id,
+                "status": status,
+                "read": read,
+                "inserted": inserted,
+                "updated": updated,
+                "skipped": skipped,
+                "error": error,
+            }
+        )
+
+
+def validate_and_sanitize_bars(df: pd.DataFrame, stock_id: int, source_id: int) -> Tuple[List[Dict[str, Any]], int, int]:
+    """Validate OHLCV records, enforce envelope constraints, and return sanitized tuples."""
+    sanitized: List[Dict[str, Any]] = []
+    read_count = len(df)
+    skipped_count = 0
+
+    # Ensure sorted by date and remove duplicates
+    df = df.sort_index()
+    df = df[~df.index.duplicated(keep="last")]
+
+    for dt_val, row in df.iterrows():
+        try:
+            # Bar Date validation
+            if isinstance(dt_val, (pd.Timestamp, datetime)):
+                bar_dt = dt_val.date()
+            elif isinstance(dt_val, date):
+                bar_dt = dt_val
+            else:
+                bar_dt = pd.to_datetime(dt_val).date()
+
+            close_v = float(row.get("close", 0))
+            if close_v <= 0 or pd.isna(close_v):
+                skipped_count += 1
+                continue
+
+            open_v = float(row.get("open", close_v))
+            high_v = float(row.get("high", close_v))
+            low_v = float(row.get("low", close_v))
+            vol_v = int(row.get("volume", 0)) if not pd.isna(row.get("volume", 0)) else 0
+
+            # Fall back missing/non-positive opens or highs/lows to close
+            if open_v <= 0 or pd.isna(open_v):
+                open_v = close_v
+            if high_v <= 0 or pd.isna(high_v):
+                high_v = max(open_v, close_v)
+            if low_v <= 0 or pd.isna(low_v):
+                low_v = min(open_v, close_v)
+
+            # Strict envelope check required by market.price_bars:
+            # ck_price_bar_range: high >= low AND high >= open AND high >= close AND low <= open AND low <= close
+            high_v = max(high_v, open_v, close_v)
+            low_v = min(low_v, open_v, close_v)
+            vol_v = max(0, vol_v)
+
+            sanitized.append({
+                "stock_id": stock_id,
+                "bar_date": bar_dt,
+                "series_type": "raw",
+                "source_id": source_id,
+                "open_price": round(open_v, 4),
+                "high_price": round(high_v, 4),
+                "low_price": round(low_v, 4),
+                "close_price": round(close_v, 4),
+                "volume": vol_v,
+            })
+        except Exception:
+            skipped_count += 1
+
+    return sanitized, read_count, skipped_count
+
+
+def load_csv_data_to_postgres(
+    tickers: Optional[List[str]] = None,
+    max_stocks: int = 15,
+    source_name: str = "PSX_Historical_CSV"
+) -> Dict[str, Any]:
+    """Ingest daily price bars from local CSV historical files into PostgreSQL.
+
+    Args:
+        tickers: Optional list of tickers to ingest. If None, prioritizes liquid/index tickers.
+        max_stocks: Max stocks to ingest if tickers is not explicitly specified (0 for all).
+        source_name: Name of provider in market.data_sources.
+
+    Returns:
+        Summary dict of counts.
+    """
     if not is_postgres_available():
-        print("[ERROR] PostgreSQL is not connected. Please set DATABASE_URL.")
-        return 0
+        print("[ERROR] PostgreSQL is not connected. Please check DATABASE_URL.")
+        return {"status": "offline", "inserted": 0}
 
     from backend import data_loader
 
-    if tickers is None:
-        all_tickers = data_loader.list_tickers()
-        # Seed top market movers and benchmark by default
-        priority = ["KSE100", "OGDC", "HBL", "LUCK", "ENGRO", "SYS", "MCB", "UBL", "FFC", "PPL"]
-        tickers = [t for t in priority if t in all_tickers]
-        remaining = [t for t in all_tickers if t not in tickers]
-        tickers.extend(remaining[:max(0, max_stocks - len(tickers))])
-
-    print(f"Loading historical prices for {len(tickers)} stocks into PostgreSQL...")
+    # Seed universe first
     seed_database()
+    source_id = get_or_create_source_id(source_name)
 
-    # Get stock_id mapping from database
+    all_discovered = data_loader.list_tickers()
+    if tickers is None:
+        priority = ["KSE100", "OGDC", "HBL", "LUCK", "ENGRO", "SYS", "MCB", "UBL", "FFC", "PPL", "PSO", "EFERT", "HUBC", "TRG", "SEARL"]
+        chosen = [t for t in priority if t in all_discovered]
+        if max_stocks > 0 and len(chosen) < max_stocks:
+            remaining = [t for t in all_discovered if t not in chosen]
+            chosen.extend(remaining[:max_stocks - len(chosen)])
+        elif max_stocks == 0:
+            chosen = all_discovered
+        tickers = chosen
+
+    # Fetch stock_id mapping
     stock_ids: Dict[str, int] = {}
     with engine.connect() as conn:
-        res = conn.execute(text("SELECT symbol, stock_id FROM stocks"))
-        for row in res:
+        for row in conn.execute(text("SELECT symbol, stock_id FROM market.stocks")):
             stock_ids[row[0]] = row[1]
 
-    total_bars_inserted = 0
-    insert_sql = text("""
-        INSERT INTO price_bars (
-            stock_id, bar_time, interval, adjustment_type,
-            open_price, high_price, low_price, close_price, volume, turnover_value
+    run_id = start_ingestion_run(source_id, "daily_prices")
+    total_read = 0
+    total_inserted = 0
+    total_skipped = 0
+
+    upsert_sql = text("""
+        INSERT INTO market.price_bars (
+            stock_id, bar_date, series_type, source_id,
+            open_price, high_price, low_price, close_price, volume
         )
         VALUES (
-            :stock_id, :bar_time, '1d', 'raw',
-            :open, :high, :low, :close, :volume, :turnover
+            :stock_id, :bar_date, :series_type, :source_id,
+            :open_price, :high_price, :low_price, :close_price, :volume
         )
-        ON CONFLICT (stock_id, interval, bar_time, adjustment_type) DO UPDATE SET
+        ON CONFLICT (stock_id, bar_date, series_type, source_id)
+        DO UPDATE SET
             open_price = EXCLUDED.open_price,
             high_price = EXCLUDED.high_price,
             low_price = EXCLUDED.low_price,
             close_price = EXCLUDED.close_price,
             volume = EXCLUDED.volume,
-            turnover_value = EXCLUDED.turnover_value;
+            ingested_at = CURRENT_TIMESTAMP;
     """)
+
+    print(f"[INGEST] Processing {len(tickers)} stocks into market.price_bars (Run #{run_id})...")
+    start_t = time.time()
 
     for ticker in tickers:
         stock_id = stock_ids.get(ticker.upper())
@@ -75,73 +236,102 @@ def load_csv_data_to_postgres(tickers: Optional[List[str]] = None, max_stocks: i
             if df is None or df.empty:
                 continue
 
-            records = []
-            for dt, row in df.iterrows():
-                try:
-                    open_val = float(row.get("open", row.get("close", 0)))
-                    high_val = float(row.get("high", row.get("close", 0)))
-                    low_val = float(row.get("low", row.get("close", 0)))
-                    close_val = float(row.get("close", 0))
-                    vol_val = int(row.get("volume", 0))
-
-                    if open_val <= 0 or close_val <= 0 or high_val <= 0 or low_val <= 0:
-                        continue
-
-                    # Envelope constraint safety: high >= all, low <= all
-                    high_val = max(high_val, open_val, close_val)
-                    low_val = min(low_val, open_val, close_val)
-
-                    records.append({
-                        "stock_id": stock_id,
-                        "bar_time": pd.to_datetime(dt).to_pydatetime(),
-                        "open": round(open_val, 4),
-                        "high": round(high_val, 4),
-                        "low": round(low_val, 4),
-                        "close": round(close_val, 4),
-                        "volume": max(0, vol_val),
-                        "turnover": round(close_val * vol_val, 2),
-                    })
-                except Exception:
-                    continue
+            records, r_read, r_skip = validate_and_sanitize_bars(df, stock_id, source_id)
+            total_read += r_read
+            total_skipped += r_skip
 
             if records:
-                with engine.begin() as conn:
-                    conn.execute(insert_sql, records)
-                total_bars_inserted += len(records)
-                print(f"  -> {ticker}: Inserted {len(records)} daily price bars")
+                # Batch in chunks of 5000
+                chunk_size = 5000
+                for i in range(0, len(records), chunk_size):
+                    chunk = records[i:i + chunk_size]
+                    with engine.begin() as conn:
+                        conn.execute(upsert_sql, chunk)
+
+                total_inserted += len(records)
+                print(f"  -> {ticker:8s}: Ingested {len(records):5d} bars (Date range: {records[0]['bar_date']} to {records[-1]['bar_date']})")
         except Exception as e:
-            print(f"  -> {ticker}: Skipped due to error: {e}")
+            print(f"  -> {ticker:8s}: Error ingesting: {e}")
+            total_skipped += 1
 
-    print(f"[SUCCESS] Total {total_bars_inserted} price bars loaded into PostgreSQL!")
-    return total_bars_inserted
+    elapsed = time.time() - start_t
+    finish_ingestion_run(run_id, "completed", total_read, total_inserted, 0, total_skipped)
+    print(f"[SUCCESS] Ingestion completed in {elapsed:.2f}s: {total_inserted} price bars stored in PostgreSQL.")
+
+    return {
+        "status": "completed",
+        "ingestion_run_id": run_id,
+        "stocks_processed": len(tickers),
+        "records_read": total_read,
+        "records_inserted": total_inserted,
+        "records_skipped": total_skipped,
+        "elapsed_seconds": round(elapsed, 2)
+    }
 
 
-def fetch_stock_prices_from_postgres(symbol: str, limit: int = 500) -> Optional[pd.DataFrame]:
-    """Fetch historical price bars directly from PostgreSQL."""
+def fetch_stock_prices_from_postgres(
+    symbol: str,
+    limit: Optional[int] = None,
+    series_type: str = "raw"
+) -> Optional[pd.DataFrame]:
+    """Fetch historical daily price bars directly from market.price_bars.
+
+    Returns:
+        pd.DataFrame indexed by DatetimeIndex 'date' with columns:
+        ['open', 'high', 'low', 'close', 'volume'] (matching data_loader format).
+    """
     if not is_postgres_available():
         return None
 
-    query = text("""
-        SELECT pb.bar_time, pb.open_price AS open, pb.high_price AS high,
-               pb.low_price AS low, pb.close_price AS close, pb.volume, pb.turnover_value
-        FROM price_bars pb
-        JOIN stocks s ON pb.stock_id = s.stock_id
-        WHERE s.symbol = :symbol AND pb.interval = '1d' AND pb.adjustment_type = 'raw'
-        ORDER BY pb.bar_time ASC
-        LIMIT :limit
-    """)
+    query = """
+        SELECT pb.bar_date AS date,
+               pb.open_price::float AS open,
+               pb.high_price::float AS high,
+               pb.low_price::float AS low,
+               pb.close_price::float AS close,
+               pb.volume::float AS volume
+        FROM market.price_bars pb
+        JOIN market.stocks s ON pb.stock_id = s.stock_id
+        WHERE s.symbol = :symbol
+          AND pb.series_type = :series_type
+        ORDER BY pb.bar_date ASC
+    """
+    if limit and limit > 0:
+        query += f" LIMIT {int(limit)}"
 
-    with engine.connect() as conn:
-        df = pd.read_sql_query(query, conn, params={"symbol": symbol.upper().strip(), "limit": limit})
+    try:
+        with engine.connect() as conn:
+            df = pd.read_sql_query(
+                text(query),
+                conn,
+                params={"symbol": symbol.upper().strip(), "series_type": series_type}
+            )
 
-    if df.empty:
+        if df.empty:
+            return None
+
+        df["date"] = pd.to_datetime(df["date"])
+        df = df.set_index("date")
+        df.index.name = "date"
+        return df
+    except Exception as exc:
+        logger.warning("Error fetching prices for %s from PostgreSQL: %s", symbol, exc)
         return None
-
-    df["bar_time"] = pd.to_datetime(df["bar_time"])
-    df.set_index("bar_time", inplace=True)
-    df.index.name = "date"
-    return df
 
 
 if __name__ == "__main__":
-    load_csv_data_to_postgres(max_stocks=10)
+    import argparse
+    parser = argparse.ArgumentParser(description="PSX Historical Data Ingester")
+    parser.add_argument("--all", action="store_true", help="Ingest all discovered PSX CSV tickers")
+    parser.add_argument("--tickers", type=str, default="", help="Comma-separated ticker list")
+    parser.add_argument("--limit", type=int, default=15, help="Number of priority stocks to ingest")
+
+    args = parser.parse_args()
+
+    if args.all:
+        load_csv_data_to_postgres(tickers=None, max_stocks=0)
+    elif args.tickers:
+        t_list = [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
+        load_csv_data_to_postgres(tickers=t_list)
+    else:
+        load_csv_data_to_postgres(max_stocks=args.limit)

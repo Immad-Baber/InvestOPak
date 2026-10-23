@@ -16,14 +16,15 @@ load_dotenv()
 import threading
 from typing import List, Optional
 
-from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import calibration, config, data_loader, recommender, regime, service, storage, track_record, live_market
+from . import calibration, config, data_loader, recommender, regime, service, storage, track_record, live_market, ga_worker
+from .db import database
 
 
 app = FastAPI(title="InvestOPak API", version="0.1.0")
@@ -341,6 +342,104 @@ def market_intraday(ticker: str, period: str = Query("1d", pattern="^(1d|2d|5d)$
         raise HTTPException(503, detail=str(exc))
     except live_market.ProviderError as exc:
         raise HTTPException(502, detail=str(exc))
+
+
+class OptimizationRequest(BaseModel):
+    ticker: str = "OGDC"
+    generations: int = 5
+    population_size: int = 10
+    random_seed: int = 42
+    mode: str = "per_stock"
+
+
+@app.get("/api/database/status")
+def database_status():
+    """Return live PostgreSQL database health, schema table counts, and row counts."""
+    from sqlalchemy import text
+    if not database.is_postgres_available():
+        return {
+            "status": "offline",
+            "message": "PostgreSQL is currently unreachable."
+        }
+
+    try:
+        with database.engine.connect() as conn:
+            # Table counts per schema
+            counts_res = conn.execute(text("""
+                SELECT table_schema, count(*)
+                FROM information_schema.tables
+                WHERE table_schema IN ('app', 'market', 'quant', 'research')
+                  AND table_type = 'BASE TABLE'
+                GROUP BY table_schema;
+            """)).fetchall()
+            schemas = dict(counts_res)
+
+            total_stocks = conn.execute(text("SELECT COUNT(*) FROM market.stocks")).scalar() or 0
+            total_bars = conn.execute(text("SELECT COUNT(*) FROM market.price_bars")).scalar() or 0
+            last_ingestion = conn.execute(text("""
+                SELECT ingestion_run_id, dataset_type, status, records_inserted, started_at::text, finished_at::text
+                FROM market.ingestion_runs
+                ORDER BY ingestion_run_id DESC LIMIT 1;
+            """)).mappings().first()
+
+            return {
+                "status": "online",
+                "database_name": "investopak",
+                "schemas": schemas,
+                "total_stocks": total_stocks,
+                "total_price_bars": total_bars,
+                "last_ingestion_run": dict(last_ingestion) if last_ingestion else None
+            }
+    except Exception as exc:
+        return {"status": "error", "error": str(exc)}
+
+
+@app.post("/api/optimization/run", status_code=202)
+def start_optimization(req: OptimizationRequest, background_tasks: BackgroundTasks):
+    """Trigger background GA optimization outside synchronous API request."""
+    run_id = ga_worker.create_optimization_job(
+        ticker=req.ticker,
+        generations=req.generations,
+        population_size=req.population_size,
+        random_seed=req.random_seed,
+        mode=req.mode
+    )
+    if not run_id:
+        raise HTTPException(500, detail="Failed to initialize optimization job in database.")
+
+    background_tasks.add_task(ga_worker.run_optimization_worker, run_id)
+    return {
+        "optimization_run_id": run_id,
+        "status": "queued",
+        "ticker": req.ticker.upper(),
+        "mode": req.mode,
+        "message": "Optimization job queued and executing in background AI worker."
+    }
+
+
+@app.get("/api/optimization/run/{run_id}")
+def get_optimization_run(run_id: int):
+    """Poll status of a background optimization run."""
+    from sqlalchemy import text
+    if not database.is_postgres_available():
+        raise HTTPException(503, detail="Database offline.")
+
+    with database.engine.connect() as conn:
+        run = conn.execute(text("""
+            SELECT r.optimization_run_id, r.status, r.optimization_mode, r.random_seed,
+                   r.population_size, r.generations, r.started_at::text, r.finished_at::text, r.error_message,
+                   sc.strategy_config_id, sc.parameters AS selected_parameters,
+                   ot.fitness_score AS best_fitness
+            FROM quant.optimization_runs r
+            LEFT JOIN quant.strategy_configs sc ON r.optimization_run_id = sc.optimization_run_id
+            LEFT JOIN quant.optimization_trials ot ON sc.selected_trial_id = ot.trial_id
+            WHERE r.optimization_run_id = :run_id;
+        """), {"run_id": run_id}).mappings().first()
+
+        if not run:
+            raise HTTPException(404, detail=f"Optimization run #{run_id} not found.")
+
+        return dict(run)
 
 
 # Static frontend (must be mounted last so it does not shadow /api)

@@ -736,13 +736,13 @@ def get_calibration_metrics(
     include_out_of_sample: bool = True
 ) -> dict:
     """Retrieve resolved predictions from storage and return evaluated calibration metrics."""
-    is_prod_db = (config.DB_PATH == config.BASE_DIR / "investopak.db")
-    cache_key = (str(config.DB_PATH), ticker.upper() if ticker else None, source, n_bins, include_out_of_sample)
-    if is_prod_db and cache_key in _calibration_metrics_cache:
+    use_cache = getattr(config, "USE_DISK_CACHE", True)
+    cache_key = (str(config.DATABASE_URL), ticker.upper() if ticker else None, source, n_bins, include_out_of_sample)
+    if use_cache and cache_key in _calibration_metrics_cache:
         return _calibration_metrics_cache[cache_key]
 
     disk_cache_file = config.CACHE_DIR / f"calib_{cache_key[1]}_{cache_key[2]}_{cache_key[3]}_{cache_key[4]}.json"
-    if is_prod_db and config.USE_DISK_CACHE and disk_cache_file.exists():
+    if use_cache and disk_cache_file.exists():
         try:
             import json
             with disk_cache_file.open("r", encoding="utf-8") as f:
@@ -770,7 +770,7 @@ def get_calibration_metrics(
     res = evaluate_calibration(records, n_bins=n_bins, include_out_of_sample=include_out_of_sample)
     res["filter"] = {"ticker": ticker.upper() if ticker else None, "source": source}
     
-    if is_prod_db:
+    if use_cache:
         _calibration_metrics_cache[cache_key] = res
         if config.USE_DISK_CACHE:
             try:

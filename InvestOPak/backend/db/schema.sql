@@ -1,606 +1,639 @@
--- ==============================================================================
--- INVESTOPAK - Enterprise Relational Database Schema (PostgreSQL 15+)
--- Tailored for Pakistan Stock Exchange (PSX) AI Decision-Support Platform
---
--- DESIGN DECISIONS IMPLEMENTED:
--- 1. OPTIMIZATION: Supports both stock-specific (per_stock) and shared basket GA modes.
--- 2. HISTORICAL DATA: Preserves raw exchange data; adjusted series live side-by-side without overwriting.
--- 3. REPRODUCIBILITY: Every model run, GA trial, and backtest logs git commit hash, random seed,
---    exact parameter snapshot, and data cutoff timestamp.
--- 4. SCOPE: Phase 1 (Core Quantitative Engine: 18 tables) implemented first;
---    Phase 2 (News Sentiment & Multi-User Portfolios: 10 tables) modularly separated.
--- 5. ZERO LOOKAHEAD BIAS: Enforced with explicit publishing / cutoff timestamp validation.
--- ==============================================================================
+/*
+===============================================================================
+InvestOPak PostgreSQL Starter Schema
+Version: 1.0
+Purpose: Initial database foundation for the InvestOPak FYP.
+Target: PostgreSQL 15+ (Supabase-compatible with authentication notes below).
 
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+IMPORTANT BEFORE RUNNING
+1. Connect to the intended database (for example, investopak) first.
+2. This script creates schemas/tables/indexes; it does NOT create the database.
+3. It is intended for a NEW database. IF NOT EXISTS does not migrate existing
+   tables or add missing constraints to tables that already exist.
+4. pgvector is optional for the rest of the schema. If CREATE EXTENSION vector
+   fails, comment out that statement, the chunk_embeddings table, and its
+   vector index until pgvector is available.
+5. The vector column below assumes 1536-dimensional embeddings. Change this
+   dimension to match the embedding model actually selected by the project.
+6. Supabase Auth integration is not wired automatically here. Before enabling
+   Supabase authentication, decide whether app.users.user_id should reference
+   auth.users(id) and use the authenticated user's UUID. Add RLS policies before
+   exposing tables directly to clients.
+7. This schema does not execute real broker trades and does not guarantee
+   investment returns.
 
--- ==============================================================================
--- UTILITY FUNCTIONS & TRIGGER PROCEDURES
--- ==============================================================================
+Architecture:
+  app      - users, preferences, watchlists, portfolios, documents
+  market   - stocks, daily OHLCV, financials, corporate actions, quotes, imports
+  quant    - dataset/model versions, GA runs/trials, backtests, predictions
+  research - news, sentiment, document chunks, embeddings, analysis evidence
 
-CREATE OR REPLACE FUNCTION update_updated_at_column()
-RETURNS TRIGGER AS $$
-BEGIN
-    NEW.updated_at = CURRENT_TIMESTAMP;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
+Design notes:
+- Daily OHLCV is stored in one shared table, not one table per stock.
+- Price-series type and source are explicit so raw and adjusted prices do not
+  silently overwrite one another.
+- Large uploaded files and model artifacts should normally live in object/file
+  storage; PostgreSQL stores their URI and metadata.
+- Long-running GA/backtest/RAG work should run in background Python workers.
+===============================================================================
+*/
 
--- ==============================================================================
--- PHASE 1: CORE QUANTITATIVE & DECISION PLATFORM (TABLES 1 - 18)
--- ==============================================================================
+BEGIN;
 
--- ------------------------------------------------------------------------------
--- MODULE 1: HISTORICAL MARKET DATA & PSX ASSET UNIVERSE
--- ------------------------------------------------------------------------------
+-- Extensions. pgvector is optional; remove/comment this line if unavailable.
+-- CREATE EXTENSION IF NOT EXISTS vector; -- (pgvector optional, uncomment when pgvector is installed)
 
--- 1. Stocks & Market Indices Universe
-CREATE TABLE IF NOT EXISTS stocks (
-    stock_id            BIGSERIAL PRIMARY KEY,
-    symbol              VARCHAR(20) NOT NULL UNIQUE,       -- E.g. 'OGDC', 'LUCK', 'SYS', 'KSE100'
-    company_name        VARCHAR(255) NOT NULL,
-    sector              VARCHAR(100),                      -- E.g. 'Commercial Banks', 'Cement', 'Technology'
-    exchange            VARCHAR(20) NOT NULL DEFAULT 'PSX',
-    asset_type          VARCHAR(20) NOT NULL DEFAULT 'equity'
-                        CHECK (asset_type IN ('equity', 'index', 'etf', 'debt', 'mutual_fund')),
-    is_tradable         BOOLEAN NOT NULL DEFAULT TRUE,     -- FALSE for benchmark indices (KSE100)
-    currency            CHAR(3) NOT NULL DEFAULT 'PKR',
-    lot_size            INTEGER NOT NULL DEFAULT 500 CHECK (lot_size > 0), -- PSX regular market lot
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE SCHEMA IF NOT EXISTS app;
+CREATE SCHEMA IF NOT EXISTS market;
+CREATE SCHEMA IF NOT EXISTS quant;
+CREATE SCHEMA IF NOT EXISTS research;
+
+-- ============================================================================
+-- MARKET DATA
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS market.stocks (
+    stock_id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    symbol         VARCHAR(30) NOT NULL UNIQUE,
+    company_name   TEXT NOT NULL,
+    sector         TEXT,
+    exchange       VARCHAR(30) NOT NULL DEFAULT 'PSX',
+    currency       CHAR(3) NOT NULL DEFAULT 'PKR',
+    is_active      BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_stocks_sector ON stocks(sector);
-CREATE INDEX IF NOT EXISTS idx_stocks_asset_type ON stocks(asset_type);
-CREATE INDEX IF NOT EXISTS idx_stocks_symbol ON stocks(symbol);
-CREATE INDEX IF NOT EXISTS idx_stocks_active ON stocks(is_active) WHERE is_active = TRUE;
-
--- 2. Data Sources Registry
-CREATE TABLE IF NOT EXISTS data_sources (
-    source_id           BIGSERIAL PRIMARY KEY,
-    source_name         VARCHAR(100) NOT NULL UNIQUE,      -- E.g. 'PSX_Portal', 'Sarmaaya_Historical', 'DirectFeed'
-    source_type         VARCHAR(50) NOT NULL
-                        CHECK (source_type IN ('official_exchange', 'scraping', 'vendor_csv', 'live_websocket', 'manual_upload')),
-    source_url          TEXT,
-    description         TEXT,
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS market.data_sources (
+    source_id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    source_name    TEXT NOT NULL UNIQUE,
+    source_type    TEXT NOT NULL
+                   CHECK (source_type IN (
+                       'price_provider', 'financial_provider',
+                       'news_provider', 'manual', 'other'
+                   )),
+    source_url     TEXT,
+    is_active      BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 3. Price Bars (Raw & Adjusted Series Preserved Concurrently)
-CREATE TABLE IF NOT EXISTS price_bars (
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    bar_time            TIMESTAMPTZ NOT NULL,              -- Market trading date
-    interval            VARCHAR(10) NOT NULL DEFAULT '1d', -- '1d', '1h', '5m', '15m'
-    adjustment_type     VARCHAR(20) NOT NULL DEFAULT 'raw'
-                        CHECK (adjustment_type IN ('raw', 'split_adjusted', 'total_return')),
-    open_price          NUMERIC(18,4) NOT NULL CHECK (open_price > 0),
-    high_price          NUMERIC(18,4) NOT NULL CHECK (high_price > 0),
-    low_price           NUMERIC(18,4) NOT NULL CHECK (low_price > 0),
-    close_price         NUMERIC(18,4) NOT NULL CHECK (close_price > 0),
-    volume              BIGINT NOT NULL DEFAULT 0 CHECK (volume >= 0),
-    turnover_value      NUMERIC(24,2) DEFAULT 0 CHECK (turnover_value >= 0), -- Total PKR traded
-    trades_count        INTEGER DEFAULT 0 CHECK (trades_count >= 0),
-    source_id           BIGINT REFERENCES data_sources(source_id) ON DELETE SET NULL,
-    fetched_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (stock_id, interval, bar_time, adjustment_type),
-    CONSTRAINT chk_price_envelope CHECK (
-        high_price >= low_price AND
-        high_price >= open_price AND
-        high_price >= close_price AND
-        low_price <= open_price AND
-        low_price <= close_price
+-- One row per stock/date/series/provider.
+CREATE TABLE IF NOT EXISTS market.price_bars (
+    price_bar_id   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    stock_id       BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    bar_date       DATE NOT NULL,
+    series_type    VARCHAR(30) NOT NULL DEFAULT 'raw'
+                   CHECK (series_type IN (
+                       'raw', 'split_adjusted',
+                       'dividend_adjusted', 'total_return'
+                   )),
+    source_id      BIGINT NOT NULL REFERENCES market.data_sources(source_id),
+    open_price     NUMERIC(18,6) NOT NULL CHECK (open_price >= 0),
+    high_price     NUMERIC(18,6) NOT NULL CHECK (high_price >= 0),
+    low_price      NUMERIC(18,6) NOT NULL CHECK (low_price >= 0),
+    close_price    NUMERIC(18,6) NOT NULL CHECK (close_price >= 0),
+    volume         BIGINT CHECK (volume >= 0),
+    ingested_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT uq_price_bar
+        UNIQUE (stock_id, bar_date, series_type, source_id),
+    CONSTRAINT ck_price_bar_range CHECK (
+        high_price >= low_price
+        AND high_price >= open_price
+        AND high_price >= close_price
+        AND low_price <= open_price
+        AND low_price <= close_price
     )
 );
 
-CREATE INDEX IF NOT EXISTS idx_price_bars_lookup ON price_bars(stock_id, adjustment_type, bar_time DESC);
-CREATE INDEX IF NOT EXISTS idx_price_bars_time ON price_bars(bar_time DESC);
+CREATE INDEX IF NOT EXISTS idx_price_bars_stock_date
+    ON market.price_bars (stock_id, bar_date DESC);
+CREATE INDEX IF NOT EXISTS idx_price_bars_date
+    ON market.price_bars (bar_date DESC);
 
--- 4. Corporate Actions
-CREATE TABLE IF NOT EXISTS corporate_actions (
-    corporate_action_id BIGSERIAL PRIMARY KEY,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    action_type         VARCHAR(30) NOT NULL
-                        CHECK (action_type IN ('cash_dividend', 'bonus_issue', 'split', 'right_issue', 'capital_reduction')),
-    ex_date             DATE NOT NULL,
-    record_date         DATE,
-    announcement_date   DATE,
-    cash_dividend       NUMERIC(18,4),                     -- Dividend in PKR per share
-    bonus_percentage    NUMERIC(8,4),                      -- E.g. 10.0 for 10% bonus
-    split_ratio         NUMERIC(18,8),                     -- E.g. 2.0 for 2-for-1 split
-    right_ratio         NUMERIC(18,8),
-    right_price         NUMERIC(18,4),
-    details             JSONB DEFAULT '{}'::jsonb,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS market.corporate_actions (
+    action_id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    stock_id        BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    source_id       BIGINT REFERENCES market.data_sources(source_id),
+    action_type     VARCHAR(30) NOT NULL
+                    CHECK (action_type IN (
+                        'dividend', 'stock_split', 'bonus',
+                        'rights_issue', 'other'
+                    )),
+    ex_date         DATE NOT NULL,
+    cash_dividend   NUMERIC(18,6) CHECK (cash_dividend >= 0),
+    split_ratio     NUMERIC(18,8) CHECK (split_ratio > 0),
+    details         JSONB NOT NULL DEFAULT '{}'::JSONB,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_corporate_actions_stock_date
+    ON market.corporate_actions (stock_id, ex_date DESC);
+
+CREATE TABLE IF NOT EXISTS market.financial_statements (
+    statement_id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    stock_id           BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    source_id          BIGINT REFERENCES market.data_sources(source_id),
+    statement_type     VARCHAR(30) NOT NULL
+                       CHECK (statement_type IN (
+                           'income', 'balance_sheet', 'cash_flow', 'other'
+                       )),
+    period_start       DATE,
+    period_end         DATE NOT NULL,
+    published_at       TIMESTAMPTZ,
+    currency           CHAR(3) NOT NULL DEFAULT 'PKR',
+    revenue            NUMERIC(22,4),
+    net_income         NUMERIC(22,4),
+    eps                NUMERIC(18,6),
+    total_assets       NUMERIC(22,4),
+    total_liabilities  NUMERIC(22,4),
+    operating_cash_flow NUMERIC(22,4),
+    raw_data           JSONB NOT NULL DEFAULT '{}'::JSONB,
+    ingested_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CHECK (period_start IS NULL OR period_start <= period_end)
+);
+CREATE INDEX IF NOT EXISTS idx_financial_statements_stock_period
+    ON market.financial_statements
+       (stock_id, period_end DESC, published_at DESC);
+
+-- Snapshots from a quote provider; do not store every tick unless required.
+CREATE TABLE IF NOT EXISTS market.quote_snapshots (
+    quote_id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    stock_id       BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    source_id      BIGINT REFERENCES market.data_sources(source_id),
+    quoted_at      TIMESTAMPTZ NOT NULL,
+    last_price     NUMERIC(18,6) CHECK (last_price >= 0),
+    bid_price      NUMERIC(18,6) CHECK (bid_price >= 0),
+    ask_price      NUMERIC(18,6) CHECK (ask_price >= 0),
+    day_volume     BIGINT CHECK (day_volume >= 0),
+    raw_data       JSONB NOT NULL DEFAULT '{}'::JSONB,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_quote_snapshots_stock_time
+    ON market.quote_snapshots (stock_id, quoted_at DESC);
+
+CREATE TABLE IF NOT EXISTS market.ingestion_runs (
+    ingestion_run_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    source_id        BIGINT REFERENCES market.data_sources(source_id),
+    dataset_type     VARCHAR(30) NOT NULL
+                     CHECK (dataset_type IN (
+                         'daily_prices', 'financials', 'quotes',
+                         'corporate_actions', 'other'
+                     )),
+    status           VARCHAR(20) NOT NULL DEFAULT 'running'
+                     CHECK (status IN ('running', 'completed', 'failed', 'partial')),
+    started_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    finished_at      TIMESTAMPTZ,
+    records_read     BIGINT NOT NULL DEFAULT 0 CHECK (records_read >= 0),
+    records_inserted BIGINT NOT NULL DEFAULT 0 CHECK (records_inserted >= 0),
+    records_updated  BIGINT NOT NULL DEFAULT 0 CHECK (records_updated >= 0),
+    records_skipped  BIGINT NOT NULL DEFAULT 0 CHECK (records_skipped >= 0),
+    error_message    TEXT,
+    metadata         JSONB NOT NULL DEFAULT '{}'::JSONB,
+    CHECK (finished_at IS NULL OR finished_at >= started_at)
+);
+CREATE INDEX IF NOT EXISTS idx_ingestion_runs_source_time
+    ON market.ingestion_runs (source_id, started_at DESC);
+
+-- ============================================================================
+-- APPLICATION / USER DATA
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS app.users (
+    user_id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    auth_provider    VARCHAR(50) NOT NULL DEFAULT 'supabase',
+    auth_subject     TEXT NOT NULL,
+    email            TEXT,
+    account_status   VARCHAR(20) NOT NULL DEFAULT 'active'
+                     CHECK (account_status IN ('active', 'suspended', 'closed')),
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (auth_provider, auth_subject)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_app_users_email_lower
+    ON app.users (LOWER(email))
+    WHERE email IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS app.investment_preferences (
+    user_id          UUID PRIMARY KEY REFERENCES app.users(user_id) ON DELETE CASCADE,
+    investment_goal  VARCHAR(30),
+    risk_profile     VARCHAR(20)
+                     CHECK (risk_profile IS NULL OR risk_profile IN ('low', 'moderate', 'high')),
+    horizon_days     INTEGER CHECK (horizon_days IS NULL OR horizon_days > 0),
+    preferences      JSONB NOT NULL DEFAULT '{}'::JSONB,
+    updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_corp_actions_stock ON corporate_actions(stock_id, ex_date DESC);
-
--- 5. Financial Statements (Fundamental Ratios with Lookahead Barrier)
-CREATE TABLE IF NOT EXISTS financial_statements (
-    financial_statement_id BIGSERIAL PRIMARY KEY,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    statement_type      VARCHAR(20) NOT NULL
-                        CHECK (statement_type IN ('quarterly', 'half_yearly', 'annual', 'ttm')),
-    fiscal_year         SMALLINT NOT NULL CHECK (fiscal_year >= 1990),
-    fiscal_quarter      SMALLINT NOT NULL DEFAULT 0 CHECK (fiscal_quarter BETWEEN 0 AND 4), -- 0 = Full Year
-    period_end          DATE NOT NULL,
-    published_at        TIMESTAMPTZ NOT NULL,              -- Lookahead barrier: must be <= as_of
-    revenue             NUMERIC(24,2),
-    net_income          NUMERIC(24,2),
-    total_assets        NUMERIC(24,2),
-    total_debt          NUMERIC(24,2),
-    equity              NUMERIC(24,2),
-    eps                 NUMERIC(18,4),
-    book_value_per_share NUMERIC(18,4),
-    pe_ratio            NUMERIC(18,4),
-    pb_ratio            NUMERIC(18,4),
-    roe                 NUMERIC(8,4),
-    raw_data            JSONB DEFAULT '{}'::jsonb,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT uq_fin_statements UNIQUE (stock_id, statement_type, fiscal_year, fiscal_quarter)
+CREATE TABLE IF NOT EXISTS app.watchlists (
+    watchlist_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id      UUID NOT NULL REFERENCES app.users(user_id) ON DELETE CASCADE,
+    name         TEXT NOT NULL,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (user_id, name)
 );
 
-CREATE INDEX IF NOT EXISTS idx_fin_stmt_published ON financial_statements(stock_id, published_at DESC);
+CREATE TABLE IF NOT EXISTS app.watchlist_items (
+    watchlist_id BIGINT NOT NULL REFERENCES app.watchlists(watchlist_id) ON DELETE CASCADE,
+    stock_id     BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    added_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (watchlist_id, stock_id)
+);
+CREATE INDEX IF NOT EXISTS idx_watchlist_items_stock
+    ON app.watchlist_items (stock_id);
 
-
--- ------------------------------------------------------------------------------
--- MODULE 2: TECHNICAL INDICATORS & MARKET REGIME DETECTION (HMM)
--- ------------------------------------------------------------------------------
-
--- 6. Indicator Definitions Registry
-CREATE TABLE IF NOT EXISTS indicator_definitions (
-    indicator_id        BIGSERIAL PRIMARY KEY,
-    name                VARCHAR(50) NOT NULL,              -- 'rsi', 'macd', 'ema', 'bb', 'adx', 'obv', 'atr', 'stoch'
-    display_name        VARCHAR(100) NOT NULL,
-    category            VARCHAR(50) NOT NULL
-                        CHECK (category IN ('momentum', 'trend', 'volatility', 'volume', 'custom')),
-    description         TEXT,
-    formula_version     VARCHAR(50) NOT NULL DEFAULT 'v1',
-    default_parameters  JSONB NOT NULL DEFAULT '{}'::jsonb,
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT uq_indicator_def UNIQUE (name, formula_version)
+CREATE TABLE IF NOT EXISTS app.portfolios (
+    portfolio_id  BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id       UUID NOT NULL REFERENCES app.users(user_id) ON DELETE CASCADE,
+    name          TEXT NOT NULL,
+    base_currency CHAR(3) NOT NULL DEFAULT 'PKR',
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (user_id, name)
 );
 
--- 7. Indicator Values (Surrogate Key + Parameter Hash to avoid JSONB in PK)
-CREATE TABLE IF NOT EXISTS indicator_values (
-    indicator_val_id    BIGSERIAL PRIMARY KEY,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    bar_time            TIMESTAMPTZ NOT NULL,
-    indicator_id        BIGINT NOT NULL REFERENCES indicator_definitions(indicator_id) ON DELETE CASCADE,
-    parameters_hash     VARCHAR(64) NOT NULL,              -- SHA-256 hash of canonical parameter JSON
-    parameters          JSONB NOT NULL,                    -- Frozen parameters snapshot
-    primary_value       NUMERIC(24,8),                     -- Main line (e.g. RSI, EMA)
-    extra_values        JSONB DEFAULT '{}'::jsonb,         -- Multi-output signals: {"signal": ..., "hist": ...}
-    calculated_at       TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT uq_indicator_values UNIQUE (stock_id, bar_time, indicator_id, parameters_hash)
+-- This records simulated/user-entered transactions; it does not place broker orders.
+CREATE TABLE IF NOT EXISTS app.portfolio_transactions (
+    transaction_id   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    portfolio_id     BIGINT NOT NULL REFERENCES app.portfolios(portfolio_id) ON DELETE CASCADE,
+    stock_id         BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    transaction_type VARCHAR(10) NOT NULL CHECK (transaction_type IN ('buy', 'sell')),
+    quantity         NUMERIC(22,8) NOT NULL CHECK (quantity > 0),
+    unit_price       NUMERIC(18,6) NOT NULL CHECK (unit_price >= 0),
+    fees             NUMERIC(18,6) NOT NULL DEFAULT 0 CHECK (fees >= 0),
+    executed_at      TIMESTAMPTZ NOT NULL,
+    notes            TEXT,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_portfolio_transactions_portfolio_time
+    ON app.portfolio_transactions (portfolio_id, executed_at DESC);
+
+CREATE TABLE IF NOT EXISTS app.documents (
+    document_id       UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id           UUID REFERENCES app.users(user_id) ON DELETE SET NULL,
+    original_name     TEXT NOT NULL,
+    storage_uri       TEXT NOT NULL,
+    document_type     VARCHAR(50),
+    content_hash      VARCHAR(128),
+    processing_status VARCHAR(20) NOT NULL DEFAULT 'pending'
+                      CHECK (processing_status IN ('pending', 'processing', 'completed', 'failed')),
+    uploaded_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    processed_at      TIMESTAMPTZ,
+    metadata          JSONB NOT NULL DEFAULT '{}'::JSONB
+);
+CREATE INDEX IF NOT EXISTS idx_documents_user_uploaded
+    ON app.documents (user_id, uploaded_at DESC);
+
+-- ============================================================================
+-- QUANTITATIVE MODELS / GA / BACKTESTING
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS quant.dataset_versions (
+    dataset_version_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    dataset_name       TEXT NOT NULL,
+    manifest_uri      TEXT,
+    data_start_date   DATE,
+    data_end_date     DATE,
+    code_version      TEXT,
+    created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    metadata          JSONB NOT NULL DEFAULT '{}'::JSONB,
+    CHECK (data_start_date IS NULL OR data_end_date IS NULL OR data_start_date <= data_end_date)
 );
 
-CREATE INDEX IF NOT EXISTS idx_ind_vals_lookup ON indicator_values(stock_id, indicator_id, bar_time DESC);
-
--- 8. Regime Model Runs (Ensemble Gaussian HMM with Versioning)
-CREATE TABLE IF NOT EXISTS regime_model_runs (
-    regime_model_run_id BIGSERIAL PRIMARY KEY,
-    model_version       VARCHAR(100) NOT NULL UNIQUE,      -- E.g. 'hmm_ensemble_5seed_v1'
-    algorithm           VARCHAR(50) NOT NULL DEFAULT 'EnsembleGaussianHMM',
-    num_states          SMALLINT NOT NULL DEFAULT 3 CHECK (num_states BETWEEN 2 AND 6),
-    training_start      DATE NOT NULL,
-    training_end        DATE NOT NULL,
-    num_seeds           SMALLINT NOT NULL DEFAULT 5,       -- Soft voting across N seeds (seeds: 0,1,2,3,4)
-    feature_names       JSONB NOT NULL,                    -- ["trend", "volatility", "momentum"]
-    configuration       JSONB NOT NULL,                    -- {"smoothing_window": 5, "features_type": "trend_scaled"}
-    metrics             JSONB NOT NULL DEFAULT '{}'::jsonb,-- Log-likelihood, BIC, AIC
-    code_version        VARCHAR(100) NOT NULL,             -- Git commit hash for exact reproducibility
-    trained_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS quant.feature_sets (
+    feature_set_id     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name               TEXT NOT NULL,
+    version            TEXT NOT NULL,
+    description        TEXT,
+    feature_definition JSONB NOT NULL DEFAULT '{}'::JSONB,
+    created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (name, version)
 );
 
--- 9. Market Regime Predictions & Probabilities
-CREATE TABLE IF NOT EXISTS market_regime_predictions (
-    prediction_id       BIGSERIAL PRIMARY KEY,
-    regime_model_run_id BIGINT NOT NULL REFERENCES regime_model_runs(regime_model_run_id) ON DELETE CASCADE,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    bar_time            TIMESTAMPTZ NOT NULL,              -- As-of date
-    regime_code         VARCHAR(30) NOT NULL CHECK (regime_code IN ('Bullish', 'Sideways', 'Bearish')),
-    raw_confidence      NUMERIC(6,5) NOT NULL CHECK (raw_confidence BETWEEN 0 AND 1),
-    prob_bullish        NUMERIC(6,5) NOT NULL CHECK (prob_bullish BETWEEN 0 AND 1),
-    prob_sideways       NUMERIC(6,5) NOT NULL CHECK (prob_sideways BETWEEN 0 AND 1),
-    prob_bearish        NUMERIC(6,5) NOT NULL CHECK (prob_bearish BETWEEN 0 AND 1),
-    model_agreement     NUMERIC(6,5) CHECK (model_agreement BETWEEN 0 AND 1), -- Seed consensus (e.g. 0.8 = 4 of 5 agreed)
-    features_snapshot   JSONB DEFAULT '{}'::jsonb,
-    generated_at        TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT uq_regime_pred UNIQUE (regime_model_run_id, stock_id, bar_time),
-    CONSTRAINT chk_prob_sum CHECK (
-        ABS((prob_bullish + prob_sideways + prob_bearish) - 1.0) < 0.05
-    )
+CREATE TABLE IF NOT EXISTS quant.model_versions (
+    model_version_id    BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    model_type          VARCHAR(40) NOT NULL
+                        CHECK (model_type IN (
+                            'hmm', 'forecast', 'sentiment', 'embedding',
+                            'classifier', 'other'
+                        )),
+    version_name        TEXT NOT NULL,
+    feature_set_id      BIGINT REFERENCES quant.feature_sets(feature_set_id),
+    artifact_uri        TEXT,
+    configuration       JSONB NOT NULL DEFAULT '{}'::JSONB,
+    training_dataset_id BIGINT REFERENCES quant.dataset_versions(dataset_version_id),
+    trained_at          TIMESTAMPTZ,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (model_type, version_name)
 );
 
-CREATE INDEX IF NOT EXISTS idx_regime_pred_lookup ON market_regime_predictions(stock_id, bar_time DESC);
-
-
--- ------------------------------------------------------------------------------
--- MODULE 3: QUANTITATIVE PROBABILITY CALIBRATION ENGINE
--- ------------------------------------------------------------------------------
-
--- 10. Calibration Models (Platt Scaling, ECE, Brier Score)
-CREATE TABLE IF NOT EXISTS calibration_models (
-    calibration_model_id BIGSERIAL PRIMARY KEY,
-    model_version       VARCHAR(100) NOT NULL UNIQUE,      -- E.g. 'platt_pooled_v1'
-    method              VARCHAR(50) NOT NULL DEFAULT 'platt_scaling'
-                        CHECK (method IN ('platt_scaling', 'regime_specific_platt', 'isotonic')),
-    regime_model_run_id BIGINT REFERENCES regime_model_runs(regime_model_run_id) ON DELETE SET NULL,
-    sample_size         INTEGER NOT NULL CHECK (sample_size > 0),
-    brier_score_raw     NUMERIC(10,6),
-    brier_score_calib   NUMERIC(10,6),
-    ece_raw             NUMERIC(10,6),                     -- Expected Calibration Error (Raw)
-    ece_calib           NUMERIC(10,6),                     -- Expected Calibration Error (Calibrated)
-    log_loss_raw        NUMERIC(10,6),
-    log_loss_calib      NUMERIC(10,6),
-    auc_roc             NUMERIC(10,6),
-    scaling_parameters  JSONB NOT NULL,                    -- {"A": -1.23, "B": 0.45}
-    reliability_bins    JSONB NOT NULL DEFAULT '[]'::jsonb,-- 10 bins: [{bin, mean_conf, accuracy, count, gap}]
-    code_version        VARCHAR(100) NOT NULL,             -- Git commit hash
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS quant.model_evaluations (
+    evaluation_id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    model_version_id   BIGINT NOT NULL REFERENCES quant.model_versions(model_version_id),
+    dataset_version_id BIGINT REFERENCES quant.dataset_versions(dataset_version_id),
+    evaluation_start   DATE,
+    evaluation_end     DATE,
+    evaluation_method  TEXT,
+    metrics            JSONB NOT NULL DEFAULT '{}'::JSONB,
+    created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CHECK (evaluation_start IS NULL OR evaluation_end IS NULL OR evaluation_start <= evaluation_end)
 );
 
--- 11. Calibrated Regime Inferences & Out-of-Sample Hit Tracking
-CREATE TABLE IF NOT EXISTS calibrated_predictions (
-    calibrated_pred_id  BIGSERIAL PRIMARY KEY,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    as_of_time          TIMESTAMPTZ NOT NULL,
-    source              VARCHAR(30) NOT NULL DEFAULT 'live'
-                        CHECK (source IN ('live', 'walkforward', 'historical_eval')),
-    regime_code         VARCHAR(30) NOT NULL CHECK (regime_code IN ('Bullish', 'Sideways', 'Bearish')),
-    raw_confidence      NUMERIC(6,5) NOT NULL CHECK (raw_confidence BETWEEN 0 AND 1),
-    calibration_model_id BIGINT REFERENCES calibration_models(calibration_model_id) ON DELETE SET NULL,
-    calibrated_prob     NUMERIC(6,5) CHECK (calibrated_prob BETWEEN 0 AND 1),
-    target_horizon_days INTEGER NOT NULL DEFAULT 20 CHECK (target_horizon_days > 0),
-    fwd_return          NUMERIC(18,6),                     -- Realized return over next 20 trading days
-    hit                 SMALLINT CHECK (hit IN (0, 1)),    -- 1 if realized return matches regime rule, else 0
-    resolved            BOOLEAN NOT NULL DEFAULT FALSE,
-    evaluated_at        TIMESTAMPTZ,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT uq_calib_pred UNIQUE (stock_id, as_of_time, source)
+CREATE TABLE IF NOT EXISTS quant.optimization_runs (
+    optimization_run_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    dataset_version_id  BIGINT NOT NULL REFERENCES quant.dataset_versions(dataset_version_id),
+    feature_set_id      BIGINT REFERENCES quant.feature_sets(feature_set_id),
+    optimization_mode   VARCHAR(20) NOT NULL CHECK (optimization_mode IN ('shared', 'per_stock')),
+    random_seed         BIGINT NOT NULL,
+    population_size     INTEGER NOT NULL CHECK (population_size > 0),
+    generations         INTEGER NOT NULL CHECK (generations > 0),
+    objective_config    JSONB NOT NULL,
+    code_version        TEXT,
+    status              VARCHAR(20) NOT NULL DEFAULT 'queued'
+                        CHECK (status IN ('queued', 'running', 'completed', 'failed', 'cancelled')),
+    started_at          TIMESTAMPTZ,
+    finished_at         TIMESTAMPTZ,
+    error_message       TEXT,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CHECK (finished_at IS NULL OR started_at IS NULL OR finished_at >= started_at)
 );
+CREATE INDEX IF NOT EXISTS idx_optimization_runs_status
+    ON quant.optimization_runs (status, created_at DESC);
 
-CREATE INDEX IF NOT EXISTS idx_calib_pred_eval ON calibrated_predictions(stock_id, resolved, as_of_time);
-CREATE INDEX IF NOT EXISTS idx_calib_pred_source ON calibrated_predictions(source, resolved);
-
-
--- ------------------------------------------------------------------------------
--- MODULE 4: GENETIC ALGORITHM (GA-LITE) PARAMETER TUNING
--- ------------------------------------------------------------------------------
-
--- 12. Optimization Runs (Supports Stock-Specific & Shared Modes)
-CREATE TABLE IF NOT EXISTS optimization_runs (
-    optimization_run_id BIGSERIAL PRIMARY KEY,
-    run_name            VARCHAR(100) NOT NULL,
-    optimization_mode   VARCHAR(20) NOT NULL CHECK (optimization_mode IN ('per_stock', 'shared')),
-    training_start      DATE NOT NULL,
-    training_end        DATE NOT NULL,
-    validation_start    DATE,
-    validation_end      DATE,
-    population_size     INTEGER NOT NULL DEFAULT 30 CHECK (population_size > 0),
-    generations         INTEGER NOT NULL DEFAULT 20 CHECK (generations > 0),
-    random_seed         INTEGER NOT NULL DEFAULT 42,
-    objective_name      VARCHAR(100) NOT NULL DEFAULT 'sharpe_ratio_with_complexity_penalty',
-    configuration       JSONB NOT NULL,                    -- Mutation rate, crossover, elite_count
-    status              VARCHAR(20) NOT NULL DEFAULT 'pending'
-                        CHECK (status IN ('pending', 'running', 'completed', 'failed')),
-    best_fitness        NUMERIC(24,10),
-    code_version        VARCHAR(100) NOT NULL,             -- Git commit hash
-    data_cutoff_time    TIMESTAMPTZ NOT NULL,              -- Data cutoff for zero lookahead
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
--- 13. Optimization Run Stocks (Junction Table for per_stock & shared modes)
-CREATE TABLE IF NOT EXISTS optimization_run_stocks (
-    optimization_run_id BIGINT NOT NULL REFERENCES optimization_runs(optimization_run_id) ON DELETE CASCADE,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    stock_role          VARCHAR(20) NOT NULL DEFAULT 'target' CHECK (stock_role IN ('target', 'basket_member')),
+CREATE TABLE IF NOT EXISTS quant.optimization_run_stocks (
+    optimization_run_id BIGINT NOT NULL REFERENCES quant.optimization_runs(optimization_run_id) ON DELETE CASCADE,
+    stock_id            BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    stock_role          VARCHAR(20) NOT NULL DEFAULT 'evaluation'
+                        CHECK (stock_role IN ('training', 'validation', 'evaluation')),
     PRIMARY KEY (optimization_run_id, stock_id)
 );
 
--- 14. Strategy Configurations (Frozen Best Genomes per Stock or Shared)
-CREATE TABLE IF NOT EXISTS strategy_configs (
-    strategy_config_id  BIGSERIAL PRIMARY KEY,
-    config_name         VARCHAR(100) NOT NULL,
-    optimization_run_id BIGINT NOT NULL REFERENCES optimization_runs(optimization_run_id) ON DELETE CASCADE,
-    stock_id            BIGINT REFERENCES stocks(stock_id) ON DELETE SET NULL, -- NULL for shared configurations
-    parameters          JSONB NOT NULL,                    -- Frozen indicator & threshold settings
-    inclusion_bits      JSONB NOT NULL,                    -- {"include_rsi": 1, "include_macd": 1, "include_ema": 1}
-    train_metrics       JSONB DEFAULT '{}'::jsonb,         -- In-sample fitness & trades
-    test_metrics        JSONB DEFAULT '{}'::jsonb,         -- Out-of-sample test results (vs Buy&Hold & Presets)
-    verdict             TEXT,                              -- Honest outcome description
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS quant.optimization_trials (
+    trial_id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    optimization_run_id  BIGINT NOT NULL REFERENCES quant.optimization_runs(optimization_run_id) ON DELETE CASCADE,
+    generation           INTEGER NOT NULL CHECK (generation >= 0),
+    candidate_number     INTEGER NOT NULL CHECK (candidate_number >= 0),
+    parameters           JSONB NOT NULL,
+    fitness_score        DOUBLE PRECISION,
+    metrics              JSONB NOT NULL DEFAULT '{}'::JSONB,
+    is_valid             BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (optimization_run_id, generation, candidate_number),
+    UNIQUE (optimization_run_id, trial_id)
+);
+CREATE INDEX IF NOT EXISTS idx_optimization_trials_run_fitness
+    ON quant.optimization_trials (optimization_run_id, fitness_score DESC);
+
+CREATE TABLE IF NOT EXISTS quant.strategy_configs (
+    strategy_config_id   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    optimization_run_id  BIGINT NOT NULL REFERENCES quant.optimization_runs(optimization_run_id),
+    selected_trial_id    BIGINT NOT NULL,
+    stock_id             BIGINT REFERENCES market.stocks(stock_id),
+    config_version       INTEGER NOT NULL DEFAULT 1 CHECK (config_version > 0),
+    parameters           JSONB NOT NULL,
+    created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (optimization_run_id, stock_id, config_version),
+    CONSTRAINT fk_strategy_trial_same_run
+        FOREIGN KEY (optimization_run_id, selected_trial_id)
+        REFERENCES quant.optimization_trials(optimization_run_id, trial_id)
 );
 
+CREATE TABLE IF NOT EXISTS quant.backtest_runs (
+    backtest_run_id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    strategy_config_id    BIGINT NOT NULL REFERENCES quant.strategy_configs(strategy_config_id),
+    stock_id              BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    dataset_version_id    BIGINT REFERENCES quant.dataset_versions(dataset_version_id),
+    period_start          DATE NOT NULL,
+    period_end            DATE NOT NULL,
+    transaction_cost_rate NUMERIC(12,8) NOT NULL DEFAULT 0.0025 CHECK (transaction_cost_rate >= 0),
+    status                VARCHAR(20) NOT NULL DEFAULT 'queued'
+                          CHECK (status IN ('queued', 'running', 'completed', 'failed', 'cancelled')),
+    started_at            TIMESTAMPTZ,
+    finished_at           TIMESTAMPTZ,
+    error_message         TEXT,
+    created_at            TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CHECK (period_start <= period_end),
+    CHECK (finished_at IS NULL OR started_at IS NULL OR finished_at >= started_at)
+);
+CREATE INDEX IF NOT EXISTS idx_backtest_runs_stock_period
+    ON quant.backtest_runs (stock_id, period_start, period_end);
 
--- ------------------------------------------------------------------------------
--- MODULE 5: BACKTESTING & VERIFICATION
--- ------------------------------------------------------------------------------
-
--- 15. Backtest Runs (Chronological Out-of-Sample Verification)
-CREATE TABLE IF NOT EXISTS backtest_runs (
-    backtest_run_id     BIGSERIAL PRIMARY KEY,
-    strategy_config_id  BIGINT REFERENCES strategy_configs(strategy_config_id) ON DELETE SET NULL,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    period_start        DATE NOT NULL,
-    period_end          DATE NOT NULL,
-    initial_capital     NUMERIC(18,2) NOT NULL DEFAULT 1000000.00 CHECK (initial_capital > 0),
-    transaction_cost_rate NUMERIC(10,8) NOT NULL DEFAULT 0.0025, -- 0.25% PSX fee
-    execution_lag_bars  INTEGER NOT NULL DEFAULT 1 CHECK (execution_lag_bars >= 0), -- Day t signal traded at Day t+1
-    benchmark_stock_id  BIGINT REFERENCES stocks(stock_id) ON DELETE SET NULL,     -- Benchmark index (KSE100)
-    total_return        NUMERIC(18,6),
-    annualized_return   NUMERIC(18,6),
-    sharpe_ratio        NUMERIC(18,6),
-    max_drawdown        NUMERIC(18,6),
-    win_rate            NUMERIC(6,5),
-    trades_count        INTEGER CHECK (trades_count >= 0),
-    equity_curve        JSONB DEFAULT '[]'::jsonb,
-    status              VARCHAR(20) NOT NULL DEFAULT 'completed'
-                        CHECK (status IN ('pending', 'running', 'completed', 'failed')),
-    code_version        VARCHAR(100) NOT NULL,             -- Git commit hash
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS quant.backtest_metrics (
+    backtest_run_id BIGINT NOT NULL REFERENCES quant.backtest_runs(backtest_run_id) ON DELETE CASCADE,
+    metric_name     TEXT NOT NULL,
+    metric_value    DOUBLE PRECISION,
+    details         JSONB NOT NULL DEFAULT '{}'::JSONB,
+    PRIMARY KEY (backtest_run_id, metric_name)
 );
 
-CREATE INDEX IF NOT EXISTS idx_backtest_runs_stock ON backtest_runs(stock_id, period_start, period_end);
+CREATE TABLE IF NOT EXISTS quant.backtest_trades (
+    backtest_trade_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    backtest_run_id   BIGINT NOT NULL REFERENCES quant.backtest_runs(backtest_run_id) ON DELETE CASCADE,
+    stock_id          BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    side              VARCHAR(10) NOT NULL CHECK (side IN ('buy', 'sell')),
+    trade_date        DATE NOT NULL,
+    price             NUMERIC(18,6) NOT NULL CHECK (price >= 0),
+    quantity          NUMERIC(22,8) NOT NULL CHECK (quantity > 0),
+    fees              NUMERIC(18,6) NOT NULL DEFAULT 0 CHECK (fees >= 0),
+    reason            TEXT,
+    metadata          JSONB NOT NULL DEFAULT '{}'::JSONB
+);
+CREATE INDEX IF NOT EXISTS idx_backtest_trades_run_date
+    ON quant.backtest_trades (backtest_run_id, trade_date);
 
+CREATE TABLE IF NOT EXISTS quant.predictions (
+    prediction_id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    stock_id           BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    model_version_id   BIGINT NOT NULL REFERENCES quant.model_versions(model_version_id),
+    as_of_date         DATE NOT NULL,
+    target_date        DATE,
+    horizon_days       INTEGER NOT NULL CHECK (horizon_days > 0),
+    predicted_return   DOUBLE PRECISION,
+    probability_up     DOUBLE PRECISION CHECK (probability_up IS NULL OR probability_up BETWEEN 0 AND 1),
+    prediction_details JSONB NOT NULL DEFAULT '{}'::JSONB,
+    created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (stock_id, model_version_id, as_of_date, horizon_days),
+    CHECK (target_date IS NULL OR target_date >= as_of_date)
+);
+CREATE INDEX IF NOT EXISTS idx_predictions_stock_date
+    ON quant.predictions (stock_id, as_of_date DESC);
 
--- ------------------------------------------------------------------------------
--- MODULE 6: EXPLAINABLE AI ANALYSIS, CONFLICTS & HUMAN AUDIT TRAIL
--- ------------------------------------------------------------------------------
-
--- 16. Analysis Runs (Multi-Signal Snapshot for Frontend)
-CREATE TABLE IF NOT EXISTS analysis_runs (
-    analysis_id         BIGSERIAL PRIMARY KEY,
-    session_id          VARCHAR(64),                       -- Supports guest / demo sessions
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    as_of_time          TIMESTAMPTZ NOT NULL,
-    investment_goal     VARCHAR(50),                       -- 'short_term', 'medium_term', 'long_term'
-    risk_profile        VARCHAR(30),                       -- 'conservative', 'moderate', 'aggressive'
-    regime_code         VARCHAR(30) CHECK (regime_code IN ('Bullish', 'Sideways', 'Bearish')),
-    confidence          NUMERIC(6,5) CHECK (confidence BETWEEN 0 AND 1),
-    calibrated_prob     NUMERIC(6,5) CHECK (calibrated_prob BETWEEN 0 AND 1),
-    indicator_snapshot  JSONB DEFAULT '{}'::jsonb,         -- Snapshot of lines displayed on chart
-    recommendation      JSONB DEFAULT '{}'::jsonb,         -- Preset vs GA recommendation
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS quant.prediction_outcomes (
+    prediction_id     BIGINT PRIMARY KEY REFERENCES quant.predictions(prediction_id) ON DELETE CASCADE,
+    outcome_date      DATE NOT NULL,
+    actual_return     DOUBLE PRECISION,
+    direction_correct BOOLEAN,
+    calculated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_analysis_runs_lookup ON analysis_runs(stock_id, as_of_time DESC);
-CREATE INDEX IF NOT EXISTS idx_analysis_runs_session ON analysis_runs(session_id);
+CREATE TABLE IF NOT EXISTS quant.regime_predictions (
+    regime_prediction_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    stock_id             BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    model_version_id     BIGINT NOT NULL REFERENCES quant.model_versions(model_version_id),
+    as_of_date           DATE NOT NULL,
+    regime_label         VARCHAR(50) NOT NULL,
+    probabilities        JSONB NOT NULL DEFAULT '{}'::JSONB,
+    created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (stock_id, model_version_id, as_of_date)
+);
+CREATE INDEX IF NOT EXISTS idx_regime_predictions_stock_date
+    ON quant.regime_predictions (stock_id, as_of_date DESC);
 
--- 17. Analysis Conflicts & Disconfirmation Engine
--- Directly maps to InvestGen-Landing/backend/conflicts.py
-CREATE TABLE IF NOT EXISTS analysis_conflicts (
-    conflict_id         BIGSERIAL PRIMARY KEY,
-    analysis_id         BIGINT NOT NULL REFERENCES analysis_runs(analysis_id) ON DELETE CASCADE,
-    rule_code           VARCHAR(50) NOT NULL,              -- 'price_vs_ema_vs_macd', 'rsi_overbought_bullish', 'obv_divergence', 'volatility_spike'
-    signal_a            VARCHAR(150) NOT NULL,             -- E.g. 'Price above EMA'
-    signal_b            VARCHAR(150) NOT NULL,             -- E.g. 'Negative MACD momentum'
-    severity            VARCHAR(20) NOT NULL CHECK (severity IN ('caution', 'warning', 'info')),
-    description         TEXT NOT NULL,
-    resolution_status   VARCHAR(30) NOT NULL DEFAULT 'unresolved'
-                        CHECK (resolution_status IN ('unresolved', 'acknowledged', 'dismissed', 'resolved')),
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS quant.analysis_runs (
+    analysis_id       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id           UUID REFERENCES app.users(user_id) ON DELETE SET NULL,
+    stock_id          BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    model_version_id  BIGINT REFERENCES quant.model_versions(model_version_id),
+    as_of_date        DATE NOT NULL,
+    recommendation    VARCHAR(30)
+                      CHECK (recommendation IS NULL OR recommendation IN
+                      ('buy', 'hold', 'sell', 'insufficient_data', 'not_assessed')),
+    confidence        DOUBLE PRECISION CHECK (confidence IS NULL OR confidence BETWEEN 0 AND 1),
+    explanation       TEXT,
+    input_snapshot    JSONB NOT NULL DEFAULT '{}'::JSONB,
+    status            VARCHAR(20) NOT NULL DEFAULT 'completed'
+                      CHECK (status IN ('queued', 'running', 'completed', 'failed')),
+    created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_analysis_runs_user_time
+    ON quant.analysis_runs (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_analysis_runs_stock_date
+    ON quant.analysis_runs (stock_id, as_of_date DESC);
+
+CREATE TABLE IF NOT EXISTS quant.analysis_checks (
+    check_id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    analysis_id   BIGINT NOT NULL REFERENCES quant.analysis_runs(analysis_id) ON DELETE CASCADE,
+    check_type    VARCHAR(50) NOT NULL,
+    result        VARCHAR(20) NOT NULL CHECK (result IN ('pass', 'fail', 'warning', 'not_run')),
+    details       JSONB NOT NULL DEFAULT '{}'::JSONB,
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_analysis_checks_analysis
+    ON quant.analysis_checks (analysis_id, check_type);
+
+-- ============================================================================
+-- RESEARCH / NEWS / RAG
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS research.news_sources (
+    news_source_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    source_name    TEXT NOT NULL UNIQUE,
+    source_url     TEXT,
+    source_type    VARCHAR(30) NOT NULL DEFAULT 'news'
+                   CHECK (source_type IN ('news', 'filing', 'company_announcement', 'other')),
+    language       VARCHAR(20),
+    is_active      BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_conflicts_analysis ON analysis_conflicts(analysis_id);
-
--- 18. Human-in-the-Loop Investment Decisions Trail
--- Directly maps to backend/storage.py log_decision() and API /api/decisions
-CREATE TABLE IF NOT EXISTS investment_decisions (
-    decision_id         BIGSERIAL PRIMARY KEY,
-    session_id          VARCHAR(64) NOT NULL,              -- Prototype / user session ID
-    analysis_id         BIGINT REFERENCES analysis_runs(analysis_id) ON DELETE SET NULL,
-    stock_id            BIGINT REFERENCES stocks(stock_id) ON DELETE SET NULL,
-    action              VARCHAR(50) NOT NULL
-                        CHECK (action IN ('buy', 'sell', 'hold', 'no_action', 'accept', 'reject', 'add', 'modify', 'ask_why')),
-    decision            VARCHAR(50),                       -- Normalized classification
-    indicators_seen     JSONB DEFAULT '[]'::jsonb,         -- Audit snapshot of what the human saw
-    note                TEXT,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS research.news_articles (
+    article_id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    news_source_id  BIGINT REFERENCES research.news_sources(news_source_id),
+    canonical_url   TEXT,
+    title           TEXT NOT NULL,
+    content         TEXT,
+    content_hash    VARCHAR(128),
+    language        VARCHAR(20),
+    published_at    TIMESTAMPTZ,
+    collected_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    metadata        JSONB NOT NULL DEFAULT '{}'::JSONB
 );
+CREATE UNIQUE INDEX IF NOT EXISTS uq_news_articles_canonical_url
+    ON research.news_articles (canonical_url)
+    WHERE canonical_url IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_news_articles_published
+    ON research.news_articles (published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_news_articles_hash
+    ON research.news_articles (content_hash);
 
-CREATE INDEX IF NOT EXISTS idx_decisions_session ON investment_decisions(session_id, created_at DESC);
-CREATE INDEX IF NOT EXISTS idx_decisions_stock ON investment_decisions(stock_id, created_at DESC);
-
-
--- ==============================================================================
--- PHASE 2: EXTENDED PLATFORM (OPTIONAL / DEFERRED MODULES 19 - 28)
--- Implement when News Scraping, Sentiment Agents & User Accounts are active.
--- ==============================================================================
-
--- 19. News Sources
-CREATE TABLE IF NOT EXISTS news_sources (
-    news_source_id      BIGSERIAL PRIMARY KEY,
-    source_name         VARCHAR(100) NOT NULL UNIQUE,      -- 'Dawn Business', 'Business Recorder'
-    source_type         VARCHAR(30) NOT NULL,
-    is_active           BOOLEAN NOT NULL DEFAULT TRUE
-);
-
--- 20. News Articles
-CREATE TABLE IF NOT EXISTS news_articles (
-    article_id          BIGSERIAL PRIMARY KEY,
-    news_source_id      BIGINT NOT NULL REFERENCES news_sources(news_source_id) ON DELETE CASCADE,
-    title               VARCHAR(500) NOT NULL,
-    url                 TEXT NOT NULL UNIQUE,
-    published_at        TIMESTAMPTZ,
-    content_hash        VARCHAR(64),
-    summary             TEXT,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
--- 21. Article Stock Links
-CREATE TABLE IF NOT EXISTS article_stock_links (
-    article_id          BIGINT NOT NULL REFERENCES news_articles(article_id) ON DELETE CASCADE,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    relevance_score     NUMERIC(5,4) DEFAULT 1.0,
+CREATE TABLE IF NOT EXISTS research.article_stock_links (
+    article_id      BIGINT NOT NULL REFERENCES research.news_articles(article_id) ON DELETE CASCADE,
+    stock_id        BIGINT NOT NULL REFERENCES market.stocks(stock_id),
+    relevance_score DOUBLE PRECISION CHECK (relevance_score IS NULL OR relevance_score BETWEEN 0 AND 1),
+    link_method     VARCHAR(30),
     PRIMARY KEY (article_id, stock_id)
 );
+CREATE INDEX IF NOT EXISTS idx_article_stock_links_stock
+    ON research.article_stock_links (stock_id, article_id);
 
--- 22. News Sentiments
-CREATE TABLE IF NOT EXISTS news_sentiments (
-    news_sentiment_id   BIGSERIAL PRIMARY KEY,
-    article_id          BIGINT NOT NULL REFERENCES news_articles(article_id) ON DELETE CASCADE,
-    sentiment_label     VARCHAR(20) NOT NULL CHECK (sentiment_label IN ('positive', 'negative', 'neutral')),
-    sentiment_score     NUMERIC(10,8),
-    confidence          NUMERIC(10,8),
-    model_version       VARCHAR(100) NOT NULL,
-    processed_at        TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS research.news_sentiments (
+    sentiment_id     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    article_id       BIGINT NOT NULL REFERENCES research.news_articles(article_id) ON DELETE CASCADE,
+    model_version_id BIGINT REFERENCES quant.model_versions(model_version_id),
+    sentiment_label  VARCHAR(20) NOT NULL
+                     CHECK (sentiment_label IN ('positive', 'neutral', 'negative', 'mixed', 'unknown')),
+    sentiment_score  DOUBLE PRECISION CHECK (sentiment_score IS NULL OR sentiment_score BETWEEN -1 AND 1),
+    confidence       DOUBLE PRECISION CHECK (confidence IS NULL OR confidence BETWEEN 0 AND 1),
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_news_sentiments_article_time
+    ON research.news_sentiments (article_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS research.document_chunks (
+    chunk_id     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    article_id   BIGINT REFERENCES research.news_articles(article_id) ON DELETE CASCADE,
+    document_id  UUID REFERENCES app.documents(document_id) ON DELETE CASCADE,
+    chunk_number INTEGER NOT NULL CHECK (chunk_number >= 0),
+    chunk_text   TEXT NOT NULL,
+    token_count  INTEGER CHECK (token_count IS NULL OR token_count >= 0),
+    metadata     JSONB NOT NULL DEFAULT '{}'::JSONB,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CHECK (num_nonnulls(article_id, document_id) = 1)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_article_chunk_number
+    ON research.document_chunks (article_id, chunk_number)
+    WHERE article_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_document_chunk_number
+    ON research.document_chunks (document_id, chunk_number)
+    WHERE document_id IS NOT NULL;
+
+-- Assumes the chosen embedding model produces exactly 1536 dimensions.
+-- Note: When pgvector is installed (default on Supabase), uncomment the chunk_embeddings table and HNSW index below:
+/*
+CREATE TABLE IF NOT EXISTS research.chunk_embeddings (
+    chunk_id        BIGINT NOT NULL REFERENCES research.document_chunks(chunk_id) ON DELETE CASCADE,
+    embedding_model TEXT NOT NULL,
+    embedding       vector(1536) NOT NULL,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (chunk_id, embedding_model)
+);
+*/
+
+CREATE TABLE IF NOT EXISTS research.analysis_evidence (
+    evidence_id     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    analysis_id     BIGINT NOT NULL REFERENCES quant.analysis_runs(analysis_id) ON DELETE CASCADE,
+    chunk_id        BIGINT NOT NULL REFERENCES research.document_chunks(chunk_id),
+    evidence_role   VARCHAR(30) NOT NULL
+                    CHECK (evidence_role IN ('supporting', 'contradicting', 'context', 'other')),
+    relevance_score DOUBLE PRECISION CHECK (relevance_score IS NULL OR relevance_score BETWEEN 0 AND 1),
+    explanation     TEXT,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (analysis_id, chunk_id, evidence_role)
 );
 
--- 23. Users
-CREATE TABLE IF NOT EXISTS users (
-    user_id             BIGSERIAL PRIMARY KEY,
-    email               VARCHAR(254) NOT NULL UNIQUE,
-    password_hash       TEXT NOT NULL,
-    full_name           VARCHAR(150),
-    account_status      VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (account_status IN ('active', 'suspended', 'pending')),
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+-- Optional vector index. Can be added later after testing vector search and installing pgvector.
+-- CREATE INDEX IF NOT EXISTS idx_chunk_embeddings_vector
+--     ON research.chunk_embeddings USING hnsw (embedding vector_cosine_ops);
 
--- 24. User Investment Preferences
-CREATE TABLE IF NOT EXISTS investment_preferences (
-    user_id             BIGINT PRIMARY KEY REFERENCES users(user_id) ON DELETE CASCADE,
-    investment_goal     VARCHAR(50) DEFAULT 'medium_term',
-    risk_tolerance      VARCHAR(30) DEFAULT 'moderate',
-    preferred_sectors   JSONB DEFAULT '[]'::jsonb,
-    updated_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+COMMIT;
 
--- 25. Portfolios
-CREATE TABLE IF NOT EXISTS portfolios (
-    portfolio_id        BIGSERIAL PRIMARY KEY,
-    user_id             BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
-    portfolio_name      VARCHAR(100) NOT NULL,
-    base_currency       CHAR(3) NOT NULL DEFAULT 'PKR',
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+-- ============================================================================
+-- POST-INSTALL VERIFICATION QUERIES (run manually after the script)
+-- ============================================================================
+-- SELECT schema_name FROM information_schema.schemata
+-- WHERE schema_name IN ('app', 'market', 'quant', 'research')
+-- ORDER BY schema_name;
+--
+-- SELECT table_schema, COUNT(*) AS table_count
+-- FROM information_schema.tables
+-- WHERE table_schema IN ('app', 'market', 'quant', 'research')
+--   AND table_type = 'BASE TABLE'
+-- GROUP BY table_schema ORDER BY table_schema;
+--
+-- SELECT COUNT(*) AS total_stocks FROM market.stocks;
+-- SELECT COUNT(*) AS total_price_bars FROM market.price_bars;
+--
+-- IMPORTANT NEXT STEPS:
+-- 1. Configure Supabase Auth mapping and RLS/access control before client access.
+-- 2. Build validated ingestion/upsert scripts for provider data.
+-- 3. Use a background worker for GA/backtesting and update job statuses safely.
+-- 4. Ensure backtests use only data available as of each simulated date.
+-- 5. Benchmark queries before adding partitioning or more indexes.
 
--- 26. Portfolio Transactions Ledger
-CREATE TABLE IF NOT EXISTS portfolio_transactions (
-    transaction_id      BIGSERIAL PRIMARY KEY,
-    portfolio_id        BIGINT NOT NULL REFERENCES portfolios(portfolio_id) ON DELETE CASCADE,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE RESTRICT,
-    transaction_type    VARCHAR(20) NOT NULL CHECK (transaction_type IN ('buy', 'sell', 'dividend', 'fee')),
-    quantity            NUMERIC(24,4) NOT NULL CHECK (quantity > 0),
-    unit_price          NUMERIC(18,4) NOT NULL CHECK (unit_price >= 0),
-    fees                NUMERIC(18,4) NOT NULL DEFAULT 0 CHECK (fees >= 0),
-    executed_at         TIMESTAMPTZ NOT NULL,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX IF NOT EXISTS idx_port_tx_portfolio ON portfolio_transactions(portfolio_id, executed_at DESC);
-
--- 27. Watchlists
-CREATE TABLE IF NOT EXISTS watchlists (
-    watchlist_id        BIGSERIAL PRIMARY KEY,
-    user_id             BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
-    name                VARCHAR(100) NOT NULL,
-    created_at          TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
--- 28. Watchlist Items
-CREATE TABLE IF NOT EXISTS watchlist_items (
-    watchlist_id        BIGINT NOT NULL REFERENCES watchlists(watchlist_id) ON DELETE CASCADE,
-    stock_id            BIGINT NOT NULL REFERENCES stocks(stock_id) ON DELETE CASCADE,
-    added_at            TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (watchlist_id, stock_id)
-);
-
-
--- ==============================================================================
--- ANALYTICAL VIEWS FOR REPORTING & FRONTEND CONSUMPTION
--- ==============================================================================
-
--- View 1: Latest Stock Price & Volume Snapshot
-CREATE OR REPLACE VIEW v_latest_stock_prices AS
-SELECT DISTINCT ON (s.stock_id)
-    s.stock_id,
-    s.symbol,
-    s.company_name,
-    s.sector,
-    pb.bar_time AS last_trading_date,
-    pb.close_price AS latest_close,
-    pb.volume AS latest_volume,
-    pb.turnover_value
-FROM stocks s
-JOIN price_bars pb ON s.stock_id = pb.stock_id AND pb.interval = '1d' AND pb.adjustment_type = 'raw'
-WHERE s.is_active = TRUE
-ORDER BY s.stock_id, pb.bar_time DESC;
-
--- View 2: Unresolved Walk-Forward Predictions (for Calibrator Worker)
-CREATE OR REPLACE VIEW v_unresolved_predictions AS
-SELECT
-    cp.calibrated_pred_id,
-    s.symbol,
-    cp.as_of_time,
-    cp.source,
-    cp.regime_code,
-    cp.raw_confidence,
-    cp.calibrated_prob,
-    cp.target_horizon_days,
-    cp.created_at
-FROM calibrated_predictions cp
-JOIN stocks s ON cp.stock_id = s.stock_id
-WHERE cp.resolved = FALSE
-ORDER BY cp.as_of_time ASC;
-
--- View 3: Human Decision Audit Trail
-CREATE OR REPLACE VIEW v_human_decision_audit AS
-SELECT
-    d.decision_id,
-    d.session_id,
-    s.symbol,
-    d.action,
-    d.decision,
-    d.indicators_seen,
-    d.note,
-    d.created_at AS decision_time
-FROM investment_decisions d
-LEFT JOIN stocks s ON d.stock_id = s.stock_id
-ORDER BY d.created_at DESC;
-
-
--- ==============================================================================
--- SEED ESSENTIAL METADATA (STANDARDS & REGISTRY)
--- ==============================================================================
-
--- Data Sources
-INSERT INTO data_sources (source_name, source_type, description)
-VALUES 
-    ('PSX_Official_Daily', 'official_exchange', 'Official Pakistan Stock Exchange daily end-of-day market quote files'),
-    ('PSX_Yearly_Archives', 'vendor_csv', 'PSX historical price archives back to inception 2000-2004'),
-    ('Sarmaaya_Portal', 'scraping', 'Sarmaaya Financial historical company portals and metrics')
-ON CONFLICT (source_name) DO NOTHING;
-
--- Standard Indicator Definitions
-INSERT INTO indicator_definitions (name, display_name, category, description, formula_version, default_parameters)
-VALUES
-    ('rsi', 'Relative Strength Index', 'momentum', 'Measures speed and change of price movements (0-100)', 'v1', '{"period": 14}'::jsonb),
-    ('macd', 'Moving Average Convergence Divergence', 'trend', 'Trend-following momentum indicator with signal line and histogram', 'v1', '{"fast": 12, "slow": 26, "signal": 9}'::jsonb),
-    ('ema', 'Exponential Moving Average', 'trend', 'Weighted moving average giving higher priority to recent prices', 'v1', '{"period": 20}'::jsonb),
-    ('bb', 'Bollinger Bands', 'volatility', 'Volatility bands placed above and below a moving average', 'v1', '{"period": 20, "std_dev": 2}'::jsonb),
-    ('adx', 'Average Directional Index', 'trend', 'Quantifies trend strength regardless of trend direction', 'v1', '{"period": 14}'::jsonb),
-    ('obv', 'On-Balance Volume', 'volume', 'Relates volume to price change to measure buying/selling pressure', 'v1', '{}'::jsonb),
-    ('atr', 'Average True Range', 'volatility', 'Measures market volatility by decomposing range of an asset', 'v1', '{"period": 14}'::jsonb),
-    ('stoch', 'Stochastic Oscillator', 'momentum', 'Compares closing price to price range over a given period', 'v1', '{"k_period": 14, "d_period": 3}'::jsonb)
-ON CONFLICT (name, formula_version) DO NOTHING;
-
--- PSX Benchmark Index Universe
-INSERT INTO stocks (symbol, company_name, sector, exchange, asset_type, is_tradable)
-VALUES 
-    ('KSE100', 'KSE 100 Index Benchmark', 'Benchmark Index', 'PSX', 'index', FALSE),
-    ('ALLSHR', 'KSE All Shares Index', 'Market Index', 'PSX', 'index', FALSE),
-    ('KMI30', 'KMI 30 Islamic Index', 'Islamic Index', 'PSX', 'index', FALSE)
-ON CONFLICT (symbol) DO NOTHING;
-
--- ==============================================================================
--- END OF COMPLETE ENTERPRISE INVESTOPAK SCHEMA SPECIFICATION
--- ==============================================================================

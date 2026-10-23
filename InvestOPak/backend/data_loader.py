@@ -421,7 +421,7 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     clean_ticker = re.sub(r"^PSX:", "", raw_ticker).strip()
     base_ticker = re.sub(r"(NC|XD|XR|XB|SPOT)$", "", clean_ticker).strip()
 
-    # 1. Fast direct file check (always loads full per-stock CSV from inception: 2000, 2002, 2011, etc.)
+    # 1. Fast direct file check (per-stock CSV from inception)
     for t_cand in (clean_ticker, base_ticker):
         direct_file = config.DATA_DIR / f"{t_cand}.csv"
         if direct_file.is_file():
@@ -433,7 +433,7 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
                         store = _get_disk_store()
                         store[t_cand] = df
                         store[(t_cand, None)] = df
-                    return df.copy()        # callers may modify their copy; the cached frame stays clean
+                    return df.copy()
             except Exception:
                 pass
 
@@ -453,6 +453,13 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     idx = _scan()
     candidates = idx["map"].get(clean_ticker) or idx["map"].get(base_ticker) or idx["map"].get(raw_ticker)
     if not candidates:
+        try:
+            from .db.load_historical_data import fetch_stock_prices_from_postgres
+            pg_df = fetch_stock_prices_from_postgres(clean_ticker)
+            if pg_df is not None and not pg_df.empty:
+                return pg_df.copy()
+        except Exception:
+            pass
         raise KeyError(ticker)
     if prefix:
         candidates = [c for c in candidates if c[2].startswith(prefix.upper())]

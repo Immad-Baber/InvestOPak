@@ -1,11 +1,12 @@
 import pathlib
 import tempfile
+import uuid
 from unittest.mock import patch
 import numpy as np
 import pandas as pd
 from fastapi.testclient import TestClient
 
-from backend import config, data_loader, regime, storage
+from backend import calibration, config, data_loader, regime, storage
 from backend.main import app
 
 client = TestClient(app)
@@ -110,7 +111,7 @@ def test_api_decisions_post_and_get(tmp_path=None, monkeypatch=None):
     with tempfile.TemporaryDirectory() as td:
         db_path = pathlib.Path(td) / "test_decisions.db"
         with patch.object(config, "DB_PATH", db_path):
-            session_id = "test-session-42"
+            session_id = f"test-session-{uuid.uuid4().hex[:8]}"
 
             post_res = client.post("/api/decisions", json={
                 "session_id": session_id,
@@ -132,19 +133,22 @@ def test_api_decisions_post_and_get(tmp_path=None, monkeypatch=None):
             assert decisions[0]["indicators"] == ["rsi", "macd", "bb"]
 
 
-def test_api_calibration_endpoint():
-    with tempfile.TemporaryDirectory() as td:
-        db_path = pathlib.Path(td) / "test_api_cal.db"
-        with patch.object(config, "DB_PATH", db_path):
-            storage.log_prediction("LUCK", "2024-01-01", "Bullish", 0.85, fwd_return_20d=0.04, hit=1, resolved=1, source="walkforward")
-            res = client.get("/api/calibration")
-            assert res.status_code == 200
-            data = res.json()
-            assert data["status"] == "ok"
-            assert data["resolved_count"] == 1
-            assert data["hit_rate"] == 1.0
-            assert "reliability_table" in data
-            assert len(data["reliability_table"]) == 10
-            assert "per_regime" in data
-            assert data["per_regime"]["Bullish"]["count"] == 1
+def test_api_calibration_endpoint(monkeypatch):
+    monkeypatch.setattr(config, "USE_DISK_CACHE", False)
+    calibration.clear_calibration_cache()
+    test_record = [{
+        "id": 1, "ticker": "LUCK", "as_of": "2024-01-01", "regime": "Bullish",
+        "confidence": 0.85, "fwd_return_20d": 0.04, "hit": 1, "resolved": 1, "source": "walkforward"
+    }]
+    monkeypatch.setattr(storage, "list_resolved_predictions", lambda ticker=None, source=None, limit=10000: test_record)
+    res = client.get("/api/calibration")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["status"] == "ok"
+    assert data["resolved_count"] == 1
+    assert data["hit_rate"] == 1.0
+    assert "reliability_table" in data
+    assert len(data["reliability_table"]) == 10
+    assert "per_regime" in data
+    assert data["per_regime"]["Bullish"]["count"] == 1
 

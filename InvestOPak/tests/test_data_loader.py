@@ -10,6 +10,7 @@ from backend import check_data, config, data_loader
 def data_dir(tmp_path, monkeypatch):
     """An empty data folder; loader caches are cleared before and after each test."""
     monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
     monkeypatch.setattr(config, "USE_DISK_CACHE", False)
     data_loader.reset_cache()
     yield tmp_path
