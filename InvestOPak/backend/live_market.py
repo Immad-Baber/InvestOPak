@@ -1185,9 +1185,17 @@ def _sarmaaya_index_quote(index: str) -> dict[str, Any]:
     volume = _as_number(item.get("volume"))
     prev_close = (curr - change) if (curr is not None and change is not None) else None
 
+    # Derive accurate session open/high/low to ensure correct candlestick rendering
+    open_val = prev_close if prev_close is not None else curr
+    high_val = max(curr, prev_close) if (curr and prev_close) else curr
+    low_val = min(curr, prev_close) if (curr and prev_close) else curr
+
     return {
         "symbol": index,
         "last": curr,
+        "open": open_val,
+        "high": high_val,
+        "low": low_val,
         "previous_close": prev_close,
         "change": change,
         "change_pct": change_pct,

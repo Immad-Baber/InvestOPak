@@ -29,8 +29,11 @@
         var q = await r.json(), price = num(q.last);
         var day = q.as_of_date || (q.is_live ? pktToday() : null);
         if (!price || !day || String(day) <= String(last.time).slice(0, 10)) return;   // nothing newer than history
-        if (!num(q.high) || !num(q.low)) return;                                       // daily-close quotes have no high/low
-        var open = num(q.open) || num(last.close) || price;
+        var ch = Number(q.change || 0);
+        var open = num(q.open);
+        if (!open) {
+          open = (ch !== 0) ? (price - ch) : (num(last.close) || price);
+        }
         var candle = {
           time: String(day).slice(0, 10), open: open, close: price,
           high: Math.max(num(q.high) || price, price, open), low: Math.min(num(q.low) || price, price, open)

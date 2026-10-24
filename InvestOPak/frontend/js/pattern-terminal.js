@@ -76,6 +76,11 @@
         const tvSymbol = symbolMap[cleanT] || `PSX:${cleanT}`;
         const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
 
+        const directLink = document.getElementById('btn-tv-direct-link');
+        const directSymbol = document.getElementById('tv-direct-symbol');
+        if (directLink) directLink.href = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSymbol)}`;
+        if (directSymbol) directSymbol.textContent = tvSymbol;
+
         tvContainer.innerHTML = '';
         new window.TradingView.widget({
             "autosize": true,

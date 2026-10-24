@@ -183,7 +183,16 @@
 
                     <!-- TradingView Advanced Real-Time Chart Container -->
                     <div id="terminal-tv-wrapper" style="display: none; height: 580px; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-primary); margin-bottom: 0.75rem;">
-                        <div id="tv_chart_container" style="height: 100%; width: 100%;"></div>
+                        <div id="tv-notice-bar" style="background: rgba(56, 189, 248, 0.08); border-bottom: 1px solid rgba(56, 189, 248, 0.2); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; gap: 10px;">
+                            <div style="color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-info-circle" style="color: #38bdf8; font-size: 0.95rem;"></i>
+                                <span><strong>TradingView PSX Policy:</strong> Free iframe embeds restrict PSX symbol syndication. If widget shows <em>"Invalid symbol"</em>, access the official live chart directly:</span>
+                            </div>
+                            <a id="btn-tv-direct-link" href="https://www.tradingview.com/chart/?symbol=PSX%3AKSE100" target="_blank" rel="noopener noreferrer" class="term-btn" style="background: #0284c7; color: #fff; text-decoration: none; padding: 4px 12px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Open <span id="tv-direct-symbol">PSX:KSE100</span> on TradingView Web
+                            </a>
+                        </div>
+                        <div id="tv_chart_container" style="height: calc(100% - 44px); width: 100%;"></div>
                     </div>
 
                     <!-- Dedicated Secondary Oscillator Panel (RSI, MACD, ADX, ATR, OBV) -->

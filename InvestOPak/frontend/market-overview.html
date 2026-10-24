@@ -177,8 +177,17 @@
                         <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fas fa-circle-notch fa-spin"></i> Loading Index Chart...</span>
                     </div>
                     <!-- Official TradingView Advanced Chart -->
-                    <div id="mo-tv-wrapper" style="display: none; height: 440px; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-primary);">
-                        <div id="mo_tv_chart" style="height: 100%; width: 100%;"></div>
+                    <div id="mo-tv-wrapper" style="display: none; height: 450px; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-primary);">
+                        <div id="mo-tv-notice-bar" style="background: rgba(56, 189, 248, 0.08); border-bottom: 1px solid rgba(56, 189, 248, 0.2); padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; gap: 8px;">
+                            <div style="color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-info-circle" style="color: #38bdf8;"></i>
+                                <span><strong>TradingView PSX Policy:</strong> Free iframe widgets restrict PSX indices. If chart shows <em>"Invalid symbol"</em>, open live:</span>
+                            </div>
+                            <a href="https://www.tradingview.com/chart/?symbol=PSX%3AKSE100" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="font-size: 0.75rem; text-decoration: none; padding: 3px 10px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Open KSE-100 on TradingView Web
+                            </a>
+                        </div>
+                        <div id="mo_tv_chart" style="height: calc(100% - 40px); width: 100%;"></div>
                     </div>
                 </div>
             </div>
