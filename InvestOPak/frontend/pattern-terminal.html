@@ -155,10 +155,8 @@
                             </button>
                         </div>
 
-                        <!-- Chart Engine & Fullscreen Controls -->
+                        <!-- Fullscreen Controls -->
                         <div style="display: flex; gap: 6px; align-items: center; margin-left: auto;">
-                            <button class="term-btn active" id="btn-engine-native" title="InvestOPak Native Chart & Custom Pattern AI"><i class="fas fa-chart-line"></i> Native Engine</button>
-                            <button class="term-btn" id="btn-engine-tv" title="Official TradingView Advanced Chart with PSX Real-Time Feeds & Indicators" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);"><i class="fas fa-chart-candlestick"></i> TradingView Pro</button>
                             <button class="term-btn btn-fullscreen" id="btn-fullscreen-chart" title="Toggle Full Screen View (Press Esc to exit)">
                                 <i class="fas fa-expand" id="icon-fullscreen"></i>
                                 <span id="text-fullscreen">Full Screen</span>
@@ -179,20 +177,6 @@
                     <!-- Candlestick Chart Canvas Container -->
                     <div class="chart-canvas-wrapper" id="terminal-chart-container">
                         <!-- Rendered by LightweightCharts in js/pattern-terminal.js -->
-                    </div>
-
-                    <!-- TradingView Advanced Real-Time Chart Container -->
-                    <div id="terminal-tv-wrapper" style="display: none; height: 580px; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-primary); margin-bottom: 0.75rem;">
-                        <div id="tv-notice-bar" style="background: rgba(56, 189, 248, 0.08); border-bottom: 1px solid rgba(56, 189, 248, 0.2); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; gap: 10px;">
-                            <div style="color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
-                                <i class="fas fa-info-circle" style="color: #38bdf8; font-size: 0.95rem;"></i>
-                                <span><strong>TradingView PSX Policy:</strong> Free iframe embeds restrict PSX symbol syndication. If widget shows <em>"Invalid symbol"</em>, access the official live chart directly:</span>
-                            </div>
-                            <a id="btn-tv-direct-link" href="https://www.tradingview.com/chart/?symbol=PSX%3AKSE100" target="_blank" rel="noopener noreferrer" class="term-btn" style="background: #0284c7; color: #fff; text-decoration: none; padding: 4px 12px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
-                                <i class="fas fa-arrow-up-right-from-square"></i> Open <span id="tv-direct-symbol">PSX:KSE100</span> on TradingView Web
-                            </a>
-                        </div>
-                        <div id="tv_chart_container" style="height: calc(100% - 44px); width: 100%;"></div>
                     </div>
 
                     <!-- Dedicated Secondary Oscillator Panel (RSI, MACD, ADX, ATR, OBV) -->
@@ -278,7 +262,6 @@
     </div>
 
     <!-- Scripts -->
-    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
     <script src="js/main.js?v=20261023_1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
     <script src="js/pattern-terminal.js?v=20261024_3"></script>

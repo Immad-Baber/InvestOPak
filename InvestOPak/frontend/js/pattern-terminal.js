@@ -46,90 +46,6 @@
     let allLoadedCandles = [];
     let detectedFormations = [];
     let marketDataCache = null;
-    let activeChartEngine = 'native'; // 'native' | 'tradingview'
-
-    function renderTradingViewWidget(ticker) {
-        const tvContainer = document.getElementById('tv_chart_container');
-        if (!tvContainer || !window.TradingView) return;
-
-        const symbolMap = {
-            'KSE100': 'PSX:KSE100',
-            'SYS': 'PSX:SYS',
-            'OGDC': 'PSX:OGDC',
-            'LUCK': 'PSX:LUCK',
-            'FFC': 'PSX:FFC',
-            'HUBC': 'PSX:HUBC',
-            'MEBL': 'PSX:MEBL',
-            'EFERT': 'PSX:EFERT',
-            'PSO': 'PSX:PSO',
-            'MCB': 'PSX:MCB',
-            'UBL': 'PSX:UBL',
-            'MARI': 'PSX:MARI',
-            'HBL': 'PSX:HBL',
-            'ENGRO': 'PSX:ENGRO',
-            'TRG': 'PSX:TRG',
-            'DGKC': 'PSX:DGKC',
-            'PPL': 'PSX:PPL',
-            'SEARL': 'PSX:SEARL'
-        };
-        const cleanT = (ticker || 'KSE100').replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
-        const tvSymbol = symbolMap[cleanT] || `PSX:${cleanT}`;
-        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-
-        const directLink = document.getElementById('btn-tv-direct-link');
-        const directSymbol = document.getElementById('tv-direct-symbol');
-        if (directLink) directLink.href = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSymbol)}`;
-        if (directSymbol) directSymbol.textContent = tvSymbol;
-
-        tvContainer.innerHTML = '';
-        new window.TradingView.widget({
-            "autosize": true,
-            "symbol": tvSymbol,
-            "interval": "D",
-            "timezone": "Asia/Karachi",
-            "theme": isDark ? "dark" : "light",
-            "style": "1",
-            "locale": "en",
-            "toolbar_bg": isDark ? "#111827" : "#f1f5f9",
-            "enable_publishing": false,
-            "allow_symbol_change": true,
-            "container_id": "tv_chart_container",
-            "hide_side_toolbar": false,
-            "studies": [
-                "CandlestickPattern@tv-basicstudies"
-            ]
-        });
-    }
-
-    function switchChartEngine(engine) {
-        activeChartEngine = engine;
-        const btnNative = document.getElementById('btn-engine-native');
-        const btnTv = document.getElementById('btn-engine-tv');
-        const nativeContainer = document.getElementById('terminal-chart-container');
-        const oscPanel = document.querySelector('.oscillator-sub-panel');
-        const ohlcLegend = document.getElementById('terminal-ohlc-legend');
-        const tvWrapper = document.getElementById('terminal-tv-wrapper');
-
-        if (engine === 'tradingview') {
-            if (btnNative) btnNative.classList.remove('active');
-            if (btnTv) btnTv.classList.add('active');
-            if (nativeContainer) nativeContainer.style.display = 'none';
-            if (oscPanel) oscPanel.style.display = 'none';
-            if (ohlcLegend) ohlcLegend.style.display = 'none';
-            if (tvWrapper) {
-                tvWrapper.style.display = 'block';
-                renderTradingViewWidget(currentTicker);
-            }
-        } else {
-            if (btnNative) btnNative.classList.add('active');
-            if (btnTv) btnTv.classList.remove('active');
-            if (nativeContainer) nativeContainer.style.display = 'block';
-            if (oscPanel) oscPanel.style.display = 'block';
-            if (ohlcLegend) ohlcLegend.style.display = 'flex';
-            if (tvWrapper) tvWrapper.style.display = 'none';
-            resizeTerminalCharts();
-        }
-    }
 
     // 10 Monitored Core Watchlist Stocks + Benchmark (Dynamically expanded with full PSX from market_data.json)
     let PSX_WATCHLIST = [
@@ -1438,10 +1354,6 @@
                 .catch(() => { if (currentTicker === ticker) updateAISynthesis(ticker, stockInfo); });
         }
 
-        if (activeChartEngine === 'tradingview') {
-            renderTradingViewWidget(ticker);
-        }
-
         // Update Watchlist active class
         document.querySelectorAll('.watchlist-item').forEach(item => {
             item.classList.toggle('active', item.dataset.ticker === ticker);
@@ -1649,11 +1561,6 @@
             btnFullscreen.addEventListener('click', toggleFullscreenChart);
         }
 
-        const btnEngineNative = document.getElementById('btn-engine-native');
-        const btnEngineTv = document.getElementById('btn-engine-tv');
-        if (btnEngineNative) btnEngineNative.addEventListener('click', () => switchChartEngine('native'));
-        if (btnEngineTv) btnEngineTv.addEventListener('click', () => switchChartEngine('tradingview'));
-
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && chartPanel && chartPanel.classList.contains('fullscreen-active')) {
                 toggleFullscreenChart();
@@ -1663,9 +1570,6 @@
         // Theme Toggle Observer
         const observer = new MutationObserver(() => {
             updateChartTheme();
-            if (activeChartEngine === 'tradingview') {
-                renderTradingViewWidget(currentTicker);
-            }
         });
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }

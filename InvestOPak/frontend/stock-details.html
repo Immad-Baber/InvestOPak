@@ -90,27 +90,12 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 0.5rem; align-items: center;">
-                        <button class="btn btn-secondary btn-sm active" id="btn-sd-engine-native" style="font-size: 0.72rem; padding: 2px 8px;"><i class="fas fa-chart-line"></i> Native</button>
-                        <button class="btn btn-secondary btn-sm" id="btn-sd-engine-tv" style="font-size: 0.72rem; padding: 2px 8px; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);"><i class="fas fa-chart-candlestick"></i> TradingView Pro</button>
-                        <span class="badge bullish-badge"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Live PSX Data</span>
+                        <span class="badge bullish-badge"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Historical PSX data</span>
                     </div>
                 </div>
                 <div class="widget-body" style="padding: 0.75rem;">
                     <div id="lightweight-chart-container" style="height: 380px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center;">
                         <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fas fa-circle-notch fa-spin"></i> Loading Technical Chart...</span>
-                    </div>
-                    <!-- Official TradingView Advanced Chart -->
-                    <div id="sd-tv-wrapper" style="display: none; height: 460px; width: 100%; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-primary);">
-                        <div id="sd-tv-notice-bar" style="background: rgba(56, 189, 248, 0.08); border-bottom: 1px solid rgba(56, 189, 248, 0.2); padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; gap: 8px;">
-                            <div style="color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
-                                <i class="fas fa-info-circle" style="color: #38bdf8;"></i>
-                                <span><strong>TradingView PSX Policy:</strong> Free iframe embeds restrict PSX symbol syndication. If chart shows <em>"Invalid symbol"</em>, open directly:</span>
-                            </div>
-                            <a id="btn-sd-tv-direct" href="https://www.tradingview.com/chart/?symbol=PSX%3AKSE100" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="font-size: 0.75rem; text-decoration: none; padding: 3px 10px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
-                                <i class="fas fa-arrow-up-right-from-square"></i> Open <span id="sd-tv-direct-symbol">PSX:KSE100</span> on TradingView Web
-                            </a>
-                        </div>
-                        <div id="sd_tv_chart" style="height: calc(100% - 40px); width: 100%;"></div>
                     </div>
                 </div>
             </div>
@@ -413,66 +398,7 @@
                 }
             }, 80);
         });
-
-        // Official TradingView Advanced Real-Time Chart Integration
-        let sdTvInitialized = false;
-        function initSdTv(sym) {
-            const clean = (sym || 'KSE100').replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
-            const directLink = document.getElementById('btn-sd-tv-direct');
-            const directSym = document.getElementById('sd-tv-direct-symbol');
-            if (directLink) directLink.href = `https://www.tradingview.com/chart/?symbol=PSX%3A${encodeURIComponent(clean)}`;
-            if (directSym) directSym.textContent = `PSX:${clean}`;
-
-            if (!window.TradingView || sdTvInitialized) return;
-            const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-            new window.TradingView.widget({
-                "autosize": true,
-                "symbol": `PSX:${clean}`,
-                "interval": "D",
-                "timezone": "Asia/Karachi",
-                "theme": isDark ? "dark" : "light",
-                "style": "1",
-                "locale": "en",
-                "toolbar_bg": isDark ? "#111827" : "#f1f5f9",
-                "enable_publishing": false,
-                "allow_symbol_change": true,
-                "container_id": "sd_tv_chart",
-                "studies": [
-                    "CandlestickPattern@tv-basicstudies",
-                    "MASimple@tv-basicstudies"
-                ]
-            });
-            sdTvInitialized = true;
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const btnNative = document.getElementById('btn-sd-engine-native');
-            const btnTv = document.getElementById('btn-sd-engine-tv');
-            const nativeCont = document.getElementById('lightweight-chart-container');
-            const tvWrapper = document.getElementById('sd-tv-wrapper');
-            const params = new URLSearchParams(window.location.search);
-            const sym = params.get('ticker') || 'KSE100';
-
-            if (btnTv && btnNative) {
-                btnTv.addEventListener('click', () => {
-                    btnTv.classList.add('active');
-                    btnNative.classList.remove('active');
-                    if (nativeCont) nativeCont.style.display = 'none';
-                    if (tvWrapper) {
-                        tvWrapper.style.display = 'block';
-                        initSdTv(sym);
-                    }
-                });
-                btnNative.addEventListener('click', () => {
-                    btnNative.classList.add('active');
-                    btnTv.classList.remove('active');
-                    if (nativeCont) nativeCont.style.display = 'flex';
-                    if (tvWrapper) tvWrapper.style.display = 'none';
-                });
-            }
-        });
     </script>
-    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
     <script src="js/main.js?v=20261017_2"></script>
     <script src="js/adaptive-analysis.js"></script>
     <script src="js/news.js?v=1"></script>
