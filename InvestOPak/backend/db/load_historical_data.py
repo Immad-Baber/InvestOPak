@@ -14,7 +14,10 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Any
 
 import pandas as pd
-from sqlalchemy import text
+try:
+    from sqlalchemy import text
+except ImportError:
+    text = None
 
 CURRENT_DIR = Path(__file__).resolve().parent
 BACKEND_DIR = CURRENT_DIR.parent

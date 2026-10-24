@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - develop
+      - immad
       - 'feat/**'
     tags:
       - 'v*'
@@ -12,6 +13,7 @@ on:
     branches:
       - main
       - develop
+      - immad
 
 permissions:
   contents: read
@@ -50,9 +52,11 @@ jobs:
             echo "Installing dependencies required for automated tests..."
             if [ -f "$TARGET_DIR/requirements.txt" ]; then
               pip install --no-cache-dir -r $TARGET_DIR/requirements.txt
-            else
-              pip install --no-cache-dir -r $TARGET_DIR/backend/requirements.txt pytest
             fi
+            if [ -f "$TARGET_DIR/backend/requirements.txt" ]; then
+              pip install --no-cache-dir -r $TARGET_DIR/backend/requirements.txt
+            fi
+            pip install --no-cache-dir pytest sqlalchemy psycopg2-binary
             echo "Running pytest suite..."
             (cd $TARGET_DIR && python -m pytest tests -v)
           elif [ -d "tests" ] || [ -d "test" ]; then
