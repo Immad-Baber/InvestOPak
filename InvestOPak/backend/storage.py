@@ -11,7 +11,10 @@ from datetime import datetime, timezone, date
 from typing import Any, Dict, List, Optional
 
 import pandas as pd
-from sqlalchemy import text
+try:
+    from sqlalchemy import text
+except ImportError:
+    text = None
 
 from . import config
 from .db.database import engine, is_postgres_available

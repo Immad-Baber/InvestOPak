@@ -7,8 +7,19 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import declarative_base, sessionmaker
+try:
+    from sqlalchemy import create_engine, text
+    from sqlalchemy.orm import declarative_base, sessionmaker
+    _SQLALCHEMY_AVAILABLE = True
+except ImportError:
+    create_engine = None
+    text = None
+    sessionmaker = None
+    _SQLALCHEMY_AVAILABLE = False
+    def declarative_base():
+        class _Base:
+            pass
+        return _Base
 
 try:
     from dotenv import load_dotenv
@@ -30,7 +41,7 @@ engine = None
 SessionLocal = None
 Base = declarative_base()
 
-if DATABASE_URL:
+if _SQLALCHEMY_AVAILABLE and DATABASE_URL:
     try:
         # Normalize postgres:// and postgresql:// to postgresql+psycopg2:// for SQLAlchemy compatibility
         if DATABASE_URL.startswith("postgres://"):
@@ -55,7 +66,7 @@ if DATABASE_URL:
 
 def is_postgres_available() -> bool:
     """Return True if PostgreSQL is configured and responsive to ping."""
-    if engine is None:
+    if not _SQLALCHEMY_AVAILABLE or engine is None:
         return False
     try:
         with engine.connect() as conn:

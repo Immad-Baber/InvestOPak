@@ -10,6 +10,7 @@ Verifies:
 """
 import pytest
 from pathlib import Path
+sqlalchemy = pytest.importorskip("sqlalchemy", reason="SQLAlchemy is required for database architecture tests")
 from sqlalchemy import text
 from backend.db import database
 from backend.db.database import engine, is_postgres_available

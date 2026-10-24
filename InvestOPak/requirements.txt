@@ -4,7 +4,12 @@ uvicorn[standard]>=0.29
 pandas>=2.0
 numpy>=1.26
 hmmlearn>=0.3.0
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+pypsx>=2.5.2
 psxdata
 pytest>=8.0
 httpx>=0.27.0
 python-dotenv>=1.0.0
+feedparser>=6.0
+
