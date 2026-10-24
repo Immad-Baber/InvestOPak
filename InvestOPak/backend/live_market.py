@@ -1190,6 +1190,14 @@ def _sarmaaya_index_quote(index: str) -> dict[str, Any]:
     high_val = max(curr, prev_close) if (curr and prev_close) else curr
     low_val = min(curr, prev_close) if (curr and prev_close) else curr
 
+    pkt_dt = _pkt_now()
+    session_date = pkt_dt.date()
+    if pkt_dt.weekday() == 5:    # Saturday -> Friday
+        session_date = session_date - timedelta(days=1)
+    elif pkt_dt.weekday() == 6:  # Sunday -> Friday
+        session_date = session_date - timedelta(days=2)
+
+    is_open = market_is_open()
     return {
         "symbol": index,
         "last": curr,
@@ -1201,10 +1209,10 @@ def _sarmaaya_index_quote(index: str) -> dict[str, Any]:
         "change_pct": change_pct,
         "volume": volume,
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "as_of_date": _pkt_now().date().isoformat(),
-        "is_live": True,
-        "market_open": market_is_open(),
-        "status": "live" if market_is_open() else "last_close",
+        "as_of_date": session_date.isoformat(),
+        "is_live": is_open,
+        "market_open": is_open,
+        "status": "live" if is_open else "last_close",
         "source": "Sarmaaya Live Index",
         "is_index": True,
     }

@@ -13,7 +13,13 @@
   'use strict';
   var BASE = (location.protocol === 'file:' || (location.port && location.port !== '8000')) ? 'http://localhost:8000' : '';
 
-  function pktToday() { return new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10); }
+  function pktSessionDate() {
+    var d = new Date(Date.now() + 5 * 3600 * 1000);
+    var day = d.getUTCDay();
+    if (day === 6) d.setUTCDate(d.getUTCDate() - 1); // Saturday -> Friday
+    else if (day === 0) d.setUTCDate(d.getUTCDate() - 2); // Sunday -> Friday
+    return d.toISOString().slice(0, 10);
+  }
   function num(x) { x = Number(x); return isFinite(x) && x > 0 ? x : null; }
 
   function start(opts) {
@@ -27,15 +33,23 @@
         var r = await fetch(BASE + '/api/market/quote/' + encodeURIComponent(sym), { cache: 'no-store' });
         if (!r.ok) return;
         var q = await r.json(), price = num(q.last);
-        var day = q.as_of_date || (q.is_live ? pktToday() : null);
-        if (!price || !day || String(day) <= String(last.time).slice(0, 10)) return;   // nothing newer than history
+        var day = q.as_of_date || (q.is_live && q.market_open ? pktSessionDate() : null);
+        if (!price || !day) return;
+        
+        var dayStr = String(day).slice(0, 10);
+        var dObj = new Date(dayStr + 'T12:00:00Z');
+        var dow = dObj.getUTCDay();
+        if (dow === 0 || dow === 6) return; // Strict block: Never synthesize weekend bars (Sat/Sun)
+        if (!q.market_open && dayStr <= String(last.time).slice(0, 10)) return; // Market closed: history is static
+        if (dayStr <= String(last.time).slice(0, 10)) return;   // Nothing newer than history
+
         var ch = Number(q.change || 0);
         var open = num(q.open);
         if (!open) {
           open = (ch !== 0) ? (price - ch) : (num(last.close) || price);
         }
         var candle = {
-          time: String(day).slice(0, 10), open: open, close: price,
+          time: dayStr, open: open, close: price,
           high: Math.max(num(q.high) || price, price, open), low: Math.min(num(q.low) || price, price, open)
         };
         opts.series.update(candle);
