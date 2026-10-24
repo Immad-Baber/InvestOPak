@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>InvestOPak | Market Overview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="css/style.css?v=20261017_3" rel="stylesheet"/>
+    <style>
+        .regime-status-pill, .regime-status-pill.has-tip, .market-status .has-tip {
+            border-bottom: none !important;
+            text-decoration: none !important;
+        }
+        .has-tip .tip-box, .regime-tooltip {
+            top: calc(100% + 8px) !important;
+            bottom: auto !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 220px !important;
+            text-align: center !important;
+            padding: 8px 12px !important;
+            font-size: 0.75rem !important;
+            font-weight: 400 !important;
+            line-height: 1.4 !important;
+            border-radius: 6px !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+        }
+        .has-tip .tip-box::after, .regime-tooltip::after {
+            bottom: 100% !important;
+            top: auto !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            border: 5px solid transparent !important;
+            border-bottom-color: #0f172a !important;
+            border-top-color: transparent !important;
+        }
+    </style>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a class="logo" href="index.html">Invest<span>OPak</span></a>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a class="active" href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
+            <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
+            <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
+            <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+            <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
+            <li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
+            <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header class="top-nav">
+            <div class="top-nav-left">
+                <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="top-nav-actions">
+                <button aria-label="Toggle Theme" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a class="nav-icon-btn" href="notifications.html">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">2</span>
+                </a>
+                <a class="user-profile" href="profile.html">
+                    <div class="avatar">IB</div>
+                    <span>Immad Baber</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Header -->
+            <div class="welcome-header">
+                <div>
+                    <h1>Market Overview</h1>
+                    <p class="market-status">PSX Benchmark Index &amp; Global Macro Asset Overview</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.72rem; padding: 4px 8px; border-radius: 4px;">LIVE HMM ENGINE</span>
+                    <span class="regime-status-pill bearish-badge has-tip" id="market-regime-desc" style="padding: 0.4rem 0.85rem; font-size: 0.8rem; border-bottom: none !important; text-decoration: none !important; cursor: pointer;">
+                        <i class="fas fa-arrow-trend-down"></i>
+                        <span id="market-regime-text">Trending Bearish (70%)</span>
+                        <span class="tip-box" style="top: calc(100% + 8px) !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; width: 240px !important; text-align: center !important;">PSX KSE-100 Benchmark: Trending Bearish (confidence 70%). Active since 2026-09-02.</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Multi-Asset Quick Read Bar -->
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; margin-bottom: 1.25rem;">
+                <div class="metric-card" style="padding: 0.75rem 1rem; border-left: 3px solid var(--accent-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="metric-label" style="font-size: 0.7rem; font-weight: 700;">KSE-100</span>
+                        <span id="mo-kse100-badge" class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.55rem; padding: 1px 4px;">…</span>
+                    </div>
+                    <div class="metric-value" id="mo-kse100-val" style="font-size: 1.15rem; margin: 2px 0;">…</div>
+                    <div class="metric-sub" id="mo-kse100-sub" style="font-size: 0.72rem;"></div>
+                </div>
+                <div class="metric-card" style="padding: 0.75rem 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="metric-label" style="font-size: 0.7rem;">S&amp;P 500</span>
+                        <span class="demo-badge" style="background: rgba(99, 102, 241, 0.12); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.25); font-size: 0.55rem; padding: 1px 4px;">DEMO</span>
+                    </div>
+                    <div class="metric-value" style="font-size: 1.15rem; margin: 2px 0;">7,680.29</div>
+                    <div class="metric-sub" style="font-size: 0.72rem;"><span class="bullish">▲ +0.04%</span></div>
+                </div>
+                <div class="metric-card" style="padding: 0.75rem 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="metric-label" style="font-size: 0.7rem;">Gold (USD/oz)</span>
+                        <span class="demo-badge" style="background: rgba(99, 102, 241, 0.12); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.25); font-size: 0.55rem; padding: 1px 4px;">DEMO</span>
+                    </div>
+                    <div class="metric-value" style="font-size: 1.15rem; margin: 2px 0;">$4,651.20</div>
+                    <div class="metric-sub" style="font-size: 0.72rem;"><span class="bullish">▲ +0.28%</span></div>
+                </div>
+                <div class="metric-card" style="padding: 0.75rem 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="metric-label" style="font-size: 0.7rem;">USD / PKR</span>
+                        <span class="demo-badge" style="background: rgba(99, 102, 241, 0.12); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.25); font-size: 0.55rem; padding: 1px 4px;">DEMO</span>
+                    </div>
+                    <div class="metric-value" style="font-size: 1.15rem; margin: 2px 0;">Rs 278.40</div>
+                    <div class="metric-sub" style="font-size: 0.72rem;"><span class="bullish">▲ +0.05%</span></div>
+                </div>
+                <div class="metric-card" style="padding: 0.75rem 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="metric-label" style="font-size: 0.7rem;">WTI Crude</span>
+                        <span class="demo-badge" style="background: rgba(99, 102, 241, 0.12); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.25); font-size: 0.55rem; padding: 1px 4px;">DEMO</span>
+                    </div>
+                    <div class="metric-value" style="font-size: 1.15rem; margin: 2px 0;">$81.90</div>
+                    <div class="metric-sub" style="font-size: 0.72rem;"><span class="bearish">▼ -0.56%</span></div>
+                </div>
+                <div class="metric-card" style="padding: 0.75rem 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="metric-label" style="font-size: 0.7rem;">Bitcoin</span>
+                        <span class="demo-badge" style="background: rgba(99, 102, 241, 0.12); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.25); font-size: 0.55rem; padding: 1px 4px;">DEMO</span>
+                    </div>
+                    <div class="metric-value" style="font-size: 1.15rem; margin: 2px 0;">$77,915</div>
+                    <div class="metric-sub" style="font-size: 0.72rem;"><span class="bearish">▼ -1.66%</span></div>
+                </div>
+            </div>
+
+            <!-- KSE-100 Index Chart Panel -->
+            <div class="widget-card" style="margin-bottom: 1.25rem;">
+                <div class="widget-header">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <h3><i class="fas fa-chart-area" style="color: var(--accent-color);"></i> KSE-100 Index Performance</h3>
+                        <div class="tab-group" id="chart-filters-container">
+                            <button class="tab-btn active filter-btn" data-period="ALL">All</button>
+                            <button class="tab-btn filter-btn" data-period="3M">3M</button>
+                            <button class="tab-btn filter-btn" data-period="1M">1M</button>
+                            <button class="tab-btn filter-btn" data-period="7D">7D</button>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 6px;">Volume: <strong>342.8M shares</strong></span>
+                    </div>
+                </div>
+                <div class="widget-body" style="padding: 0.75rem;">
+                    <div id="index-chart-legend" style="display: flex; gap: 12px; align-items: center; font-size: 0.75rem; color: var(--text-muted); padding: 4px 8px; margin-bottom: 6px; border-radius: 4px; min-height: 24px;"></div>
+                    <div id="index-chart-container" style="height: 380px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center;">
+                        <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fas fa-circle-notch fa-spin"></i> Loading Index Chart...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Point Contributors & Commodities Snapshot -->
+            <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+                <!-- Point Contributors -->
+                <div class="widget-card" style="margin-bottom: 0;">
+                    <div class="widget-header">
+                        <h3><i class="fas fa-sliders-h" style="color: var(--accent-color);"></i> Top Index Point Contributors</h3>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Points Impact</span>
+                    </div>
+                    <div class="widget-body">
+                        <div id="point-contributors-container" style="display: flex; flex-direction: column; gap: 0.6rem; max-height: 280px; overflow-y: auto;">
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">Loading contributors...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commodities & Macro Snapshot -->
+                <div class="widget-card" style="margin-bottom: 0;">
+                    <div class="widget-header">
+                        <h3><i class="fas fa-coins" style="color: var(--neutral);"></i> Commodities Snapshot</h3>
+                        <span class="badge badge-blue">Global Feed</span>
+                    </div>
+                    <div class="widget-body">
+                        <div id="commodities-grid" style="display: flex; flex-direction: column; gap: 0.65rem;">
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">Loading commodities...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leading vs Lagging Sectors -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+                <div class="widget-card" style="margin-bottom: 0;">
+                    <div class="widget-header">
+                        <h3><i class="fas fa-arrow-trend-up" style="color: var(--bullish);"></i> Leading PSX Sectors</h3>
+                        <span class="badge bullish-badge">Bullish Flow</span>
+                    </div>
+                    <div class="widget-body" style="padding: 0;">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sector</th>
+                                        <th class="text-right">Momentum Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Commercial Banks</strong></td>
+                                        <td class="text-right"><span class="badge bullish-badge">Strong (+2.4%)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Oil &amp; Gas Exploration</strong></td>
+                                        <td class="text-right"><span class="badge bullish-badge">Improving (+1.8%)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Fertilizer</strong></td>
+                                        <td class="text-right"><span class="badge sideways-badge">Neutral (+0.4%)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget-card" style="margin-bottom: 0;">
+                    <div class="widget-header">
+                        <h3><i class="fas fa-arrow-trend-down" style="color: var(--bearish);"></i> Lagging PSX Sectors</h3>
+                        <span class="badge bearish-badge">Outflow</span>
+                    </div>
+                    <div class="widget-body" style="padding: 0;">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sector</th>
+                                        <th class="text-right">Momentum Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Technology &amp; Communication</strong></td>
+                                        <td class="text-right"><span class="badge bearish-badge">Weak (-1.6%)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Textile Composite</strong></td>
+                                        <td class="text-right"><span class="badge bearish-badge">Downtrend (-2.1%)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Cement &amp; Construction</strong></td>
+                                        <td class="text-right"><span class="badge sideways-badge">Consolidating (-0.3%)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/main.js?v=20261017_2"></script>
+    <script src="js/chart-range.js?v=2"></script>
+    <script src="js/live-candle.js?v=1"></script>
+    <script src="js/live-market.js?v=20261024_1"></script>
+    <script src="js/dashboard_data.js?v=20261017_4"></script>
+</body>
+</html>

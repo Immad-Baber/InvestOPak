@@ -1,7 +1,8 @@
 img/logos/
 
 # InvestOPak backend
-backend/data/stocks/*.csv
+**/backend/data/stocks/*.csv
+**/backend/cache/
 backend/cache/
 backend/investopak.db
 __pycache__/

@@ -32,28 +32,37 @@ jobs:
       - name: Validate Python syntax
         run: |
           echo "Validating Python syntax for repository scripts..."
-          python -m compileall -q InvestGen-Landing/
+          if [ -d "InvestOPak" ]; then
+            python -m compileall -q InvestOPak/
+          else
+            python -m compileall -q InvestGen-Landing/
+          fi
 
       - name: Run automated test suite (if present)
         run: |
-          if [ -d "InvestGen-Landing/tests" ]; then
-            echo "Automated test suite detected in InvestGen-Landing/tests."
+          TARGET_DIR="InvestOPak"
+          if [ ! -d "$TARGET_DIR" ]; then
+            TARGET_DIR="InvestGen-Landing"
+          fi
+
+          if [ -d "$TARGET_DIR/tests" ]; then
+            echo "Automated test suite detected in $TARGET_DIR/tests."
             echo "Installing dependencies required for automated tests..."
-            if [ -f "InvestGen-Landing/requirements.txt" ]; then
-              pip install --no-cache-dir -r InvestGen-Landing/requirements.txt
+            if [ -f "$TARGET_DIR/requirements.txt" ]; then
+              pip install --no-cache-dir -r $TARGET_DIR/requirements.txt
             else
-              pip install --no-cache-dir -r InvestGen-Landing/backend/requirements.txt pytest
+              pip install --no-cache-dir -r $TARGET_DIR/backend/requirements.txt pytest
             fi
             echo "Running pytest suite..."
-            (cd InvestGen-Landing && python -m pytest tests -v)
+            (cd $TARGET_DIR && python -m pytest tests -v)
           elif [ -d "tests" ] || [ -d "test" ]; then
             echo "Test directory detected. Installing pytest and running tests..."
             pip install --no-cache-dir pytest
             pytest -v
-          elif [ -f "InvestGen-Landing/backend/selftest.py" ]; then
+          elif [ -f "$TARGET_DIR/backend/selftest.py" ]; then
             echo "Backend self-test script detected. Note: selftest requires local CSV data."
-            pip install --no-cache-dir -r InvestGen-Landing/backend/requirements.txt
-            (cd InvestGen-Landing && python -m backend.selftest)
+            pip install --no-cache-dir -r $TARGET_DIR/backend/requirements.txt
+            (cd $TARGET_DIR && python -m backend.selftest)
           else
             echo "::notice title=Test Suite Status::No automated test suite is present on this branch."
           fi

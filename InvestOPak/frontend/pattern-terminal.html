@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>InvestOPak | Pattern Terminal &amp; Technical Formation Suite</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="css/style.css?v=20261017_2" rel="stylesheet"/>
+    <link href="css/terminal.css?v=20261017_1" rel="stylesheet"/>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="js/chart-range.js?v=2"></script>
+    <script src="js/live-candle.js?v=1"></script>
+</head>
+<body class="dashboard-body">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a class="logo" href="index.html">Invest<span>OPak</span></a>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
+            <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
+            <li><a class="active" href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
+            <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+            <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
+            <li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
+            <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <!-- Top Nav (identical to dashboard.html) -->
+        <header class="top-nav">
+            <div class="top-nav-left">
+                <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="top-nav-actions">
+                <button aria-label="Toggle Theme" id="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <a class="nav-icon-btn" href="notifications.html" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">2</span>
+                </a>
+                <a class="user-profile" href="profile.html">
+                    <div class="avatar">IB</div>
+                    <span>Immad Baber</span>
+                    <i class="fas fa-chevron-down" style="font-size: 0.65rem; color: var(--text-muted);"></i>
+                </a>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Page Header (identical structure & fonts as dashboard.html) -->
+            <div class="welcome-header">
+                <div>
+                    <h1>InvestOPak Pattern Terminal</h1>
+                    <div class="market-status" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                        <span>PSX KSE-100</span>
+                        <span id="terminal-kse100-price" class="bearish" style="font-weight: 600;"><span style="opacity:.6">Loading…</span></span>
+                        <span style="color: var(--text-muted);">·</span>
+                        <span>Regime:</span>
+                        <span class="regime-status-pill bearish-badge has-tip" id="terminal-regime-pill" style="cursor: pointer;">
+                            <i class="fas fa-arrow-trend-down"></i>
+                            <span id="terminal-top-regime-text">Trending Bearish (70%)</span>
+                            <span class="tip-box" style="top: calc(100% + 8px) !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; width: 240px !important; text-align: center !important;">PSX KSE-100 Benchmark HMM Ensemble. In place since 2026-09-02 (30 days). Model agreement: 100%.</span>
+                        </span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="window.location.href='calibration.html'"><i class="fas fa-tachometer-alt"></i> Model Calibration</button>
+                    <button class="btn btn-primary btn-sm" onclick="window.location.href='screener-demo.html'"><i class="fas fa-bolt"></i> Run AI Screener</button>
+                </div>
+            </div>
+
+            <!-- Terminal 3-Column Layout -->
+            <div class="terminal-layout">
+                <!-- COLUMN 1: PSX WATCHLIST -->
+                <div class="terminal-panel">
+                    <div class="terminal-panel-header">
+                        <span class="terminal-panel-title">PSX Watchlist</span>
+                        <span class="badge" id="terminal-active-stocks-count" style="font-size: 0.68rem; background: var(--bg-secondary);">5 Active + Market</span>
+                    </div>
+                    <div class="watchlist-search-box">
+                        <input type="text" id="terminal-watchlist-search" placeholder="Search stock (e.g. FFC, OGDC)..."/>
+                    </div>
+                    <ul class="watchlist-list" id="terminal-watchlist-items">
+                        <!-- Dynamically populated by js/pattern-terminal.js -->
+                    </ul>
+                </div>
+
+                <!-- COLUMN 2: CENTER PRO CHART & CONTROLS -->
+                <div class="chart-main-panel">
+                    <!-- Stock Header -->
+                    <div class="stock-chart-header">
+                        <div class="stock-info-left">
+                            <span class="stock-badge-large" id="terminal-stock-ticker-badge">KSE100</span>
+                            <div class="stock-titles">
+                                <h2 id="terminal-stock-name">KSE-100 Index (Pakistan Stock Exchange)</h2>
+                                <p id="terminal-sessions-count">Overall Market View | 180 Sessions Analyzed</p>
+                            </div>
+                        </div>
+                        <div class="stock-price-block">
+                            <div class="stock-current-price" id="terminal-stock-price">PKR 162,374.88</div>
+                            <div class="stock-price-change bearish" id="terminal-stock-change">▼ -0.95% in period</div>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar Controls -->
+                    <div class="chart-controls-toolbar">
+                        <!-- Timeframe Group -->
+                        <div class="timeframe-group">
+                            <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; margin-right: 4px;">ZOOM:</span>
+                            <button class="term-btn" data-period="7D">7D</button>
+                            <button class="term-btn" data-period="1M">1M</button>
+                            <button class="term-btn" data-period="3M">3M</button>
+                            <button class="term-btn" data-period="6M">6M</button>
+                            <button class="term-btn" data-period="1Y">1Y</button>
+                            <button class="term-btn active" data-period="ALL">ALL</button>
+                        </div>
+
+                        <!-- Indicator Toggle Group -->
+                        <div class="indicator-toggle-group">
+                            <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; margin-right: 4px;">INDICATORS:</span>
+                            <button class="ind-btn active-ema20" id="btn-toggle-ema20">
+                                <i class="fas fa-chart-line"></i> EMA 20
+                            </button>
+                            <button class="ind-btn active-ema50" id="btn-toggle-ema50">
+                                <i class="fas fa-chart-line"></i> EMA 50
+                            </button>
+                            <button class="ind-btn active-ema200" id="btn-toggle-ema200">
+                                <i class="fas fa-chart-line"></i> EMA 200
+                            </button>
+                            <button class="ind-btn" id="btn-toggle-bb">
+                                <i class="fas fa-layer-group"></i> Bollinger Bands
+                            </button>
+                            <button class="ind-btn active-vol" id="btn-toggle-vol">
+                                <i class="fas fa-chart-simple"></i> Volume
+                            </button>
+                            <button class="ind-btn active-patterns" id="btn-toggle-patterns">
+                                <i class="fas fa-wand-magic-sparkles"></i> Candle Patterns
+                            </button>
+                        </div>
+
+                        <!-- Fullscreen Controls -->
+                        <div style="display: flex; gap: 6px; align-items: center; margin-left: auto;">
+                            <button class="term-btn btn-fullscreen" id="btn-fullscreen-chart" title="Toggle Full Screen View (Press Esc to exit)">
+                                <i class="fas fa-expand" id="icon-fullscreen"></i>
+                                <span id="text-fullscreen">Full Screen</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Crosshair OHLC Legend -->
+                    <div class="chart-ohlc-legend" id="terminal-ohlc-legend">
+                        <span>Date: <strong style="color:var(--text-primary);">—</strong></span>
+                        <span>O: <strong>—</strong></span>
+                        <span>H: <strong>—</strong></span>
+                        <span>L: <strong>—</strong></span>
+                        <span>C: <strong>—</strong></span>
+                        <span>Vol: <strong>—</strong></span>
+                    </div>
+
+                    <!-- Candlestick Chart Canvas Container -->
+                    <div class="chart-canvas-wrapper" id="terminal-chart-container">
+                        <!-- Rendered by LightweightCharts in js/pattern-terminal.js -->
+                    </div>
+
+                    <!-- Dedicated Secondary Oscillator Panel (RSI, MACD, ADX, ATR, OBV) -->
+                    <div class="oscillator-sub-panel">
+                        <div class="oscillator-toolbar">
+                            <div class="osc-selector-group">
+                                <span style="font-size: 0.70rem; color: var(--text-muted); font-weight: 700; margin-right: 4px;">ACTIVE INDICATORS:</span>
+                                <button class="osc-btn active" data-osc="RSI">RSI (14)</button>
+                                <button class="osc-btn" data-osc="MACD">MACD (12,26,9)</button>
+                                <button class="osc-btn" data-osc="ADX">ADX (14)</button>
+                                <button class="osc-btn" data-osc="ATR">ATR (14)</button>
+                                <button class="osc-btn" data-osc="OBV">OBV</button>
+                            </div>
+                            <div class="osc-stat-badge" id="terminal-active-osc-stat">RSI(14): <strong>—</strong></div>
+                        </div>
+                        <div class="oscillator-canvas-wrapper" id="terminal-oscillator-container"></div>
+                    </div>
+                </div>
+
+                <!-- COLUMN 3: RIGHT PANEL (FORMATIONS & FINBERT CATALYSTS & AI SYNTHESIS) -->
+                <div class="formations-panel">
+                    <!-- Widget 1: Detected Formations -->
+                    <div class="formations-card">
+                        <div class="terminal-panel-header">
+                            <span class="terminal-panel-title">
+                                <i class="fas fa-shapes" style="color: var(--accent-color);"></i> Detected Formations
+                            </span>
+                            <span class="badge badge-blue" id="terminal-formations-count">Live Scanner</span>
+                        </div>
+                        <div class="formations-list" id="terminal-formations-list">
+                            <!-- Populated dynamically by js/pattern-terminal.js -->
+                        </div>
+                    </div>
+
+                    <!-- Widget 2: FinBERT Market Catalysts & Geopolitical Feeds -->
+                    <div class="catalysts-card">
+                        <div class="terminal-panel-header">
+                            <span class="terminal-panel-title">
+                                <i class="fas fa-newspaper" style="color: var(--accent-color);"></i> FinBERT Market Catalysts
+                            </span>
+                            <span class="badge bullish-badge" style="font-size: 0.65rem;">Geopolitical &amp; Macro</span>
+                        </div>
+                        <div class="catalysts-list" id="terminal-catalysts-list">
+                            <!-- Populated dynamically by js/pattern-terminal.js -->
+                        </div>
+                    </div>
+
+                    <!-- Widget 3: AI Regime & Quantitative Synthesis -->
+                    <div class="synthesis-card">
+                        <div class="synthesis-header">
+                            <h3><i class="fas fa-brain" style="color: var(--accent-color);"></i> AI Regime &amp; Model Synthesis</h3>
+                            <span class="badge bullish-badge" style="font-size: 0.65rem;">Active</span>
+                        </div>
+                        <div class="synth-row">
+                            <span class="synth-label">HMM Market Regime</span>
+                            <span class="synth-value" id="terminal-synth-regime">
+                                <span class="badge bearish-badge">Trending Bearish</span>
+                            </span>
+                        </div>
+                        <div class="synth-row">
+                            <span class="synth-label">Ensemble Certainty</span>
+                            <span class="synth-value" id="terminal-synth-conf">85% Posterior Agreement</span>
+                        </div>
+                        <div class="synth-row">
+                            <span class="synth-label">GA Optimal Parameters</span>
+                            <span class="synth-value" id="terminal-synth-ema-opt">EMA 20 / 50</span>
+                        </div>
+                        <div class="synth-row">
+                            <span class="synth-label">FinBERT NLP Sentiment</span>
+                            <span class="synth-value" id="terminal-synth-finbert">
+                                <span class="badge" style="background:rgba(245,158,11,0.15);color:#f59e0b;">NEUTRAL 54%</span>
+                            </span>
+                        </div>
+                        <div class="synth-insight-box" id="terminal-synth-verdict">
+                            <strong>Synthesis Verdict:</strong> Confluence of active candlestick formations with the 
+                            <strong>Trending Bearish</strong> HMM regime demonstrates elevated directional momentum. 
+                            Moving averages provide structural dynamic support/resistance levels.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js?v=20261023_1"></script>
+    <script src="js/live-market.js?v=20261024_1"></script>
+    <script src="js/pattern-terminal.js?v=20261024_3"></script>
+</body>
+</html>
