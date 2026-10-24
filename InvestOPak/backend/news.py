@@ -19,8 +19,15 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import feedparser
-from sqlalchemy import text
+try:
+    import feedparser
+except ImportError:
+    feedparser = None
+
+try:
+    from sqlalchemy import text
+except ImportError:
+    text = None
 
 from . import config
 from .db.database import engine

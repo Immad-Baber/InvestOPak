@@ -56,7 +56,7 @@ jobs:
             if [ -f "$TARGET_DIR/backend/requirements.txt" ]; then
               pip install --no-cache-dir -r $TARGET_DIR/backend/requirements.txt
             fi
-            pip install --no-cache-dir pytest sqlalchemy psycopg2-binary
+            pip install --no-cache-dir pytest sqlalchemy psycopg2-binary feedparser
             echo "Running pytest suite..."
             (cd $TARGET_DIR && python -m pytest tests -v)
           elif [ -d "tests" ] || [ -d "test" ]; then
