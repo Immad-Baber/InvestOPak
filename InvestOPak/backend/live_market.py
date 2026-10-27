@@ -667,6 +667,17 @@ def sync_sarmaaya_market() -> dict[str, Any]:
                 df = pd.read_csv(csv_path)
                 df.columns = [col.strip().lower() for col in df.columns]
                 if "date" in df.columns:
+                    dates_present = set(df["date"].astype(str).str[:10])
+                    if "2026-10-26" not in dates_present and bar_date >= "2026-10-27":
+                        chg_val = _as_number(item.get("change")) or 0.0
+                        c26 = round(c - chg_val, 2) if (c - chg_val) > 0 else c
+                        fri_match = df[df["date"].astype(str).str[:10] == "2026-10-23"]
+                        o26 = float(fri_match.iloc[-1]["close"]) if len(fri_match) > 0 else c26
+                        row26 = pd.DataFrame([{"date": "2026-10-26", "open": o26, "high": round(max(o26, c26), 2), "low": round(min(o26, c26), 2), "close": c26, "volume": 0}])
+                        df = pd.concat([df, row26], ignore_index=True)
+                        if sym in stock_map:
+                            db_rows.append((stock_map[sym], "2026-10-26", 'raw', source_id, o26, max(o26, c26), min(o26, c26), c26, 0))
+
                     mask = df["date"].astype(str) == bar_date
                     if mask.any():
                         df.loc[mask, ["open", "high", "low", "close"]] = [o, h, l, c]
@@ -677,6 +688,7 @@ def sync_sarmaaya_market() -> dict[str, Any]:
                     for col in cols:
                         if col not in df.columns:
                             df[col] = 0
+                    df = df.sort_values(by="date").drop_duplicates(subset=["date"], keep="last")
                     df[cols].to_csv(csv_path, index=False)
                     updated_csvs += 1
             except Exception:
