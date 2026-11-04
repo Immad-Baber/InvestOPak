@@ -64,16 +64,30 @@ if _SQLALCHEMY_AVAILABLE and DATABASE_URL:
         SessionLocal = None
 
 
+_pg_available_cache = None
+_pg_available_time = 0.0
+
 def is_postgres_available() -> bool:
     """Return True if PostgreSQL is configured and responsive to ping."""
+    global _pg_available_cache, _pg_available_time
+    import time
+    now = time.monotonic()
+    if _pg_available_cache is not None and (now - _pg_available_time < 30.0):
+        return _pg_available_cache
     if not _SQLALCHEMY_AVAILABLE or engine is None:
+        _pg_available_cache = False
+        _pg_available_time = now
         return False
     try:
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
+        _pg_available_cache = True
+        _pg_available_time = now
         return True
     except Exception as exc:
         logger.debug("PostgreSQL ping failed: %s", exc)
+        _pg_available_cache = False
+        _pg_available_time = now
         return False
 
 

@@ -6,7 +6,7 @@ import pandas as pd
 def update_market_data():
     base_dir = Path(__file__).resolve().parent.parent
     project_dir = base_dir.parent
-    json_path = project_dir / "data" / "market_data.json"
+    json_path = project_dir / "frontend" / "data" / "market_data.json"
     csv_dir = base_dir / "data" / "stocks"
     
     if not json_path.exists():

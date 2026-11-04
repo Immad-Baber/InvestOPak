@@ -708,6 +708,16 @@ def sync_sarmaaya_market() -> dict[str, Any]:
                         c = round(curr, 2)
                         h = round(max(o, c), 2)
                         l = round(min(o, c), 2)
+                        if idx_sym == "KSE100":
+                            try:
+                                tv_q = _tradingview_index_quote("KSE100")
+                                if tv_q and tv_q.get("open") and tv_q.get("high"):
+                                    o = tv_q["open"]
+                                    h = tv_q["high"]
+                                    l = tv_q["low"]
+                                    c = tv_q["last"]
+                            except Exception:
+                                pass
                         csv_p = config.DATA_DIR / f"{idx_sym}.csv"
                         if csv_p.exists():
                             df_idx = pd.read_csv(csv_p)
@@ -845,7 +855,7 @@ _index_last_error: Optional[str] = None
 
 def _index_source_mode() -> str:
     mode = os.getenv("INVESTOPAK_INDEX_SOURCE", "auto").strip().lower()
-    return mode if mode in {"auto", "pypsx", "portal", "off"} else "auto"
+    return mode if mode in {"auto", "tradingview", "sarmaaya", "pypsx", "portal", "off"} else "auto"
 
 
 def _pkt_now() -> datetime:
@@ -1218,6 +1228,81 @@ def _sarmaaya_index_quote(index: str) -> dict[str, Any]:
     }
 
 
+
+def _tradingview_index_quote(index: str) -> dict[str, Any]:
+    norm = index.strip().upper().replace("-", "").replace(" ", "")
+    tv_symbol = f"PSX:{norm}"
+    
+    url = "https://scanner.tradingview.com/pakistan/scan"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Origin": "https://www.tradingview.com",
+        "Referer": "https://www.tradingview.com/",
+        "Content-Type": "application/json"
+    }
+    cols = ["name", "close", "change", "change_abs", "open", "high", "low", "volume"]
+    payload = json.dumps({
+        "symbols": {"tickers": [tv_symbol]},
+        "columns": cols
+    }).encode("utf-8")
+    
+    req = urllib.request.Request(url, data=payload, headers=headers)
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    try:
+        with urllib.request.urlopen(req, timeout=6, context=ctx) as resp:
+            res = json.loads(resp.read().decode("utf-8", "replace"))
+            data = res.get("data", [])
+            if not data:
+                raise ProviderError(f"TradingView returned no data for {tv_symbol}")
+            d = data[0].get("d", [])
+            if len(d) < 7:
+                raise ProviderError(f"TradingView incomplete data for {tv_symbol}")
+            
+            c = _as_number(d[1])
+            ch_pct = _as_number(d[2])
+            ch = _as_number(d[3])
+            o = _as_number(d[4]) or c
+            h = _as_number(d[5]) or max(o, c)
+            l = _as_number(d[6]) or min(o, c)
+            v = _as_number(d[7]) or 0.0
+            
+            if c is None or c <= 0:
+                raise ProviderError(f"TradingView invalid close for {tv_symbol}")
+                
+            prev_close = (c - ch) if (c is not None and ch is not None) else None
+            
+            pkt_dt = _pkt_now()
+            session_date = pkt_dt.date()
+            if pkt_dt.weekday() == 5:
+                session_date -= timedelta(days=1)
+            elif pkt_dt.weekday() == 6:
+                session_date -= timedelta(days=2)
+                
+            is_open = market_is_open()
+            return {
+                "symbol": index,
+                "last": round(c, 2),
+                "open": round(o, 2),
+                "high": round(h, 2),
+                "low": round(l, 2),
+                "previous_close": round(prev_close, 2) if prev_close else None,
+                "change": round(ch, 2) if ch else None,
+                "change_pct": round(ch_pct, 2) if ch_pct else None,
+                "volume": v,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "as_of_date": session_date.isoformat(),
+                "is_live": is_open,
+                "market_open": is_open,
+                "status": "live" if is_open else "last_close",
+                "source": "TradingView Official Feed",
+                "is_index": True,
+            }
+    except Exception as exc:
+        raise ProviderError(f"TradingView index feed error: {exc}") from exc
+
+
 def get_index_quote(index: str = "KSE100") -> dict[str, Any]:
     """Latest KSE-100 (or other index) level. Raises ProviderError if no source can supply one."""
     global _index_last_error
@@ -1233,10 +1318,12 @@ def get_index_quote(index: str = "KSE100") -> dict[str, Any]:
             return {**hit[1], "cache_hit": True}
 
     errors = []
-    sources = {"auto": ("sarmaaya", "portal", "pypsx"), "sarmaaya": ("sarmaaya",), "pypsx": ("pypsx",), "portal": ("portal",)}.get(mode, ("sarmaaya", "portal", "pypsx"))
+    sources = {"auto": ("tradingview", "sarmaaya", "portal", "pypsx"), "tradingview": ("tradingview",), "sarmaaya": ("sarmaaya",), "pypsx": ("pypsx",), "portal": ("portal",)}.get(mode, ("tradingview", "sarmaaya", "portal", "pypsx"))
     for name in sources:
         try:
-            if name == "sarmaaya":
+            if name == "tradingview":
+                quote = _tradingview_index_quote(index)
+            elif name == "sarmaaya":
                 quote = _sarmaaya_index_quote(index)
             elif name == "pypsx":
                 quote = _pypsx_index_quote(index)

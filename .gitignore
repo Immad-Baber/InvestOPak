@@ -27,6 +27,7 @@ env/
 # Editor and type checker configurations
 .vscode/
 pyrightconfig.json
+pyrefly.toml
 
 # Testing and coverage artifacts
 .pytest_cache/

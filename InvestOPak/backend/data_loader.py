@@ -392,7 +392,7 @@ def _load_single_cached(path: Path, ticker: str) -> pd.DataFrame:
 
 def _with_full_history(ticker: str, df: pd.DataFrame, path: Path) -> pd.DataFrame:
     """Join a per-stock frame with the same stock's history from the yearly files (if they agree)."""
-    if not config.STITCH_YEARLY_HISTORY or df.empty:
+    if not config.STITCH_YEARLY_HISTORY or df.empty or ticker.upper().strip() in ("KSE100", "KSE-100", "ALLSHR", "KMI30"):
         return df
     st = path.stat()
     sig = (st.st_mtime_ns, st.st_size, _yearly["sig"] if _yearly["store"] else _yearly_signature())
