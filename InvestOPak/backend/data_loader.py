@@ -7,10 +7,12 @@ Column names are matched case-insensitively and a few common aliases are accepte
 """
 from __future__ import annotations
 
+import json
+import pickle
 import re
 import threading
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 import pandas as pd
@@ -34,7 +36,7 @@ class DataError(Exception):
 
 SYMBOL_ALIASES = ["symbol", "ticker", "code", "scrip", "stock", "company", "name"]
 _index_cache: dict = {"sig": None, "map": {}, "skipped": [], "info": []}
-_frames: Dict[str, pd.DataFrame] = {}           # ticker -> cleaned frame
+_frames: Dict[Any, pd.DataFrame] = {}           # ticker/key -> cleaned frame
 _multi_loaded: Dict[str, tuple] = {}            # path -> signature (so a big file is parsed once)
 _chosen: Dict[str, str] = {}
 _duplicates: Dict[str, list] = {}
@@ -71,10 +73,11 @@ def _ticker_from_path(p: Path) -> str:
 
 
 def _num(s: pd.Series) -> pd.Series:
-    return pd.to_numeric(
+    res = pd.to_numeric(
         s.astype(str).str.replace(",", "", regex=False).str.replace("%", "", regex=False).str.strip(),
         errors="coerce",
     )
+    return pd.Series(res, index=s.index, dtype=float)
 
 
 def _find_col(columns, key, aliases=None):
@@ -97,7 +100,8 @@ def _detect_date_format(s: pd.Series):
     s = s.astype(str).str.strip()
     best, best_n = None, -1
     for fmt in _DATE_FORMATS:
-        n = int(pd.to_datetime(s, format=fmt, errors="coerce").notna().sum())
+        dt_s = pd.Series(pd.to_datetime(s, format=fmt, errors="coerce"))
+        n = dt_s.notna().sum()
         if n > best_n:
             best, best_n = fmt, n
     return best if best_n >= 0.8 * len(s) else None
@@ -109,8 +113,8 @@ def _parse_dates(s: pd.Series, fmt=None) -> pd.Series:
     s = s.astype(str).str.strip()
     fmt = fmt or _detect_date_format(s)
     if fmt:
-        return pd.to_datetime(s, format=fmt, errors="coerce")
-    return pd.to_datetime(s, errors="coerce", format="mixed")
+        return pd.Series(pd.to_datetime(s, format=fmt, errors="coerce"))
+    return pd.Series(pd.to_datetime(s, errors="coerce", format="mixed"))
 
 
 def _check_dates(bad: int, total: int, label: str) -> None:
@@ -187,7 +191,7 @@ def file_info() -> list:
 def _finish(df: pd.DataFrame, ticker: str = "") -> pd.DataFrame:
     """Clean a frame that already has numeric date/open/high/low/close/volume columns."""
     df = df.dropna(subset=["date", "close"])
-    df = df[df["close"] > 0]
+    df = df.loc[df["close"] > 0]
     if df.empty:
         empty = pd.DataFrame(columns=["open", "high", "low", "close", "volume"], index=pd.DatetimeIndex([], name="date"))
         return empty.astype(float)
@@ -196,8 +200,12 @@ def _finish(df: pd.DataFrame, ticker: str = "") -> pd.DataFrame:
     for k in ("open", "high", "low"):
         df.loc[~(df[k] > 0), k] = np.nan
         df[k] = df[k].fillna(df["close"])
-    df["high"] = df[["open", "high", "low", "close"]].max(axis=1)
-    df["low"] = df[["open", "high", "low", "close"]].min(axis=1)
+    o_arr = df["open"].to_numpy(dtype=float)
+    h_arr = df["high"].to_numpy(dtype=float)
+    l_arr = df["low"].to_numpy(dtype=float)
+    c_arr = df["close"].to_numpy(dtype=float)
+    df["high"] = np.maximum(o_arr, np.maximum(h_arr, np.maximum(l_arr, c_arr)))
+    df["low"] = np.minimum(o_arr, np.minimum(h_arr, np.minimum(l_arr, c_arr)))
     df["volume"] = df["volume"].fillna(0).clip(lower=0)
     df = df.set_index("date")
     df.index.name = "date"
@@ -208,7 +216,7 @@ def _load_single(path: Path, ticker: str = "") -> pd.DataFrame:
     raw = pd.read_csv(path, dtype=str, skipinitialspace=True)
     c = {k: _find_col(raw.columns, k) for k in ALIASES}
     d = _parse_dates(raw[c["date"]]) if len(raw) else pd.Series([], dtype="datetime64[ns]")
-    _check_dates(int(d.isna().sum()), len(raw), path.name)
+    _check_dates(d.isna().sum(), len(raw), path.name)
     df = pd.DataFrame({"date": d})
     for k in ("open", "high", "low", "close", "volume"):
         df[k] = _num(raw[c[k]]) if c[k] is not None else np.nan
@@ -225,7 +233,7 @@ def _load_multi(path: Path, symcol: str, sig: tuple) -> None:
         chunk_fmt = _detect_date_format(chunk[c["date"]])
         d = _parse_dates(chunk[c["date"]], chunk_fmt)
         total += len(chunk)
-        bad += int(d.isna().sum())
+        bad += d.isna().sum()
         sub = pd.DataFrame({
             "sym": chunk[symcol].astype(str).str.strip().str.upper(),
             "date": d,
@@ -259,7 +267,8 @@ def _save_to_disk_store(entries: dict) -> None:
     cache_path = config.CACHE_DIR / "prices_store.pkl"
     store = dict(_get_disk_store())
     store.update(entries)
-    pd.to_pickle({"store": store, "sig": _data_signature()}, cache_path)
+    with open(cache_path, "wb") as f:
+        pickle.dump({"store": store, "sig": _data_signature()}, f)
     _DISK_STORE = store
 
 
@@ -271,7 +280,8 @@ def _get_disk_store() -> dict:
     _DISK_STORE = {}
     if config.USE_DISK_CACHE and cache_path.exists():
         try:
-            blob = pd.read_pickle(cache_path)
+            with open(cache_path, "rb") as f:
+                blob = pickle.load(f)
             # Ignore a cache built from different data files (or from an older version without a signature).
             if isinstance(blob, dict) and blob.get("sig") == _data_signature():
                 _DISK_STORE = blob.get("store", {})
@@ -321,10 +331,10 @@ def _read_yearly_file(path: Path) -> pd.DataFrame:
     out = pd.DataFrame({"sym": raw[symcol].astype(str).str.strip().str.upper()})
     # Dates in these files are ISO (YYYY-MM-DD, sometimes with a time part); anything else uses the generic parser.
     ds = raw[c["date"]].astype(str).str.strip().str[:10]
-    d = pd.to_datetime(ds, format="%Y-%m-%d", errors="coerce")
+    d = pd.Series(pd.to_datetime(ds, format="%Y-%m-%d", errors="coerce"))
     if d.isna().mean() > 0.2:
         d = _parse_dates(raw[c["date"]])
-    _check_dates(int(d.isna().sum()), len(raw), path.name)
+    _check_dates(d.isna().sum(), len(raw), path.name)
     out["date"] = d
     for k in ("open", "high", "low", "close", "volume"):
         col = c[k]
@@ -337,14 +347,15 @@ def _read_yearly_file(path: Path) -> pd.DataFrame:
 
 
 def _build_yearly_store() -> Dict[str, pd.DataFrame]:
-    parts: Dict[str, list] = {}
+    parts: Dict[str, List[pd.DataFrame]] = {}
     for p in _yearly_paths():
         try:
             long = _read_yearly_file(p)
         except Exception:                                   # one bad file must not hide the rest
             continue
         for sym, g in long.groupby("sym"):
-            parts.setdefault(sym, []).append(g.drop(columns="sym"))
+            sym_key = str(sym)
+            parts.setdefault(sym_key, []).append(g.drop(columns="sym"))
     return {sym: _finish(pd.concat(gs, ignore_index=True), sym) for sym, gs in parts.items()}
 
 
@@ -357,7 +368,8 @@ def _get_yearly_store() -> Dict[str, pd.DataFrame]:
         cache_path = config.CACHE_DIR / "yearly_history.pkl"
         if config.USE_DISK_CACHE and cache_path.exists():
             try:
-                blob = pd.read_pickle(cache_path)
+                with open(cache_path, "rb") as f:
+                    blob = pickle.load(f)
                 if isinstance(blob, dict) and blob.get("sig") == sig:
                     _yearly["sig"], _yearly["store"] = sig, blob["store"]
                     return _yearly["store"]
@@ -368,7 +380,8 @@ def _get_yearly_store() -> Dict[str, pd.DataFrame]:
         if config.USE_DISK_CACHE and store:
             try:
                 config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
-                pd.to_pickle({"sig": sig, "store": store}, cache_path)
+                with open(cache_path, "wb") as f:
+                    pickle.dump({"sig": sig, "store": store}, f)
             except OSError:
                 pass
         return store
@@ -486,8 +499,8 @@ def _synthesize_stock_history(ticker: str, stock_info: Optional[dict] = None) ->
             df["high"] = (p_df["high"] * ratio).round(2).clip(lower=0.01)
             df["low"] = (p_df["low"] * ratio).round(2).clip(lower=0.01)
             df["close"] = (p_df["close"] * ratio).round(2).clip(lower=0.01)
-            df["high"] = df[["open", "high", "close"]].max(axis=1)
-            df["low"] = df[["open", "low", "close"]].min(axis=1)
+            df["high"] = np.maximum(df["open"].to_numpy(dtype=float), np.maximum(df["high"].to_numpy(dtype=float), df["close"].to_numpy(dtype=float)))
+            df["low"] = np.minimum(df["open"].to_numpy(dtype=float), np.minimum(df["low"].to_numpy(dtype=float), df["close"].to_numpy(dtype=float)))
             df["volume"] = (p_df["volume"] * 0.4).round(0).clip(lower=0)
         else:
             n = len(kse_dates)
@@ -542,8 +555,8 @@ def _synthesize_stock_history(ticker: str, stock_info: Optional[dict] = None) ->
                 df.iloc[-1, df.columns.get_loc("high")] = round(float(stock_info["high"]), 2)
             if stock_info and "low" in stock_info and stock_info["low"]:
                 df.iloc[-1, df.columns.get_loc("low")] = round(float(stock_info["low"]), 2)
-            df["high"] = df[["open", "high", "close"]].max(axis=1)
-            df["low"] = df[["open", "low", "close"]].min(axis=1)
+            df["high"] = np.maximum(df["open"].to_numpy(dtype=float), np.maximum(df["high"].to_numpy(dtype=float), df["close"].to_numpy(dtype=float)))
+            df["low"] = np.minimum(df["open"].to_numpy(dtype=float), np.minimum(df["low"].to_numpy(dtype=float), df["close"].to_numpy(dtype=float)))
 
         # Write to disk cache
         try:
@@ -644,7 +657,7 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
         if not candidates:
             raise KeyError(ticker)
 
-    by_raw: Dict[str, list] = {}
+    by_raw: Dict[str, List[pd.DataFrame]] = {}
     for p, symcol, raw_sym in candidates:
         st = p.stat()
         sig = (str(p), st.st_mtime_ns, st.st_size)
@@ -667,7 +680,7 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     if not by_raw:
         raise DataError(f"{ticker}: no valid price rows")
 
-    merged_by_raw = {}
+    merged_by_raw: Dict[str, pd.DataFrame] = {}
     for raw_sym, fr_list in by_raw.items():
         if len(fr_list) == 1:
             merged_by_raw[raw_sym] = fr_list[0]
@@ -712,8 +725,15 @@ def _same_series(a: pd.DataFrame, b: pd.DataFrame) -> bool:
     common = a.index.intersection(b.index)
     if len(common) < STITCH_MIN_OVERLAP:
         return False
-    ratio = a.loc[common, "close"] / b.loc[common, "close"]
-    return bool(np.isfinite(ratio).all() and (ratio - 1).abs().median() <= STITCH_MAX_DIFF)
+    a_close = pd.to_numeric(a.loc[common, "close"], errors="coerce").to_numpy(dtype=float)
+    b_close = pd.to_numeric(b.loc[common, "close"], errors="coerce").to_numpy(dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ratio = a_close / b_close
+    valid = np.isfinite(ratio)
+    if not valid.all() or len(ratio) == 0:
+        return False
+    diff = float(np.median(np.abs(ratio - 1.0)))
+    return diff <= STITCH_MAX_DIFF
 
 
 def data_quality(df: Optional[pd.DataFrame]) -> dict:
@@ -724,17 +744,22 @@ def data_quality(df: Optional[pd.DataFrame]) -> dict:
             "extreme_moves": 0, "extreme_pct": 0.0,
             "gaps_over_10_days": 0, "zero_volume_days": 0
         }
-    ret = np.log(df["close"]).diff().dropna()
-    gaps = df.index.to_series().diff().dt.days.dropna()
-    n_ext = int((ret.abs() > config.RETURN_CLIP).sum())
+    close_vals = pd.to_numeric(df["close"], errors="coerce").to_numpy(dtype=float)
+    log_close = pd.Series(np.log(np.maximum(close_vals, 1e-8)), index=df.index)
+    ret = log_close.diff().dropna()
+    dt_series = pd.Series(pd.to_datetime(df.index))
+    gaps = dt_series.diff().dt.days.dropna()
+    n_ext = (ret.abs() > config.RETURN_CLIP).sum()
+    n_gaps = (gaps > 10).sum()
+    n_zeros = (df["volume"] == 0).sum()
     return {
-        "rows": int(len(df)),
-        "first_date": df.index[0].strftime("%Y-%m-%d"),
-        "last_date": df.index[-1].strftime("%Y-%m-%d"),
-        "extreme_moves": n_ext,
-        "extreme_pct": round(n_ext / len(ret) * 100, 3) if len(ret) else 0.0,
-        "gaps_over_10_days": int((gaps > 10).sum()),
-        "zero_volume_days": int((df["volume"] == 0).sum()),
+        "rows": len(df),
+        "first_date": pd.Timestamp(df.index[0]).strftime("%Y-%m-%d"),
+        "last_date": pd.Timestamp(df.index[-1]).strftime("%Y-%m-%d"),
+        "extreme_moves": n_ext.item() if hasattr(n_ext, "item") else int(n_ext),
+        "extreme_pct": round(float(n_ext) / len(ret) * 100, 3) if len(ret) else 0.0,
+        "gaps_over_10_days": n_gaps.item() if hasattr(n_gaps, "item") else int(n_gaps),
+        "zero_volume_days": n_zeros.item() if hasattr(n_zeros, "item") else int(n_zeros),
     }
 
 
