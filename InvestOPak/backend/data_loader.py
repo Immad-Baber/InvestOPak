@@ -413,17 +413,27 @@ def _with_full_history(ticker: str, df: pd.DataFrame, path: Path) -> pd.DataFram
 
 
 
+COMMON_TICKER_ALIASES = {
+    "ENGROH": "ENGRO",
+}
+
+
 def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     """Return a clean OHLCV DataFrame indexed by date (ascending)."""
     raw_ticker = ticker.upper().strip()
     clean_ticker = re.sub(r"^PSX:", "", raw_ticker).strip()
     base_ticker = re.sub(r"(NC|XD|XR|XB|SPOT)$", "", clean_ticker).strip()
+    alias_ticker = COMMON_TICKER_ALIASES.get(clean_ticker) or COMMON_TICKER_ALIASES.get(base_ticker)
+
+    candidates = [clean_ticker, base_ticker]
+    if alias_ticker and alias_ticker not in candidates:
+        candidates.append(alias_ticker)
 
     # 0. Fetch directly from PostgreSQL market.price_bars in production runtime
     if config.DATA_DIR == config.BASE_DIR / "data" / "stocks":
         try:
             from .db.load_historical_data import fetch_stock_prices_from_postgres
-            for t_cand in (clean_ticker, base_ticker, raw_ticker):
+            for t_cand in candidates + [raw_ticker]:
                 pg_df = fetch_stock_prices_from_postgres(t_cand)
                 if pg_df is not None and not pg_df.empty:
                     return pg_df.copy()
@@ -431,7 +441,7 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
             pass
 
     # 1. Fast direct file check (per-stock CSV from inception)
-    for t_cand in (clean_ticker, base_ticker):
+    for t_cand in candidates:
         direct_file = config.DATA_DIR / f"{t_cand}.csv"
         if direct_file.is_file():
             try:
@@ -441,7 +451,9 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
                     if config.USE_DISK_CACHE:
                         store = _get_disk_store()
                         store[t_cand] = df
+                        store[clean_ticker] = df
                         store[(t_cand, None)] = df
+                        store[(clean_ticker, None)] = df
                     return df.copy()
             except Exception:
                 pass
@@ -449,7 +461,7 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     # 2. Disk store fallback
     if config.USE_DISK_CACHE:
         store = _get_disk_store()
-        for t_cand in (clean_ticker, base_ticker, raw_ticker):
+        for t_cand in candidates + [raw_ticker]:
             if (t_cand, None) in store:
                 return store[(t_cand, None)]
             if t_cand in store:

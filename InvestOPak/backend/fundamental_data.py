@@ -264,6 +264,7 @@ def get_point_in_time_statements(
         as_of_dt = datetime.datetime.fromisoformat(f"{as_of_str[:10]}T09:15:00+05:00")
 
     sym = symbol.strip().upper()
+    canonical_sym = {"ENGROH": "ENGRO"}.get(sym, sym)
 
     # 1. First attempt: Query PostgreSQL
     if is_postgres_available() and engine is not None:
@@ -284,11 +285,11 @@ def get_point_in_time_statements(
                         fs.raw_data
                     FROM market.financial_statements fs
                     JOIN market.stocks s ON fs.stock_id = s.stock_id
-                    WHERE s.symbol = :sym
+                    WHERE (s.symbol = :sym OR s.symbol = :canonical_sym)
                       AND fs.published_at <= :as_of::timestamptz
                     ORDER BY fs.published_at ASC;
                 """)
-                rows = conn.execute(query, {"sym": sym, "as_of": as_of_str}).mappings().fetchall()
+                rows = conn.execute(query, {"sym": sym, "canonical_sym": canonical_sym, "as_of": as_of_str}).mappings().fetchall()
                 if rows:
                     results = []
                     for r in rows:
@@ -301,9 +302,10 @@ def get_point_in_time_statements(
             logger.debug("Database query error for fundamentals, falling back to local dataset: %s", exc)
 
     # 2. Curated Benchmark Dataset (Authentic historical board announcements)
-    if sym in BENCHMARK_FUNDAMENTALS:
+    target_sym = sym if sym in BENCHMARK_FUNDAMENTALS else (canonical_sym if canonical_sym in BENCHMARK_FUNDAMENTALS else None)
+    if target_sym:
         valid_stmts = []
-        for s in BENCHMARK_FUNDAMENTALS[sym]:
+        for s in BENCHMARK_FUNDAMENTALS[target_sym]:
             pub_str = s["published_at"]
             pub_dt = datetime.datetime.fromisoformat(pub_str)
             if pub_dt <= as_of_dt:
