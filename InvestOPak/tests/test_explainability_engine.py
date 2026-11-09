@@ -6,6 +6,8 @@ factor category aggregations, plain-language narrative generation, and global fe
 import numpy as np
 import pytest
 
+shap = pytest.importorskip("shap")
+
 from backend.explainability_engine import (
     compute_global_feature_importance,
     explain_stock_prediction,

@@ -486,11 +486,16 @@
                 }
 
                 // Fetch AI Multi-Factor Forecast & SHAP Explainability (Layer 3 & 4)
-                fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker)}`)
-                    .then(r => r.ok ? r.json() : null)
-                    .then(exp => {
-                        if (!exp) return;
-                        const stBadge = document.getElementById('ml-status-badge');
+                async function loadMLExplainability() {
+                    const stBadge = document.getElementById('ml-status-badge');
+                    try {
+                        let r = await fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker)}`);
+                        if (!r.ok && cleanTicker.endsWith('H')) {
+                            r = await fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker.replace(/H$/, ''))}`);
+                        }
+                        if (!r.ok) throw new Error(`ML Explainability API returned ${r.status}`);
+                        const exp = await r.json();
+
                         if (stBadge) {
                             stBadge.textContent = 'Ensemble Calibrated';
                             stBadge.className = 'badge ' + (exp.forecast.direction === 'Bullish' ? 'bullish-badge' : exp.forecast.direction === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
@@ -640,12 +645,19 @@
                                 `;
                             }).join('');
                         }
-                    })
-                    .catch(err => {
+                    } catch(err) {
                         console.warn('Explainability fetch issue:', err);
-                        const stBadge = document.getElementById('ml-status-badge');
-                        if (stBadge) stBadge.textContent = 'Ensemble Standby';
-                    });
+                        if (stBadge) {
+                            stBadge.textContent = 'Ensemble Standby';
+                            stBadge.className = 'badge neutral-badge';
+                        }
+                        const narrHead = document.getElementById('ml-narrative-headline');
+                        if (narrHead) narrHead.textContent = 'Multi-Factor Model Inactive for ' + cleanTicker;
+                        const narrBody = document.getElementById('ml-narrative-body');
+                        if (narrBody) narrBody.textContent = 'Historical financial ratios and price candles are synchronizing. Live quotes remain active above.';
+                    }
+                }
+                loadMLExplainability();
 
                 // Overlay a verified provider quote without rewriting historical candles.
                 let livePriceLine = null;

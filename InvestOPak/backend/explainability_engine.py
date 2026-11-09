@@ -20,7 +20,10 @@ Key Capabilities:
 from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
-import shap
+try:
+    import shap
+except ImportError:
+    shap = None
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 
 from backend.dataset_builder import build_stock_dataset, build_universe_dataset
@@ -160,6 +163,9 @@ def get_tree_explainers(bundle: Optional[Dict[str, Any]] = None):
 
     if bundle is None:
         bundle = get_production_bundle()
+
+    if shap is None:
+        raise RuntimeError("The 'shap' package is required for explainability but is not installed. Install with: pip install shap")
 
     clf = bundle["classifier"]
     reg = bundle["regressor"]

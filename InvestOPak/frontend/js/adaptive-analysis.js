@@ -113,7 +113,10 @@
     try {
       let a = window.investOPakAnalysis;
       if (!a) {
-        const r=await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=1`);
+        let r = await fetch(`/api/stocks/${encodeURIComponent(ticker)}/analysis?days=1`);
+        if (!r.ok && ticker.endsWith('H')) {
+          r = await fetch(`/api/stocks/${encodeURIComponent(ticker.replace(/H$/, ''))}/analysis?days=1`);
+        }
         if(!r.ok) throw new Error((await r.json()).detail || `Analysis API ${r.status}`);
         a=await r.json(); window.investOPakAnalysis=a;
       }
