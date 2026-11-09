@@ -37,15 +37,15 @@ def calculate_technical_indicators(df: pd.DataFrame) -> pd.DataFrame:
     v = out["volume"].astype(float).fillna(0.0)
 
     # 1. Moving Averages (SMA & EMA)
-    out["sma_20"] = c.rolling(20, min_periods=1).mean()
-    out["sma_50"] = c.rolling(50, min_periods=1).mean()
-    out["sma_200"] = c.rolling(200, min_periods=1).mean()
+    out["sma_20"] = c.rolling(20, min_periods=20).mean()
+    out["sma_50"] = c.rolling(50, min_periods=50).mean()
+    out["sma_200"] = c.rolling(200, min_periods=200).mean()
 
-    out["ema_12"] = c.ewm(span=12, adjust=False, min_periods=1).mean()
-    out["ema_20"] = c.ewm(span=20, adjust=False, min_periods=1).mean()
-    out["ema_26"] = c.ewm(span=26, adjust=False, min_periods=1).mean()
-    out["ema_50"] = c.ewm(span=50, adjust=False, min_periods=1).mean()
-    out["ema_200"] = c.ewm(span=200, adjust=False, min_periods=1).mean()
+    out["ema_12"] = c.ewm(span=12, adjust=False, min_periods=12).mean()
+    out["ema_20"] = c.ewm(span=20, adjust=False, min_periods=20).mean()
+    out["ema_26"] = c.ewm(span=26, adjust=False, min_periods=26).mean()
+    out["ema_50"] = c.ewm(span=50, adjust=False, min_periods=50).mean()
+    out["ema_200"] = c.ewm(span=200, adjust=False, min_periods=200).mean()
 
     # 2. MACD (12, 26, 9)
     out["macd_line"] = out["ema_12"] - out["ema_26"]
@@ -171,9 +171,9 @@ def detect_candlestick_patterns(df: pd.DataFrame) -> pd.DataFrame:
         is_green0 = c0 >= o0
         is_red0 = c0 < o0
 
-        pat_name = None
-        pat_type = "neutral"
-        pat_mod = 0.0
+        active_names = []
+        active_types = []
+        total_mod = 0.0
 
         # 1. Three Black Crows
         if (is_red0 and is_red1 and is_red2 and
@@ -181,135 +181,187 @@ def detect_candlestick_patterns(df: pd.DataFrame) -> pd.DataFrame:
             o2 <= (o1 * 1.002) and o2 >= (c1 * 0.99) and
             o1 <= (o0 * 1.002) and o1 >= (c0 * 0.99)):
             res.iat[i, res.columns.get_loc("pat_three_black_crows")] = 1
-            pat_name, pat_type, pat_mod = "Three Black Crows", "bearish", -7.0
+            active_names.append("Three Black Crows")
+            active_types.append("bearish")
+            total_mod -= 7.0
 
         # 2. Three White Soldiers
-        elif (is_green0 and is_green1 and is_green2 and
-              c2 > c1 > c0 and
-              o2 >= (o1 * 0.998) and o2 <= (c1 * 1.01) and
-              o1 >= (o0 * 0.998) and o1 <= (c0 * 1.01)):
+        if (is_green0 and is_green1 and is_green2 and
+            c2 > c1 > c0 and
+            o2 >= (o1 * 0.998) and o2 <= (c1 * 1.01) and
+            o1 >= (o0 * 0.998) and o1 <= (c0 * 1.01)):
             res.iat[i, res.columns.get_loc("pat_three_white_soldiers")] = 1
-            pat_name, pat_type, pat_mod = "Three White Soldiers", "bullish", +7.0
+            active_names.append("Three White Soldiers")
+            active_types.append("bullish")
+            total_mod += 7.0
 
         # 3. Evening Star
-        elif (is_green0 and (c0 - o0) > (h[i - 2] - l[i - 2]) * 0.35 and
-              body1 < (c0 - o0) * 0.4 and
-              is_red2 and c2 < ((o0 + c0) / 2.0)):
+        if (is_green0 and (c0 - o0) > (h[i - 2] - l[i - 2]) * 0.35 and
+            body1 < (c0 - o0) * 0.4 and
+            is_red2 and c2 < ((o0 + c0) / 2.0)):
             res.iat[i, res.columns.get_loc("pat_evening_star")] = 1
-            pat_name, pat_type, pat_mod = "Evening Star", "bearish", -6.0
+            active_names.append("Evening Star")
+            active_types.append("bearish")
+            total_mod -= 6.0
 
         # 4. Morning Star
-        elif (is_red0 and (o0 - c0) > (h[i - 2] - l[i - 2]) * 0.35 and
-              body1 < (o0 - c0) * 0.4 and
-              is_green2 and c2 > ((o0 + c0) / 2.0)):
+        if (is_red0 and (o0 - c0) > (h[i - 2] - l[i - 2]) * 0.35 and
+            body1 < (o0 - c0) * 0.4 and
+            is_green2 and c2 > ((o0 + c0) / 2.0)):
             res.iat[i, res.columns.get_loc("pat_morning_star")] = 1
-            pat_name, pat_type, pat_mod = "Morning Star", "bullish", +6.0
+            active_names.append("Morning Star")
+            active_types.append("bullish")
+            total_mod += 6.0
 
         # 5. Bearish Engulfing
-        elif (is_green1 and is_red2 and o2 >= (c1 * 0.995) and c2 <= (o1 * 1.005) and
-              body2 > body1 and body2 >= (range2 * 0.2)):
+        if (is_green1 and is_red2 and o2 >= (c1 * 0.995) and c2 <= (o1 * 1.005) and
+            body2 > body1 and body2 >= (range2 * 0.2)):
             res.iat[i, res.columns.get_loc("pat_bearish_engulfing")] = 1
-            pat_name, pat_type, pat_mod = "Bearish Engulfing", "bearish", -5.0
+            active_names.append("Bearish Engulfing")
+            active_types.append("bearish")
+            total_mod -= 5.0
 
         # 6. Bullish Engulfing
-        elif (is_red1 and is_green2 and o2 <= (c1 * 1.005) and c2 >= (o1 * 0.995) and
-              body2 > body1 and body2 >= (range2 * 0.2)):
+        if (is_red1 and is_green2 and o2 <= (c1 * 1.005) and c2 >= (o1 * 0.995) and
+            body2 > body1 and body2 >= (range2 * 0.2)):
             res.iat[i, res.columns.get_loc("pat_bullish_engulfing")] = 1
-            pat_name, pat_type, pat_mod = "Bullish Engulfing", "bullish", +5.0
+            active_names.append("Bullish Engulfing")
+            active_types.append("bullish")
+            total_mod += 5.0
 
         # 7. Piercing Line
-        elif (is_red1 and is_green2 and o2 <= (c1 * 1.002) and
-              c2 > (o1 + c1) / 2.0 and c2 < o1):
+        if (is_red1 and is_green2 and o2 <= (c1 * 1.002) and
+            c2 > (o1 + c1) / 2.0 and c2 < o1):
             res.iat[i, res.columns.get_loc("pat_piercing_line")] = 1
-            pat_name, pat_type, pat_mod = "Piercing Line", "bullish", +4.0
+            active_names.append("Piercing Line")
+            active_types.append("bullish")
+            total_mod += 4.0
 
         # 8. Dark Cloud Cover
-        elif (is_green1 and is_red2 and o2 >= (c1 * 0.998) and
-              c2 < (o1 + c1) / 2.0 and c2 > o1):
+        if (is_green1 and is_red2 and o2 >= (c1 * 0.998) and
+            c2 < (o1 + c1) / 2.0 and c2 > o1):
             res.iat[i, res.columns.get_loc("pat_dark_cloud_cover")] = 1
-            pat_name, pat_type, pat_mod = "Dark Cloud Cover", "bearish", -4.0
+            active_names.append("Dark Cloud Cover")
+            active_types.append("bearish")
+            total_mod -= 4.0
 
         # 9. Bullish Harami
-        elif (is_red1 and is_green2 and o2 >= (c1 * 0.998) and c2 <= (o1 * 1.002) and
-              body2 < (body1 * 0.65)):
+        if (is_red1 and is_green2 and o2 >= (c1 * 0.998) and c2 <= (o1 * 1.002) and
+            body2 < (body1 * 0.65)):
             res.iat[i, res.columns.get_loc("pat_bullish_harami")] = 1
-            pat_name, pat_type, pat_mod = "Bullish Harami", "bullish", +3.0
+            active_names.append("Bullish Harami")
+            active_types.append("bullish")
+            total_mod += 3.0
 
         # 10. Bearish Harami
-        elif (is_green1 and is_red2 and o2 <= (c1 * 1.002) and c2 >= (o1 * 0.998) and
-              body2 < (body1 * 0.65)):
+        if (is_green1 and is_red2 and o2 <= (c1 * 1.002) and c2 >= (o1 * 0.998) and
+            body2 < (body1 * 0.65)):
             res.iat[i, res.columns.get_loc("pat_bearish_harami")] = 1
-            pat_name, pat_type, pat_mod = "Bearish Harami", "bearish", -3.0
+            active_names.append("Bearish Harami")
+            active_types.append("bearish")
+            total_mod -= 3.0
 
         # 11. Bullish Marubozu
-        elif is_green2 and body2 >= (0.85 * range2) and range2 > 0:
+        if is_green2 and body2 >= (0.85 * range2) and range2 > 0:
             res.iat[i, res.columns.get_loc("pat_bullish_marubozu")] = 1
-            pat_name, pat_type, pat_mod = "Bullish Marubozu", "bullish", +5.0
+            active_names.append("Bullish Marubozu")
+            active_types.append("bullish")
+            total_mod += 5.0
 
         # 12. Bearish Marubozu
-        elif is_red2 and body2 >= (0.85 * range2) and range2 > 0:
+        if is_red2 and body2 >= (0.85 * range2) and range2 > 0:
             res.iat[i, res.columns.get_loc("pat_bearish_marubozu")] = 1
-            pat_name, pat_type, pat_mod = "Bearish Marubozu", "bearish", -5.0
+            active_names.append("Bearish Marubozu")
+            active_types.append("bearish")
+            total_mod -= 5.0
 
         # 13. Tweezer Bottom
-        elif (is_red1 and is_green2 and abs(l1 - l2) <= (range2 * 0.05) and
-              lower_wick2 >= (0.25 * range2) and lower_wick1 >= (0.25 * range1)):
+        if (is_red1 and is_green2 and abs(l1 - l2) <= (range2 * 0.05) and
+            lower_wick2 >= (0.25 * range2) and lower_wick1 >= (0.25 * range1)):
             res.iat[i, res.columns.get_loc("pat_tweezer_bottom")] = 1
-            pat_name, pat_type, pat_mod = "Tweezer Bottom", "bullish", +4.0
+            active_names.append("Tweezer Bottom")
+            active_types.append("bullish")
+            total_mod += 4.0
 
         # 14. Tweezer Top
-        elif (is_green1 and is_red2 and abs(h1 - h2) <= (range2 * 0.05) and
-              upper_wick2 >= (0.25 * range2) and upper_wick1 >= (0.25 * range1)):
+        if (is_green1 and is_red2 and abs(h1 - h2) <= (range2 * 0.05) and
+            upper_wick2 >= (0.25 * range2) and upper_wick1 >= (0.25 * range1)):
             res.iat[i, res.columns.get_loc("pat_tweezer_top")] = 1
-            pat_name, pat_type, pat_mod = "Tweezer Top", "bearish", -4.0
+            active_names.append("Tweezer Top")
+            active_types.append("bearish")
+            total_mod -= 4.0
 
         # 15. Hammer / Hanging Man
-        elif (lower_wick2 >= (2.0 * body2) and upper_wick2 <= (0.25 * range2) and
-              body2 >= (0.08 * range2)):
+        if (lower_wick2 >= (2.0 * body2) and upper_wick2 <= (0.25 * range2) and
+            body2 >= (0.08 * range2)):
             is_after_up = c1 > c0
             if is_after_up:
                 res.iat[i, res.columns.get_loc("pat_hanging_man")] = 1
-                pat_name, pat_type, pat_mod = "Hanging Man", "bearish", -3.0
+                active_names.append("Hanging Man")
+                active_types.append("bearish")
+                total_mod -= 3.0
             else:
                 res.iat[i, res.columns.get_loc("pat_hammer")] = 1
-                pat_name, pat_type, pat_mod = "Hammer", "bullish", +4.0
+                active_names.append("Hammer")
+                active_types.append("bullish")
+                total_mod += 4.0
 
         # 16. Inverted Hammer / Shooting Star
-        elif (upper_wick2 >= (2.0 * body2) and lower_wick2 <= (0.25 * range2) and
-              body2 >= (0.08 * range2)):
+        if (upper_wick2 >= (2.0 * body2) and lower_wick2 <= (0.25 * range2) and
+            body2 >= (0.08 * range2)):
             is_after_up = c1 > c0
             if is_after_up:
                 res.iat[i, res.columns.get_loc("pat_shooting_star")] = 1
-                pat_name, pat_type, pat_mod = "Shooting Star", "bearish", -4.0
+                active_names.append("Shooting Star")
+                active_types.append("bearish")
+                total_mod -= 4.0
             else:
                 res.iat[i, res.columns.get_loc("pat_inverted_hammer")] = 1
-                pat_name, pat_type, pat_mod = "Inverted Hammer", "bullish", +3.0
+                active_names.append("Inverted Hammer")
+                active_types.append("bullish")
+                total_mod += 3.0
 
         # 17. Dragonfly Doji
-        elif body2 <= (0.05 * range2) and lower_wick2 >= (0.7 * range2) and range2 > 0:
+        if body2 <= (0.05 * range2) and lower_wick2 >= (0.7 * range2) and range2 > 0:
             res.iat[i, res.columns.get_loc("pat_dragonfly_doji")] = 1
-            pat_name, pat_type, pat_mod = "Dragonfly Doji", "bullish", +3.0
+            active_names.append("Dragonfly Doji")
+            active_types.append("bullish")
+            total_mod += 3.0
 
         # 18. Gravestone Doji
-        elif body2 <= (0.05 * range2) and upper_wick2 >= (0.7 * range2) and range2 > 0:
+        if body2 <= (0.05 * range2) and upper_wick2 >= (0.7 * range2) and range2 > 0:
             res.iat[i, res.columns.get_loc("pat_gravestone_doji")] = 1
-            pat_name, pat_type, pat_mod = "Gravestone Doji", "bearish", -3.0
+            active_names.append("Gravestone Doji")
+            active_types.append("bearish")
+            total_mod -= 3.0
 
         # 19. Standard Doji
-        elif body2 <= (0.08 * range2) and range2 > 0:
+        if body2 <= (0.08 * range2) and range2 > 0:
             res.iat[i, res.columns.get_loc("pat_doji")] = 1
-            pat_name, pat_type, pat_mod = "Doji", "neutral", 0.0
+            active_names.append("Doji")
+            active_types.append("neutral")
 
         # 20. Spinning Top
-        elif (body2 > (0.08 * range2) and body2 <= (0.35 * range2) and
-              upper_wick2 >= body2 and lower_wick2 >= body2):
+        if (body2 > (0.08 * range2) and body2 <= (0.35 * range2) and
+            upper_wick2 >= body2 and lower_wick2 >= body2):
             res.iat[i, res.columns.get_loc("pat_spinning_top")] = 1
-            pat_name, pat_type, pat_mod = "Spinning Top", "neutral", 0.0
+            active_names.append("Spinning Top")
+            active_types.append("neutral")
 
-        if pat_name:
-            res.iat[i, res.columns.get_loc("active_pattern_name")] = pat_name
-            res.iat[i, res.columns.get_loc("active_pattern_type")] = pat_type
-            res.iat[i, res.columns.get_loc("pattern_score_modifier")] = pat_mod
+        if active_names:
+            res.iat[i, res.columns.get_loc("active_pattern_name")] = ", ".join(active_names)
+            has_bull = any(t == "bullish" for t in active_types)
+            has_bear = any(t == "bearish" for t in active_types)
+            if has_bull and has_bear:
+                comb_type = "mixed"
+            elif has_bull:
+                comb_type = "bullish"
+            elif has_bear:
+                comb_type = "bearish"
+            else:
+                comb_type = "neutral"
+            res.iat[i, res.columns.get_loc("active_pattern_type")] = comb_type
+            res.iat[i, res.columns.get_loc("pattern_score_modifier")] = max(-7.0, min(7.0, total_mod))
 
     return res
 
@@ -352,31 +404,59 @@ def compute_technical_score(df: pd.DataFrame, idx: int = -1) -> Dict[str, Any]:
 
     # --- 1. Trend Subscore (Max 35) ---
     trend_score = 0.0
-    ema20 = float(row.get("ema_20", close))
-    ema50 = float(row.get("ema_50", close))
-    ema200 = float(row.get("ema_200", close))
+    ema20_raw = row.get("ema_20")
+    ema50_raw = row.get("ema_50")
+    ema200_raw = row.get("ema_200")
 
-    # Price vs EMAs
-    if close > ema20:
-        trend_score += 8.0
-        signals.append("Price above 20-day EMA (short-term bullish)")
-    if close > ema50:
-        trend_score += 9.0
-        signals.append("Price above 50-day EMA (medium-term trend positive)")
-    if close > ema200:
-        trend_score += 10.0
-        signals.append("Price above 200-day EMA (long-term structural bull regime)")
-    elif close < ema200 * 0.95:
-        signals.append("Price below 200-day EMA (long-term structural bear regime)")
+    ema20 = float(ema20_raw) if pd.notna(ema20_raw) else None
+    ema50 = float(ema50_raw) if pd.notna(ema50_raw) else None
+    ema200 = float(ema200_raw) if pd.notna(ema200_raw) else None
 
-    # EMA Alignment
-    if ema20 > ema50:
-        trend_score += 4.0
-    if ema50 > ema200:
-        trend_score += 4.0
-        signals.append("Golden trend alignment: 50 EMA > 200 EMA")
+    # Trend calculation with warm-up awareness
+    if ema200 is not None:
+        # Full 200-period history available
+        if close > ema20:
+            trend_score += 8.0
+            signals.append("Price above 20-day EMA (short-term bullish)")
+        if close > ema50:
+            trend_score += 9.0
+            signals.append("Price above 50-day EMA (medium-term trend positive)")
+        if close > ema200:
+            trend_score += 10.0
+            signals.append("Price above 200-day EMA (long-term structural bull regime)")
+        elif close < ema200 * 0.95:
+            signals.append("Price below 200-day EMA (long-term structural bear regime)")
 
-    trend_score = min(35.0, trend_score)
+        if ema20 > ema50:
+            trend_score += 4.0
+        if ema50 > ema200:
+            trend_score += 4.0
+            signals.append("Golden trend alignment: 50 EMA > 200 EMA")
+        trend_score = min(35.0, trend_score)
+    elif ema50 is not None:
+        # Medium-term history (50 to 199 bars): scale available components (max 21 pts) to 35 pts
+        raw_trend = 0.0
+        if close > ema20:
+            raw_trend += 8.0
+            signals.append("Price above 20-day EMA (short-term bullish)")
+        if close > ema50:
+            raw_trend += 9.0
+            signals.append("Price above 50-day EMA (medium-term trend positive)")
+        if ema20 > ema50:
+            raw_trend += 4.0
+        trend_score = min(35.0, round(raw_trend * (35.0 / 21.0), 1))
+        signals.append(f"200-day EMA un-warmed ({len(df)} bars < 200); trend score scaled proportionally from 20/50 EMAs.")
+    elif ema20 is not None:
+        # Short history (20 to 49 bars): scale 20-day EMA (max 8 pts) to 35 pts
+        raw_trend = 8.0 if close > ema20 else 0.0
+        if close > ema20:
+            signals.append("Price above 20-day EMA (short-term bullish)")
+        trend_score = min(35.0, round(raw_trend * (35.0 / 8.0), 1))
+        signals.append(f"Short history ({len(df)} bars < 50); trend score based on 20-day EMA.")
+    else:
+        # Fewer than 20 bars
+        trend_score = 17.5
+        signals.append(f"Insufficient history for moving averages ({len(df)} bars < 20); trend unrated (neutral applied).")
 
     # --- 2. Momentum Subscore (Max 25) ---
     momentum_score = 0.0
@@ -515,18 +595,19 @@ def compute_technical_score(df: pd.DataFrame, idx: int = -1) -> Dict[str, Any]:
             "pattern_modifier": round(pat_mod, 1)
         },
         "key_indicators": {
-            "rsi_14": round(rsi_val, 2),
-            "macd_line": round(macd_line, 2),
-            "macd_signal": round(macd_sig, 2),
-            "macd_hist": round(macd_hist, 2),
-            "ema_20": round(ema20, 2),
-            "ema_50": round(ema50, 2),
-            "ema_200": round(ema200, 2),
-            "bb_pctb": round(pctb, 2),
-            "adx_14": round(adx_val, 2),
-            "volume_ratio": round(vol_ratio, 2)
+            "rsi_14": round(rsi_val, 2) if pd.notna(rsi_val) else None,
+            "macd_line": round(macd_line, 2) if pd.notna(macd_line) else None,
+            "macd_signal": round(macd_sig, 2) if pd.notna(macd_sig) else None,
+            "macd_hist": round(macd_hist, 2) if pd.notna(macd_hist) else None,
+            "ema_20": round(ema20, 2) if ema20 is not None else None,
+            "ema_50": round(ema50, 2) if ema50 is not None else None,
+            "ema_200": round(ema200, 2) if ema200 is not None else None,
+            "bb_pctb": round(pctb, 2) if pd.notna(pctb) else None,
+            "adx_14": round(adx_val, 2) if pd.notna(adx_val) else None,
+            "volume_ratio": round(vol_ratio, 2) if pd.notna(vol_ratio) else None
         },
         "active_pattern": active_pat if active_pat != "None" else None,
         "signals": signals,
         "summary": summary
     }
+

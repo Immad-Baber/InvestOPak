@@ -2,12 +2,16 @@
 
 Provides point-in-time financial ratio calculations (P/E, P/B, ROE, ROA,
 Net Margin, D/E, YoY growths) with strict publication timestamp gating,
-and an independent transparent 0-100 Fundamental Score with complete factor explainability.
+sector-aware solvency modeling for commercial banks and financial institutions,
+loss-making enterprise valuation corrections, and an independent transparent
+0-100 Fundamental Score with complete factor explainability.
 """
 from __future__ import annotations
 
 import datetime
+import json
 import logging
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import numpy as np
@@ -17,11 +21,49 @@ from .fundamental_data import get_point_in_time_statements
 
 logger = logging.getLogger("investopak.fundamental")
 
+_SECTORS_CACHE: Optional[Dict[str, str]] = None
+
+
+def get_stock_sector(symbol: str) -> str:
+    """Retrieve official PSX sector for a stock."""
+    global _SECTORS_CACHE
+    sym = symbol.strip().upper()
+    if _SECTORS_CACHE is None:
+        sectors_file = Path(__file__).resolve().parent / "data" / "stock_sectors.json"
+        if sectors_file.exists():
+            try:
+                with open(sectors_file, "r", encoding="utf-8") as f:
+                    _SECTORS_CACHE = json.load(f)
+            except Exception:
+                _SECTORS_CACHE = {}
+        else:
+            _SECTORS_CACHE = {}
+
+    sec = _SECTORS_CACHE.get(sym)
+    if sec:
+        return sec
+
+    # Fallback: check PostgreSQL market.stocks table if available
+    from backend.db.database import engine, is_postgres_available
+    if is_postgres_available() and engine is not None:
+        try:
+            from sqlalchemy import text
+            with engine.connect() as conn:
+                row = conn.execute(text("SELECT sector FROM market.stocks WHERE symbol = :sym LIMIT 1"), {"sym": sym}).first()
+                if row and row[0]:
+                    _SECTORS_CACHE[sym] = str(row[0])
+                    return str(row[0])
+        except Exception:
+            pass
+
+    return "Equities"
+
 
 def calculate_fundamental_ratios(
     symbol: str,
     as_of_date: Any,
-    current_price: Optional[float] = None
+    current_price: Optional[float] = None,
+    allow_synthetic: bool = False
 ) -> Dict[str, Any]:
     """Calculate point-in-time fundamental financial ratios.
     
@@ -29,58 +71,96 @@ def calculate_fundamental_ratios(
     as_of_date are evaluated, preventing look-ahead bias.
     """
     sym = symbol.strip().upper()
-    stmts = get_point_in_time_statements(sym, as_of_date)
+    sector = get_stock_sector(sym)
+    stmts = get_point_in_time_statements(sym, as_of_date, allow_synthetic=allow_synthetic)
 
     if not stmts:
         return {
             "symbol": sym,
+            "sector": sector,
             "as_of_date": str(as_of_date),
             "available_statements_count": 0,
+            "is_synthetic": False,
+            "data_origin": "missing",
             "ratios": {},
             "status": "No published financial statements found as of target date."
         }
 
     # Latest available statement as of date
     latest = stmts[-1]
+    is_synthetic = any(s.get("is_synthetic", False) for s in stmts)
+    data_origin = latest.get("data_origin", "benchmark_curated")
     
     # Calculate TTM (Trailing Twelve Months) figures by summing the last up to 4 quarters
     recent_4 = stmts[-4:] if len(stmts) >= 4 else stmts
     scale = 4.0 / len(recent_4)  # Annualization multiplier if fewer than 4 quarters
+    ttm_is_partial = len(stmts) < 4
 
     ttm_rev = sum(s["revenue"] for s in recent_4) * scale
     ttm_ni = sum(s["net_income"] for s in recent_4) * scale
     ttm_ocf = sum(s["operating_cash_flow"] for s in recent_4) * scale
     ttm_eps = sum(s["eps"] for s in recent_4) * scale
 
-    assets = float(latest["total_assets"])
-    liabilities = float(latest["total_liabilities"])
-    equity = max(1.0, assets - liabilities)
-    
+    assets = float(latest.get("total_assets") or 0.0)
+    if "total_liabilities" in latest:
+        liabilities = float(latest["total_liabilities"])
+        equity = float(latest.get("total_equity", assets - liabilities))
+    elif "total_equity" in latest:
+        equity = float(latest["total_equity"])
+        liabilities = float(latest.get("total_liabilities", max(0.0, assets - equity)))
+    else:
+        liabilities = float(latest.get("total_liabilities", 0.0))
+        equity = assets - liabilities
+    is_equity_negative = equity <= 0
+
+    # Earnings status classification
+    if ttm_eps > 0 and ttm_ni > 0:
+        earnings_status = "profitable"
+    elif ttm_eps < 0 or ttm_ni < 0:
+        earnings_status = "loss_making"
+    else:
+        earnings_status = "zero_earnings"
+
     raw = latest.get("raw_data") or {}
     if isinstance(raw, str):
         try:
-            import json
             raw = json.loads(raw)
         except Exception:
             raw = {}
 
-    shares_m = float(raw.get("shares_outstanding_m") or (ttm_ni / ttm_eps if ttm_eps > 0 else 1000.0))
+    shares_m = float(raw.get("shares_outstanding_m") or (abs(ttm_ni) / abs(ttm_eps) if ttm_eps != 0 else 1000.0))
     shares_m = max(1.0, shares_m)
 
     # Book Value per Share (PKR)
-    bvps = (equity * 1_000_000) / (shares_m * 1_000_000)
+    bvps = (equity * 1_000_000) / (shares_m * 1_000_000) if not is_equity_negative else 0.0
 
     # Profitability Ratios
-    roe = (ttm_ni / equity) * 100.0 if equity > 0 else 0.0
+    roe = (ttm_ni / equity) * 100.0 if (equity > 0 and not is_equity_negative) else 0.0
     roa = (ttm_ni / assets) * 100.0 if assets > 0 else 0.0
     net_margin = (ttm_ni / ttm_rev) * 100.0 if ttm_rev > 0 else 0.0
 
     # Solvency & Leverage Ratios
-    debt_to_equity = liabilities / equity if equity > 0 else 999.0
-    financial_leverage = assets / equity if equity > 0 else 999.0
-    ocf_to_ni = ttm_ocf / ttm_ni if ttm_ni > 0 else 0.0
+    debt_to_equity = (liabilities / equity) if (equity > 0 and not is_equity_negative) else 999.0
+    financial_leverage = (assets / equity) if (equity > 0 and not is_equity_negative) else 999.0
+    equity_ratio_pct = (equity / assets) * 100.0 if assets > 0 else 0.0  # Key banking capital adequacy metric
+    ocf_to_ni = (ttm_ocf / ttm_ni) if ttm_ni > 0 else 0.0
 
-    # Valuation Ratios (require current market price)
+    # Check for stale filings (> 365 days from as_of_date)
+    pub_str = str(latest["published_at"])
+    try:
+        pub_dt = datetime.datetime.fromisoformat(pub_str)
+        if isinstance(as_of_date, str):
+            as_of_dt = datetime.datetime.fromisoformat(f"{as_of_date[:10]}T09:15:00+05:00")
+        elif isinstance(as_of_date, datetime.datetime):
+            as_of_dt = as_of_date
+        else:
+            as_of_dt = datetime.datetime.fromisoformat(f"{str(as_of_date)[:10]}T09:15:00+05:00")
+        days_since_filing = max(0, (as_of_dt.date() - pub_dt.date()).days)
+    except Exception:
+        days_since_filing = 0
+    is_stale = days_since_filing > 365
+
+    # Valuation Ratios (require valid current market price)
     pe_ratio = None
     pb_ratio = None
     ps_ratio = None
@@ -88,7 +168,7 @@ def calculate_fundamental_ratios(
     if current_price is not None and current_price > 0:
         if ttm_eps > 0:
             pe_ratio = round(current_price / ttm_eps, 2)
-        if bvps > 0:
+        if bvps > 0 and not is_equity_negative:
             pb_ratio = round(current_price / bvps, 2)
         market_cap_m = current_price * shares_m
         if ttm_rev > 0:
@@ -107,7 +187,6 @@ def calculate_fundamental_ratios(
         if prior_ni > 0:
             yoy_net_income_growth = round(((ttm_ni - prior_ni) / prior_ni) * 100.0, 2)
     elif len(stmts) >= 5:
-        # Compare latest single quarter against same quarter 1 year ago
         prior = stmts[-5]
         if prior["revenue"] > 0:
             yoy_revenue_growth = round(((latest["revenue"] - prior["revenue"]) / prior["revenue"]) * 100.0, 2)
@@ -116,12 +195,21 @@ def calculate_fundamental_ratios(
 
     return {
         "symbol": sym,
+        "sector": sector,
         "as_of_date": str(as_of_date),
         "latest_period_end": latest["period_end"],
         "latest_published_at": latest["published_at"],
+        "days_since_filing": days_since_filing,
+        "is_stale": is_stale,
         "available_statements_count": len(stmts),
+        "ttm_is_partial": ttm_is_partial,
+        "is_synthetic": is_synthetic,
+        "data_origin": data_origin,
+        "earnings_status": earnings_status,
+        "is_equity_negative": is_equity_negative,
         "current_price": current_price,
         "ratios": {
+            "is_equity_negative": is_equity_negative,
             "ttm_revenue_m": round(ttm_rev, 2),
             "ttm_net_income_m": round(ttm_ni, 2),
             "ttm_eps": round(ttm_eps, 2),
@@ -133,6 +221,7 @@ def calculate_fundamental_ratios(
             "roa_pct": round(roa, 2),
             "net_margin_pct": round(net_margin, 2),
             "debt_to_equity": round(debt_to_equity, 2),
+            "equity_ratio_pct": round(equity_ratio_pct, 2),
             "financial_leverage": round(financial_leverage, 2),
             "ocf_to_ni_ratio": round(ocf_to_ni, 2),
             "yoy_revenue_growth_pct": yoy_revenue_growth,
@@ -144,31 +233,46 @@ def calculate_fundamental_ratios(
 def compute_fundamental_score(
     symbol: str,
     as_of_date: Any,
-    current_price: Optional[float] = None
+    current_price: Optional[float] = None,
+    allow_synthetic: bool = False
 ) -> Dict[str, Any]:
-    """Compute an independent 0-100 Fundamental Score with granular subscore breakdown.
+    """Compute an independent 0-100 Fundamental Score with sector-aware and risk-adjusted explainability.
     
     Subscore Breakdown:
       1. Profitability Subscore: Max 30 points (ROE, ROA, Net Margin)
       2. Valuation Subscore:     Max 25 points (P/E, P/B, P/S)
-      3. Solvency/Health Subscore:Max 25 points (Debt-to-Equity, Cash Flow Coverage)
+      3. Solvency/Health Subscore:Max 25 points (Sector-aware: Capital Adequacy for banks, D/E for corporates)
       4. Growth Subscore:        Max 20 points (YoY Revenue, YoY Net Income)
     """
-    res = calculate_fundamental_ratios(symbol, as_of_date, current_price)
+    res = calculate_fundamental_ratios(symbol, as_of_date, current_price, allow_synthetic=allow_synthetic)
     r = res.get("ratios", {})
 
     if not r:
         return {
             "symbol": symbol,
+            "sector": res.get("sector", "Equities"),
             "as_of_date": str(as_of_date),
-            "total_score": 50.0,
-            "rating": "Neutral",
-            "subscores": {"profitability": 15.0, "valuation": 12.5, "solvency": 12.5, "growth": 10.0},
-            "signals": [],
-            "summary": "No point-in-time financial statements available."
+            "total_score": None,
+            "rating": "Unrated (Missing Financial Data)",
+            "subscores": {"profitability": 0.0, "valuation": 0.0, "solvency": 0.0, "growth": 0.0},
+            "is_synthetic": False,
+            "data_origin": "missing",
+            "signals": ["No published financial statements available on or before prediction timestamp."],
+            "summary": "Fundamental analysis unavailable: no point-in-time financial statements found."
         }
 
     signals: List[str] = []
+    sector = res.get("sector", "Equities")
+    is_bank = "Bank" in sector or "Financial" in sector
+    is_equity_negative = res.get("is_equity_negative", False)
+    earnings_status = res.get("earnings_status", "profitable")
+    is_stale = res.get("is_stale", False)
+    ttm_is_partial = res.get("ttm_is_partial", False)
+
+    if res.get("is_synthetic"):
+        signals.append("NOTICE: Fundamental metrics derived from synthetic benchmark modeling.")
+    if ttm_is_partial:
+        signals.append(f"Caution: TTM figures annualized from {res.get('available_statements_count')} available quarter(s).")
 
     # --- 1. Profitability Subscore (Max 30) ---
     prof_score = 0.0
@@ -176,43 +280,47 @@ def compute_fundamental_score(
     roa = r.get("roa_pct", 0.0)
     margin = r.get("net_margin_pct", 0.0)
 
-    # ROE (12 pts)
-    if roe >= 22.0:
-        prof_score += 12.0
-        signals.append(f"Outstanding Return on Equity ({roe:.1f}%)")
-    elif roe >= 15.0:
-        prof_score += 9.0
-        signals.append(f"Healthy Return on Equity ({roe:.1f}%)")
-    elif roe >= 8.0:
-        prof_score += 6.0
-    elif roe >= 2.0:
-        prof_score += 3.0
+    if earnings_status == "loss_making":
+        prof_score = 0.0
+        signals.append("Loss-making enterprise: Net income is negative (Profitability scored 0.0/30)")
     else:
-        signals.append(f"Subdued or negative ROE ({roe:.1f}%)")
+        # ROE (12 pts)
+        if roe >= 22.0:
+            prof_score += 12.0
+            signals.append(f"Outstanding Return on Equity ({roe:.1f}%)")
+        elif roe >= 15.0:
+            prof_score += 9.0
+            signals.append(f"Healthy Return on Equity ({roe:.1f}%)")
+        elif roe >= 8.0:
+            prof_score += 6.0
+        elif roe >= 2.0:
+            prof_score += 3.0
+        else:
+            signals.append(f"Subdued or marginal ROE ({roe:.1f}%)")
 
-    # ROA (10 pts)
-    if roa >= 10.0:
-        prof_score += 10.0
-        signals.append(f"Exceptional asset efficiency with ROA={roa:.1f}%")
-    elif roa >= 6.0:
-        prof_score += 8.0
-        signals.append(f"Solid ROA of {roa:.1f}%")
-    elif roa >= 3.0:
-        prof_score += 5.0
-    elif roa >= 1.0:
-        prof_score += 2.0
+        # ROA (10 pts)
+        if roa >= 10.0:
+            prof_score += 10.0
+            signals.append(f"Exceptional asset efficiency with ROA={roa:.1f}%")
+        elif roa >= 6.0:
+            prof_score += 8.0
+            signals.append(f"Solid ROA of {roa:.1f}%")
+        elif roa >= 3.0:
+            prof_score += 5.0
+        elif roa >= 1.0:
+            prof_score += 2.0
 
-    # Net Margin (8 pts)
-    if margin >= 18.0:
-        prof_score += 8.0
-        signals.append(f"High net profit margin ({margin:.1f}%)")
-    elif margin >= 10.0:
-        prof_score += 6.0
-        signals.append(f"Strong net profit margin ({margin:.1f}%)")
-    elif margin >= 5.0:
-        prof_score += 4.0
-    elif margin >= 2.0:
-        prof_score += 2.0
+        # Net Margin (8 pts)
+        if margin >= 18.0:
+            prof_score += 8.0
+            signals.append(f"High net profit margin ({margin:.1f}%)")
+        elif margin >= 10.0:
+            prof_score += 6.0
+            signals.append(f"Strong net profit margin ({margin:.1f}%)")
+        elif margin >= 5.0:
+            prof_score += 4.0
+        elif margin >= 2.0:
+            prof_score += 2.0
 
     prof_score = min(30.0, prof_score)
 
@@ -220,9 +328,19 @@ def compute_fundamental_score(
     val_score = 0.0
     pe = r.get("pe_ratio")
     pb = r.get("pb_ratio")
+    ttm_eps = r.get("ttm_eps", 0.0)
 
-    # P/E Ratio (13 pts)
-    if pe is not None:
+    # P/E Ratio (13 pts) - Fixed: negative/loss-making companies receive 0 points
+    if current_price is None or current_price <= 0:
+        val_score += 6.5  # Neutral default ONLY when market price is not provided
+        signals.append("Market price quote unavailable for P/E valuation (neutral default applied)")
+    elif earnings_status == "loss_making":
+        val_score += 0.0
+        signals.append(f"Unprofitable company (Negative TTM EPS: {ttm_eps:.2f}) - Zero P/E valuation points awarded")
+    elif earnings_status == "zero_earnings":
+        val_score += 0.0
+        signals.append("Zero TTM EPS - Zero P/E valuation points awarded")
+    elif pe is not None and pe > 0:
         if 4.0 <= pe <= 9.0:
             val_score += 13.0
             signals.append(f"Attractive PSX valuation multiple (P/E {pe:.1f}x)")
@@ -235,13 +353,17 @@ def compute_fundamental_score(
         elif pe > 22.0:
             val_score += 2.0
             signals.append(f"Rich valuation multiple (P/E {pe:.1f}x)")
-        else:  # negative or < 4
-            val_score += 4.0
-    else:
-        val_score += 6.5  # Neutral default if no price provided
+        else:  # 0 < pe < 4.0
+            val_score += 6.0
+            signals.append(f"Extremely low P/E multiple ({pe:.1f}x) - potential value trap/cyclical peak caution")
 
     # P/B Ratio (12 pts)
-    if pb is not None:
+    if is_equity_negative:
+        val_score += 0.0
+        signals.append("Negative book equity (balance sheet insolvency risk) - Zero P/B points awarded")
+    elif current_price is None or current_price <= 0:
+        val_score += 6.0
+    elif pb is not None and pb > 0:
         if 0.5 <= pb <= 1.5:
             val_score += 12.0
             signals.append(f"Trading close to tangible book value (P/B {pb:.1f}x)")
@@ -255,37 +377,62 @@ def compute_fundamental_score(
         else:  # < 0.5
             val_score += 9.0
             signals.append(f"Deep discount to book value (P/B {pb:.1f}x)")
-    else:
-        val_score += 6.0
 
     val_score = min(25.0, val_score)
 
-    # --- 3. Solvency & Balance Sheet Health (Max 25) ---
+    # --- 3. Solvency & Balance Sheet Health (Max 25) - Sector-Aware ---
     solv_score = 0.0
     de = r.get("debt_to_equity", 1.0)
+    equity_ratio = r.get("equity_ratio_pct", 10.0)
     ocf_ratio = r.get("ocf_to_ni_ratio", 1.0)
+    ttm_ni = r.get("ttm_net_income_m", 0.0)
 
-    # Debt-to-Equity (15 pts)
-    if de <= 0.4:
-        solv_score += 15.0
-        signals.append(f"Conservative balance sheet with minimal debt (D/E={de:.2f})")
-    elif de <= 1.0:
-        solv_score += 11.0
-        signals.append(f"Manageable debt burden (D/E={de:.2f})")
-    elif de <= 1.8:
-        solv_score += 6.0
-    else:
-        solv_score += 2.0
-        signals.append(f"High debt leverage requires caution (D/E={de:.2f})")
+    if is_equity_negative:
+        solv_score = 0.0
+        signals.append("CRITICAL: Balance sheet insolvency (Total liabilities exceed total assets)")
+    elif is_bank:
+        # Commercial Banks & Financial Institutions: Solvency evaluated by Capital Adequacy / Equity-to-Assets
+        if equity_ratio >= 8.0:
+            solv_score += 15.0
+            signals.append(f"Strong bank capital adequacy: Equity/Assets={equity_ratio:.1f}% (above SBP prudential benchmarks)")
+        elif equity_ratio >= 6.0:
+            solv_score += 11.0
+            signals.append(f"Adequate bank capital cushion: Equity/Assets={equity_ratio:.1f}%")
+        elif equity_ratio >= 4.0:
+            solv_score += 6.0
+            signals.append(f"Marginal bank capital ratio: Equity/Assets={equity_ratio:.1f}%")
+        else:
+            solv_score += 2.0
+            signals.append(f"Under-capitalized bank: Equity/Assets={equity_ratio:.1f}% (solvency risk)")
 
-    # Operating Cash Flow Quality (10 pts)
-    if ocf_ratio >= 0.9:
-        solv_score += 10.0
-        signals.append("High earnings quality: operating cash flows robustly back net income")
-    elif ocf_ratio > 0.0:
-        solv_score += 6.0
+        # Earnings stability backing deposits
+        if ttm_ni > 0:
+            solv_score += 10.0
+            signals.append("Positive net interest earnings robustly support debt & deposit obligations")
+        else:
+            signals.append("Bank reporting net loss: high capital impairment risk")
     else:
-        signals.append("Operating cash flow deficit relative to accounting income")
+        # Standard Corporate Non-Financial Equities: Evaluated by Debt-to-Equity & OCF coverage
+        if de <= 0.4:
+            solv_score += 15.0
+            signals.append(f"Conservative balance sheet with minimal debt (D/E={de:.2f})")
+        elif de <= 1.0:
+            solv_score += 11.0
+            signals.append(f"Manageable debt burden (D/E={de:.2f})")
+        elif de <= 1.8:
+            solv_score += 6.0
+        else:
+            solv_score += 2.0
+            signals.append(f"High debt leverage requires caution (D/E={de:.2f})")
+
+        # Operating Cash Flow Quality (10 pts)
+        if ocf_ratio >= 0.9:
+            solv_score += 10.0
+            signals.append("High earnings quality: operating cash flows robustly back net income")
+        elif ocf_ratio > 0.0:
+            solv_score += 6.0
+        else:
+            signals.append("Operating cash flow deficit relative to accounting income")
 
     solv_score = min(25.0, solv_score)
 
@@ -307,20 +454,30 @@ def compute_fundamental_score(
         signals.append(f"Top-line contraction (YoY Revenue {rev_g:.1f}%)")
 
     # Net Income Growth (10 pts)
-    if ni_g >= 15.0:
-        growth_score += 10.0
-        signals.append(f"Vigorous earnings acceleration (YoY Net Income +{ni_g:.1f}%)")
-    elif ni_g >= 8.0:
-        growth_score += 7.0
-        signals.append(f"Steady earnings growth (YoY Net Income +{ni_g:.1f}%)")
-    elif ni_g >= 2.0:
-        growth_score += 4.0
-    elif ni_g < 0:
-        signals.append(f"Earnings contraction (YoY Net Income {ni_g:.1f}%)")
+    if earnings_status == "loss_making":
+        growth_score += 0.0
+        signals.append("Earnings growth unrewarded due to ongoing operating net losses")
+    else:
+        if ni_g >= 15.0:
+            growth_score += 10.0
+            signals.append(f"Vigorous earnings acceleration (YoY Net Income +{ni_g:.1f}%)")
+        elif ni_g >= 8.0:
+            growth_score += 7.0
+            signals.append(f"Steady earnings growth (YoY Net Income +{ni_g:.1f}%)")
+        elif ni_g >= 2.0:
+            growth_score += 4.0
+        elif ni_g < 0:
+            signals.append(f"Earnings contraction (YoY Net Income {ni_g:.1f}%)")
 
     growth_score = min(20.0, growth_score)
 
-    raw_total = prof_score + val_score + solv_score + growth_score
+    # Stale Filing Delinquency Penalty (-10 pts)
+    stale_penalty = 0.0
+    if is_stale:
+        stale_penalty = 10.0
+        signals.append(f"PENALTY: Delinquent financial filings ({res.get('days_since_filing')} days since last report; >365 days): -10 pts")
+
+    raw_total = prof_score + val_score + solv_score + growth_score - stale_penalty
     final_score = round(max(0.0, min(100.0, raw_total)), 1)
 
     if final_score >= 80.0:
@@ -342,16 +499,22 @@ def compute_fundamental_score(
 
     return {
         "symbol": symbol,
+        "sector": sector,
         "as_of_date": str(as_of_date),
         "latest_period_end": res.get("latest_period_end"),
         "latest_published_at": res.get("latest_published_at"),
+        "days_since_filing": res.get("days_since_filing"),
+        "is_stale": is_stale,
+        "is_synthetic": res.get("is_synthetic", False),
+        "data_origin": res.get("data_origin", "missing"),
         "total_score": final_score,
         "rating": rating,
         "subscores": {
             "profitability": round(prof_score, 1),
             "valuation": round(val_score, 1),
             "solvency": round(solv_score, 1),
-            "growth": round(growth_score, 1)
+            "growth": round(growth_score, 1),
+            "stale_penalty": round(stale_penalty, 1)
         },
         "key_ratios": r,
         "signals": signals,

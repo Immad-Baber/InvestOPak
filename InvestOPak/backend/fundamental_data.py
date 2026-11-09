@@ -187,7 +187,7 @@ def seed_psx_fundamentals_to_postgres() -> int:
 
             for s in stmts:
                 exists = conn.execute(sql_check, {"sym": sym, "pe": s["period_end"]}).scalar()
-                if exists > 0:
+                if exists is not None and exists > 0:
                     continue
 
                 pe = datetime.date.fromisoformat(s["period_end"])
@@ -219,24 +219,49 @@ def seed_psx_fundamentals_to_postgres() -> int:
     return inserted_total
 
 
-def get_point_in_time_statements(symbol: str, as_of_timestamp: Any) -> List[Dict[str, Any]]:
+def get_point_in_time_statements(
+    symbol: str,
+    as_of_timestamp: Any,
+    allow_synthetic: bool = False
+) -> List[Dict[str, Any]]:
     """Retrieve financial statements strictly published ON or BEFORE as_of_timestamp.
     
     Guarantees absolute ZERO look-ahead bias.
+    
+    Parameters:
+      symbol: Ticker symbol (e.g. 'OGDC', 'MCB')
+      as_of_timestamp: Prediction timestamp. If date-only (10 chars), defaults to
+                       market open (09:15:00+05:00) so same-day announcements
+                       do not leak into morning predictions.
+      allow_synthetic: If False (default), returns strictly authentic records and
+                       empty list if unavailable. If True, permits synthetic fallback
+                       with explicit 'is_synthetic': True tag.
     """
     from backend.db.database import engine, is_postgres_available
     from sqlalchemy import text
 
-    # Parse as_of_timestamp to datetime with timezone or compare ISO string
+    # Parse as_of_timestamp to datetime with timezone
     if isinstance(as_of_timestamp, str):
         if len(as_of_timestamp) == 10:
-            as_of_str = f"{as_of_timestamp} 23:59:59+05:00"
+            # Default to market open (09:15 PKT) to ensure same-day afternoon announcements do NOT leak
+            as_of_str = f"{as_of_timestamp} 09:15:00+05:00"
         else:
             as_of_str = as_of_timestamp
-    elif isinstance(as_of_timestamp, (datetime.date, datetime.datetime)):
+    elif isinstance(as_of_timestamp, datetime.datetime):
+        if as_of_timestamp.tzinfo is None:
+            # Assume PKT (+05:00) if naive
+            pkt = datetime.timezone(datetime.timedelta(hours=5))
+            as_of_timestamp = as_of_timestamp.replace(tzinfo=pkt)
         as_of_str = as_of_timestamp.isoformat()
+    elif isinstance(as_of_timestamp, datetime.date):
+        as_of_str = f"{as_of_timestamp.isoformat()} 09:15:00+05:00"
     else:
         as_of_str = str(as_of_timestamp)
+
+    try:
+        as_of_dt = datetime.datetime.fromisoformat(as_of_str)
+    except Exception:
+        as_of_dt = datetime.datetime.fromisoformat(f"{as_of_str[:10]}T09:15:00+05:00")
 
     sym = symbol.strip().upper()
 
@@ -265,20 +290,54 @@ def get_point_in_time_statements(symbol: str, as_of_timestamp: Any) -> List[Dict
                 """)
                 rows = conn.execute(query, {"sym": sym, "as_of": as_of_str}).mappings().fetchall()
                 if rows:
-                    return [dict(r) for r in rows]
+                    results = []
+                    for r in rows:
+                        d = dict(r)
+                        d["is_synthetic"] = False
+                        d["data_origin"] = "postgres"
+                        results.append(d)
+                    return results
         except Exception as exc:
             logger.debug("Database query error for fundamentals, falling back to local dataset: %s", exc)
 
-    # 2. Local Fallback: Filter BENCHMARK_FUNDAMENTALS
-    benchmark_list = BENCHMARK_FUNDAMENTALS.get(sym, [])
-    if not benchmark_list:
-        # Synthesize sector-aligned fundamentals for stocks not in the explicit benchmark list
-        benchmark_list = _generate_synthetic_benchmark(sym)
+    # 2. Curated Benchmark Dataset (Authentic historical board announcements)
+    if sym in BENCHMARK_FUNDAMENTALS:
+        valid_stmts = []
+        for s in BENCHMARK_FUNDAMENTALS[sym]:
+            pub_str = s["published_at"]
+            pub_dt = datetime.datetime.fromisoformat(pub_str)
+            if pub_dt <= as_of_dt:
+                stmt = {
+                    "symbol": sym,
+                    "period_end": s["period_end"],
+                    "published_at": s["published_at"],
+                    "revenue": float(s["rev"]),
+                    "net_income": float(s["ni"]),
+                    "eps": float(s["eps"]),
+                    "total_assets": float(s["assets"]),
+                    "total_liabilities": float(s["liab"]),
+                    "operating_cash_flow": float(s["ocf"]),
+                    "is_synthetic": False,
+                    "data_origin": "benchmark_curated",
+                    "raw_data": {
+                        "shares_outstanding_m": round(s["ni"] / s["eps"], 2) if s["eps"] > 0 else 500.0,
+                        "net_equity": s["assets"] - s["liab"]
+                    }
+                }
+                valid_stmts.append(stmt)
+        return valid_stmts
 
+    # 3. If synthetic is NOT explicitly allowed, return empty list (Authentic isolation!)
+    if not allow_synthetic:
+        return []
+
+    # 4. Explicitly permitted synthetic fallback
     valid_stmts = []
-    for s in benchmark_list:
-        pub = s["published_at"]
-        if pub <= as_of_str:
+    synthetic_list = _generate_synthetic_benchmark(sym)
+    for s in synthetic_list:
+        pub_str = s["published_at"]
+        pub_dt = datetime.datetime.fromisoformat(pub_str)
+        if pub_dt <= as_of_dt:
             stmt = {
                 "symbol": sym,
                 "period_end": s["period_end"],
@@ -289,6 +348,8 @@ def get_point_in_time_statements(symbol: str, as_of_timestamp: Any) -> List[Dict
                 "total_assets": float(s["assets"]),
                 "total_liabilities": float(s["liab"]),
                 "operating_cash_flow": float(s["ocf"]),
+                "is_synthetic": True,
+                "data_origin": "synthetic_fallback",
                 "raw_data": {
                     "shares_outstanding_m": round(s["ni"] / s["eps"], 2) if s["eps"] > 0 else 500.0,
                     "net_equity": s["assets"] - s["liab"]
@@ -347,3 +408,4 @@ def _generate_synthetic_benchmark(symbol: str) -> List[Dict[str, Any]]:
         cur_rev *= (1.0 + growth / 4.0)
 
     return records
+

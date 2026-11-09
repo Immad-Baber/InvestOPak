@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import calibration, config, data_loader, recommender, regime, service, storage, track_record, live_market, ga_worker, news, technical_engine, fundamental_engine
+from . import calibration, config, data_loader, recommender, regime, service, storage, track_record, live_market, ga_worker, news, technical_engine, fundamental_engine, ml_engine, explainability_engine
 from .db import database
 
 
@@ -603,6 +603,52 @@ def get_multi_factor_score(
         }
     except KeyError:
         raise HTTPException(404, detail=f"Stock '{ticker.upper()}' not found.")
+    except Exception as e:
+        raise HTTPException(500, detail=str(e))
+
+
+@app.get("/api/ml/predict/{ticker}")
+def ml_predict_stock(
+    ticker: str,
+    price: Optional[float] = Query(None, description="Optional current market price override")
+):
+    """Return combined ML direction prediction, probabilities, expected return, and score breakdown."""
+    try:
+        return ml_engine.predict_stock_ml(ticker, current_price=price)
+    except KeyError:
+        raise HTTPException(404, detail=f"Stock '{ticker.upper()}' not found.")
+    except Exception as e:
+        raise HTTPException(500, detail=str(e))
+
+
+@app.get("/api/ml/experiments")
+def ml_experiments_benchmark():
+    """Return walk-forward comparative benchmark results across Experiments A, B, and C."""
+    try:
+        return ml_engine.run_comparative_experiment_benchmarks()
+    except Exception as e:
+        raise HTTPException(500, detail=str(e))
+
+
+@app.get("/api/ml/explain/{ticker}")
+def ml_explain_stock(
+    ticker: str,
+    price: Optional[float] = Query(None, description="Optional current market price override")
+):
+    """Return SHAP feature attributions, factor category breakdowns, waterfall decomposition, and AI narrative."""
+    try:
+        return explainability_engine.explain_stock_prediction(ticker, current_price=price)
+    except KeyError:
+        raise HTTPException(404, detail=f"Stock '{ticker.upper()}' not found.")
+    except Exception as e:
+        raise HTTPException(500, detail=str(e))
+
+
+@app.get("/api/ml/explain-global")
+def ml_explain_global(sample_size: int = Query(250, ge=50, le=1000)):
+    """Return global SHAP feature importance rankings across all 65 features and technical vs fundamental split."""
+    try:
+        return explainability_engine.compute_global_feature_importance(sample_size=sample_size)
     except Exception as e:
         raise HTTPException(500, detail=str(e))
 

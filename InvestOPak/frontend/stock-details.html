@@ -163,6 +163,84 @@
                 </div>
             </section>
 
+            <!-- Layer 3 & 4: Multi-Factor ML Forecast & SHAP Explainability -->
+            <section class="widget-card" id="ml-explainability-card" style="margin-bottom:1.25rem;">
+                <div class="widget-header" style="display:flex;justify-content:space-between;align-items:center;">
+                    <h3><i class="fas fa-brain" style="color:var(--accent-color);margin-right:8px;"></i> AI Multi-Factor Forecast &amp; SHAP Explainability</h3>
+                    <span id="ml-status-badge" class="badge" style="font-size:0.75rem;">Computing forecast…</span>
+                </div>
+                <div class="widget-body" style="padding:1.25rem;">
+                    <!-- Top metrics grid: Direction, Confidence, 20d Return, Baseline -->
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.25rem;">
+                        <div style="background:var(--bg-secondary);padding:0.75rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Predicted Direction</div>
+                            <div id="ml-dir-val" style="font-size:1.35rem;font-weight:800;margin:4px 0;">--</div>
+                            <div id="ml-dir-sub" style="font-size:0.75rem;color:var(--text-secondary);">20-trading-day horizon</div>
+                        </div>
+                        <div style="background:var(--bg-secondary);padding:0.75rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Expected Return (20D)</div>
+                            <div id="ml-ret-val" style="font-size:1.35rem;font-weight:800;margin:4px 0;">--</div>
+                            <div id="ml-ret-sub" style="font-size:0.75rem;color:var(--text-secondary);">Baseline: --</div>
+                        </div>
+                        <div style="background:var(--bg-secondary);padding:0.75rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Model Confidence</div>
+                            <div id="ml-probs-summary" style="font-size:1.35rem;font-weight:800;margin:4px 0;">--</div>
+                            <div id="ml-probs-sub" style="font-size:0.75rem;color:var(--text-secondary);">Calibrated ensemble</div>
+                        </div>
+                        <div style="background:var(--bg-secondary);padding:0.75rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Primary Catalyst Pillar</div>
+                            <div id="ml-pillar-val" style="font-size:1.35rem;font-weight:800;color:var(--accent-color);margin:4px 0;">--</div>
+                            <div id="ml-pillar-sub" style="font-size:0.75rem;color:var(--text-secondary);">Dominant decision factor</div>
+                        </div>
+                    </div>
+
+                    <!-- Plain Language AI Investment Narrative -->
+                    <div id="ml-narrative-box" style="background:rgba(59,130,246,0.08);border-left:4px solid var(--accent-color);padding:0.85rem 1rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:1.25rem;">
+                        <div style="font-weight:700;font-size:0.92rem;color:var(--text-primary);margin-bottom:4px;" id="ml-narrative-headline">Loading AI Investment Narrative…</div>
+                        <div style="font-size:0.82rem;color:var(--text-secondary);line-height:1.5;" id="ml-narrative-body">Analyzing 65 technical and fundamental factors with SHAP attribution engine…</div>
+                    </div>
+
+                    <!-- Factor Category Breakdown & Top SHAP Drivers -->
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
+                        <!-- Category Attributions -->
+                        <div style="background:var(--bg-secondary);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <h4 style="margin:0 0 0.75rem;font-size:0.85rem;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;">
+                                <span>Factor Category Impact</span>
+                                <span style="font-size:0.7rem;color:var(--text-muted);text-transform:none;">Net return contribution</span>
+                            </h4>
+                            <div id="ml-category-list" style="display:flex;flex-direction:column;gap:0.5rem;">
+                                <div style="font-size:0.8rem;color:var(--text-secondary);">Calculating category attributions…</div>
+                            </div>
+                        </div>
+
+                        <!-- Top SHAP Feature Catalysts & Headwinds -->
+                        <div style="background:var(--bg-secondary);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <h4 style="margin:0 0 0.75rem;font-size:0.85rem;text-transform:uppercase;color:var(--text-muted);">
+                                Key Return Drivers (SHAP Values)
+                            </h4>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                                <div>
+                                    <div style="font-size:0.72rem;font-weight:700;color:#10b981;margin-bottom:0.35rem;text-transform:uppercase;">
+                                        <i class="fas fa-arrow-trend-up"></i> Top Catalysts
+                                    </div>
+                                    <div id="ml-positive-drivers" style="font-size:0.78rem;display:flex;flex-direction:column;gap:0.35rem;">
+                                        <div style="color:var(--text-secondary);">Loading…</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.72rem;font-weight:700;color:#ef4444;margin-bottom:0.35rem;text-transform:uppercase;">
+                                        <i class="fas fa-arrow-trend-down"></i> Top Headwinds
+                                    </div>
+                                    <div id="ml-negative-drivers" style="font-size:0.78rem;display:flex;flex-direction:column;gap:0.35rem;">
+                                        <div style="color:var(--text-secondary);">Loading…</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Headlines that mention this company (backend/news.py) -->
             <section class="widget-card" id="stock-news" style="margin-bottom:1.25rem;">
                 <div class="widget-header">
@@ -329,6 +407,95 @@
                         window.dispatchEvent(new CustomEvent('investopak:analysis', { detail: a }));
                     })
                     .catch(() => {});
+
+                // Fetch AI Multi-Factor Forecast & SHAP Explainability (Layer 3 & 4)
+                fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker)}`)
+                    .then(r => r.ok ? r.json() : null)
+                    .then(exp => {
+                        if (!exp) return;
+                        const stBadge = document.getElementById('ml-status-badge');
+                        if (stBadge) {
+                            stBadge.textContent = 'Ensemble Active';
+                            stBadge.className = 'badge ' + (exp.forecast.direction === 'Bullish' ? 'bullish-badge' : exp.forecast.direction === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
+                        }
+
+                        const dirVal = document.getElementById('ml-dir-val');
+                        if (dirVal) {
+                            dirVal.textContent = exp.forecast.direction;
+                            dirVal.style.color = exp.forecast.direction === 'Bullish' ? '#10b981' : exp.forecast.direction === 'Bearish' ? '#ef4444' : '#f59e0b';
+                        }
+
+                        const retVal = document.getElementById('ml-ret-val');
+                        if (retVal) {
+                            const retSign = exp.forecast.expected_return_pct >= 0 ? '+' : '';
+                            retVal.textContent = `${retSign}${exp.forecast.expected_return_pct.toFixed(2)}%`;
+                            retVal.style.color = exp.forecast.expected_return_pct >= 0 ? '#10b981' : '#ef4444';
+                        }
+
+                        const retSub = document.getElementById('ml-ret-sub');
+                        if (retSub) {
+                            const baseSign = exp.forecast.baseline_return_pct >= 0 ? '+' : '';
+                            retSub.textContent = `Baseline: ${baseSign}${exp.forecast.baseline_return_pct.toFixed(2)}% · Horizon 20D`;
+                        }
+
+                        const confVal = document.getElementById('ml-probs-summary');
+                        if (confVal) {
+                            confVal.textContent = `${exp.forecast.confidence_pct}%`;
+                        }
+
+                        const pillarVal = document.getElementById('ml-pillar-val');
+                        if (pillarVal && exp.narrative) {
+                            pillarVal.textContent = exp.narrative.primary_pillar;
+                        }
+
+                        const narrHead = document.getElementById('ml-narrative-headline');
+                        if (narrHead && exp.narrative) narrHead.textContent = exp.narrative.headline;
+
+                        const narrBody = document.getElementById('ml-narrative-body');
+                        if (narrBody && exp.narrative) narrBody.textContent = exp.narrative.executive_summary;
+
+                        // Render category breakdown
+                        const catList = document.getElementById('ml-category-list');
+                        if (catList && exp.factor_category_breakdown) {
+                            catList.innerHTML = exp.factor_category_breakdown.map(c => {
+                                const isPos = c.net_impact_pct >= 0;
+                                const color = isPos ? '#10b981' : '#ef4444';
+                                const sign = isPos ? '+' : '';
+                                return `
+                                    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.8rem;">
+                                        <span style="color:var(--text-primary);font-weight:500;">${c.category}</span>
+                                        <div style="display:flex;align-items:center;gap:8px;">
+                                            <span style="color:var(--text-muted);font-size:0.72rem;">${c.weight_pct}% weight</span>
+                                            <span style="color:${color};font-weight:700;min-width:55px;text-align:right;">${sign}${c.net_impact_pct.toFixed(2)}%</span>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('');
+                        }
+
+                        // Render top positive catalysts
+                        const posList = document.getElementById('ml-positive-drivers');
+                        if (posList && exp.top_positive_drivers) {
+                            posList.innerHTML = exp.top_positive_drivers.slice(0, 4).map(p => `
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${p.display_name}">${p.display_name}</span>
+                                    <span style="color:#10b981;font-weight:700;margin-left:4px;font-size:0.75rem;">+${p.return_impact_pct.toFixed(2)}%</span>
+                                </div>
+                            `).join('');
+                        }
+
+                        // Render top negative headwinds
+                        const negList = document.getElementById('ml-negative-drivers');
+                        if (negList && exp.top_negative_drivers) {
+                            negList.innerHTML = exp.top_negative_drivers.slice(0, 4).map(n => `
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${n.display_name}">${n.display_name}</span>
+                                    <span style="color:#ef4444;font-weight:700;margin-left:4px;font-size:0.75rem;">${n.return_impact_pct.toFixed(2)}%</span>
+                                </div>
+                            `).join('');
+                        }
+                    })
+                    .catch(err => console.warn('Explainability fetch issue:', err));
 
                 // Overlay a verified provider quote without rewriting historical candles.
                 let livePriceLine = null;
