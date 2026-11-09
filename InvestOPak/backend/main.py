@@ -23,7 +23,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import calibration, config, data_loader, recommender, regime, service, storage, track_record, live_market, ga_worker, news
+from . import calibration, config, data_loader, recommender, regime, service, storage, track_record, live_market, ga_worker, news, technical_engine, fundamental_engine
 from .db import database
 
 
@@ -536,6 +536,75 @@ def get_news_catalysts_endpoint(ticker: Optional[str] = Query(None)):
 def trigger_news_sync():
     """Trigger immediate live news sync from Business Recorder, Tribune & Dawn into DB."""
     return news.sync_live_news_to_db()
+
+
+@app.get("/api/stocks/{ticker}/technical")
+def get_technical_analysis(ticker: str, days: int = Query(250, description="Number of bars to analyze; 0 for full")):
+    """Return technical indicators, candlestick pattern detections, and independent 0-100 Technical Score."""
+    try:
+        df = data_loader.load_stock(ticker, days=days)
+        score = technical_engine.compute_technical_score(df)
+        score["symbol"] = ticker.upper()
+        return score
+    except KeyError:
+        raise HTTPException(404, detail=f"Stock '{ticker.upper()}' not found.")
+    except Exception as e:
+        raise HTTPException(500, detail=str(e))
+
+
+@app.get("/api/stocks/{ticker}/fundamental")
+def get_fundamental_analysis(
+    ticker: str,
+    as_of_date: Optional[str] = Query(None, description="Point-in-time date YYYY-MM-DD; defaults to today")
+):
+    """Return point-in-time financial ratios and independent 0-100 Fundamental Score."""
+    import datetime
+    target_date = as_of_date or datetime.date.today().isoformat()
+    try:
+        # Get latest quote if available for valuation ratios
+        quote = live_market.get_quote(ticker)
+        current_price = float(quote.get("last") or 0.0) if quote else None
+        if current_price is None or current_price <= 0:
+            df = data_loader.load_stock(ticker, days=5)
+            if not df.empty:
+                current_price = float(df["close"].iloc[-1])
+        return fundamental_engine.compute_fundamental_score(ticker, target_date, current_price=current_price)
+    except KeyError:
+        raise HTTPException(404, detail=f"Stock '{ticker.upper()}' not found.")
+    except Exception as e:
+        raise HTTPException(500, detail=str(e))
+
+
+@app.get("/api/stocks/{ticker}/multi-factor-score")
+def get_multi_factor_score(
+    ticker: str,
+    as_of_date: Optional[str] = Query(None, description="Point-in-time date YYYY-MM-DD; defaults to today")
+):
+    """Return side-by-side independent Technical and Fundamental scores with component factor breakdowns."""
+    import datetime
+    target_date = as_of_date or datetime.date.today().isoformat()
+    try:
+        df = data_loader.load_stock(ticker, days=250)
+        tech_res = technical_engine.compute_technical_score(df)
+        tech_res["symbol"] = ticker.upper()
+
+        current_price = float(df["close"].iloc[-1]) if not df.empty else None
+        fund_res = fundamental_engine.compute_fundamental_score(ticker, target_date, current_price=current_price)
+
+        composite = round((tech_res["total_score"] + fund_res["total_score"]) / 2.0, 1)
+
+        return {
+            "symbol": ticker.upper(),
+            "as_of_date": target_date,
+            "latest_close": current_price,
+            "composite_score": composite,
+            "technical": tech_res,
+            "fundamental": fund_res
+        }
+    except KeyError:
+        raise HTTPException(404, detail=f"Stock '{ticker.upper()}' not found.")
+    except Exception as e:
+        raise HTTPException(500, detail=str(e))
 
 
 # Static frontend (must be mounted last so it does not shadow /api)

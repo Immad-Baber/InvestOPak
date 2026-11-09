@@ -152,3 +152,32 @@ def test_api_calibration_endpoint(monkeypatch):
     assert "per_regime" in data
     assert data["per_regime"]["Bullish"]["count"] == 1
 
+
+def test_api_technical_and_fundamental_endpoints():
+    with patch.object(data_loader, "load_stock", return_value=_synthetic_stock_df(300)):
+        # 1. Technical endpoint
+        res_tech = client.get("/api/stocks/OGDC/technical")
+        assert res_tech.status_code == 200
+        data_tech = res_tech.json()
+        assert data_tech["symbol"] == "OGDC"
+        assert "total_score" in data_tech
+        assert "subscores" in data_tech
+
+        # 2. Fundamental endpoint
+        res_fund = client.get("/api/stocks/OGDC/fundamental?as_of_date=2026-11-01")
+        assert res_fund.status_code == 200
+        data_fund = res_fund.json()
+        assert data_fund["symbol"] == "OGDC"
+        assert "total_score" in data_fund
+        assert "subscores" in data_fund
+
+        # 3. Multi-factor composite score endpoint
+        res_multi = client.get("/api/stocks/OGDC/multi-factor-score?as_of_date=2026-11-01")
+        assert res_multi.status_code == 200
+        data_multi = res_multi.json()
+        assert data_multi["symbol"] == "OGDC"
+        assert "composite_score" in data_multi
+        assert "technical" in data_multi
+        assert "fundamental" in data_multi
+
+
