@@ -163,6 +163,148 @@
                 </div>
             </section>
 
+            <!-- Layer 3 & 4: Multi-Factor ML Forecast & SHAP Explainability -->
+            <section class="widget-card" id="ml-explainability-card" style="margin-bottom:1.25rem;">
+                <div class="widget-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                    <div style="display:flex;align-items:center;gap:0.6rem;">
+                        <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:rgba(59,130,246,0.15);color:var(--accent-color);">
+                            <i class="fas fa-brain"></i>
+                        </span>
+                        <div>
+                            <h3 style="margin:0;font-size:1.05rem;">AI Multi-Factor Forecast &amp; SHAP Explainability</h3>
+                            <div style="font-size:0.75rem;color:var(--text-secondary);">28 Technical Indicators + 16 Fundamental Ratios via 120 Gradient-Boosted Trees</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.5rem;">
+                        <button type="button" id="btn-toggle-explainer" class="tab-btn" style="font-size:0.75rem;padding:4px 9px;" title="Learn how InvestOPak AI makes decisions">
+                            <i class="fas fa-circle-question" style="margin-right:4px;"></i> How it works
+                        </button>
+                        <span id="ml-status-badge" class="badge" style="font-size:0.75rem;">Computing forecast…</span>
+                    </div>
+                </div>
+
+                <div class="widget-body" style="padding:1.25rem;">
+                    <!-- Educational 3-Step Guide Banner (Toggleable) -->
+                    <div id="ml-how-it-works" style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:0.9rem 1.1rem;margin-bottom:1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+                        <div>
+                            <div style="font-weight:700;font-size:0.8rem;color:var(--accent-color);margin-bottom:3px;"><i class="fas fa-layer-group"></i> 1. Multi-Factor Synthesis</div>
+                            <div style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4;">Combines 28 technical indicators (trend, momentum, candlestick patterns) with 16 point-in-time financial ratios (valuation, profitability, solvency).</div>
+                        </div>
+                        <div>
+                            <div style="font-weight:700;font-size:0.8rem;color:var(--accent-color);margin-bottom:3px;"><i class="fas fa-chart-line"></i> 2. 20-Day Predictive ML</div>
+                            <div style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4;">Trained on walk-forward historical PSX cycles with 120 gradient-boosted trees to project expected forward return and direction conviction.</div>
+                        </div>
+                        <div>
+                            <div style="font-weight:700;font-size:0.8rem;color:var(--accent-color);margin-bottom:3px;"><i class="fas fa-scale-balanced"></i> 3. Game-Theoretic SHAP</div>
+                            <div style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4;">Eliminates "black-box" AI: calculates the exact percentage boost or drag contributed by every single financial variable.</div>
+                        </div>
+                    </div>
+
+                    <!-- Top Metrics 4-Box Grid -->
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1.25rem;">
+                        <!-- Box 1: Direction -->
+                        <div style="background:var(--bg-secondary);padding:0.85rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);position:relative;overflow:hidden;">
+                            <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Forecasted Direction</div>
+                            <div id="ml-dir-val" style="font-size:1.45rem;font-weight:800;margin:4px 0;display:flex;align-items:center;gap:6px;">
+                                <span>--</span>
+                            </div>
+                            <div id="ml-dir-sub" style="font-size:0.74rem;color:var(--text-secondary);">20-trading-day swing horizon</div>
+                        </div>
+
+                        <!-- Box 2: Expected Return -->
+                        <div style="background:var(--bg-secondary);padding:0.85rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Expected Return (20D)</div>
+                            <div id="ml-ret-val" style="font-size:1.45rem;font-weight:800;margin:4px 0;">--</div>
+                            <div id="ml-ret-sub" style="font-size:0.74rem;color:var(--text-secondary);">Baseline: --</div>
+                        </div>
+
+                        <!-- Box 3: Model Confidence & Probability Bar -->
+                        <div style="background:var(--bg-secondary);padding:0.85rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;">
+                                <span>Model Conviction</span>
+                                <span id="ml-probs-summary" style="color:var(--text-primary);font-weight:700;">--</span>
+                            </div>
+                            <div style="height:7px;width:100%;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;display:flex;margin:10px 0 6px;" id="ml-prob-bar">
+                                <div id="ml-bar-bull" style="background:#10b981;width:0%;transition:width 0.4s;" title="Bullish"></div>
+                                <div id="ml-bar-side" style="background:#f59e0b;width:0%;transition:width 0.4s;" title="Sideways"></div>
+                                <div id="ml-bar-bear" style="background:#ef4444;width:0%;transition:width 0.4s;" title="Bearish"></div>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-muted);">
+                                <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;margin-right:2px;"></span>Bullish</span>
+                                <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin-right:2px;"></span>Sideways</span>
+                                <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;margin-right:2px;"></span>Bearish</span>
+                            </div>
+                        </div>
+
+                        <!-- Box 4: Primary Catalyst Pillar -->
+                        <div style="background:var(--bg-secondary);padding:0.85rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Leading Driver</div>
+                            <div id="ml-pillar-val" style="font-size:1.35rem;font-weight:800;color:var(--accent-color);margin:4px 0;">--</div>
+                            <div id="ml-pillar-sub" style="font-size:0.74rem;color:var(--text-secondary);">Dominant decision factor</div>
+                        </div>
+                    </div>
+
+                    <!-- Return Waterfall Flow Pill Strip -->
+                    <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:0.75rem 1rem;margin-bottom:1.25rem;">
+                        <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+                            <span><i class="fas fa-diagram-project" style="color:var(--accent-color);margin-right:4px;"></i> Return Waterfall Journey</span>
+                            <span style="font-size:0.68rem;color:var(--text-secondary);text-transform:none;">Baseline + Catalysts − Headwinds = Final Return</span>
+                        </div>
+                        <div id="ml-waterfall-flow" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.8rem;">
+                            <span style="color:var(--text-secondary);">Decomposing return journey…</span>
+                        </div>
+                    </div>
+
+                    <!-- Plain Language AI Investment Narrative Box -->
+                    <div id="ml-narrative-box" style="background:rgba(59,130,246,0.08);border-left:4px solid var(--accent-color);padding:0.95rem 1.15rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:1.25rem;">
+                        <div style="font-weight:700;font-size:0.92rem;color:var(--text-primary);margin-bottom:5px;display:flex;align-items:center;gap:6px;">
+                            <i class="fas fa-sparkles" style="color:var(--accent-color);"></i>
+                            <span id="ml-narrative-headline">Loading AI Investment Narrative…</span>
+                        </div>
+                        <div style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;" id="ml-narrative-body">Analyzing 65 technical and fundamental factors with SHAP attribution engine…</div>
+                    </div>
+
+                    <!-- Factor Category Breakdown & Top SHAP Drivers -->
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;">
+                        <!-- Category Attributions -->
+                        <div style="background:var(--bg-secondary);padding:1rem 1.15rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <h4 style="margin:0 0 0.85rem;font-size:0.85rem;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;">
+                                <span>Factor Category Impact</span>
+                                <span style="font-size:0.7rem;color:var(--text-muted);text-transform:none;">Net return contribution</span>
+                            </h4>
+                            <div id="ml-category-list" style="display:flex;flex-direction:column;gap:0.6rem;">
+                                <div style="font-size:0.8rem;color:var(--text-secondary);">Calculating category attributions…</div>
+                            </div>
+                        </div>
+
+                        <!-- Top SHAP Feature Catalysts & Headwinds -->
+                        <div style="background:var(--bg-secondary);padding:1rem 1.15rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                            <h4 style="margin:0 0 0.85rem;font-size:0.85rem;text-transform:uppercase;color:var(--text-muted);">
+                                Key Drivers &amp; Warning Signals
+                            </h4>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;">
+                                <div>
+                                    <div style="font-size:0.72rem;font-weight:700;color:#10b981;margin-bottom:0.45rem;text-transform:uppercase;display:flex;align-items:center;gap:4px;">
+                                        <i class="fas fa-arrow-trend-up"></i> Top Catalysts
+                                    </div>
+                                    <div id="ml-positive-drivers" style="font-size:0.78rem;display:flex;flex-direction:column;gap:0.45rem;">
+                                        <div style="color:var(--text-secondary);">Loading…</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.72rem;font-weight:700;color:#ef4444;margin-bottom:0.45rem;text-transform:uppercase;display:flex;align-items:center;gap:4px;">
+                                        <i class="fas fa-arrow-trend-down"></i> Top Headwinds
+                                    </div>
+                                    <div id="ml-negative-drivers" style="font-size:0.78rem;display:flex;flex-direction:column;gap:0.45rem;">
+                                        <div style="color:var(--text-secondary);">Loading…</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Headlines that mention this company (backend/news.py) -->
             <section class="widget-card" id="stock-news" style="margin-bottom:1.25rem;">
                 <div class="widget-header">
@@ -187,11 +329,12 @@
                 const response = await fetch('data/market_data.json?v=' + new Date().getTime());
                 const data = await response.json();
                 
+                const tickerVariants = [ticker, ticker.replace(/H$/, ''), ticker + 'H'];
                 if (data.top_5) {
-                    stockData = data.top_5.find(s => s.ticker === ticker);
+                    stockData = data.top_5.find(s => tickerVariants.includes(s.ticker));
                 }
                 if (!stockData && data.all_stocks) {
-                    stockData = data.all_stocks.find(s => s.ticker === ticker);
+                    stockData = data.all_stocks.find(s => tickerVariants.includes(s.ticker));
                 }
 
                 if (stockData) {
@@ -204,7 +347,8 @@
                     document.getElementById('stock-price-header').innerHTML = `Rs ${stockData.price.toFixed(2)} <span class="${changeClass}" style="font-size:0.85rem;margin-left:0.5rem;font-weight:600;">${sign}${stockData.change.toFixed(2)}% Today</span>`;
                     
                     const mockDetails = {
-                        'ENGRO': { sector: 'Fertilizer', industry: 'Chemicals', ceo: 'Ghias Khan' },
+                        'ENGRO': { sector: 'Fertilizer & Chemicals', industry: 'Conglomerate', ceo: 'Ghias Khan' },
+                        'ENGROH': { sector: 'Fertilizer & Chemicals', industry: 'Conglomerate', ceo: 'Ghias Khan' },
                         'OGDC': { sector: 'Oil & Gas Exploration', industry: 'Energy', ceo: 'Ahmed Hayat Lak' },
                         'LUCK': { sector: 'Cement', industry: 'Construction', ceo: 'Muhammad Ali Tabba' },
                         'HUBC': { sector: 'Power Generation', industry: 'Energy', ceo: 'Kamran Kamal' },
@@ -329,6 +473,191 @@
                         window.dispatchEvent(new CustomEvent('investopak:analysis', { detail: a }));
                     })
                     .catch(() => {});
+
+                // Toggle "How it works" educational guide
+                const btnToggle = document.getElementById('btn-toggle-explainer');
+                const guideEl = document.getElementById('ml-how-it-works');
+                if (btnToggle && guideEl) {
+                    btnToggle.onclick = () => {
+                        const isHidden = guideEl.style.display === 'none';
+                        guideEl.style.display = isHidden ? 'grid' : 'none';
+                        btnToggle.innerHTML = isHidden ? '<i class="fas fa-eye-slash" style="margin-right:4px;"></i> Hide guide' : '<i class="fas fa-circle-question" style="margin-right:4px;"></i> How it works';
+                    };
+                }
+
+                // Fetch AI Multi-Factor Forecast & SHAP Explainability (Layer 3 & 4)
+                async function loadMLExplainability() {
+                    const stBadge = document.getElementById('ml-status-badge');
+                    try {
+                        let r = await fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker)}`);
+                        if (!r.ok && cleanTicker.endsWith('H')) {
+                            r = await fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker.replace(/H$/, ''))}`);
+                        }
+                        if (!r.ok) throw new Error(`ML Explainability API returned ${r.status}`);
+                        const exp = await r.json();
+
+                        if (stBadge) {
+                            stBadge.textContent = 'Ensemble Calibrated';
+                            stBadge.className = 'badge ' + (exp.forecast.direction === 'Bullish' ? 'bullish-badge' : exp.forecast.direction === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
+                        }
+
+                        // 1. Predicted Direction Card
+                        const dirVal = document.getElementById('ml-dir-val');
+                        if (dirVal) {
+                            const isBull = exp.forecast.direction === 'Bullish';
+                            const isBear = exp.forecast.direction === 'Bearish';
+                            const icon = isBull ? '<i class="fas fa-arrow-trend-up" style="color:#10b981;"></i>' : (isBear ? '<i class="fas fa-arrow-trend-down" style="color:#ef4444;"></i>' : '<i class="fas fa-arrows-left-right" style="color:#f59e0b;"></i>');
+                            const color = isBull ? '#10b981' : (isBear ? '#ef4444' : '#f59e0b');
+                            dirVal.innerHTML = `${icon} <span style="color:${color};">${exp.forecast.direction.toUpperCase()}</span>`;
+                        }
+
+                        // 2. Expected Return Card
+                        const retVal = document.getElementById('ml-ret-val');
+                        if (retVal) {
+                            const retSign = exp.forecast.expected_return_pct >= 0 ? '+' : '';
+                            const retColor = exp.forecast.expected_return_pct >= 0 ? '#10b981' : '#ef4444';
+                            retVal.innerHTML = `<span style="color:${retColor};">${retSign}${exp.forecast.expected_return_pct.toFixed(2)}%</span>`;
+                        }
+
+                        const retSub = document.getElementById('ml-ret-sub');
+                        if (retSub) {
+                            const baseSign = exp.forecast.baseline_return_pct >= 0 ? '+' : '';
+                            const excess = exp.forecast.expected_return_pct - exp.forecast.baseline_return_pct;
+                            const excessSign = excess >= 0 ? '+' : '';
+                            retSub.textContent = `Baseline: ${baseSign}${exp.forecast.baseline_return_pct.toFixed(2)}% · Alpha: ${excessSign}${excess.toFixed(2)}%`;
+                        }
+
+                        // 3. Model Conviction & Probabilities Bar
+                        const confVal = document.getElementById('ml-probs-summary');
+                        if (confVal) {
+                            confVal.textContent = `${exp.forecast.confidence_pct}% Conviction`;
+                        }
+
+                        const bB = document.getElementById('ml-bar-bull');
+                        const bS = document.getElementById('ml-bar-side');
+                        const bR = document.getElementById('ml-bar-bear');
+                        if (bB && bS && bR) {
+                            const isBull = exp.forecast.direction === 'Bullish';
+                            const isBear = exp.forecast.direction === 'Bearish';
+                            const pBull = isBull ? exp.forecast.confidence_pct : (isBear ? Math.max(3, (100 - exp.forecast.confidence_pct)/2) : 20);
+                            const pBear = isBear ? exp.forecast.confidence_pct : (isBull ? Math.max(3, (100 - exp.forecast.confidence_pct)/2) : 20);
+                            const pSide = Math.max(5, 100 - pBull - pBear);
+                            bB.style.width = `${pBull}%`;
+                            bS.style.width = `${pSide}%`;
+                            bR.style.width = `${pBear}%`;
+                        }
+
+                        // 4. Primary Decision Pillar
+                        const pillarVal = document.getElementById('ml-pillar-val');
+                        if (pillarVal && exp.narrative) {
+                            const pillarIcons = {
+                                'Trend': '<i class="fas fa-chart-line" style="margin-right:6px;"></i>',
+                                'Momentum': '<i class="fas fa-bolt" style="margin-right:6px;"></i>',
+                                'Valuation': '<i class="fas fa-scale-balanced" style="margin-right:6px;"></i>',
+                                'Profitability': '<i class="fas fa-sack-dollar" style="margin-right:6px;"></i>',
+                                'Solvency': '<i class="fas fa-shield-halved" style="margin-right:6px;"></i>',
+                                'Volatility & Volume': '<i class="fas fa-wave-square" style="margin-right:6px;"></i>'
+                            };
+                            const icon = pillarIcons[exp.narrative.primary_pillar] || '<i class="fas fa-brain" style="margin-right:6px;"></i>';
+                            pillarVal.innerHTML = `${icon}${exp.narrative.primary_pillar}`;
+                        }
+
+                        // 5. Plain Language AI Investment Narrative Box
+                        const narrHead = document.getElementById('ml-narrative-headline');
+                        if (narrHead && exp.narrative) narrHead.textContent = exp.narrative.headline;
+
+                        const narrBody = document.getElementById('ml-narrative-body');
+                        if (narrBody && exp.narrative) narrBody.textContent = exp.narrative.executive_summary;
+
+                        // 6. Return Waterfall Flow Journey
+                        const flowEl = document.getElementById('ml-waterfall-flow');
+                        if (flowEl && exp.top_positive_drivers && exp.top_negative_drivers) {
+                            const sumPos = exp.top_positive_drivers.reduce((acc, p) => acc + (p.return_impact_pct || 0), 0);
+                            const sumNeg = exp.top_negative_drivers.reduce((acc, n) => acc + (n.return_impact_pct || 0), 0);
+                            flowEl.innerHTML = `
+                                <span style="background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:4px;border:1px solid var(--border-color);">
+                                    Baseline: <strong>${exp.forecast.baseline_return_pct >= 0 ? '+' : ''}${exp.forecast.baseline_return_pct.toFixed(2)}%</strong>
+                                </span>
+                                <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
+                                <span style="background:rgba(16,185,129,0.12);color:#10b981;padding:3px 8px;border-radius:4px;border:1px solid rgba(16,185,129,0.3);">
+                                    Upside Boost: <strong>+${sumPos.toFixed(2)}%</strong>
+                                </span>
+                                <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
+                                <span style="background:rgba(239,68,68,0.12);color:#ef4444;padding:3px 8px;border-radius:4px;border:1px solid rgba(239,68,68,0.3);">
+                                    Downside Drag: <strong>${sumNeg.toFixed(2)}%</strong>
+                                </span>
+                                <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
+                                <span style="background:rgba(59,130,246,0.15);color:var(--accent-color);padding:3px 10px;border-radius:4px;border:1px solid rgba(59,130,246,0.4);font-weight:700;">
+                                    Expected: ${exp.forecast.expected_return_pct >= 0 ? '+' : ''}${exp.forecast.expected_return_pct.toFixed(2)}%
+                                </span>
+                            `;
+                        }
+
+                        // 7. Factor Category Impact Bars
+                        const catList = document.getElementById('ml-category-list');
+                        if (catList && exp.factor_category_breakdown) {
+                            catList.innerHTML = exp.factor_category_breakdown.map(c => {
+                                const isPos = c.net_impact_pct >= 0;
+                                const color = isPos ? '#10b981' : '#ef4444';
+                                const sign = isPos ? '+' : '';
+                                const barWidth = Math.min(100, Math.max(10, Math.abs(c.net_impact_pct) * 8));
+                                return `
+                                    <div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.8rem;margin-bottom:3px;">
+                                            <span style="color:var(--text-primary);font-weight:600;">${c.category}</span>
+                                            <div style="display:flex;align-items:center;gap:8px;">
+                                                <span style="color:var(--text-muted);font-size:0.70rem;">${c.weight_pct}% weight</span>
+                                                <span style="color:${color};font-weight:700;min-width:55px;text-align:right;">${sign}${c.net_impact_pct.toFixed(2)}%</span>
+                                            </div>
+                                        </div>
+                                        <div style="height:4px;width:100%;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;">
+                                            <div style="height:100%;background:${color};width:${barWidth}%;border-radius:2px;"></div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('');
+                        }
+
+                        // 8. Top Positive Catalysts
+                        const posList = document.getElementById('ml-positive-drivers');
+                        if (posList && exp.top_positive_drivers) {
+                            posList.innerHTML = exp.top_positive_drivers.slice(0, 4).map(p => {
+                                const valStr = p.value !== null && p.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof p.value === 'number' ? p.value.toFixed(1) : p.value})</span>` : '';
+                                return `
+                                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(16,185,129,0.06);padding:4px 6px;border-radius:4px;border:1px solid rgba(16,185,129,0.15);">
+                                        <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${p.display_name}">${p.display_name}${valStr}</span>
+                                        <span style="color:#10b981;font-weight:700;margin-left:4px;font-size:0.75rem;">+${p.return_impact_pct.toFixed(2)}%</span>
+                                    </div>
+                                `;
+                            }).join('');
+                        }
+
+                        // 9. Top Negative Headwinds
+                        const negList = document.getElementById('ml-negative-drivers');
+                        if (negList && exp.top_negative_drivers) {
+                            negList.innerHTML = exp.top_negative_drivers.slice(0, 4).map(n => {
+                                const valStr = n.value !== null && n.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof n.value === 'number' ? n.value.toFixed(1) : n.value})</span>` : '';
+                                return `
+                                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(239,68,68,0.06);padding:4px 6px;border-radius:4px;border:1px solid rgba(239,68,68,0.15);">
+                                        <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${n.display_name}">${n.display_name}${valStr}</span>
+                                        <span style="color:#ef4444;font-weight:700;margin-left:4px;font-size:0.75rem;">${n.return_impact_pct.toFixed(2)}%</span>
+                                    </div>
+                                `;
+                            }).join('');
+                        }
+                    } catch(err) {
+                        console.warn('Explainability fetch issue:', err);
+                        if (stBadge) {
+                            stBadge.textContent = 'Ensemble Standby';
+                            stBadge.className = 'badge neutral-badge';
+                        }
+                        const narrHead = document.getElementById('ml-narrative-headline');
+                        if (narrHead) narrHead.textContent = 'Multi-Factor Model Inactive for ' + cleanTicker;
+                        const narrBody = document.getElementById('ml-narrative-body');
+                        if (narrBody) narrBody.textContent = 'Historical financial ratios and price candles are synchronizing. Live quotes remain active above.';
+                    }
+                }
+                loadMLExplainability();
 
                 // Overlay a verified provider quote without rewriting historical candles.
                 let livePriceLine = null;

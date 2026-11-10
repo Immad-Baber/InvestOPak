@@ -1,845 +1,942 @@
-/* ==========================================================================
-   InvestOPak Pattern & Technical Terminal Stylesheet
-   Real-Data Candlestick Formations, Multi-Layer Indicators & FinBERT Feeds
-   ========================================================================== */
-
-.terminal-layout {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr) 360px;
-    gap: 1.25rem;
-    align-items: start;
-    margin-top: 1rem;
-    min-height: calc(100vh - 120px);
-}
-
-@media (max-width: 1400px) {
-    .terminal-layout {
-        grid-template-columns: 240px minmax(0, 1fr) 320px;
-        gap: 1rem;
-    }
-}
-
-@media (max-width: 1100px) {
-    .terminal-layout {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* --------------------------------------------------------------------------
-   Left Column: PSX Watchlist
-   -------------------------------------------------------------------------- */
-.terminal-panel {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-.terminal-panel-header {
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--bg-tertiary);
-}
-
-.terminal-panel-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.watchlist-search-box {
-    padding: 0.5rem 0.75rem;
-    background: var(--bg-tertiary);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.watchlist-search-box input {
-    width: 100%;
-    padding: 6px 10px;
-    font-size: 0.78rem;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    outline: none;
-    transition: border-color 0.15s ease;
-}
-
-.watchlist-search-box input:focus {
-    border-color: var(--accent-color);
-}
-
-.watchlist-list {
-    list-style: none;
-    margin: 0;
-    padding: 0.25rem 0;
-    max-height: 780px;
-    overflow-y: auto;
-}
-
-.watchlist-item {
-    padding: 0.65rem 0.9rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    border-left: 3px solid transparent;
-    border-bottom: 1px solid var(--border-subtle);
-    transition: all 0.15s ease;
-}
-
-.watchlist-item:hover {
-    background: var(--bg-hover);
-}
-
-.watchlist-item.active {
-    background: rgba(59, 130, 246, 0.08);
-    border-left-color: var(--accent-color);
-}
-
-.wl-item-left {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.wl-ticker {
-    font-size: 0.9rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    font-family: monospace;
-}
-
-.wl-name {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 135px;
-}
-
-.wl-item-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-}
-
-.wl-price {
-    font-size: 0.88rem;
-    font-weight: 700;
-    font-family: monospace;
-    color: var(--text-primary);
-}
-
-.wl-change {
-    font-size: 0.74rem;
-    font-weight: 600;
-    font-family: monospace;
-}
-
-/* --------------------------------------------------------------------------
-   Center Column: Chart Section
-   -------------------------------------------------------------------------- */
-.chart-main-panel {
-    display: flex;
-    flex-direction: column;
-}
-
-.stock-chart-header {
-    padding: 1rem 1.25rem;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.stock-info-left {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-}
-
-.stock-badge-large {
-    font-size: 0.95rem;
-    font-weight: 800;
-    font-family: monospace;
-    background: rgba(59, 130, 246, 0.15);
-    color: var(--accent-color);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    padding: 5px 10px;
-    border-radius: 6px;
-    letter-spacing: 0.03em;
-}
-
-.stock-titles h2 {
-    font-size: 1.15rem;
-    font-weight: 800;
-    margin: 0;
-    color: var(--text-primary);
-    font-family: 'Outfit', sans-serif;
-}
-
-.stock-titles p {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin: 2px 0 0 0;
-}
-
-.stock-price-block {
-    text-align: right;
-}
-
-.stock-current-price {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    font-family: 'Outfit', monospace;
-    line-height: 1.1;
-}
-
-.stock-price-change {
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-top: 3px;
-}
-
-/* Controls Toolbar */
-.chart-controls-toolbar {
-    padding: 0.6rem 1.25rem;
-    background: var(--bg-tertiary);
-    border-left: 1px solid var(--border-color);
-    border-right: 1px solid var(--border-color);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-
-.timeframe-group, .indicator-toggle-group {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.term-btn {
-    padding: 4px 10px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-secondary);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.term-btn:hover {
-    background: var(--bg-hover);
-    color: var(--text-primary);
-}
-
-.term-btn.active {
-    background: var(--accent-color);
-    color: #ffffff;
-    border-color: var(--accent-color);
-}
-
-/* Colored Indicator Toggles */
-.ind-btn {
-    padding: 4px 9px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-secondary);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.ind-btn:hover {
-    background: var(--bg-hover);
-    color: var(--text-primary);
-}
-
-.ind-btn.active-ema20 {
-    background: rgba(6, 182, 212, 0.18);
-    color: #06b6d4;
-    border-color: #06b6d4;
-}
-
-.ind-btn.active-ema50 {
-    background: rgba(245, 158, 11, 0.18);
-    color: #f59e0b;
-    border-color: #f59e0b;
-}
-
-.ind-btn.active-ema200 {
-    background: rgba(168, 85, 247, 0.18);
-    color: #a855f7;
-    border-color: #a855f7;
-}
-
-.ind-btn.active-bb {
-    background: rgba(99, 102, 241, 0.18);
-    color: #6366f1;
-    border-color: #6366f1;
-}
-
-.ind-btn.active-vol {
-    background: rgba(16, 185, 129, 0.18);
-    color: #10b981;
-    border-color: #10b981;
-}
-
-.ind-btn.active-patterns {
-    background: rgba(239, 68, 68, 0.18);
-    color: #ef4444;
-    border-color: #ef4444;
-    box-shadow: 0 0 8px rgba(239, 68, 68, 0.2);
-}
-
-/* Hover OHLC Bar */
-.chart-ohlc-legend {
-    padding: 0.45rem 1.25rem;
-    background: var(--bg-secondary);
-    border-left: 1px solid var(--border-color);
-    border-right: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-subtle);
-    font-family: monospace;
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: center;
-}
-
-.chart-ohlc-legend span strong {
-    color: var(--text-primary);
-}
-
-/* Canvas Area */
-.chart-canvas-wrapper {
-    position: relative;
-    width: 100%;
-    height: 420px;
-    background: var(--bg-primary);
-    border-left: 1px solid var(--border-color);
-    border-right: 1px solid var(--border-color);
-    overflow: hidden;
-}
-
-/* --------------------------------------------------------------------------
-   Oscillator Sub-Chart (RSI, MACD, ADX, ATR, OBV)
-   -------------------------------------------------------------------------- */
-.oscillator-sub-panel {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-top: none;
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-    overflow: hidden;
-}
-
-.oscillator-toolbar {
-    padding: 0.45rem 1.25rem;
-    background: var(--bg-tertiary);
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-subtle);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.osc-selector-group {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-}
-
-.osc-btn {
-    padding: 3px 8px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-secondary);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.osc-btn:hover {
-    background: var(--bg-hover);
-    color: var(--text-primary);
-}
-
-.osc-btn.active {
-    background: var(--accent-color);
-    color: #ffffff;
-    border-color: var(--accent-color);
-}
-
-.osc-stat-badge {
-    font-family: monospace;
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--text-primary);
-}
-
-.oscillator-canvas-wrapper {
-    position: relative;
-    width: 100%;
-    height: 140px;
-    background: var(--bg-primary);
-    overflow: hidden;
-}
-
-/* --------------------------------------------------------------------------
-   Right Column: Detected Formations & FinBERT Feeds
-   -------------------------------------------------------------------------- */
-.formations-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-.formations-card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-}
-
-.formations-list {
-    max-height: 280px;
-    overflow-y: auto;
-    padding: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.formation-item {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 0.65rem 0.8rem;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    border-left: 3px solid transparent;
-}
-
-.formation-item:hover {
-    border-color: var(--border-strong);
-    background: var(--bg-hover);
-    transform: translateY(-1px);
-}
-
-.formation-item.bearish-formation { border-left-color: #ef4444; }
-.formation-item.bullish-formation { border-left-color: #10b981; }
-.formation-item.neutral-formation { border-left-color: #f59e0b; }
-
-.formation-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.25rem;
-}
-
-.formation-name {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.formation-badge {
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 2px 6px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.badge-strong-sell {
-    background: rgba(239, 68, 68, 0.2);
-    color: #ef4444;
-    border: 1px solid rgba(239, 68, 68, 0.4);
-}
-
-.badge-sell {
-    background: rgba(239, 68, 68, 0.12);
-    color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.25);
-}
-
-.badge-strong-buy {
-    background: rgba(16, 185, 129, 0.2);
-    color: #10b981;
-    border: 1px solid rgba(16, 185, 129, 0.4);
-}
-
-.badge-buy {
-    background: rgba(16, 185, 129, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.25);
-}
-
-.badge-reversal {
-    background: rgba(245, 158, 11, 0.15);
-    color: #f59e0b;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-}
-
-.formation-meta {
-    font-size: 0.70rem;
-    color: var(--text-muted);
-    font-family: monospace;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.35rem;
-}
-
-.formation-desc {
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-    line-height: 1.35;
-}
-
-/* --------------------------------------------------------------------------
-   FinBERT Market Catalysts & Geopolitical Feeds Widget
-   -------------------------------------------------------------------------- */
-.catalysts-card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-}
-
-.catalysts-list {
-    max-height: 380px;
-    overflow-y: auto;
-    padding: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-}
-
-.catalyst-item {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 0.75rem 0.85rem;
-    transition: all 0.15s ease;
-}
-
-.catalyst-item:hover {
-    border-color: var(--border-strong);
-    background: var(--bg-hover);
-}
-
-.catalyst-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.5rem;
-    margin-bottom: 0.4rem;
-}
-
-.catalyst-title {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    line-height: 1.35;
-    margin: 0;
-}
-
-.catalyst-meta {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    margin-bottom: 0.4rem;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.catalyst-sentiment-pill {
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 2px 6px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.sent-bullish {
-    background: rgba(16, 185, 129, 0.14);
-    color: #10b981;
-    border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-.sent-bearish {
-    background: rgba(239, 68, 68, 0.14);
-    color: #ef4444;
-    border: 1px solid rgba(239, 68, 68, 0.3);
-}
-
-.sent-neutral {
-    background: rgba(245, 158, 11, 0.14);
-    color: #f59e0b;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-}
-
-.catalyst-sectors {
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-    margin-bottom: 0.4rem;
-    line-height: 1.3;
-}
-
-.catalyst-sectors strong {
-    color: var(--text-primary);
-}
-
-.catalyst-stocks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    align-items: center;
-}
-
-.catalyst-stock-tag {
-    font-size: 0.68rem;
-    font-weight: 700;
-    font-family: monospace;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    color: var(--accent-color);
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.catalyst-stock-tag:hover {
-    background: var(--accent-color);
-    color: #ffffff;
-    border-color: var(--accent-color);
-}
-
-/* --------------------------------------------------------------------------
-   Widget 3: AI Regime & Quantitative Synthesis Card
-   -------------------------------------------------------------------------- */
-.synthesis-card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 0.9rem 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.synthesis-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.2rem;
-}
-
-.synthesis-header h3 {
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin: 0;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.synth-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.35rem 0;
-    border-bottom: 1px dashed var(--border-subtle);
-}
-
-.synth-label {
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-.synth-value {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    font-family: monospace;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.synth-insight-box {
-    margin-top: 0.35rem;
-    padding: 0.65rem 0.8rem;
-    border-radius: 6px;
-    background: var(--bg-tertiary);
-    border-left: 3px solid var(--accent-color);
-    font-size: 0.73rem;
-    line-height: 1.45;
-    color: var(--text-secondary);
-}
-
-.synth-insight-box strong {
-    color: var(--text-primary);
-}
-
-/* --------------------------------------------------------------------------
-   Active / Focused Formation Marker in Right Panel
-   -------------------------------------------------------------------------- */
-.formation-item.formation-focused {
-    border-color: var(--accent-color) !important;
-    background: rgba(59, 130, 246, 0.12) !important;
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
-    transform: translateX(3px);
-}
-
-/* --------------------------------------------------------------------------
-   Full Screen Candlestick Pattern Terminal Mode
-   -------------------------------------------------------------------------- */
-.chart-main-panel.fullscreen-active {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    z-index: 99999 !important;
-    background: var(--bg-primary) !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-}
-
-.chart-main-panel.fullscreen-active .stock-chart-header {
-    border-radius: 0 !important;
-    padding: 0.6rem 1.25rem !important;
-    border-left: none !important;
-    border-right: none !important;
-    border-top: none !important;
-    flex-shrink: 0 !important;
-}
-
-.chart-main-panel.fullscreen-active .chart-controls-toolbar {
-    padding: 0.45rem 1.25rem !important;
-    border-left: none !important;
-    border-right: none !important;
-    flex-shrink: 0 !important;
-}
-
-.chart-main-panel.fullscreen-active .chart-ohlc-legend {
-    padding: 0.35rem 1.25rem !important;
-    border-left: none !important;
-    border-right: none !important;
-    flex-shrink: 0 !important;
-}
-
-.chart-main-panel.fullscreen-active .chart-canvas-wrapper {
-    flex: 1 1 0% !important;
-    width: 100vw !important;
-    min-width: 100vw !important;
-    max-width: 100vw !important;
-    height: auto !important;
-    min-height: 380px !important;
-    border-left: none !important;
-    border-right: none !important;
-    overflow: hidden !important;
-}
-
-.chart-main-panel.fullscreen-active .oscillator-sub-panel {
-    flex-shrink: 0 !important;
-    border-radius: 0 !important;
-    border-left: none !important;
-    border-right: none !important;
-    border-bottom: none !important;
-    width: 100vw !important;
-}
-
-.chart-main-panel.fullscreen-active .oscillator-canvas-wrapper {
-    height: 140px !important;
-    width: 100vw !important;
-    min-width: 100vw !important;
-    max-width: 100vw !important;
-    overflow: hidden !important;
-}
-
-.btn-fullscreen {
-    background: rgba(59, 130, 246, 0.12);
-    color: var(--accent-color);
-    border-color: rgba(59, 130, 246, 0.3);
-}
-
-.btn-fullscreen:hover {
-    background: var(--accent-color);
-    color: #ffffff;
-}
-
-.btn-exit-fullscreen {
-    background: rgba(239, 68, 68, 0.15) !important;
-    color: #ef4444 !important;
-    border-color: rgba(239, 68, 68, 0.35) !important;
-}
-
-.btn-exit-fullscreen:hover {
-    background: #ef4444 !important;
-    color: #ffffff !important;
-}
-
-.fullscreen-stock-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(59, 130, 246, 0.15);
-    color: var(--accent-color);
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 4px;
-    margin-left: 8px;
-    border: 1px solid rgba(59, 130, 246, 0.25);
-}
-
+/* ==========================================================================
+   InvestOPak Pattern & Technical Terminal Stylesheet
+   Real-Data Candlestick Formations, Multi-Layer Indicators & FinBERT Feeds
+   ========================================================================== */
+
+.terminal-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 330px;
+    gap: 1rem;
+    align-items: start;
+    margin-top: 0.75rem;
+    min-height: calc(100vh - 100px);
+    width: 100%;
+}
+
+@media (max-width: 1440px) {
+    .terminal-layout {
+        grid-template-columns: 210px minmax(0, 1fr) 300px;
+        gap: 0.75rem;
+    }
+    .dashboard-content {
+        padding: 0.85rem 1rem !important;
+    }
+}
+
+@media (max-width: 1200px) {
+    .terminal-layout {
+        grid-template-columns: 190px minmax(0, 1fr) 280px;
+        gap: 0.65rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .terminal-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Left Column: PSX Watchlist
+   -------------------------------------------------------------------------- */
+.terminal-panel {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-panel-header {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-tertiary);
+}
+
+.terminal-panel-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.watchlist-search-box {
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.watchlist-search-box input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.watchlist-search-box input:focus {
+    border-color: var(--accent-color);
+}
+
+.watchlist-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0;
+    max-height: 780px;
+    overflow-y: auto;
+}
+
+.watchlist-item {
+    padding: 0.65rem 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--border-subtle);
+    transition: all 0.15s ease;
+}
+
+.watchlist-item:hover {
+    background: var(--bg-hover);
+}
+
+.watchlist-item.active {
+    background: rgba(59, 130, 246, 0.08);
+    border-left-color: var(--accent-color);
+}
+
+.wl-item-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.wl-ticker {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: monospace;
+}
+
+.wl-name {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 135px;
+}
+
+.wl-item-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.wl-price {
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: monospace;
+    color: var(--text-primary);
+}
+
+.wl-change {
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-family: monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Center Column: Chart Section
+   -------------------------------------------------------------------------- */
+.chart-main-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.stock-chart-header {
+    padding: 1rem 1.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.stock-info-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.stock-badge-large {
+    font-size: 0.95rem;
+    font-weight: 800;
+    font-family: monospace;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent-color);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 5px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.03em;
+}
+
+.stock-titles h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+}
+
+.stock-titles p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 2px 0 0 0;
+}
+
+.stock-price-block {
+    text-align: right;
+}
+
+.stock-current-price {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: 'Outfit', monospace;
+    line-height: 1.1;
+}
+
+.stock-price-change {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+/* Controls Toolbar - Responsive 2-Row Layout */
+.chart-controls-toolbar {
+    padding: 0.5rem 0.85rem;
+    background: var(--bg-tertiary);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.toolbar-primary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.toolbar-indicators-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--border-subtle);
+}
+
+.toolbar-fullscreen-group {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.timeframe-group, .indicator-toggle-group {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.term-btn {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.term-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.term-btn.active {
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+/* Colored Indicator Toggles */
+.ind-btn {
+    padding: 4px 9px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ind-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.ind-btn.active-ema20 {
+    background: rgba(6, 182, 212, 0.18);
+    color: #06b6d4;
+    border-color: #06b6d4;
+}
+
+.ind-btn.active-ema50 {
+    background: rgba(245, 158, 11, 0.18);
+    color: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.ind-btn.active-ema200 {
+    background: rgba(168, 85, 247, 0.18);
+    color: #a855f7;
+    border-color: #a855f7;
+}
+
+.ind-btn.active-bb {
+    background: rgba(99, 102, 241, 0.18);
+    color: #6366f1;
+    border-color: #6366f1;
+}
+
+.ind-btn.active-vol {
+    background: rgba(16, 185, 129, 0.18);
+    color: #10b981;
+    border-color: #10b981;
+}
+
+.ind-btn.active-patterns {
+    background: rgba(239, 68, 68, 0.18);
+    color: #ef4444;
+    border-color: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.2);
+}
+
+/* Hover OHLC Bar */
+.chart-ohlc-legend {
+    padding: 0.45rem 1.25rem;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.chart-ohlc-legend span strong {
+    color: var(--text-primary);
+}
+
+/* Canvas Area */
+.chart-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    background: var(--bg-primary);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Oscillator Sub-Chart (RSI, MACD, ADX, ATR, OBV)
+   -------------------------------------------------------------------------- */
+.oscillator-sub-panel {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    overflow: hidden;
+}
+
+.oscillator-toolbar {
+    padding: 0.45rem 1.25rem;
+    background: var(--bg-tertiary);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.osc-selector-group {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.osc-btn {
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.osc-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.osc-btn.active {
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+.osc-stat-badge {
+    font-family: monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.oscillator-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 140px;
+    background: var(--bg-primary);
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Right Column: Detected Formations & FinBERT Feeds
+   -------------------------------------------------------------------------- */
+.formations-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.formations-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.formations-list {
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.formation-item {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 0.65rem 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border-left: 3px solid transparent;
+}
+
+.formation-item:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+    transform: translateY(-1px);
+}
+
+.formation-item.bearish-formation { border-left-color: #ef4444; }
+.formation-item.bullish-formation { border-left-color: #10b981; }
+.formation-item.neutral-formation { border-left-color: #f59e0b; }
+
+.formation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.formation-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.formation-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.badge-strong-sell {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.badge-sell {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.badge-strong-buy {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.badge-buy {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.badge-reversal {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.formation-meta {
+    font-size: 0.70rem;
+    color: var(--text-muted);
+    font-family: monospace;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+}
+
+.formation-desc {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   FinBERT Market Catalysts & Geopolitical Feeds Widget
+   -------------------------------------------------------------------------- */
+.catalysts-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.catalysts-list {
+    max-height: 380px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.catalyst-item {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 0.75rem 0.85rem;
+    transition: all 0.15s ease;
+}
+
+.catalyst-item:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+}
+
+.catalyst-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.catalyst-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35;
+    margin: 0;
+}
+
+.catalyst-meta {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.catalyst-sentiment-pill {
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sent-bullish {
+    background: rgba(16, 185, 129, 0.14);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.sent-bearish {
+    background: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.sent-neutral {
+    background: rgba(245, 158, 11, 0.14);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.catalyst-sectors {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.catalyst-sectors strong {
+    color: var(--text-primary);
+}
+
+.catalyst-stocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+}
+
+.catalyst-stock-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    font-family: monospace;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--accent-color);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.catalyst-stock-tag:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+/* --------------------------------------------------------------------------
+   Widget 3: AI Regime & Quantitative Synthesis Card
+   -------------------------------------------------------------------------- */
+.synthesis-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.synthesis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.synthesis-header h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.synth-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--border-subtle);
+}
+
+.synth-label {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.synth-value {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: monospace;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.synth-insight-box {
+    margin-top: 0.35rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 6px;
+    background: var(--bg-tertiary);
+    border-left: 3px solid var(--accent-color);
+    font-size: 0.73rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.synth-insight-box strong {
+    color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Active / Focused Formation Marker in Right Panel
+   -------------------------------------------------------------------------- */
+.formation-item.formation-focused {
+    border-color: var(--accent-color) !important;
+    background: rgba(59, 130, 246, 0.12) !important;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
+    transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Full Screen Candlestick Pattern Terminal Mode
+   -------------------------------------------------------------------------- */
+.chart-main-panel.fullscreen-active {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 99999 !important;
+    background: var(--bg-primary) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.chart-main-panel.fullscreen-active .stock-chart-header {
+    border-radius: 0 !important;
+    padding: 0.6rem 1.25rem !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    flex-shrink: 0 !important;
+}
+
+.chart-main-panel.fullscreen-active .chart-controls-toolbar {
+    padding: 0.45rem 1.25rem !important;
+    border-left: none !important;
+    border-right: none !important;
+    flex-shrink: 0 !important;
+}
+
+.chart-main-panel.fullscreen-active .chart-ohlc-legend {
+    padding: 0.35rem 1.25rem !important;
+    border-left: none !important;
+    border-right: none !important;
+    flex-shrink: 0 !important;
+}
+
+.chart-main-panel.fullscreen-active .chart-canvas-wrapper {
+    flex: 1 1 0% !important;
+    width: 100vw !important;
+    min-width: 100vw !important;
+    max-width: 100vw !important;
+    height: auto !important;
+    min-height: 380px !important;
+    border-left: none !important;
+    border-right: none !important;
+    overflow: hidden !important;
+}
+
+.chart-main-panel.fullscreen-active .oscillator-sub-panel {
+    flex-shrink: 0 !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    width: 100vw !important;
+}
+
+.chart-main-panel.fullscreen-active .oscillator-canvas-wrapper {
+    height: 140px !important;
+    width: 100vw !important;
+    min-width: 100vw !important;
+    max-width: 100vw !important;
+    overflow: hidden !important;
+}
+
+.btn-fullscreen {
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--accent-color);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.btn-fullscreen:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+}
+
+.btn-exit-fullscreen {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #ef4444 !important;
+    border-color: rgba(239, 68, 68, 0.35) !important;
+}
+
+.btn-exit-fullscreen:hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+}
+
+.fullscreen-stock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent-color);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+
+/* Responsive ChartRange and compact buttons */
+.cr-bar {
+    gap: 4px 6px !important;
+    font-size: 0.74rem !important;
+}
+.cr-presets {
+    gap: 2px !important;
+}
+.cr-btn {
+    padding: 2px 7px !important;
+    font-size: 0.72rem !important;
+    border-radius: 4px !important;
+}
+.cr-years select {
+    padding: 2px 4px !important;
+    font-size: 0.72rem !important;
+    max-width: 78px !important;
+    border-radius: 4px !important;
+}
+.cr-info {
+    font-size: 0.68rem !important;
+    opacity: 0.85;
+}
+@media (max-width: 1366px) {
+    .cr-info {
+        display: none !important;
+    }
+}
+
+/* Responsive Canvas Heights for Small & Standard Laptops */
+@media (max-height: 850px) {
+    .chart-canvas-wrapper {
+        height: 350px !important;
+    }
+    .oscillator-canvas-wrapper {
+        height: 115px !important;
+    }
+}
+
+@media (max-height: 720px) {
+    .chart-canvas-wrapper {
+        height: 290px !important;
+    }
+    .oscillator-canvas-wrapper {
+        height: 95px !important;
+    }
+}
+
+/* Fix formation meta collision */
+.formation-meta {
+    font-size: 0.70rem;
+    color: var(--text-muted);
+    font-family: monospace;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    margin-bottom: 0.25rem;
+}

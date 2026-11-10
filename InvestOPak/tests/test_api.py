@@ -152,3 +152,86 @@ def test_api_calibration_endpoint(monkeypatch):
     assert "per_regime" in data
     assert data["per_regime"]["Bullish"]["count"] == 1
 
+
+def test_api_technical_and_fundamental_endpoints():
+    with patch.object(data_loader, "load_stock", return_value=_synthetic_stock_df(300)):
+        # 1. Technical endpoint
+        res_tech = client.get("/api/stocks/OGDC/technical")
+        assert res_tech.status_code == 200
+        data_tech = res_tech.json()
+        assert data_tech["symbol"] == "OGDC"
+        assert "total_score" in data_tech
+        assert "subscores" in data_tech
+
+        # 2. Fundamental endpoint
+        res_fund = client.get("/api/stocks/OGDC/fundamental?as_of_date=2026-11-01")
+        assert res_fund.status_code == 200
+        data_fund = res_fund.json()
+        assert data_fund["symbol"] == "OGDC"
+        assert "total_score" in data_fund
+        assert "subscores" in data_fund
+
+        # 3. Multi-factor composite score endpoint
+        res_multi = client.get("/api/stocks/OGDC/multi-factor-score?as_of_date=2026-11-01")
+        assert res_multi.status_code == 200
+        data_multi = res_multi.json()
+        assert data_multi["symbol"] == "OGDC"
+        assert "composite_score" in data_multi
+        assert "technical" in data_multi
+        assert "fundamental" in data_multi
+
+
+def test_api_ml_endpoints():
+    with patch("backend.ml_engine.predict_stock_ml", return_value={
+        "symbol": "OGDC",
+        "current_price": 310.0,
+        "ml_prediction": {
+            "direction": "Bullish",
+            "probabilities": {"Bullish": 65.0, "Sideways": 25.0, "Bearish": 10.0},
+            "expected_return_20d_pct": 5.4
+        },
+        "technical_analysis": {"score": 75.0, "rating": "Bullish"},
+        "fundamental_analysis": {"score": 82.0, "rating": "Strong Fundamental Health"}
+    }):
+        res = client.get("/api/ml/predict/OGDC?price=310.0")
+        assert res.status_code == 200
+        data = res.json()
+        assert data["symbol"] == "OGDC"
+        assert data["ml_prediction"]["direction"] == "Bullish"
+        assert data["ml_prediction"]["expected_return_20d_pct"] == 5.4
+        assert "technical_analysis" in data
+        assert "fundamental_analysis" in data
+
+
+def test_api_ml_explain_endpoints():
+    with patch("backend.explainability_engine.explain_stock_prediction", return_value={
+        "symbol": "OGDC",
+        "current_price": 310.0,
+        "forecast": {"direction": "Bullish", "expected_return_pct": 5.4},
+        "narrative": {"headline": "INVESTOPAK AI Bullish", "primary_pillar": "Valuation"},
+        "factor_category_breakdown": [{"category": "Valuation", "net_impact_pct": 3.2}],
+        "waterfall_plot_data": [{"label": "Base", "cumulative_pct": 2.1}]
+    }):
+        res = client.get("/api/ml/explain/OGDC?price=310.0")
+        assert res.status_code == 200
+        data = res.json()
+        assert data["symbol"] == "OGDC"
+        assert data["forecast"]["direction"] == "Bullish"
+        assert "narrative" in data
+        assert "waterfall_plot_data" in data
+
+    with patch("backend.explainability_engine.compute_global_feature_importance", return_value={
+        "sample_size": 100,
+        "features_analyzed": 65,
+        "pillar_balance": {"technical_share_pct": 60.0, "fundamental_share_pct": 40.0},
+        "top_features": [{"feature": "fund_pe_ratio", "return_mean_abs_shap": 1.5}]
+    }):
+        res_glob = client.get("/api/ml/explain-global?sample_size=100")
+        assert res_glob.status_code == 200
+        glob_data = res_glob.json()
+        assert glob_data["features_analyzed"] == 65
+        assert "pillar_balance" in glob_data
+        assert len(glob_data["top_features"]) == 1
+
+
+
