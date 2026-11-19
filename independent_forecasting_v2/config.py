@@ -35,6 +35,7 @@ TRACK_B_DIR = ARTIFACTS_DIR / "track_b_fundamental"
 TRACK_C_DIR = ARTIFACTS_DIR / "track_c_news"
 LEDGER_DIR = ARTIFACTS_DIR / "paper_trading_ledger"
 MANIFESTS_DIR = ARTIFACTS_DIR / "manifests"
+CHECKPOINTS_DIR = ARTIFACTS_DIR / "checkpoints"
 REPORTS_DIR = V2_ROOT / "reports"
 
 # Versioning & Reproducibility
@@ -73,6 +74,7 @@ def ensure_output_dirs() -> None:
         TRACK_C_DIR,
         LEDGER_DIR,
         MANIFESTS_DIR,
+        CHECKPOINTS_DIR,
         REPORTS_DIR,
     ]:
         d.mkdir(parents=True, exist_ok=True)

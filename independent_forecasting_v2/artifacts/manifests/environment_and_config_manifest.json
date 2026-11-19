@@ -1,6 +1,6 @@
 {
   "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
-  "platform": "Windows-11-10.0.26200-SP0",
+  "platform": "Windows-11-10.0.26300-SP0",
   "packages": {
     "numpy": "2.3.5",
     "pandas": "2.3.3",

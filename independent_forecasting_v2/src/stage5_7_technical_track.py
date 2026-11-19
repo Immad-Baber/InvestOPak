@@ -67,13 +67,15 @@ def _evaluate_model_across_folds(
     feature_importances_by_year = {}
     last_model_payload = None
 
-    for fold in folds:
+    for i, fold in enumerate(folds):
         yr = fold.eval_year
         y_in_tr = fold.inner_train_df[target_cls_col].astype(int).to_numpy()
         y_in_va = fold.inner_val_df[target_cls_col].astype(int).to_numpy()
         y_out_tr = fold.outer_train_df[target_cls_col].astype(int).to_numpy()
         y_out_ev = fold.outer_eval_df[target_cls_col].astype(int).to_numpy()
 
+        if (i + 1) % 5 == 0 or yr == folds[-1].eval_year:
+            logger.info("    [%s] Year %d/%d (train_samples=%d, eval_samples=%d)", family, yr, folds[-1].eval_year, len(y_out_tr), len(y_out_ev))
         if family in ("majority", "hist_freq", "momentum_20d"):
             cnts = np.bincount(y_out_tr, minlength=3).astype(float)
             priors = cnts / max(cnts.sum(), 1.0)
@@ -224,119 +226,160 @@ def run_track_a_technical_experiments(
     logger.info("Track A multi-year expanding folds constructed: %d years (%d to %d)", len(exp_folds), exp_folds[0].eval_year, exp_folds[-1].eval_year)
 
     # 1. Compare all candidate classification model families across all ~19 years (2007-2026)
-    families = [
-        ("majority", 1),
-        ("hist_freq", 1),
-        ("momentum_20d", 1),
-        ("logistic", 6),
-        ("xgboost", 6),
-        ("hist_gbdt", 6),
-        ("extratrees", 4),
-        ("random_forest", 4),
-    ]
-    model_results: Dict[str, Any] = {}
-    oof_store: Dict[str, Any] = {}
-    for fam, trials in families:
-        logger.info("Track A [Expanding 2007-2026 | %s] (trials/yr=%d)...", fam, trials)
-        need_oof = fam in ("hist_gbdt", "xgboost", "logistic")
-        res = _evaluate_model_across_folds(
-            exp_folds, TRACK_A_ALL_FEATURES, fam, n_tune_trials=trials, seed=cfg.RANDOM_SEED, return_oof=need_oof
+    cp1_file = cfg.CHECKPOINTS_DIR / "track_a_step1.joblib"
+    if cp1_file.exists():
+        logger.info("Track A: Loading Step 1 checkpoint from %s...", cp1_file.name)
+        cp1_data = joblib.load(cp1_file)
+        model_results = cp1_data["model_results"]
+        oof_store = cp1_data["oof_store"]
+        best_fam = cp1_data["best_fam"]
+        best_oof = oof_store[best_fam]
+        best_f1_ci = cp1_data["best_f1_ci"]
+        best_ll_ci = cp1_data["best_ll_ci"]
+        logger.info("  -> Step 1 restored successfully: best_fam=%s (pooled_f1=%.4f)", best_fam, model_results[best_fam]["pooled"]["macro_f1"])
+    else:
+        families = [
+            ("majority", 1),
+            ("hist_freq", 1),
+            ("momentum_20d", 1),
+            ("logistic", 2),
+            ("xgboost", 2),
+            ("hist_gbdt", 2),
+            ("extratrees", 1),
+            ("random_forest", 1),
+        ]
+        model_results = {}
+        oof_store = {}
+        for fam, trials in families:
+            logger.info("Track A [Expanding 2007-2026 | %s] (trials/yr=%d)...", fam, trials)
+            need_oof = fam in ("hist_gbdt", "xgboost", "logistic")
+            res = _evaluate_model_across_folds(
+                exp_folds, TRACK_A_ALL_FEATURES, fam, n_tune_trials=trials, seed=cfg.RANDOM_SEED, return_oof=need_oof
+            )
+            if need_oof:
+                oof_store[fam] = {
+                    "df": res.pop("oof_eval_df"),
+                    "probs": res.pop("oof_probs"),
+                    "y": res.pop("oof_y"),
+                    "cutoffs": res.pop("oof_cutoffs"),
+                }
+            lp = res.pop("last_model_payload", None)
+            if lp is not None and fam in ("hist_gbdt", "xgboost"):
+                joblib.dump(lp, cfg.TRACK_A_DIR / f"track_a_{fam}_latest.joblib")
+            model_results[fam] = res
+
+        # Pick strongest Track A classification family by pooled Macro F1 (tie-break Log Loss)
+        ml_fams = ["logistic", "xgboost", "hist_gbdt", "extratrees", "random_forest"]
+        best_fam = max(ml_fams, key=lambda f: (model_results[f]["pooled"]["macro_f1"], -model_results[f]["pooled"]["log_loss"]))
+        best_oof = oof_store[best_fam]
+
+        # 20-session date-block bootstrap 95% CI for best Track A model vs HistoricalFrequency
+        best_f1_ci = date_block_bootstrap_ci(
+            best_oof["df"]["trading_date"],
+            lambda idx: float(f1_score(best_oof["y"][idx], np.argmax(best_oof["probs"][idx], axis=1), average="macro", zero_division=0)),
+            block_sessions=20,
+            n_boot=300,
+            seed=cfg.RANDOM_SEED,
         )
-        if need_oof:
-            oof_store[fam] = {
-                "df": res.pop("oof_eval_df"),
-                "probs": res.pop("oof_probs"),
-                "y": res.pop("oof_y"),
-                "cutoffs": res.pop("oof_cutoffs"),
-            }
-        lp = res.pop("last_model_payload", None)
-        if lp is not None and fam in ("hist_gbdt", "xgboost"):
-            joblib.dump(lp, cfg.TRACK_A_DIR / f"track_a_{fam}_latest.joblib")
-        model_results[fam] = res
-
-    # Pick strongest Track A classification family by pooled Macro F1 (tie-break Log Loss)
-    ml_fams = ["logistic", "xgboost", "hist_gbdt", "extratrees", "random_forest"]
-    best_fam = max(ml_fams, key=lambda f: (model_results[f]["pooled"]["macro_f1"], -model_results[f]["pooled"]["log_loss"]))
-    best_oof = oof_store[best_fam]
-
-    # 20-session date-block bootstrap 95% CI for best Track A model vs HistoricalFrequency
-    best_f1_ci = date_block_bootstrap_ci(
-        best_oof["df"]["trading_date"],
-        lambda idx: float(f1_score(best_oof["y"][idx], np.argmax(best_oof["probs"][idx], axis=1), average="macro", zero_division=0)),
-        block_sessions=20,
-        n_boot=300,
-        seed=cfg.RANDOM_SEED,
-    )
-    best_ll_ci = date_block_bootstrap_ci(
-        best_oof["df"]["trading_date"],
-        lambda idx: float(log_loss(best_oof["y"][idx], best_oof["probs"][idx], labels=[0, 1, 2])),
-        block_sessions=20,
-        n_boot=300,
-        seed=cfg.RANDOM_SEED,
-    )
+        best_ll_ci = date_block_bootstrap_ci(
+            best_oof["df"]["trading_date"],
+            lambda idx: float(log_loss(best_oof["y"][idx], best_oof["probs"][idx], labels=[0, 1, 2])),
+            block_sessions=20,
+            n_boot=300,
+            seed=cfg.RANDOM_SEED,
+        )
+        joblib.dump(
+            {
+                "model_results": model_results,
+                "oof_store": oof_store,
+                "best_fam": best_fam,
+                "best_f1_ci": best_f1_ci,
+                "best_ll_ci": best_ll_ci,
+            },
+            cp1_file,
+        )
+        logger.info("  -> Step 1 completed and saved to checkpoint: %s", cp1_file.name)
 
     # 2. Continuous 20-session Return Regression across all 2007-2026 folds
-    logger.info("Track A: Running 20-session return regression (Zero, Mean, Ridge, XGBReg, HistGBDTReg)...")
-    reg_preds_store = {k: [] for k in ["zero_return", "historical_mean", "ridge", "xgboost_reg", "hist_gbdt_reg"]}
-    reg_y_all = []
-    for fold in exp_folds:
-        prep_out = StrictTrainOnlyPreprocessor(TRACK_A_ALL_FEATURES)
-        X_tr = prep_out.fit_transform(fold.outer_train_df, active_only=True)
-        X_ev = prep_out.transform(fold.outer_eval_df, active_only=True)
-        y_tr = fold.outer_train_df["target_ret_20d_pct"].astype(float).to_numpy()
-        y_ev = fold.outer_eval_df["target_ret_20d_pct"].astype(float).to_numpy()
-        reg_y_all.append(y_ev)
-        reg_preds_store["zero_return"].append(np.zeros(len(y_ev)))
-        reg_preds_store["historical_mean"].append(np.full(len(y_ev), float(np.mean(y_tr))))
-        for r_fam in ["ridge", "xgboost_reg", "hist_gbdt_reg"]:
-            rm = fit_regressor_single(r_fam, X_tr, y_tr, None, None, seed=cfg.RANDOM_SEED + fold.eval_year)
-            reg_preds_store[r_fam].append(rm.predict(X_ev))
-
-    y_reg_cat = np.concatenate(reg_y_all)
-    regression_results = {k: compute_regression_metrics(y_reg_cat, np.concatenate(v)) for k, v in reg_preds_store.items()}
-    best_reg_oof = np.concatenate(reg_preds_store["hist_gbdt_reg"])
-
-    # Save Part 13 standardized OOF predictions contract for best Track A model
-    oof_contract = build_standardized_oof_contract(
-        eval_df=best_oof["df"],
-        probs=best_oof["probs"],
-        predicted_return=best_reg_oof,
-        target_horizon_sessions=20,
-        target_definition="20d_raw_return_pct_3class_pm3pct",
-        model_family=f"technical_only_{best_fam}",
-        model_version=f"track_a_{best_fam}_v2.0.0",
-        training_cutoffs=best_oof["cutoffs"],
-        feature_version=cfg.FEATURE_VERSION,
-        data_version=cfg.DATA_VERSION_V2,
-        source_provenance="module0_v1.0.1_ohlcv_and_kse100->data_v2/track_a_technical_panel.parquet",
-    )
+    cp2_file = cfg.CHECKPOINTS_DIR / "track_a_step2.joblib"
     oof_contract_path = cfg.TRACK_A_DIR / "oof_predictions_track_a_20d.parquet"
-    oof_contract.to_parquet(oof_contract_path, index=False)
+    if cp2_file.exists() and oof_contract_path.exists():
+        logger.info("Track A: Loading Step 2 checkpoint from %s...", cp2_file.name)
+        cp2_data = joblib.load(cp2_file)
+        regression_results = cp2_data["regression_results"]
+        best_reg_oof = cp2_data["best_reg_oof"]
+        logger.info("  -> Step 2 restored successfully (HistGBDT RMSE=%.4f)", regression_results["hist_gbdt_reg"]["rmse"])
+    else:
+        logger.info("Track A: Running 20-session return regression (Zero, Mean, Ridge, XGBReg, HistGBDTReg)...")
+        reg_preds_store = {k: [] for k in ["zero_return", "historical_mean", "ridge", "xgboost_reg", "hist_gbdt_reg"]}
+        reg_y_all = []
+        for fold in exp_folds:
+            prep_out = StrictTrainOnlyPreprocessor(TRACK_A_ALL_FEATURES)
+            X_tr = prep_out.fit_transform(fold.outer_train_df, active_only=True)
+            X_ev = prep_out.transform(fold.outer_eval_df, active_only=True)
+            y_tr = fold.outer_train_df["target_ret_20d_pct"].astype(float).to_numpy()
+            y_ev = fold.outer_eval_df["target_ret_20d_pct"].astype(float).to_numpy()
+            reg_y_all.append(y_ev)
+            reg_preds_store["zero_return"].append(np.zeros(len(y_ev)))
+            reg_preds_store["historical_mean"].append(np.full(len(y_ev), float(np.mean(y_tr))))
+            for r_fam in ["ridge", "xgboost_reg", "hist_gbdt_reg"]:
+                rm = fit_regressor_single(r_fam, X_tr, y_tr, None, None, seed=cfg.RANDOM_SEED + fold.eval_year)
+                reg_preds_store[r_fam].append(rm.predict(X_ev))
+
+        y_reg_cat = np.concatenate(reg_y_all)
+        regression_results = {k: compute_regression_metrics(y_reg_cat, np.concatenate(v)) for k, v in reg_preds_store.items()}
+        best_reg_oof = np.concatenate(reg_preds_store["hist_gbdt_reg"])
+
+        # Save Part 13 standardized OOF predictions contract for best Track A model
+        oof_contract = build_standardized_oof_contract(
+            eval_df=best_oof["df"],
+            probs=best_oof["probs"],
+            predicted_return=best_reg_oof,
+            target_horizon_sessions=20,
+            target_definition="20d_raw_return_pct_3class_pm3pct",
+            model_family=f"technical_only_{best_fam}",
+            model_version=f"track_a_{best_fam}_v2.0.0",
+            training_cutoffs=best_oof["cutoffs"],
+            feature_version=cfg.FEATURE_VERSION,
+            data_version=cfg.DATA_VERSION_V2,
+            source_provenance="module0_v1.0.1_ohlcv_and_kse100->data_v2/track_a_technical_panel.parquet",
+        )
+        oof_contract.to_parquet(oof_contract_path, index=False)
+        joblib.dump({"regression_results": regression_results, "best_reg_oof": best_reg_oof}, cp2_file)
+        logger.info("  -> Step 2 completed and saved to checkpoint: %s", cp2_file.name)
 
     # 3. Expanding vs Rolling Window Comparison (3y, 5y, 10y) on common 2013-2026 evaluation years
-    logger.info("Track A: Running Expanding vs Rolling (3y, 5y, 10y) comparison on 2013-2026...")
-    common_win_years = list(range(2013, 2027))
-    window_comparison = {}
-    for w_label, w_mode, r_yrs in [
-        ("expanding", "expanding", None),
-        ("rolling_3yr", "rolling", 3),
-        ("rolling_5yr", "rolling", 5),
-        ("rolling_10yr", "rolling", 10),
-    ]:
-        w_folds = build_annual_walk_forward_folds(
-            base20, eval_years=common_win_years, horizon_sessions=20, embargo_sessions=cfg.EMBARGO_SESSIONS, window_mode=w_mode, rolling_years=r_yrs, min_train_rows=1000, min_eval_rows=200
-        )
-        w_res = _evaluate_model_across_folds(w_folds, TRACK_A_ALL_FEATURES, best_fam, n_tune_trials=4, seed=cfg.RANDOM_SEED)
-        window_comparison[w_label] = {
-            "eval_years": [f.eval_year for f in w_folds],
-            "pooled_accuracy": w_res["pooled"]["accuracy"],
-            "pooled_balanced_accuracy": w_res["pooled"]["balanced_accuracy"],
-            "pooled_macro_f1": w_res["pooled"]["macro_f1"],
-            "pooled_log_loss": w_res["pooled"]["log_loss"],
-            "mean_year_macro_f1": w_res["mean_year_macro_f1"],
-            "worst_year_macro_f1": w_res["worst_year_macro_f1"],
-            "std_year_macro_f1": w_res["std_year_macro_f1"],
-        }
+    cp3_file = cfg.CHECKPOINTS_DIR / "track_a_step3.joblib"
+    if cp3_file.exists():
+        logger.info("Track A: Loading Step 3 checkpoint from %s...", cp3_file.name)
+        window_comparison = joblib.load(cp3_file)
+        logger.info("  -> Step 3 restored successfully (%d window modes)", len(window_comparison))
+    else:
+        logger.info("Track A: Running Expanding vs Rolling (3y, 5y, 10y) comparison on 2013-2026...")
+        common_win_years = list(range(2013, 2027))
+        window_comparison = {}
+        for w_label, w_mode, r_yrs in [
+            ("expanding", "expanding", None),
+            ("rolling_3yr", "rolling", 3),
+            ("rolling_5yr", "rolling", 5),
+            ("rolling_10yr", "rolling", 10),
+        ]:
+            w_folds = build_annual_walk_forward_folds(
+                base20, eval_years=common_win_years, horizon_sessions=20, embargo_sessions=cfg.EMBARGO_SESSIONS, window_mode=w_mode, rolling_years=r_yrs, min_train_rows=1000, min_eval_rows=200
+            )
+            w_res = _evaluate_model_across_folds(w_folds, TRACK_A_ALL_FEATURES, best_fam, n_tune_trials=1, seed=cfg.RANDOM_SEED)
+            window_comparison[w_label] = {
+                "eval_years": [f.eval_year for f in w_folds],
+                "pooled_accuracy": w_res["pooled"]["accuracy"],
+                "pooled_balanced_accuracy": w_res["pooled"]["balanced_accuracy"],
+                "pooled_macro_f1": w_res["pooled"]["macro_f1"],
+                "pooled_log_loss": w_res["pooled"]["log_loss"],
+                "mean_year_macro_f1": w_res["mean_year_macro_f1"],
+                "worst_year_macro_f1": w_res["worst_year_macro_f1"],
+                "std_year_macro_f1": w_res["std_year_macro_f1"],
+            }
+        joblib.dump(window_comparison, cp3_file)
+        logger.info("  -> Step 3 completed and saved to checkpoint: %s", cp3_file.name)
 
     # 4. Ex-Post Multi-Regime & Sector Performance Breakdown for Best Track A Model
     yr_rows = model_results[best_fam]["per_year"]
@@ -375,94 +418,110 @@ def run_track_a_technical_experiments(
     comp_23_26 = compute_classification_metrics(best_oof["y"][mask_23_26.to_numpy()], best_oof["probs"][mask_23_26.to_numpy()])
 
     # 5. Controlled Feature-Group Ablations (Part 12) on 2015-2026 expanding folds
-    logger.info("Track A: Running feature-group ablations (Stock-Only, Market-Only, Groups, All)...")
-    abl_folds = [f for f in exp_folds if f.eval_year >= 2015]
-    ablation_groups = {
-        "1_stock_technical_only": TRACK_A_STOCK_ONLY_FEATURES,
-        "2_market_context_only": TRACK_A_GROUPS["market_context"],
-        "3_price_trend_only": TRACK_A_GROUPS["price_trend"],
-        "4_momentum_only": TRACK_A_GROUPS["momentum"],
-        "5_volatility_only": TRACK_A_GROUPS["volatility"],
-        "6_volume_only": TRACK_A_GROUPS["volume"],
-        "7_all_technical_plus_market": TRACK_A_ALL_FEATURES,
-    }
-    ablation_results = {}
-    for gname, gcols in ablation_groups.items():
-        ares = _evaluate_model_across_folds(abl_folds, gcols, best_fam, n_tune_trials=4, seed=cfg.RANDOM_SEED)
-        ablation_results[gname] = {
-            "feature_count": len(gcols),
-            "pooled_accuracy": ares["pooled"]["accuracy"],
-            "pooled_balanced_accuracy": ares["pooled"]["balanced_accuracy"],
-            "pooled_macro_f1": ares["pooled"]["macro_f1"],
-            "pooled_log_loss": ares["pooled"]["log_loss"],
-            "mean_year_macro_f1": ares["mean_year_macro_f1"],
+    cp5_file = cfg.CHECKPOINTS_DIR / "track_a_step5.joblib"
+    if cp5_file.exists():
+        logger.info("Track A: Loading Step 5 checkpoint from %s...", cp5_file.name)
+        ablation_results = joblib.load(cp5_file)
+        logger.info("  -> Step 5 restored successfully (%d ablation groups)", len(ablation_results))
+    else:
+        logger.info("Track A: Running feature-group ablations (Stock-Only, Market-Only, Groups, All)...")
+        abl_folds = [f for f in exp_folds if f.eval_year >= 2015]
+        ablation_groups = {
+            "1_stock_technical_only": TRACK_A_STOCK_ONLY_FEATURES,
+            "2_market_context_only": TRACK_A_GROUPS["market_context"],
+            "3_price_trend_only": TRACK_A_GROUPS["price_trend"],
+            "4_momentum_only": TRACK_A_GROUPS["momentum"],
+            "5_volatility_only": TRACK_A_GROUPS["volatility"],
+            "6_volume_only": TRACK_A_GROUPS["volume"],
+            "7_all_technical_plus_market": TRACK_A_ALL_FEATURES,
         }
+        ablation_results = {}
+        for gname, gcols in ablation_groups.items():
+            ares = _evaluate_model_across_folds(abl_folds, gcols, best_fam, n_tune_trials=1, seed=cfg.RANDOM_SEED)
+            ablation_results[gname] = {
+                "feature_count": len(gcols),
+                "pooled_accuracy": ares["pooled"]["accuracy"],
+                "pooled_balanced_accuracy": ares["pooled"]["balanced_accuracy"],
+                "pooled_macro_f1": ares["pooled"]["macro_f1"],
+                "pooled_log_loss": ares["pooled"]["log_loss"],
+                "mean_year_macro_f1": ares["mean_year_macro_f1"],
+            }
+        joblib.dump(ablation_results, cp5_file)
+        logger.info("  -> Step 5 completed and saved to checkpoint: %s", cp5_file.name)
 
     # 6. Alternative Horizons (5d, 10d, 20d, 60d — horizon-specific purging!) & Alternative Targets (Part 6.2 & 6.3)
-    logger.info("Track A: Running alternative horizons (5d, 10d, 20d, 60d) and target formulations...")
-    horizon_results = {}
-    for h in [5, 10, 20, 60]:
-        sub_h = tech_panel[tech_panel["is_warmup_200d_v2"] & tech_panel[f"target_clean_{h}d"]].copy().reset_index(drop=True)
-        sub_h["target_end_date"] = sub_h[f"target_end_date_{h}d"]
-        h_folds = build_annual_walk_forward_folds(
-            sub_h, eval_years=list(range(2018, 2027)), horizon_sessions=h, embargo_sessions=cfg.EMBARGO_SESSIONS, window_mode="expanding", min_train_rows=1000, min_eval_rows=200
+    cp6_file = cfg.CHECKPOINTS_DIR / "track_a_step6.joblib"
+    if cp6_file.exists():
+        logger.info("Track A: Loading Step 6 checkpoint from %s...", cp6_file.name)
+        cp6_data = joblib.load(cp6_file)
+        horizon_results = cp6_data["horizon_results"]
+        alt_targets = cp6_data["alt_targets"]
+        imp_stability = cp6_data["imp_stability"]
+        logger.info("  -> Step 6 restored successfully (%d horizons, %d alt targets)", len(horizon_results), len(alt_targets))
+    else:
+        logger.info("Track A: Running alternative horizons (5d, 10d, 20d, 60d) and target formulations...")
+        horizon_results = {}
+        for h in [5, 10, 20, 60]:
+            sub_h = tech_panel[tech_panel["is_warmup_200d_v2"] & tech_panel[f"target_clean_{h}d"]].copy().reset_index(drop=True)
+            sub_h["target_end_date"] = sub_h[f"target_end_date_{h}d"]
+            h_folds = build_annual_walk_forward_folds(
+                sub_h, eval_years=list(range(2018, 2027)), horizon_sessions=h, embargo_sessions=cfg.EMBARGO_SESSIONS, window_mode="expanding", min_train_rows=1000, min_eval_rows=200
+            )
+            m_h = _evaluate_model_across_folds(h_folds, TRACK_A_ALL_FEATURES, best_fam, n_tune_trials=1, seed=cfg.RANDOM_SEED, horizon_sessions=h, target_cls_col=f"target_cls_{h}d")
+            b_h = _evaluate_model_across_folds(h_folds, TRACK_A_ALL_FEATURES, "hist_freq", n_tune_trials=1, seed=cfg.RANDOM_SEED, horizon_sessions=h, target_cls_col=f"target_cls_{h}d")
+            horizon_results[f"{h}d"] = {
+                "horizon_sessions": h,
+                "thresholds_pct": list(cfg.HORIZON_THRESHOLDS[h]),
+                "purge_plus_embargo_sessions": h + cfg.EMBARGO_SESSIONS,
+                "samples": m_h["pooled"]["samples"],
+                "best_model_accuracy": m_h["pooled"]["accuracy"],
+                "best_model_macro_f1": m_h["pooled"]["macro_f1"],
+                "best_model_log_loss": m_h["pooled"]["log_loss"],
+                "hist_freq_macro_f1": b_h["pooled"]["macro_f1"],
+                "hist_freq_log_loss": b_h["pooled"]["log_loss"],
+            }
+
+        # Alternative 20d Target Formulations (Volatility-adjusted, KSE-100 Excess Return, Quantile Terciles) on 2018-2026
+        alt_targets = {}
+        sub20_alt = base20.copy()
+        vol_band = (sub20_alt["vol_20d"] / np.sqrt(252.0 / 20.0)).clip(lower=1.5, upper=15.0) * 0.5
+        sub20_alt["target_vol_adj"] = np.where(sub20_alt["target_ret_20d_pct"] < -vol_band, 0, np.where(sub20_alt["target_ret_20d_pct"] > vol_band, 2, 1))
+        sub20_alt["target_excess_cls"] = np.where(sub20_alt["target_excess_20d_pct"] < -3.0, 0, np.where(sub20_alt["target_excess_20d_pct"] > 3.0, 2, 1))
+        sub20_alt["target_quantile_cls"] = sub20_alt.groupby("trading_date")["target_ret_20d_pct"].transform(
+            lambda s: pd.qcut(s.rank(method="first"), q=3, labels=[0, 1, 2]).astype(int) if len(s) >= 6 else 1
         )
-        m_h = _evaluate_model_across_folds(h_folds, TRACK_A_ALL_FEATURES, best_fam, n_tune_trials=4, seed=cfg.RANDOM_SEED, horizon_sessions=h, target_cls_col=f"target_cls_{h}d")
-        b_h = _evaluate_model_across_folds(h_folds, TRACK_A_ALL_FEATURES, "hist_freq", n_tune_trials=1, seed=cfg.RANDOM_SEED, horizon_sessions=h, target_cls_col=f"target_cls_{h}d")
-        horizon_results[f"{h}d"] = {
-            "horizon_sessions": h,
-            "thresholds_pct": list(cfg.HORIZON_THRESHOLDS[h]),
-            "purge_plus_embargo_sessions": h + cfg.EMBARGO_SESSIONS,
-            "samples": m_h["pooled"]["samples"],
-            "best_model_accuracy": m_h["pooled"]["accuracy"],
-            "best_model_macro_f1": m_h["pooled"]["macro_f1"],
-            "best_model_log_loss": m_h["pooled"]["log_loss"],
-            "hist_freq_macro_f1": b_h["pooled"]["macro_f1"],
-            "hist_freq_log_loss": b_h["pooled"]["log_loss"],
-        }
 
-    # Alternative 20d Target Formulations (Volatility-adjusted, KSE-100 Excess Return, Quantile Terciles) on 2018-2026
-    alt_targets = {}
-    sub20_alt = base20.copy()
-    # (a) Volatility-adjusted classes: +/- 0.5 * trailing 20d realized vol scaled to 20d (~vol_20d / sqrt(12.6))
-    vol_band = (sub20_alt["vol_20d"] / np.sqrt(252.0 / 20.0)).clip(lower=1.5, upper=15.0) * 0.5
-    sub20_alt["target_vol_adj"] = np.where(sub20_alt["target_ret_20d_pct"] < -vol_band, 0, np.where(sub20_alt["target_ret_20d_pct"] > vol_band, 2, 1))
-    # (b) KSE-100 Excess return (+/-3%)
-    sub20_alt["target_excess_cls"] = np.where(sub20_alt["target_excess_20d_pct"] < -3.0, 0, np.where(sub20_alt["target_excess_20d_pct"] > 3.0, 2, 1))
-    # (c) Cross-sectional per-date quantile terciles (strictly balanced 33/33/33 per session)
-    sub20_alt["target_quantile_cls"] = sub20_alt.groupby("trading_date")["target_ret_20d_pct"].transform(
-        lambda s: pd.qcut(s.rank(method="first"), q=3, labels=[0, 1, 2]).astype(int) if len(s) >= 6 else 1
-    )
+        for tname, tcol, desc in [
+            ("volatility_adjusted_20d", "target_vol_adj", "20d return vs +/- 0.5 * 20d trailing volatility"),
+            ("kse100_excess_20d_pm3pct", "target_excess_cls", "stock_ret_20d - kse100_ret_20d vs +/-3%"),
+            ("cross_sectional_terciles_20d", "target_quantile_cls", "Same-day cross-sectional bottom/middle/top tercile"),
+        ]:
+            t_df = sub20_alt.dropna(subset=[tcol]).copy()
+            t_folds = build_annual_walk_forward_folds(t_df, eval_years=list(range(2018, 2027)), horizon_sessions=20, embargo_sessions=cfg.EMBARGO_SESSIONS, min_train_rows=1000, min_eval_rows=200)
+            tm = _evaluate_model_across_folds(t_folds, TRACK_A_ALL_FEATURES, best_fam, n_tune_trials=1, seed=cfg.RANDOM_SEED, target_cls_col=tcol)
+            tb = _evaluate_model_across_folds(t_folds, TRACK_A_ALL_FEATURES, "hist_freq", n_tune_trials=1, seed=cfg.RANDOM_SEED, target_cls_col=tcol)
+            alt_targets[tname] = {
+                "definition": desc,
+                "samples": tm["pooled"]["samples"],
+                "model_accuracy": tm["pooled"]["accuracy"],
+                "model_macro_f1": tm["pooled"]["macro_f1"],
+                "model_log_loss": tm["pooled"]["log_loss"],
+                "hist_freq_macro_f1": tb["pooled"]["macro_f1"],
+                "hist_freq_log_loss": tb["pooled"]["log_loss"],
+            }
 
-    for tname, tcol, desc in [
-        ("volatility_adjusted_20d", "target_vol_adj", "20d return vs +/- 0.5 * 20d trailing volatility"),
-        ("kse100_excess_20d_pm3pct", "target_excess_cls", "stock_ret_20d - kse100_ret_20d vs +/-3%"),
-        ("cross_sectional_terciles_20d", "target_quantile_cls", "Same-day cross-sectional bottom/middle/top tercile"),
-    ]:
-        t_df = sub20_alt.dropna(subset=[tcol]).copy()
-        t_folds = build_annual_walk_forward_folds(t_df, eval_years=list(range(2018, 2027)), horizon_sessions=20, embargo_sessions=cfg.EMBARGO_SESSIONS, min_train_rows=1000, min_eval_rows=200)
-        tm = _evaluate_model_across_folds(t_folds, TRACK_A_ALL_FEATURES, best_fam, n_tune_trials=4, seed=cfg.RANDOM_SEED, target_cls_col=tcol)
-        tb = _evaluate_model_across_folds(t_folds, TRACK_A_ALL_FEATURES, "hist_freq", n_tune_trials=1, seed=cfg.RANDOM_SEED, target_cls_col=tcol)
-        alt_targets[tname] = {
-            "definition": desc,
-            "samples": tm["pooled"]["samples"],
-            "model_accuracy": tm["pooled"]["accuracy"],
-            "model_macro_f1": tm["pooled"]["macro_f1"],
-            "model_log_loss": tm["pooled"]["log_loss"],
-            "hist_freq_macro_f1": tb["pooled"]["macro_f1"],
-            "hist_freq_log_loss": tb["pooled"]["log_loss"],
-        }
-
-    # Feature importance stability summary (from XGBoost across all ~19 years)
-    xgb_imps = model_results["xgboost"]["feature_importances_by_year"]
-    imp_stability = {}
-    if xgb_imps:
-        imp_df = pd.DataFrame(xgb_imps).T.fillna(0.0)
-        top_feats = imp_df.mean().sort_values(ascending=False).head(15)
-        imp_stability = {
-            f: {"mean_gain_share": round(float(imp_df[f].mean()), 4), "std_across_years": round(float(imp_df[f].std()), 4)}
-            for f in top_feats.index
-        }
+        # Feature importance stability summary (from XGBoost across all ~19 years)
+        xgb_imps = model_results["xgboost"]["feature_importances_by_year"]
+        imp_stability = {}
+        if xgb_imps:
+            imp_df = pd.DataFrame(xgb_imps).T.fillna(0.0)
+            top_feats = imp_df.mean().sort_values(ascending=False).head(15)
+            imp_stability = {
+                f: {"mean_gain_share": round(float(imp_df[f].mean()), 4), "std_across_years": round(float(imp_df[f].std()), 4)}
+                for f in top_feats.index
+            }
+        joblib.dump({"horizon_results": horizon_results, "alt_targets": alt_targets, "imp_stability": imp_stability}, cp6_file)
+        logger.info("  -> Step 6 completed and saved to checkpoint: %s", cp6_file.name)
 
     return {
         "track": "Track A — Independent Technical-Only Forecasting",

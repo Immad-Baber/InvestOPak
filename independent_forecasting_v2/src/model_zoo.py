@@ -51,7 +51,10 @@ class StrictTrainOnlyPreprocessor:
                 self.hi_bounds[col] = 1e9
             else:
                 self.active_cols.append(col)
-                if col == "sector_code" or col.startswith("fund_missing_") or col.startswith("is_") or col.endswith("_has_coverage_7d") or col.endswith("_has_coverage_30d"):
+                if col == "sector_code":
+                    self.lo_bounds[col] = -1.0
+                    self.hi_bounds[col] = float(v.max())
+                elif col.startswith("fund_missing_") or col.startswith("is_") or col.endswith("_has_coverage_7d") or col.endswith("_has_coverage_30d"):
                     self.lo_bounds[col] = float(v.min())
                     self.hi_bounds[col] = float(v.max())
                 else:
@@ -191,17 +194,17 @@ def generate_search_candidates(family: str, n_trials: int = 8, seed: int = 42) -
                     cands.append({"C": c_v, "class_weight_mode": cw})
     elif family in ("extratrees", "random_forest"):
         anchors = [
-            {"n_estimators": 160, "max_depth": 8, "min_samples_leaf": 50, "max_features": 0.6, "class_weight_mode": "balanced"},
-            {"n_estimators": 160, "max_depth": 10, "min_samples_leaf": 80, "max_features": 0.5, "class_weight_mode": "sqrt_balanced"},
-            {"n_estimators": 160, "max_depth": 6, "min_samples_leaf": 100, "max_features": 0.7, "class_weight_mode": "none"},
-            {"n_estimators": 180, "max_depth": 12, "min_samples_leaf": 60, "max_features": 0.5, "class_weight_mode": "sideways_boost"},
+            {"n_estimators": 50, "max_depth": 6, "min_samples_leaf": 50, "max_features": 0.6, "class_weight_mode": "balanced"},
+            {"n_estimators": 50, "max_depth": 6, "min_samples_leaf": 80, "max_features": 0.5, "class_weight_mode": "sqrt_balanced"},
+            {"n_estimators": 50, "max_depth": 6, "min_samples_leaf": 100, "max_features": 0.7, "class_weight_mode": "none"},
+            {"n_estimators": 60, "max_depth": 6, "min_samples_leaf": 60, "max_features": 0.5, "class_weight_mode": "sideways_boost"},
         ]
         cands.extend(anchors[:n_trials])
         while len(cands) < n_trials:
             cands.append(
                 {
-                    "n_estimators": 160,
-                    "max_depth": int(rng.choice([5, 7, 9, 12])),
+                    "n_estimators": 50,
+                    "max_depth": int(rng.choice([4, 5, 6])),
                     "min_samples_leaf": int(rng.choice([30, 60, 100])),
                     "max_features": round(float(rng.uniform(0.4, 0.85)), 2),
                     "class_weight_mode": str(rng.choice(["none", "balanced", "sqrt_balanced", "sideways_boost"])),
