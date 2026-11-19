@@ -1,0 +1,2 @@
+symbol,date,open,high,low,close,volume,source,raw_close,raw_open,raw_high,raw_low,adj_factor,adj_open,adj_high,adj_low,adj_close
+P10VRR070335,2025-06-16,101.09,101.09,101.09,101.09,25000000.0,postgresql,101.09,101.09,101.09,101.09,1.0,101.09,101.09,101.09,101.09

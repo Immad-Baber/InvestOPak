@@ -497,7 +497,7 @@
                         const exp = await r.json();
 
                         if (stBadge) {
-                            stBadge.textContent = 'Ensemble Calibrated';
+                            stBadge.textContent = exp.mode_badge || 'Ensemble Calibrated';
                             stBadge.className = 'badge ' + (exp.forecast.direction === 'Bullish' ? 'bullish-badge' : exp.forecast.direction === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
                         }
 

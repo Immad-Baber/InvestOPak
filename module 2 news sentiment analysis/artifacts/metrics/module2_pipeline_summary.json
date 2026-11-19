@@ -1,0 +1,926 @@
+{
+  "generated_at_utc": "2026-11-17T19:56:08.113819+00:00",
+  "total_runtime_seconds": 826.03,
+  "primary_sources_loaded": {
+    "news_articles_clean": 184,
+    "financial_news_historical_2002_2026": 64,
+    "master_news_corpus_complete": 40430,
+    "live_news_cache": 43
+  },
+  "preprocessing": {
+    "total_loaded": 40721,
+    "valid_articles": 40671,
+    "invalid_articles": 50,
+    "exact_duplicates": 79,
+    "near_duplicates_syndicated": 87,
+    "unique_canonical_clusters": 40505,
+    "languages_detected": {
+      "en": 40652,
+      "UNKNOWN": 19
+    },
+    "text_coverage_canonical": {
+      "HEADLINE_ONLY": 40270,
+      "FULL_TEXT": 139,
+      "HEADLINE_AND_SUMMARY": 96
+    }
+  },
+  "full_corpus_entity_and_events": {
+    "distinct_psx_tickers_matched": 132,
+    "top_25_tickers": {
+      "OGDC": 146,
+      "PIAA": 138,
+      "SYS": 131,
+      "KEL": 94,
+      "SNGP": 49,
+      "PTC": 40,
+      "MARI": 34,
+      "AHCL": 27,
+      "BAFL": 20,
+      "BOP": 20,
+      "LUCK": 19,
+      "ATRL": 17,
+      "PPL": 17,
+      "PSX": 17,
+      "FFC": 15,
+      "ACPL": 15,
+      "PIOC": 15,
+      "INDU": 15,
+      "SAZEW": 14,
+      "PSMC": 13,
+      "SSGC": 13,
+      "BAHL": 13,
+      "LOTCHEM": 13,
+      "EFERT": 13,
+      "PKGS": 13
+    },
+    "scope_distribution": {
+      "MARKET_WIDE": 6670,
+      "OTHER": 30775,
+      "SECTOR_WIDE": 1840,
+      "COMPANY_SPECIFIC": 1220
+    },
+    "event_distribution_full_corpus": {
+      "OTHER_UNKNOWN": 35405,
+      "GOVERNMENT_POLICY": 1254,
+      "SECTOR_WIDE_DEVELOPMENT": 898,
+      "REGULATORY_DEVELOPMENT": 871,
+      "EARNINGS_ANNOUNCEMENT": 463,
+      "GENERAL_MARKET_NEWS": 455,
+      "MERGER_ACQUISITION": 423,
+      "DEBT_FINANCING": 375,
+      "LITIGATION_LEGAL_RISK": 323,
+      "INTEREST_RATE_MONETARY_POLICY": 146,
+      "CONTRACT_PROJECT": 118,
+      "PROFIT_INCREASE": 75,
+      "DIVIDEND_ANNOUNCEMENT": 48,
+      "PROFIT_DECLINE": 27,
+      "MANAGEMENT_CHANGE": 16
+    }
+  },
+  "batch_finbert_processing": {
+    "model_version": "finbert_prosusai_v1",
+    "total_input_articles": 40505,
+    "skipped_already_processed": 0,
+    "skipped_invalid": 0,
+    "newly_processed": 3000,
+    "failed_count": 0,
+    "total_persisted_records": 3000,
+    "elapsed_seconds": 329.51,
+    "output_jsonl_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.jsonl",
+    "output_parquet_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.parquet",
+    "failed_log_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\failed_articles.jsonl"
+  },
+  "processed_finbert_distributions": {
+    "processed_count": 3000,
+    "sentiment_distribution": {
+      "NEGATIVE": 778,
+      "POSITIVE": 785,
+      "NEUTRAL": 1437
+    },
+    "event_distribution": {
+      "OTHER_UNKNOWN": 2330,
+      "MERGER_ACQUISITION": 149,
+      "SECTOR_WIDE_DEVELOPMENT": 111,
+      "REGULATORY_DEVELOPMENT": 93,
+      "GOVERNMENT_POLICY": 91,
+      "DEBT_FINANCING": 85,
+      "EARNINGS_ANNOUNCEMENT": 68,
+      "GENERAL_MARKET_NEWS": 58,
+      "CONTRACT_PROJECT": 44,
+      "LITIGATION_LEGAL_RISK": 29,
+      "INTEREST_RATE_MONETARY_POLICY": 24,
+      "PROFIT_INCREASE": 19,
+      "DIVIDEND_ANNOUNCEMENT": 10,
+      "MANAGEMENT_CHANGE": 6,
+      "PROFIT_DECLINE": 5
+    },
+    "by_text_coverage": {
+      "FULL_TEXT": {
+        "count": 139,
+        "sentiment_dist": {
+          "NEGATIVE": 59,
+          "POSITIVE": 39,
+          "NEUTRAL": 41
+        },
+        "mean_confidence": 0.789
+      },
+      "HEADLINE_AND_SUMMARY": {
+        "count": 93,
+        "sentiment_dist": {
+          "NEUTRAL": 26,
+          "POSITIVE": 31,
+          "NEGATIVE": 36
+        },
+        "mean_confidence": 0.8606
+      },
+      "HEADLINE_ONLY": {
+        "count": 2768,
+        "sentiment_dist": {
+          "NEGATIVE": 683,
+          "POSITIVE": 715,
+          "NEUTRAL": 1370
+        },
+        "mean_confidence": 0.8035
+      }
+    },
+    "companies_aggregated": 132,
+    "top_15_companies_aggregated": [
+      {
+        "ticker": "OGDC",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 146,
+        "articles_7d": 1,
+        "net_sentiment_7d": 0.051028,
+        "articles_30d": 5,
+        "net_sentiment_30d": 0.365679,
+        "positive_ratio_30d": 0.4,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": -0.314651,
+        "opposing_evidence_count": 10,
+        "latest_sentiment": "NEUTRAL",
+        "latest_timestamp": "2026-11-11T00:00:00+05:00"
+      },
+      {
+        "ticker": "PIAA",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 138,
+        "articles_7d": 0,
+        "net_sentiment_7d": 0.0,
+        "articles_30d": 4,
+        "net_sentiment_30d": 0.382873,
+        "positive_ratio_30d": 0.5,
+        "negative_ratio_30d": 0.25,
+        "sentiment_trend_7d_vs_30d": null,
+        "opposing_evidence_count": 10,
+        "latest_sentiment": "POSITIVE",
+        "latest_timestamp": "2026-11-05T00:00:00+05:00"
+      },
+      {
+        "ticker": "SYS",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 131,
+        "articles_7d": 1,
+        "net_sentiment_7d": 0.599986,
+        "articles_30d": 7,
+        "net_sentiment_30d": -0.089177,
+        "positive_ratio_30d": 0.2857,
+        "negative_ratio_30d": 0.2857,
+        "sentiment_trend_7d_vs_30d": 0.689163,
+        "opposing_evidence_count": 10,
+        "latest_sentiment": "POSITIVE",
+        "latest_timestamp": "2026-11-17T00:04:30+05:00"
+      },
+      {
+        "ticker": "KEL",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 94,
+        "articles_7d": 0,
+        "net_sentiment_7d": 0.0,
+        "articles_30d": 2,
+        "net_sentiment_30d": 0.335444,
+        "positive_ratio_30d": 0.5,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": null,
+        "opposing_evidence_count": 10,
+        "latest_sentiment": "POSITIVE",
+        "latest_timestamp": "2026-11-03T00:00:00+05:00"
+      },
+      {
+        "ticker": "SNGP",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 49,
+        "articles_7d": 1,
+        "net_sentiment_7d": 0.665512,
+        "articles_30d": 2,
+        "net_sentiment_30d": -0.178263,
+        "positive_ratio_30d": 0.5,
+        "negative_ratio_30d": 0.5,
+        "sentiment_trend_7d_vs_30d": 0.843775,
+        "opposing_evidence_count": 10,
+        "latest_sentiment": "POSITIVE",
+        "latest_timestamp": "2026-11-12T00:00:00+05:00"
+      },
+      {
+        "ticker": "PTC",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 40,
+        "articles_7d": 0,
+        "net_sentiment_7d": 0.0,
+        "articles_30d": 2,
+        "net_sentiment_30d": -0.073699,
+        "positive_ratio_30d": 0.5,
+        "negative_ratio_30d": 0.5,
+        "sentiment_trend_7d_vs_30d": null,
+        "opposing_evidence_count": 10,
+        "latest_sentiment": "NEGATIVE",
+        "latest_timestamp": "2026-11-04T00:00:00+05:00"
+      },
+      {
+        "ticker": "MARI",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 34,
+        "articles_7d": 3,
+        "net_sentiment_7d": 0.746509,
+        "articles_30d": 3,
+        "net_sentiment_30d": 0.746509,
+        "positive_ratio_30d": 0.6667,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": 0.0,
+        "opposing_evidence_count": 6,
+        "latest_sentiment": "POSITIVE",
+        "latest_timestamp": "2026-11-16T19:12:07+05:00"
+      },
+      {
+        "ticker": "AHCL",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 27,
+        "articles_7d": 0,
+        "net_sentiment_7d": 0.0,
+        "articles_30d": 0,
+        "net_sentiment_30d": 0.0,
+        "positive_ratio_30d": 0.0,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": null,
+        "opposing_evidence_count": 6,
+        "latest_sentiment": "NEGATIVE",
+        "latest_timestamp": "2026-10-13T08:56:55+05:00"
+      },
+      {
+        "ticker": "BAFL",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 20,
+        "articles_7d": 0,
+        "net_sentiment_7d": 0.0,
+        "articles_30d": 2,
+        "net_sentiment_30d": -0.023497,
+        "positive_ratio_30d": 0.0,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": null,
+        "opposing_evidence_count": 10,
+        "latest_sentiment": "NEUTRAL",
+        "latest_timestamp": "2026-11-09T00:00:00+05:00"
+      },
+      {
+        "ticker": "BOP",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 20,
+        "articles_7d": 3,
+        "net_sentiment_7d": 0.227481,
+        "articles_30d": 4,
+        "net_sentiment_30d": 0.231878,
+        "positive_ratio_30d": 0.25,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": -0.004397,
+        "opposing_evidence_count": 1,
+        "latest_sentiment": "POSITIVE",
+        "latest_timestamp": "2026-11-17T00:00:00+05:00"
+      },
+      {
+        "ticker": "LUCK",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 19,
+        "articles_7d": 0,
+        "net_sentiment_7d": 0.0,
+        "articles_30d": 3,
+        "net_sentiment_30d": 0.363552,
+        "positive_ratio_30d": 0.3333,
+        "negative_ratio_30d": 0.3333,
+        "sentiment_trend_7d_vs_30d": null,
+        "opposing_evidence_count": 5,
+        "latest_sentiment": "NEGATIVE",
+        "latest_timestamp": "2026-11-09T00:00:00+05:00"
+      },
+      {
+        "ticker": "ATRL",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 17,
+        "articles_7d": 2,
+        "net_sentiment_7d": -0.773499,
+        "articles_30d": 3,
+        "net_sentiment_30d": -0.683315,
+        "positive_ratio_30d": 0.3333,
+        "negative_ratio_30d": 0.6667,
+        "sentiment_trend_7d_vs_30d": -0.090184,
+        "opposing_evidence_count": 10,
+        "latest_sentiment": "NEGATIVE",
+        "latest_timestamp": "2026-11-14T00:00:00+05:00"
+      },
+      {
+        "ticker": "PPL",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 17,
+        "articles_7d": 0,
+        "net_sentiment_7d": 0.0,
+        "articles_30d": 0,
+        "net_sentiment_30d": 0.0,
+        "positive_ratio_30d": 0.0,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": null,
+        "opposing_evidence_count": 2,
+        "latest_sentiment": "NEUTRAL",
+        "latest_timestamp": "2026-08-17T00:00:00+05:00"
+      },
+      {
+        "ticker": "PSX",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 17,
+        "articles_7d": 13,
+        "net_sentiment_7d": 0.371789,
+        "articles_30d": 13,
+        "net_sentiment_30d": 0.371789,
+        "positive_ratio_30d": 0.5385,
+        "negative_ratio_30d": 0.0769,
+        "sentiment_trend_7d_vs_30d": 0.0,
+        "opposing_evidence_count": 4,
+        "latest_sentiment": "NEUTRAL",
+        "latest_timestamp": "2026-11-17T00:00:00+05:00"
+      },
+      {
+        "ticker": "FFC",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 15,
+        "articles_7d": 1,
+        "net_sentiment_7d": 0.007969,
+        "articles_30d": 1,
+        "net_sentiment_30d": 0.007969,
+        "positive_ratio_30d": 0.0,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": 0.0,
+        "opposing_evidence_count": 4,
+        "latest_sentiment": "NEUTRAL",
+        "latest_timestamp": "2026-11-16T10:08:16+05:00"
+      }
+    ]
+  },
+  "temporal_validation": {
+    "point_in_time_check_2025_06_30": {
+      "as_of": "2025-06-30T23:59:59+05:00",
+      "checked_count": 451,
+      "future_leakage_violations": 0,
+      "missing_timestamp_count": 0,
+      "passed": true,
+      "violations_sample": []
+    },
+    "yearly_sentiment_distribution": {
+      "years_covered": 24,
+      "missing_year_count": 0,
+      "by_year": {
+        "2002": {
+          "total": 13,
+          "POSITIVE": 1,
+          "NEGATIVE": 4,
+          "NEUTRAL": 8,
+          "positive_pct": 7.69,
+          "negative_pct": 30.77,
+          "neutral_pct": 61.54,
+          "net_tone": -0.2308
+        },
+        "2003": {
+          "total": 8,
+          "POSITIVE": 2,
+          "NEGATIVE": 4,
+          "NEUTRAL": 2,
+          "positive_pct": 25.0,
+          "negative_pct": 50.0,
+          "neutral_pct": 25.0,
+          "net_tone": -0.25
+        },
+        "2004": {
+          "total": 6,
+          "POSITIVE": 0,
+          "NEGATIVE": 5,
+          "NEUTRAL": 1,
+          "positive_pct": 0.0,
+          "negative_pct": 83.33,
+          "neutral_pct": 16.67,
+          "net_tone": -0.8333
+        },
+        "2005": {
+          "total": 3,
+          "POSITIVE": 0,
+          "NEGATIVE": 3,
+          "NEUTRAL": 0,
+          "positive_pct": 0.0,
+          "negative_pct": 100.0,
+          "neutral_pct": 0.0,
+          "net_tone": -1.0
+        },
+        "2006": {
+          "total": 7,
+          "POSITIVE": 1,
+          "NEGATIVE": 2,
+          "NEUTRAL": 4,
+          "positive_pct": 14.29,
+          "negative_pct": 28.57,
+          "neutral_pct": 57.14,
+          "net_tone": -0.1429
+        },
+        "2007": {
+          "total": 3,
+          "POSITIVE": 1,
+          "NEGATIVE": 1,
+          "NEUTRAL": 1,
+          "positive_pct": 33.33,
+          "negative_pct": 33.33,
+          "neutral_pct": 33.33,
+          "net_tone": 0.0
+        },
+        "2008": {
+          "total": 1,
+          "POSITIVE": 1,
+          "NEGATIVE": 0,
+          "NEUTRAL": 0,
+          "positive_pct": 100.0,
+          "negative_pct": 0.0,
+          "neutral_pct": 0.0,
+          "net_tone": 1.0
+        },
+        "2010": {
+          "total": 13,
+          "POSITIVE": 3,
+          "NEGATIVE": 1,
+          "NEUTRAL": 9,
+          "positive_pct": 23.08,
+          "negative_pct": 7.69,
+          "neutral_pct": 69.23,
+          "net_tone": 0.1538
+        },
+        "2011": {
+          "total": 22,
+          "POSITIVE": 3,
+          "NEGATIVE": 5,
+          "NEUTRAL": 14,
+          "positive_pct": 13.64,
+          "negative_pct": 22.73,
+          "neutral_pct": 63.64,
+          "net_tone": -0.0909
+        },
+        "2012": {
+          "total": 33,
+          "POSITIVE": 9,
+          "NEGATIVE": 10,
+          "NEUTRAL": 14,
+          "positive_pct": 27.27,
+          "negative_pct": 30.3,
+          "neutral_pct": 42.42,
+          "net_tone": -0.0303
+        },
+        "2013": {
+          "total": 18,
+          "POSITIVE": 1,
+          "NEGATIVE": 5,
+          "NEUTRAL": 12,
+          "positive_pct": 5.56,
+          "negative_pct": 27.78,
+          "neutral_pct": 66.67,
+          "net_tone": -0.2222
+        },
+        "2014": {
+          "total": 21,
+          "POSITIVE": 7,
+          "NEGATIVE": 0,
+          "NEUTRAL": 14,
+          "positive_pct": 33.33,
+          "negative_pct": 0.0,
+          "neutral_pct": 66.67,
+          "net_tone": 0.3333
+        },
+        "2015": {
+          "total": 21,
+          "POSITIVE": 2,
+          "NEGATIVE": 3,
+          "NEUTRAL": 16,
+          "positive_pct": 9.52,
+          "negative_pct": 14.29,
+          "neutral_pct": 76.19,
+          "net_tone": -0.0476
+        },
+        "2016": {
+          "total": 27,
+          "POSITIVE": 2,
+          "NEGATIVE": 2,
+          "NEUTRAL": 23,
+          "positive_pct": 7.41,
+          "negative_pct": 7.41,
+          "neutral_pct": 85.19,
+          "net_tone": 0.0
+        },
+        "2017": {
+          "total": 46,
+          "POSITIVE": 13,
+          "NEGATIVE": 7,
+          "NEUTRAL": 26,
+          "positive_pct": 28.26,
+          "negative_pct": 15.22,
+          "neutral_pct": 56.52,
+          "net_tone": 0.1304
+        },
+        "2018": {
+          "total": 23,
+          "POSITIVE": 4,
+          "NEGATIVE": 9,
+          "NEUTRAL": 10,
+          "positive_pct": 17.39,
+          "negative_pct": 39.13,
+          "neutral_pct": 43.48,
+          "net_tone": -0.2174
+        },
+        "2019": {
+          "total": 30,
+          "POSITIVE": 5,
+          "NEGATIVE": 7,
+          "NEUTRAL": 18,
+          "positive_pct": 16.67,
+          "negative_pct": 23.33,
+          "neutral_pct": 60.0,
+          "net_tone": -0.0667
+        },
+        "2020": {
+          "total": 36,
+          "POSITIVE": 8,
+          "NEGATIVE": 4,
+          "NEUTRAL": 24,
+          "positive_pct": 22.22,
+          "negative_pct": 11.11,
+          "neutral_pct": 66.67,
+          "net_tone": 0.1111
+        },
+        "2021": {
+          "total": 8,
+          "POSITIVE": 0,
+          "NEGATIVE": 1,
+          "NEUTRAL": 7,
+          "positive_pct": 0.0,
+          "negative_pct": 12.5,
+          "neutral_pct": 87.5,
+          "net_tone": -0.125
+        },
+        "2022": {
+          "total": 7,
+          "POSITIVE": 5,
+          "NEGATIVE": 2,
+          "NEUTRAL": 0,
+          "positive_pct": 71.43,
+          "negative_pct": 28.57,
+          "neutral_pct": 0.0,
+          "net_tone": 0.4286
+        },
+        "2023": {
+          "total": 19,
+          "POSITIVE": 7,
+          "NEGATIVE": 6,
+          "NEUTRAL": 6,
+          "positive_pct": 36.84,
+          "negative_pct": 31.58,
+          "neutral_pct": 31.58,
+          "net_tone": 0.0526
+        },
+        "2024": {
+          "total": 19,
+          "POSITIVE": 8,
+          "NEGATIVE": 1,
+          "NEUTRAL": 10,
+          "positive_pct": 42.11,
+          "negative_pct": 5.26,
+          "neutral_pct": 52.63,
+          "net_tone": 0.3684
+        },
+        "2025": {
+          "total": 177,
+          "POSITIVE": 51,
+          "NEGATIVE": 33,
+          "NEUTRAL": 93,
+          "positive_pct": 28.81,
+          "negative_pct": 18.64,
+          "neutral_pct": 52.54,
+          "net_tone": 0.1017
+        },
+        "2026": {
+          "total": 2439,
+          "POSITIVE": 651,
+          "NEGATIVE": 663,
+          "NEUTRAL": 1125,
+          "positive_pct": 26.69,
+          "negative_pct": 27.18,
+          "neutral_pct": 46.13,
+          "net_tone": -0.0049
+        }
+      }
+    }
+  },
+  "annotation_and_finetuning": {
+    "guidelines_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\ANNOTATION_GUIDELINES.md",
+    "blind_evaluation_template": {
+      "sample_size": 250,
+      "split_purpose": "evaluation_holdout",
+      "csv_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_evaluation_holdout_annotation_template.csv",
+      "json_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_evaluation_holdout_annotation_template.json",
+      "text_coverage_mix": {
+        "HEADLINE_ONLY": 174,
+        "FULL_TEXT": 75,
+        "HEADLINE_AND_SUMMARY": 1
+      },
+      "source_mix": {
+        "The Express Tribune": 109,
+        "Profit by Pakistan Today": 55,
+        "Business Recorder": 32,
+        "Dawn": 30,
+        "Dawn Business": 15,
+        "DAWN": 8,
+        "Mettis Global": 1
+      }
+    },
+    "finetuning_status": {
+      "executed": false,
+      "status": "BLOCKED_INSUFFICIENT_VERIFIED_LABELS",
+      "reason": "Verified label file not found: C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv",
+      "timestamp_utc": "2026-11-17T19:56:07.920359+00:00",
+      "label_audit": {
+        "source_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv",
+        "total_rows": 0,
+        "verified_rows": 0,
+        "rejected_unverified_rows": 0,
+        "rejected_invalid_label_rows": 0,
+        "class_distribution": {},
+        "language_distribution": {},
+        "is_sufficient_for_finetuning": false,
+        "blocker_reason": "Verified label file not found: C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv"
+      },
+      "selected_model": "finbert_prosusai_v1 (pretrained baseline retained)",
+      "held_out_baseline_metrics": null,
+      "held_out_finetuned_metrics": null,
+      "saved_model_path": null
+    }
+  },
+  "diagnostic_model_comparison_unlabelled": {
+    "warning": "No human-verified PSX sentiment ground truth exists yet. These figures measure FinBERT vs Lexicon agreement and failure-mode patterns, NOT ground-truth accuracy.",
+    "cross_model_agreement": {
+      "evaluation_type": "UNLABELLED_CROSS_MODEL_AGREEMENT_NOT_GROUND_TRUTH",
+      "dataset_name": "psx_real_corpus_unlabelled_diagnostic",
+      "model_a": "finbert_prosusai_v1",
+      "model_b": "psx_financial_lexicon_v1",
+      "sample_size": 3000,
+      "agreement_rate": 0.5173,
+      "cohen_kappa": 0.1034,
+      "model_a_distribution": {
+        "NEGATIVE": 778,
+        "POSITIVE": 785,
+        "NEUTRAL": 1437
+      },
+      "model_b_distribution": {
+        "NEUTRAL": 2762,
+        "POSITIVE": 149,
+        "NEGATIVE": 89
+      },
+      "cross_tab_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "rows_model_a_cols_model_b": [
+          [
+            107,
+            22,
+            656
+          ],
+          [
+            17,
+            50,
+            711
+          ],
+          [
+            25,
+            17,
+            1395
+          ]
+        ]
+      }
+    },
+    "disagreement_mode_analysis": {
+      "total_inspected": 3000,
+      "mismatch_count": 1448,
+      "mismatch_rate": 0.4827,
+      "error_category_counts": {
+        "ambiguous_impact": 1120,
+        "financial_terminology": 213,
+        "neutral_reporting": 44,
+        "negation": 42,
+        "mixed_sentiment": 38,
+        "multiple_company": 30,
+        "figurative_or_sarcasm": 20
+      },
+      "confusion_transitions": {
+        "NEGATIVE->NEUTRAL": 711,
+        "POSITIVE->NEUTRAL": 656,
+        "NEUTRAL->POSITIVE": 25,
+        "POSITIVE->NEGATIVE": 22,
+        "NEGATIVE->POSITIVE": 17,
+        "NEUTRAL->NEGATIVE": 17
+      },
+      "sample_cases": [
+        {
+          "article_id": "news_articles_clean:5",
+          "text": "Saudi shares fall after second airport attack as Gulf trade stays cautious",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:10",
+          "text": "China stocks fall as higher global yields, geopolitical tensions weigh",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:11",
+          "text": "Australian shares climb as investors gear up for miners' production reports",
+          "reference": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:14",
+          "text": "European stocks hit one-week high on easing oil, yields; LVMH drags luxury stocks",
+          "reference": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:18",
+          "text": "China stocks fall as trade tensions weigh",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:24",
+          "text": "China blue chips fall to 14-month low on tech selloff",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:26",
+          "text": "South Korea shares tumble over 6% as chip selloff triggers trading curb",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:30",
+          "text": "LONDON, June 14: The dollar was hit hard on Friday, falling half a per cent against the yen and to within a whisker of 17-month lows against the euro, as futures prices pointed to",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:31",
+          "text": "KARACHI, June 14: Pakistan's foreign exchange reserves exceeded $6 billion figure on Friday for the first time in over 50 years following the release of $500 million World Bank loa",
+          "reference": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:34",
+          "text": "KARACHI, June 14: The bomb blast in front of US Consulate raised serious concerns among the foreigners as well as local businessmen.",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:35",
+          "text": "KARACHI, June 14: A bomb blast close to the US consulate on Friday, killing nine persons and injuring many others, intercepted the market's pre-budget rally as investors hastened t",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "multiple_company"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:36",
+          "text": "LAHORE, June 14: Punjab's debt stock has gone up to a staggering Rs131.218 billion during the current fiscal from Rs56.806 billion in 1991-92.",
+          "reference": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:37",
+          "text": "CERNOBBIO, June 14: European Central Bank (ECB) board member Tommaso Padoa-Schioppa said on Saturday the current euro-dollar exchange rate does not raise serious concern as it is w",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "negation"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:39",
+          "text": "KARACHI, June 14: The Social Development and Policy Centre (SPDC) has questioned the credibility of the government claim of 5.1 per cent growth rate during 2002-03, raised question",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:40",
+          "text": "KARACHI, June 14: Pakistan and Turkey will sign land transport agreement during the Turkish prime minister's three-day visit to Pakistan, official sources said here on Saturday.",
+          "reference": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:41",
+          "text": "KARACHI, June 14: Every year, the private limited firms swell while the number of listed companies gets reduced.",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "mixed_sentiment"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:42",
+          "text": "KARACHI, June 14: A total of 422 listed companies made profit during the year 2002, which was about the same number as in 2001.",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "ambiguous_impact"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:44",
+          "text": "KARACHI, June 14: The government's decision to cut import duty on completely built up (CBU) cars by 25-55 per cent has created a lot of confusion as the government has not announce",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "negation",
+            "multiple_company"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:45",
+          "text": "KARACHI, June 14: The government's proposal to levy Capital Value Tax (CVT) on purchase of shares was greeted, on Monday, with strong condemnation from almost every stock broker, t",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "financial_terminology"
+          ]
+        },
+        {
+          "article_id": "news_articles_clean:46",
+          "text": "KARACHI, June 14: Stocks on Monday crashed on panic selling triggered by the imposition of 0.1 per cent Capital Value Tax (CVT) on the purchase of shares by investors in the next y",
+          "reference": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "error_categories": [
+            "multiple_company"
+          ]
+        }
+      ]
+    }
+  }
+}

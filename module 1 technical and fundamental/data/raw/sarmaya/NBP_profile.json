@@ -1,0 +1,12 @@
+{
+  "symbol": "NBP",
+  "source": "sarmaya_company",
+  "title": "NBP - Rs 172.84 | National Bank of Pakistan | Sarmaaya",
+  "last_price": 172.84,
+  "leadership": {
+    "chairperson": "NBP",
+    "secretary": "NBP"
+  },
+  "collected_at": "2026-11-16T22:50:05.807120",
+  "status": "success"
+}

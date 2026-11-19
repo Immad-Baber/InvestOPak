@@ -1,0 +1,123 @@
+{
+  "symbol": "FCCL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:49:08.601661",
+  "url": "https://dps.psx.com.pk/company/FCCL",
+  "management": {
+    "CEO": "Qamar Haris Manzoor",
+    "Chairperson": "Lt. Gen. Anwar Ali Hyder, HI (M) (Retd.)",
+    "Company Secretary": "Brig Kashif Naveed Abbasi Si (M) (Retd.)"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended 2026-09-30",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 27, 2026",
+      "title": "Financial Results for the 1st Quarter Ended 30th September 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 7, 2026",
+      "title": "Transmission of Annual Report for the Year Ended 2026-06-30",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 11, 2026",
+      "title": "Announcement of Financial Results for the Year Ended on 30 June 2026 and Disclosure of Material Information",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2026",
+      "title": "Mandatory Shariah Disclosure for the Half Year Ended 31 December 2025",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 93690178.0,
+      "2025": 88956328.0,
+      "2024": 80026226.0,
+      "2023": 68069282.0
+    },
+    "Profit after Taxation": {
+      "2026": 16182912.0,
+      "2025": 13326202.0,
+      "2024": 8223116.0,
+      "2023": 7439681.0
+    },
+    "EPS": {
+      "2026": 6.6,
+      "2025": 5.43,
+      "2024": 3.35,
+      "2023": 3.16
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 26048928.0,
+      "Q3 2026": 22430091.0,
+      "Q2 2026": 23935672.0,
+      "Q1 2026": 23417812.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 4958143.0,
+      "Q3 2026": 3459172.0,
+      "Q2 2026": 4030092.0,
+      "Q1 2026": 3286437.0
+    },
+    "EPS": {
+      "Q1 2027": 2.02,
+      "Q3 2026": 1.41,
+      "Q2 2026": 1.64,
+      "Q1 2026": 1.34
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 34.92,
+      "2025": 35.49,
+      "2024": 32.09,
+      "2023": 30.0
+    },
+    "Net Profit Margin (%)": {
+      "2026": 17.27,
+      "2025": 14.98,
+      "2024": 10.28,
+      "2023": 10.93
+    },
+    "EPS Growth (%)": {
+      "2026": 21.55,
+      "2025": 62.09,
+      "2024": 6.01,
+      "2023": -3.07
+    },
+    "PEG": {
+      "2026": 0.4,
+      "2025": 0.13,
+      "2024": 1.14,
+      "2023": -1.2
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 61.71,
+    "var_pct": 14.5,
+    "haircut_pct": 17.5,
+    "pe_ttm": 8.331
+  },
+  "status": "success"
+}

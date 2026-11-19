@@ -1,0 +1,82 @@
+{
+  "symbol": "MZSM",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:21.906538",
+  "url": "https://dps.psx.com.pk/company/MZSM",
+  "management": {
+    "CEO": "Mr. Ghulam Mohaiuddin Abbaasi",
+    "Chairman": "Ms. Farida Abbasi",
+    "Company Secretary": "Mr. Irshad Hussain Mirza"
+  },
+  "announcements": [
+    {
+      "date": "Jan 21, 2016",
+      "title": "Financial Results for the Quater Ended December 31, 2015",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jan 7, 2016",
+      "title": "Financial Results for the Year Ended September 30, 2015",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jan 7, 2016",
+      "title": "Financial Results for the Year Ended September 30, 2015REVOKED",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2015": 2015.0,
+      "2014": 2014.0,
+      "2013": 2013.0,
+      "2012": 2012.0
+    },
+    "Sales": {
+      "2015": 446822.0,
+      "2014": 20963.0,
+      "2013": 217645.0,
+      "2012": 774361.0
+    },
+    "Profit after Taxation": {
+      "2015": "(82128)",
+      "2014": "(36343)",
+      "2013": "(121681)",
+      "2012": 118873.0
+    },
+    "EPS": {
+      "2015": "(5.82)",
+      "2014": "(2.58)",
+      "2013": "(8.63)",
+      "2012": 8.43
+    },
+    "Gross Profit Margin (%)": {
+      "2015": "(10.67)",
+      "2014": "(93.44)",
+      "2013": "(33.34)",
+      "2012": "(7.14)"
+    },
+    "Net Profit Margin (%)": {
+      "2015": "(18.38)",
+      "2014": "(173.37)",
+      "2013": "(55.91)",
+      "2012": 15.35
+    },
+    "EPS Growth (%)": {
+      "2015": "(125.58)",
+      "2014": 70.1,
+      "2013": "(202.37)",
+      "2012": 381.71
+    },
+    "PEG": {
+      "2015": 0.0,
+      "2014": "(0.02)",
+      "2013": 0.0,
+      "2012": 0.0
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

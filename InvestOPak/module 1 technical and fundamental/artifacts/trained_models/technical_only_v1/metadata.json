@@ -1,0 +1,151 @@
+{
+  "experiment": "Experiment A (Technical Only)",
+  "version": "tech_only_v1.0",
+  "split_metadata": {
+    "total_samples": 37418,
+    "unique_dates": 6420,
+    "train_samples": 24706,
+    "val_samples": 6164,
+    "test_samples": 6288,
+    "train_date_range": [
+      "2000-08-15",
+      "2018-11-15"
+    ],
+    "val_date_range": [
+      "2018-12-17",
+      "2022-10-06"
+    ],
+    "test_date_range": [
+      "2022-11-04",
+      "2026-10-02"
+    ],
+    "purge_window_days": 20
+  },
+  "metrics": {
+    "experiment": "Experiment A: Technical Only",
+    "feature_group": "technical_indicators",
+    "feature_count": 25,
+    "split_metadata": {
+      "total_samples": 37418,
+      "unique_dates": 6420,
+      "train_samples": 24706,
+      "val_samples": 6164,
+      "test_samples": 6288,
+      "train_date_range": [
+        "2000-08-15",
+        "2018-11-15"
+      ],
+      "val_date_range": [
+        "2018-12-17",
+        "2022-10-06"
+      ],
+      "test_date_range": [
+        "2022-11-04",
+        "2026-10-02"
+      ],
+      "purge_window_days": 20
+    },
+    "classification_metrics": {
+      "accuracy": 0.3954,
+      "balanced_accuracy": 0.3655,
+      "macro_f1": 0.36,
+      "macro_precision": 0.368,
+      "macro_recall": 0.3655,
+      "confusion_matrix": [
+        [
+          529,
+          323,
+          849
+        ],
+        [
+          536,
+          396,
+          931
+        ],
+        [
+          717,
+          446,
+          1561
+        ]
+      ],
+      "per_class": {
+        "BEARISH": {
+          "f1": 0.3038,
+          "precision": 0.2969,
+          "recall": 0.311
+        },
+        "SIDEWAYS": {
+          "f1": 0.2616,
+          "precision": 0.3399,
+          "recall": 0.2126
+        },
+        "BULLISH": {
+          "f1": 0.5148,
+          "precision": 0.4672,
+          "recall": 0.5731
+        }
+      },
+      "roc_auc_ovr": 0.5446,
+      "log_loss": 1.0945
+    },
+    "regression_metrics": {
+      "mae": 8.2748,
+      "rmse": 14.93,
+      "r2": -0.0585,
+      "r2_score": -0.0585,
+      "directional_hit_rate_pct": 54.04,
+      "directional_accuracy_pct": 54.04,
+      "pearson_correlation": 0.0817,
+      "mean_actual_return_pct": 2.573,
+      "mean_predicted_return_pct": 1.4049
+    },
+    "backtest_metrics": {
+      "total_return_pct": 65.02,
+      "annualized_return_pct": 14.01,
+      "benchmark_return_pct": 169.42,
+      "benchmark_annualized_return_pct": 29.61,
+      "sharpe_ratio": 0.89,
+      "annualized_volatility_pct": 16.09,
+      "max_drawdown_pct": -20.3,
+      "benchmark_max_drawdown_pct": -28.15,
+      "trades_count": 518,
+      "num_trades": 518,
+      "market_exposure_pct": 97.4,
+      "win_rate_pct": 50.1,
+      "transaction_cost_bps": 25.0,
+      "slippage_bps": 10.0,
+      "sessions_evaluated": 963
+    }
+  },
+  "bundle_name": "technical_only_v1",
+  "feature_names": [
+    "tech_dist_ema20_pct",
+    "tech_dist_ema50_pct",
+    "tech_dist_ema200_pct",
+    "tech_ema20_over_ema50",
+    "tech_ema50_over_ema200",
+    "tech_macd_line",
+    "tech_macd_signal",
+    "tech_macd_hist",
+    "tech_macd_hist_pct",
+    "tech_rsi_14",
+    "tech_bb_pctb",
+    "tech_bb_bandwidth",
+    "tech_atr_pct",
+    "tech_hist_vol_10d",
+    "tech_hist_vol_20d",
+    "tech_adx_14",
+    "tech_plus_di",
+    "tech_minus_di",
+    "tech_stoch_k",
+    "tech_stoch_d",
+    "tech_vol_ratio_20d",
+    "tech_obv_slope_20d",
+    "tech_ret_5d",
+    "tech_ret_10d",
+    "tech_ret_20d"
+  ],
+  "feature_count": 25,
+  "classifier_path": "classifier.json",
+  "regressor_path": "regressor.json"
+}

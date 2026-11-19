@@ -1,0 +1,129 @@
+{
+  "symbol": "NBP",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:49:22.191384",
+  "url": "https://dps.psx.com.pk/company/NBP",
+  "management": {
+    "CEO": "Imran Sarwar",
+    "Chairperson": "Naved Abid Khan",
+    "Company Secretary": "Mehnaz Salar (Acting)"
+  },
+  "announcements": [
+    {
+      "date": "Oct 29, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 28, 2026",
+      "title": "Financial Results for the Quarter Ended SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 28, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 27, 2026",
+      "title": "Financial Results for the half year ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Mark-up Earned": {
+      "2025": 781112992.0,
+      "2024": 1089414852.0,
+      "2023": 1024657648.0,
+      "2022": 503310285.0
+    },
+    "Total Income": {
+      "2025": 311744829.0,
+      "2024": 236314340.0,
+      "2023": 209354049.0,
+      "2022": 153510390.0
+    },
+    "Profit after Taxation": {
+      "2025": 85912384.0,
+      "2024": 26865744.0,
+      "2023": 51840462.0,
+      "2022": 30410300.0
+    },
+    "EPS": {
+      "2025": 40.38,
+      "2024": 12.63,
+      "2023": 24.37,
+      "2022": 14.29
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Mark-up Earned": {
+      "Q3 2026": 200893599.0,
+      "Q2 2026": 183431390.0,
+      "Q1 2026": 178278641.0,
+      "Q3 2025": 190390073.0
+    },
+    "Total Income": {
+      "Q3 2026": 65959371.0,
+      "Q2 2026": 66215284.0,
+      "Q1 2026": 61417430.0,
+      "Q3 2025": 75511533.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": 16483513.0,
+      "Q2 2026": 15682849.0,
+      "Q1 2026": 16724960.0,
+      "Q3 2025": 23162338.0
+    },
+    "EPS": {
+      "Q3 2026": 7.75,
+      "Q2 2026": 7.37,
+      "Q1 2026": 7.86,
+      "Q3 2025": 10.89
+    }
+  },
+  "ratios": {
+    "Net Profit Margin (%)": {
+      "2025": 11.0,
+      "2024": 2.47,
+      "2023": 5.06,
+      "2022": 6.04
+    },
+    "EPS Growth (%)": {
+      "2025": 219.71,
+      "2024": -48.17,
+      "2023": 70.54,
+      "2022": 8.59
+    },
+    "PEG": {
+      "2025": 0.03,
+      "2024": -0.11,
+      "2023": 0.02,
+      "2022": 0.19
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 173.32,
+    "var_pct": 14.5,
+    "haircut_pct": 17.5,
+    "pe_ttm": 5.391
+  },
+  "status": "success"
+}

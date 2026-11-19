@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-11-17T00:02:21.810762",
+  "quarantined_pseudo_symbols": [
+    "PSX_2002_FULL_DATA",
+    "PSX_2003_FULL_DATA",
+    "PSX_2004_FULL_DATA",
+    "PSX_2005_FULL_DATA",
+    "PSX_2006_FULL_DATA",
+    "PSX_2007_FULL_DATA",
+    "PSX_2008_FULL_DATA",
+    "PSX_2009_FULL_DATA",
+    "PSX_2010_FULL_DATA",
+    "PSX_2011_FULL_DATA",
+    "PSX_2012_FULL_DATA",
+    "PSX_2013_FULL_DATA",
+    "PSX_2014_FULL_DATA",
+    "PSX_2015_FULL_DATA",
+    "PSX_2016_FULL_DATA",
+    "PSX_2017_FULL_DATA",
+    "PSX_2018_FULL_DATA",
+    "PSX_2019_FULL_DATA",
+    "PSX_2020_FULL_DATA",
+    "PSX_2021_FULL_DATA",
+    "PSX_2022_FULL_DATA",
+    "PSX_2023_FULL_DATA",
+    "PSX_2024_FULL_DATA",
+    "PSX_2025_FULL_DATA",
+    "PSX_2026_FULL_DATA",
+    "SARMAAYA_ALL_HISTORICAL_DATA"
+  ],
+  "quarantined_empty_fundamental_symbols": [
+    "AKDCL",
+    "COTT",
+    "INMF",
+    "JOVC",
+    "MUKT",
+    "NMFL",
+    "TREI",
+    "USMT"
+  ],
+  "quarantined_price_adjustments": {
+    "policy": "Revert unverified heuristic split adjustments to authentic raw OHLCV",
+    "reason": "13 cash dividends insufficient to adjust 26 years; heuristic drops (-30% to -85%) risk misclassifying crashes as splits."
+  },
+  "quarantined_fabricated_ratios": {
+    "policy": "Strictly prohibit revenue * 1.5 total assets / 0.75 total liabilities approximations",
+    "reason": "Income-only statements must evaluate income metrics (P/E, P/S, Net Margin); balance sheet ratios require authentic reported equity."
+  }
+}

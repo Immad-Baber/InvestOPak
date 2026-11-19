@@ -1,0 +1,572 @@
+{
+  "SYS": {
+    "forecast": {
+      "direction": "Bullish",
+      "direction_code": 2,
+      "confidence_pct": 58.9,
+      "expected_return_pct": 55.39,
+      "baseline_return_pct": 3.14
+    },
+    "disagreement": false,
+    "ood_features": [
+      {
+        "feature": "tech_dist_ema20_pct",
+        "display_name": "Distance to 20 EMA (%)",
+        "current_value": -42.59,
+        "train_median": -0.51,
+        "train_p1": -31.45,
+        "train_p99": 33.87,
+        "z_score": -4.27,
+        "shap_return_impact": 49.671
+      },
+      {
+        "feature": "tech_ret_10d",
+        "display_name": "10-Day Return (%)",
+        "current_value": -72.34,
+        "train_median": -0.49,
+        "train_p1": -32.3,
+        "train_p99": 65.5,
+        "z_score": -4.44,
+        "shap_return_impact": 5.023
+      },
+      {
+        "feature": "tech_atr_pct",
+        "display_name": "ATR Volatility (%)",
+        "current_value": 26.58,
+        "train_median": 3.97,
+        "train_p1": 1.26,
+        "train_p99": 30.0,
+        "z_score": 4.15,
+        "shap_return_impact": 2.659
+      },
+      {
+        "feature": "tech_macd_hist_pct",
+        "display_name": "MACD Histogram (%)",
+        "current_value": -25.09,
+        "train_median": -0.0,
+        "train_p1": -4.76,
+        "train_p99": 3.73,
+        "z_score": -14.24,
+        "shap_return_impact": -1.868
+      },
+      {
+        "feature": "tech_vol_ratio_20d",
+        "display_name": "Volume vs 20-Day SMA",
+        "current_value": 0.0,
+        "train_median": 0.64,
+        "train_p1": 0.0,
+        "train_p99": 6.99,
+        "z_score": -0.76,
+        "shap_return_impact": 0.975
+      },
+      {
+        "feature": "tech_stoch_d",
+        "display_name": "Stochastic %D",
+        "current_value": 1.6,
+        "train_median": 43.67,
+        "train_p1": 2.49,
+        "train_p99": 95.81,
+        "z_score": -1.66,
+        "shap_return_impact": -0.611
+      },
+      {
+        "feature": "tech_hist_vol_10d",
+        "display_name": "10-Day Historical Volatility",
+        "current_value": 708.62,
+        "train_median": 38.78,
+        "train_p1": 8.19,
+        "train_p99": 200.0,
+        "z_score": 14.09,
+        "shap_return_impact": -0.427
+      },
+      {
+        "feature": "tech_hist_vol_20d",
+        "display_name": "20-Day Historical Volatility",
+        "current_value": 692.56,
+        "train_median": 40.72,
+        "train_p1": 10.95,
+        "train_p99": 200.0,
+        "z_score": 13.49,
+        "shap_return_impact": -0.315
+      },
+      {
+        "feature": "tech_bb_bandwidth",
+        "display_name": "Bollinger Bandwidth",
+        "current_value": 2.63,
+        "train_median": 16.24,
+        "train_p1": 3.35,
+        "train_p99": 100.0,
+        "z_score": -0.96,
+        "shap_return_impact": 0.29
+      }
+    ],
+    "top_positive": [
+      {
+        "feature": "tech_dist_ema20_pct",
+        "display_name": "Distance to 20 EMA (%)",
+        "category": "Trend",
+        "value": -42.58555709901334,
+        "return_impact_pct": 49.671,
+        "direction_impact": 0.491,
+        "abs_impact": 49.67070770263672
+      },
+      {
+        "feature": "tech_dist_ema50_pct",
+        "display_name": "Distance to 50 EMA (%)",
+        "category": "Trend",
+        "value": -35.93914374755819,
+        "return_impact_pct": 5.291,
+        "direction_impact": 0.109,
+        "abs_impact": 5.290963649749756
+      },
+      {
+        "feature": "tech_ret_10d",
+        "display_name": "10-Day Return (%)",
+        "category": "Momentum",
+        "value": -72.34016858681738,
+        "return_impact_pct": 5.023,
+        "direction_impact": 0.037,
+        "abs_impact": 5.0231428146362305
+      }
+    ],
+    "top_negative": [
+      {
+        "feature": "tech_bb_pctb",
+        "display_name": "Bollinger %B",
+        "category": "Volatility & Volume",
+        "value": 0.3172240192016941,
+        "return_impact_pct": -5.163,
+        "direction_impact": 0.002,
+        "abs_impact": 5.16264533996582
+      },
+      {
+        "feature": "tech_adx_14",
+        "display_name": "Trend Strength (ADX 14)",
+        "category": "Trend",
+        "value": 43.47674847402987,
+        "return_impact_pct": -4.617,
+        "direction_impact": -0.01,
+        "abs_impact": 4.616709232330322
+      },
+      {
+        "feature": "tech_ema50_over_ema200",
+        "display_name": "EMA 50/200 Ratio",
+        "category": "Trend",
+        "value": 0.0837912313913789,
+        "return_impact_pct": -2.581,
+        "direction_impact": 0.009,
+        "abs_impact": 2.5811028480529785
+      }
+    ]
+  },
+  "UCAPM": {
+    "forecast": {
+      "direction": "Bearish",
+      "direction_code": 0,
+      "confidence_pct": 47.3,
+      "expected_return_pct": -7.21,
+      "baseline_return_pct": 3.14
+    },
+    "disagreement": false,
+    "ood_features": [
+      {
+        "feature": "tech_hist_vol_20d",
+        "display_name": "20-Day Historical Volatility",
+        "current_value": 781.9,
+        "train_median": 40.72,
+        "train_p1": 10.95,
+        "train_p99": 200.0,
+        "z_score": 15.38,
+        "shap_return_impact": -5.005
+      },
+      {
+        "feature": "tech_hist_vol_10d",
+        "display_name": "10-Day Historical Volatility",
+        "current_value": 974.68,
+        "train_median": 38.78,
+        "train_p1": 8.19,
+        "train_p99": 200.0,
+        "z_score": 19.81,
+        "shap_return_impact": -4.438
+      },
+      {
+        "feature": "tech_dist_ema20_pct",
+        "display_name": "Distance to 20 EMA (%)",
+        "current_value": 81.39,
+        "train_median": -0.51,
+        "train_p1": -31.45,
+        "train_p99": 33.87,
+        "z_score": 8.14,
+        "shap_return_impact": -3.673
+      },
+      {
+        "feature": "tech_plus_di",
+        "display_name": "Positive Direction (+DI)",
+        "current_value": 82.74,
+        "train_median": 23.7,
+        "train_p1": 2.76,
+        "train_p99": 59.07,
+        "z_score": 4.41,
+        "shap_return_impact": -1.747
+      },
+      {
+        "feature": "tech_dist_ema50_pct",
+        "display_name": "Distance to 50 EMA (%)",
+        "current_value": 165.97,
+        "train_median": -0.94,
+        "train_p1": -39.0,
+        "train_p99": 49.05,
+        "z_score": 11.75,
+        "shap_return_impact": -1.649
+      },
+      {
+        "feature": "tech_ret_10d",
+        "display_name": "10-Day Return (%)",
+        "current_value": 797.14,
+        "train_median": -0.49,
+        "train_p1": -32.3,
+        "train_p99": 65.5,
+        "z_score": 48.01,
+        "shap_return_impact": 1.014
+      },
+      {
+        "feature": "tech_dist_ema200_pct",
+        "display_name": "Distance to 200 EMA (%)",
+        "current_value": 284.48,
+        "train_median": -3.52,
+        "train_p1": -57.93,
+        "train_p99": 83.64,
+        "z_score": 11.34,
+        "shap_return_impact": 0.693
+      },
+      {
+        "feature": "tech_ret_20d",
+        "display_name": "20-Day Momentum (%)",
+        "current_value": 392.55,
+        "train_median": -0.82,
+        "train_p1": -38.38,
+        "train_p99": 91.84,
+        "z_score": 17.6,
+        "shap_return_impact": -0.456
+      },
+      {
+        "feature": "tech_macd_hist_pct",
+        "display_name": "MACD Histogram (%)",
+        "current_value": 8.52,
+        "train_median": -0.0,
+        "train_p1": -4.76,
+        "train_p99": 3.73,
+        "z_score": 4.88,
+        "shap_return_impact": -0.056
+      },
+      {
+        "feature": "tech_bb_bandwidth",
+        "display_name": "Bollinger Bandwidth",
+        "current_value": 3.34,
+        "train_median": 16.24,
+        "train_p1": 3.35,
+        "train_p99": 100.0,
+        "z_score": -0.93,
+        "shap_return_impact": 0.015
+      }
+    ],
+    "top_positive": [
+      {
+        "feature": "tech_rsi_14",
+        "display_name": "Relative Strength Index (RSI 14)",
+        "category": "Momentum",
+        "value": 86.74115216950607,
+        "return_impact_pct": 4.473,
+        "direction_impact": -0.029,
+        "abs_impact": 4.473181247711182
+      },
+      {
+        "feature": "tech_atr_pct",
+        "display_name": "ATR Volatility (%)",
+        "category": "Volatility & Volume",
+        "value": 6.789301552121435,
+        "return_impact_pct": 2.803,
+        "direction_impact": 0.048,
+        "abs_impact": 2.8031833171844482
+      },
+      {
+        "feature": "tech_ema50_over_ema200",
+        "display_name": "EMA 50/200 Ratio",
+        "category": "Trend",
+        "value": 0.4455991680167588,
+        "return_impact_pct": 1.014,
+        "direction_impact": -0.017,
+        "abs_impact": 1.0136520862579346
+      }
+    ],
+    "top_negative": [
+      {
+        "feature": "tech_hist_vol_20d",
+        "display_name": "20-Day Historical Volatility",
+        "category": "Volatility & Volume",
+        "value": 781.9006938308802,
+        "return_impact_pct": -5.005,
+        "direction_impact": 0.071,
+        "abs_impact": 5.0046210289001465
+      },
+      {
+        "feature": "tech_hist_vol_10d",
+        "display_name": "10-Day Historical Volatility",
+        "category": "Volatility & Volume",
+        "value": 974.6798726216655,
+        "return_impact_pct": -4.438,
+        "direction_impact": 0.033,
+        "abs_impact": 4.438134670257568
+      },
+      {
+        "feature": "tech_dist_ema20_pct",
+        "display_name": "Distance to 20 EMA (%)",
+        "category": "Trend",
+        "value": 81.39313655880325,
+        "return_impact_pct": -3.673,
+        "direction_impact": 0.18,
+        "abs_impact": 3.672898054122925
+      }
+    ]
+  },
+  "OGDC": {
+    "forecast": {
+      "direction": "Bearish",
+      "direction_code": 0,
+      "confidence_pct": 45.3,
+      "expected_return_pct": -6.41,
+      "baseline_return_pct": 3.14
+    },
+    "disagreement": false,
+    "ood_features": [
+      {
+        "feature": "tech_hist_vol_10d",
+        "display_name": "10-Day Historical Volatility",
+        "current_value": 288.42,
+        "train_median": 38.78,
+        "train_p1": 8.19,
+        "train_p99": 200.0,
+        "z_score": 5.06,
+        "shap_return_impact": -4.929
+      },
+      {
+        "feature": "tech_hist_vol_20d",
+        "display_name": "20-Day Historical Volatility",
+        "current_value": 304.75,
+        "train_median": 40.72,
+        "train_p1": 10.95,
+        "train_p99": 200.0,
+        "z_score": 5.27,
+        "shap_return_impact": -1.117
+      },
+      {
+        "feature": "tech_macd_hist_pct",
+        "display_name": "MACD Histogram (%)",
+        "current_value": 4.6,
+        "train_median": -0.0,
+        "train_p1": -4.76,
+        "train_p99": 3.73,
+        "z_score": 2.65,
+        "shap_return_impact": -0.202
+      },
+      {
+        "feature": "tech_stoch_d",
+        "display_name": "Stochastic %D",
+        "current_value": 97.44,
+        "train_median": 43.67,
+        "train_p1": 2.49,
+        "train_p99": 95.81,
+        "z_score": 1.96,
+        "shap_return_impact": 0.163
+      },
+      {
+        "feature": "tech_vol_ratio_20d",
+        "display_name": "Volume vs 20-Day SMA",
+        "current_value": 0.0,
+        "train_median": 0.64,
+        "train_p1": 0.0,
+        "train_p99": 6.99,
+        "z_score": -0.76,
+        "shap_return_impact": 0.161
+      },
+      {
+        "feature": "tech_ret_10d",
+        "display_name": "10-Day Return (%)",
+        "current_value": 88.52,
+        "train_median": -0.49,
+        "train_p1": -32.3,
+        "train_p99": 65.5,
+        "z_score": 5.27,
+        "shap_return_impact": 0.098
+      },
+      {
+        "feature": "tech_bb_bandwidth",
+        "display_name": "Bollinger Bandwidth",
+        "current_value": 1.04,
+        "train_median": 16.24,
+        "train_p1": 3.35,
+        "train_p99": 100.0,
+        "z_score": -1.03,
+        "shap_return_impact": 0.011
+      }
+    ],
+    "top_positive": [
+      {
+        "feature": "tech_minus_di",
+        "display_name": "Negative Direction (-DI)",
+        "category": "Trend",
+        "value": 30.240366110257625,
+        "return_impact_pct": 0.455,
+        "direction_impact": 0.044,
+        "abs_impact": 0.4545272886753082
+      },
+      {
+        "feature": "tech_ret_20d",
+        "display_name": "20-Day Momentum (%)",
+        "category": "Momentum",
+        "value": 1.8914738673712739,
+        "return_impact_pct": 0.312,
+        "direction_impact": 0.009,
+        "abs_impact": 0.312445729970932
+      },
+      {
+        "feature": "tech_ema50_over_ema200",
+        "display_name": "EMA 50/200 Ratio",
+        "category": "Trend",
+        "value": -0.029148973199147443,
+        "return_impact_pct": 0.164,
+        "direction_impact": 0.002,
+        "abs_impact": 0.1642407774925232
+      }
+    ],
+    "top_negative": [
+      {
+        "feature": "tech_hist_vol_10d",
+        "display_name": "10-Day Historical Volatility",
+        "category": "Volatility & Volume",
+        "value": 288.4206339662946,
+        "return_impact_pct": -4.929,
+        "direction_impact": 0.023,
+        "abs_impact": 4.929347991943359
+      },
+      {
+        "feature": "tech_dist_ema20_pct",
+        "display_name": "Distance to 20 EMA (%)",
+        "category": "Trend",
+        "value": 14.996209367059596,
+        "return_impact_pct": -1.781,
+        "direction_impact": 0.17,
+        "abs_impact": 1.7813999652862549
+      },
+      {
+        "feature": "tech_hist_vol_20d",
+        "display_name": "20-Day Historical Volatility",
+        "category": "Volatility & Volume",
+        "value": 304.7527838847446,
+        "return_impact_pct": -1.117,
+        "direction_impact": 0.042,
+        "abs_impact": 1.117148995399475
+      }
+    ]
+  },
+  "DOL": {
+    "forecast": {
+      "direction": "Bearish",
+      "direction_code": 0,
+      "confidence_pct": 47.0,
+      "expected_return_pct": 0.19,
+      "baseline_return_pct": 3.14
+    },
+    "disagreement": true,
+    "ood_features": [
+      {
+        "feature": "tech_hist_vol_20d",
+        "display_name": "20-Day Historical Volatility",
+        "current_value": 214.85,
+        "train_median": 40.72,
+        "train_p1": 10.95,
+        "train_p99": 200.0,
+        "z_score": 3.36,
+        "shap_return_impact": -0.987
+      },
+      {
+        "feature": "tech_ret_10d",
+        "display_name": "10-Day Return (%)",
+        "current_value": 53.38,
+        "train_median": -0.49,
+        "train_p1": -32.3,
+        "train_p99": 65.5,
+        "z_score": 3.15,
+        "shap_return_impact": 0.096
+      },
+      {
+        "feature": "tech_bb_bandwidth",
+        "display_name": "Bollinger Bandwidth",
+        "current_value": 0.77,
+        "train_median": 16.24,
+        "train_p1": 3.35,
+        "train_p99": 100.0,
+        "z_score": -1.05,
+        "shap_return_impact": 0.017
+      }
+    ],
+    "top_positive": [
+      {
+        "feature": "tech_hist_vol_10d",
+        "display_name": "10-Day Historical Volatility",
+        "category": "Volatility & Volume",
+        "value": 157.90793625445045,
+        "return_impact_pct": 0.572,
+        "direction_impact": 0.033,
+        "abs_impact": 0.5724294185638428
+      },
+      {
+        "feature": "tech_minus_di",
+        "display_name": "Negative Direction (-DI)",
+        "category": "Trend",
+        "value": 24.774650325542172,
+        "return_impact_pct": 0.189,
+        "direction_impact": 0.001,
+        "abs_impact": 0.18911972641944885
+      },
+      {
+        "feature": "tech_ema50_over_ema200",
+        "display_name": "EMA 50/200 Ratio",
+        "category": "Trend",
+        "value": -0.05575405099069852,
+        "return_impact_pct": 0.185,
+        "direction_impact": -0.004,
+        "abs_impact": 0.18526878952980042
+      }
+    ],
+    "top_negative": [
+      {
+        "feature": "tech_hist_vol_20d",
+        "display_name": "20-Day Historical Volatility",
+        "category": "Volatility & Volume",
+        "value": 214.84633663152982,
+        "return_impact_pct": -0.987,
+        "direction_impact": 0.03,
+        "abs_impact": 0.9868863224983215
+      },
+      {
+        "feature": "tech_dist_ema20_pct",
+        "display_name": "Distance to 20 EMA (%)",
+        "category": "Trend",
+        "value": 10.162362441693567,
+        "return_impact_pct": -0.641,
+        "direction_impact": 0.14,
+        "abs_impact": 0.640568196773529
+      },
+      {
+        "feature": "tech_dist_ema200_pct",
+        "display_name": "Distance to 200 EMA (%)",
+        "category": "Trend",
+        "value": 1.0821241902706527,
+        "return_impact_pct": -0.548,
+        "direction_impact": 0.012,
+        "abs_impact": 0.5480573177337646
+      }
+    ]
+  }
+}

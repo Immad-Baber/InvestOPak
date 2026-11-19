@@ -1,0 +1,92 @@
+{
+  "symbol": "DAWH",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:47.439860",
+  "url": "https://dps.psx.com.pk/company/DAWH",
+  "management": {
+    "CEO": "Mohammad Shamoon Chaudry",
+    "Chairperson": "Hussain Dawood",
+    "Company Secretary": "Imran Chagani"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2024",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2024",
+      "title": "Financial Results for the Quarter Ended September 30, 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 29, 2024",
+      "title": "Transmission of Quarterly Report for the Period Ended June 30, 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 23, 2024",
+      "title": "Financial Results for the Quarter Ended June 30, 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2024",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31, 2024",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0,
+      "2020": 2020.0
+    },
+    "Sales": {
+      "2023": "",
+      "2022": "",
+      "2021": "",
+      "2020": ""
+    },
+    "Total Income": {
+      "2023": 14881160.0,
+      "2022": 6222433.0,
+      "2021": 6012505.0,
+      "2020": 6970128.0
+    },
+    "Profit after Taxation": {
+      "2023": 10349773.0,
+      "2022": 3692274.0,
+      "2021": 3980848.0,
+      "2020": 3727994.0
+    },
+    "EPS": {
+      "2023": 21.5,
+      "2022": 7.67,
+      "2021": 8.27,
+      "2020": 7.75
+    },
+    "Net Profit Margin (%)": {
+      "2023": 69.55,
+      "2022": 59.34,
+      "2021": 66.21,
+      "2020": 53.49
+    },
+    "EPS Growth (%)": {
+      "2023": 180.31,
+      "2022": "(7.26)",
+      "2021": 6.71,
+      "2020": "(22.65)"
+    },
+    "PEG": {
+      "2023": 0.03,
+      "2022": "(1.70)",
+      "2021": 1.72,
+      "2020": "(0.69)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

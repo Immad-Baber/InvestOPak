@@ -1,0 +1,2 @@
+symbol,date,open,high,low,close,volume,source,raw_close,raw_open,raw_high,raw_low,adj_factor,adj_open,adj_high,adj_low,adj_close
+P01GIS300426,2025-07-17,92.4,92.4,92.4,92.4,25000000.0,postgresql,92.4,92.4,92.4,92.4,1.0,92.4,92.4,92.4,92.4

@@ -1,0 +1,129 @@
+{
+  "symbol": "MCB",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:17.433384",
+  "url": "https://dps.psx.com.pk/company/MCB",
+  "management": {
+    "CEO": "Muhammad Nauman Chughtai",
+    "Chairperson": "Mian Mohammad Mansha",
+    "Company Secretary": "Farid Ahmad"
+  },
+  "announcements": [
+    {
+      "date": "Oct 29, 2026",
+      "title": "MCB | MCB Bank Limited Transmission of Quarterly Report for the Period Ended 30th September 2026",
+      "document": "/download/attachment/287767-1.pdf"
+    },
+    {
+      "date": "Oct 22, 2026",
+      "title": "FINANCIAL RESULTS FOR THE THIRD QUARTER ENDED SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 25, 2026",
+      "title": "Transmission of Half Yearly Financial Statements for the period ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 6, 2026",
+      "title": "FINANCIAL RESULTS FOR THE HALF YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Mark-up Earned": {
+      "2025": 293830465.0,
+      "2024": 367020252.0,
+      "2023": 328057196.0,
+      "2022": 200763193.0
+    },
+    "Total Income": {
+      "2025": 181404200.0,
+      "2024": 186526748.0,
+      "2023": 180616647.0,
+      "2022": 111769136.0
+    },
+    "Profit after Taxation": {
+      "2025": 54195134.0,
+      "2024": 57614510.0,
+      "2023": 59631097.0,
+      "2022": 32740935.0
+    },
+    "EPS": {
+      "2025": 45.73,
+      "2024": 48.62,
+      "2023": 50.32,
+      "2022": 27.63
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Mark-up Earned": {
+      "Q3 2026": 81080677.0,
+      "Q2 2026": 74210154.0,
+      "Q1 2026": 72350273.0,
+      "Q3 2025": 76610728.0
+    },
+    "Total Income": {
+      "Q3 2026": 50382501.0,
+      "Q2 2026": 47236350.0,
+      "Q1 2026": 46720528.0,
+      "Q3 2025": 45956796.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": 14939754.0,
+      "Q2 2026": 13674336.0,
+      "Q1 2026": 12800695.0,
+      "Q3 2025": 13791825.0
+    },
+    "EPS": {
+      "Q3 2026": 12.61,
+      "Q2 2026": 11.54,
+      "Q1 2026": 10.8,
+      "Q3 2025": 11.64
+    }
+  },
+  "ratios": {
+    "Net Profit Margin (%)": {
+      "2025": 18.44,
+      "2024": 15.7,
+      "2023": 18.18,
+      "2022": 16.31
+    },
+    "EPS Growth (%)": {
+      "2025": -5.94,
+      "2024": -3.38,
+      "2023": 82.12,
+      "2022": 6.27
+    },
+    "PEG": {
+      "2025": -1.4,
+      "2024": -1.71,
+      "2023": 0.04,
+      "2022": 0.67
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 409.12,
+    "var_pct": 11.5,
+    "haircut_pct": 15.0,
+    "pe_ttm": 8.911
+  },
+  "status": "success"
+}

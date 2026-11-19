@@ -1,0 +1,123 @@
+{
+  "symbol": "AGP",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:40.717012",
+  "url": "https://dps.psx.com.pk/company/AGP",
+  "management": {
+    "CEO": "Muhammad Kamran Nasir",
+    "Chairperson": "Tariq Moinuddin Khan",
+    "Company Secretary": "Muhammad Asad Khan"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2026",
+      "title": "Financial Results for the Quarter Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 28, 2026",
+      "title": "Transmission of Half Yearly Report for the Period Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 24, 2026",
+      "title": "Financial Results for the Half Year Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "May 25, 2026",
+      "title": "Notice of Corporate Briefing Session for the Period Ended March 31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Sales": {
+      "2025": 20545689.0,
+      "2024": 18543808.0,
+      "2023": 13857770.0,
+      "2022": 10262015.0
+    },
+    "Profit after Taxation": {
+      "2025": 2360314.0,
+      "2024": 2083581.0,
+      "2023": 1190186.0,
+      "2022": 1428034.0
+    },
+    "EPS": {
+      "2025": 8.43,
+      "2024": 7.44,
+      "2023": 4.25,
+      "2022": 5.1
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Sales": {
+      "Q3 2026": 4235441.0,
+      "Q2 2026": 3746990.0,
+      "Q1 2026": 5386574.0,
+      "Q3 2025": 5586805.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": 314611.0,
+      "Q2 2026": 318913.0,
+      "Q1 2026": 556924.0,
+      "Q3 2025": 671271.0
+    },
+    "EPS": {
+      "Q3 2026": 1.13,
+      "Q2 2026": 1.14,
+      "Q1 2026": 1.99,
+      "Q3 2025": 2.4
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2025": 48.62,
+      "2024": 47.84,
+      "2023": 44.32,
+      "2022": 50.89
+    },
+    "Net Profit Margin (%)": {
+      "2025": 11.49,
+      "2024": 11.24,
+      "2023": 8.59,
+      "2022": 13.92
+    },
+    "EPS Growth (%)": {
+      "2025": 13.31,
+      "2024": 75.06,
+      "2023": -16.67,
+      "2022": -8.77
+    },
+    "PEG": {
+      "2025": 1.81,
+      "2024": 0.3,
+      "2023": -0.99,
+      "2022": -1.45
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 156.37,
+    "var_pct": 13.5,
+    "haircut_pct": 17.5,
+    "pe_ttm": 24.331
+  },
+  "status": "success"
+}

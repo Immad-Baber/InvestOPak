@@ -1,0 +1,68 @@
+{
+  "symbol": "PMI",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:45.647064",
+  "url": "https://dps.psx.com.pk/company/PMI",
+  "management": {
+    "CEO": "Saif Tariq",
+    "Chairperson": "Faraz Akhtar Zaidi",
+    "Company Secretary": "Syed Shahid Owais"
+  },
+  "announcements": [
+    {
+      "date": "Apr 29, 2025",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2025",
+      "title": "Financial Results for the Quarter Ended March 31, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 27, 2025",
+      "title": "Transmission of Quarterly Report for the Period Ended December 31, 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 27, 2025",
+      "title": "Financial Results for the Half Year Ended December 31, 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2024",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2024",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0
+    },
+    "Profit after Taxation": {
+      "2024": 61696.0,
+      "2023": 98545.0,
+      "2022": 20639.0,
+      "2021": 9376.0
+    },
+    "EPS Growth (%)": {
+      "2024": "(36.84)",
+      "2023": 375.0,
+      "2022": 45.45,
+      "2021": 283.33
+    },
+    "PEG": {
+      "2024": "(0.11)",
+      "2023": 0.0,
+      "2022": 0.21,
+      "2021": 0.08
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

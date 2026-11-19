@@ -1,0 +1,123 @@
+{
+  "symbol": "THALL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:56:22.146960",
+  "url": "https://dps.psx.com.pk/company/THALL",
+  "management": {
+    "CEO": "Muhammad Tayyab Ahmad Tareen",
+    "Chairperson": "Imran Ali Habib",
+    "Company Secretary": "Sameer Amlani"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2026",
+      "title": "Financial Results for the Quarter Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 29, 2026",
+      "title": "Transmission of Annual Report for the Year Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 7, 2026",
+      "title": "Financial Results for the Year Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended March  31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 35956856.0,
+      "2025": 29611916.0,
+      "2024": 26550600.0,
+      "2023": 31925003.0
+    },
+    "Profit after Taxation": {
+      "2026": 8357254.0,
+      "2025": 2557725.0,
+      "2024": 2190428.0,
+      "2023": 2750759.0
+    },
+    "EPS": {
+      "2026": 103.14,
+      "2025": 31.57,
+      "2024": 27.03,
+      "2023": 33.95
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 9724446.0,
+      "Q3 2026": 8341286.0,
+      "Q2 2026": 9133146.0,
+      "Q1 2026": 9478415.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 2461501.0,
+      "Q3 2026": 3930914.0,
+      "Q2 2026": 4450615.0,
+      "Q1 2026": 182275.0
+    },
+    "EPS": {
+      "Q1 2027": 30.38,
+      "Q3 2026": 48.51,
+      "Q2 2026": 54.93,
+      "Q1 2026": 2.25
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 10.01,
+      "2025": 10.24,
+      "2024": 10.53,
+      "2023": 13.83
+    },
+    "Net Profit Margin (%)": {
+      "2026": 23.24,
+      "2025": 8.64,
+      "2024": 8.25,
+      "2023": 8.62
+    },
+    "EPS Growth (%)": {
+      "2026": 226.7,
+      "2025": 16.8,
+      "2024": -20.38,
+      "2023": -35.38
+    },
+    "PEG": {
+      "2026": 0.03,
+      "2025": 0.75,
+      "2024": -0.88,
+      "2023": -0.13
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 545.0,
+    "var_pct": 19.5,
+    "haircut_pct": 30.0,
+    "pe_ttm": 4.101
+  },
+  "status": "success"
+}

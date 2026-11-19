@@ -1,0 +1,129 @@
+{
+  "symbol": "BAHL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:49:19.942897",
+  "url": "https://dps.psx.com.pk/company/BAHL",
+  "management": {
+    "CEO": "Mansoor Ali Khan",
+    "Chairperson": "Abbas D. Habib",
+    "Company Secretary": "Mohammad Taqi Lakhani"
+  },
+  "announcements": [
+    {
+      "date": "Oct 29, 2026",
+      "title": "BAHL-Transmission of Quarterly Report for the period ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 23, 2026",
+      "title": "BAHL - Notice of Book Closure For Entitlement of 3rd Interim Cash Dividend For the Quarter Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 22, 2026",
+      "title": "BAHL - FINANCIAL RESULTS FOR THE NINE MONTHS ENDED SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 28, 2026",
+      "title": "BAHL - TRANSMISSION OF HALF YEARLY REPORT FOR THE PERIOD ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 24, 2026",
+      "title": "BAHL - Notice of Book Closure For Entitlement of 2nd Interim Cash Dividend for the Half Year Ended June 30, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Mark-up Earned": {
+      "2025": 337140672.0,
+      "2024": 478031023.0,
+      "2023": 373902458.0,
+      "2022": 200920884.0
+    },
+    "Total Income": {
+      "2025": 159066328.0,
+      "2024": 181732014.0,
+      "2023": 147374866.0,
+      "2022": 98515101.0
+    },
+    "Profit after Taxation": {
+      "2025": 30637408.0,
+      "2024": 39862187.0,
+      "2023": 35319375.0,
+      "2022": 16570229.0
+    },
+    "EPS": {
+      "2025": 27.57,
+      "2024": 35.87,
+      "2023": 31.78,
+      "2022": 14.91
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Mark-up Earned": {
+      "Q3 2026": 93524690.0,
+      "Q2 2026": 84932139.0,
+      "Q1 2026": 82528369.0,
+      "Q3 2025": 82427674.0
+    },
+    "Total Income": {
+      "Q3 2026": 41803071.0,
+      "Q2 2026": 43629234.0,
+      "Q1 2026": 40010582.0,
+      "Q3 2025": 38805983.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": 8453855.0,
+      "Q2 2026": 8002254.0,
+      "Q1 2026": 7088194.0,
+      "Q3 2025": 5084366.0
+    },
+    "EPS": {
+      "Q3 2026": 7.61,
+      "Q2 2026": 7.2,
+      "Q1 2026": 6.38,
+      "Q3 2025": 5.46
+    }
+  },
+  "ratios": {
+    "Net Profit Margin (%)": {
+      "2025": 9.09,
+      "2024": 8.34,
+      "2023": 9.45,
+      "2022": 8.25
+    },
+    "EPS Growth (%)": {
+      "2025": -23.14,
+      "2024": 12.87,
+      "2023": 113.15,
+      "2022": -11.41
+    },
+    "PEG": {
+      "2025": -0.29,
+      "2024": 0.28,
+      "2023": 0.02,
+      "2022": -0.32
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 167.43,
+    "var_pct": 10.5,
+    "haircut_pct": 15.0,
+    "pe_ttm": 6.721
+  },
+  "status": "success"
+}

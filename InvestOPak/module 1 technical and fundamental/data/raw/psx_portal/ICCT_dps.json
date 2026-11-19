@@ -1,0 +1,92 @@
+{
+  "symbol": "ICCT",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:44:21.646046",
+  "url": "https://dps.psx.com.pk/company/ICCT",
+  "management": {
+    "CEO": "Mr.Javaid S. Siddiqi",
+    "Chairman": "Mr.Pervaiz S.Siddiqi",
+    "Company Secretary": "Mr.Shahid Ali Ahmad"
+  },
+  "announcements": [
+    {
+      "date": "Jun 10, 2020",
+      "title": "Transmission of Quarterly Report for the Period Ended  2020-03-31",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jun 2, 2020",
+      "title": "Financial Results for the Quarter Ended  2020-03-31",
+      "document": "javascript:"
+    },
+    {
+      "date": "Mar 13, 2020",
+      "title": "Transmission of Quarterly Report for the Period Ended  2019-12-31",
+      "document": "javascript:"
+    },
+    {
+      "date": "Mar 4, 2020",
+      "title": "Financial Results for the Quarter Ended  2019-12-31",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 4, 2020",
+      "title": "Transmission of Quarterly Report for the Period Ended 2019-09-30",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2019": 2019.0,
+      "2018": 2018.0,
+      "2017": 2017.0,
+      "2016": 2016.0
+    },
+    "Sales": {
+      "2019": 23462.0,
+      "2018": 15363.0,
+      "2017": 9910.0,
+      "2016": 443604.0
+    },
+    "Profit after Taxation": {
+      "2019": 4393.0,
+      "2018": 16034.0,
+      "2017": 4739.0,
+      "2016": ""
+    },
+    "EPS": {
+      "2019": 0.15,
+      "2018": 0.53,
+      "2017": 0.16,
+      "2016": ""
+    },
+    "Gross Profit Margin (%)": {
+      "2019": 51.64,
+      "2018": 20.87,
+      "2017": 100.0,
+      "2016": "(29.45)"
+    },
+    "Net Profit Margin (%)": {
+      "2019": 18.72,
+      "2018": 104.36,
+      "2017": 47.82,
+      "2016": ""
+    },
+    "EPS Growth (%)": {
+      "2019": "(71.70)",
+      "2018": 231.25,
+      "2017": "",
+      "2016": ""
+    },
+    "PEG": {
+      "2019": "(0.18)",
+      "2018": 0.02,
+      "2017": "",
+      "2016": ""
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

@@ -1,0 +1,123 @@
+{
+  "symbol": "DGKC",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:14.438631",
+  "url": "https://dps.psx.com.pk/company/DGKC",
+  "management": {
+    "CEO": "Raza Mansha",
+    "Chairperson": "Naz Mansha",
+    "Company Secretary": "Khalid Mahmood Chohan"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the period ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2026",
+      "title": "Financial Results for the 1st Quarter ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 27, 2026",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2026",
+      "title": "Financial Results for the 3rd Quarter ended March 31, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 27, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended December 31, 2025",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 79562656.0,
+      "2025": 71892837.0,
+      "2024": 66038689.0,
+      "2023": 64983821.0
+    },
+    "Profit after Taxation": {
+      "2026": 11425385.0,
+      "2025": 8675059.0,
+      "2024": 542396.0,
+      "2023": -3635976.0
+    },
+    "EPS": {
+      "2026": 26.08,
+      "2025": 19.8,
+      "2024": 1.24,
+      "2023": -8.3
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 22961889.0,
+      "Q3 2026": 19996880.0,
+      "Q2 2026": 20781561.0,
+      "Q1 2026": 19808162.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 2323198.0,
+      "Q3 2026": 2500968.0,
+      "Q2 2026": 3694386.0,
+      "Q1 2026": 2159956.0
+    },
+    "EPS": {
+      "Q1 2027": 5.3,
+      "Q3 2026": 5.71,
+      "Q2 2026": 8.43,
+      "Q1 2026": 4.93
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 26.06,
+      "2025": 25.74,
+      "2024": 15.94,
+      "2023": 14.7
+    },
+    "Net Profit Margin (%)": {
+      "2026": 14.36,
+      "2025": 12.07,
+      "2024": 0.82,
+      "2023": -5.6
+    },
+    "EPS Growth (%)": {
+      "2026": 31.72,
+      "2025": 1496.77,
+      "2024": 114.94,
+      "2023": -222.42
+    },
+    "PEG": {
+      "2026": 0.27,
+      "2025": 0.01,
+      "2024": 0.63,
+      "2023": 0.03
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 204.07,
+    "var_pct": 15.0,
+    "haircut_pct": 22.5,
+    "pe_ttm": 7.641
+  },
+  "status": "success"
+}

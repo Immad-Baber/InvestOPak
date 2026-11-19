@@ -1,0 +1,92 @@
+{
+  "symbol": "HSPI",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:44.599724",
+  "url": "https://dps.psx.com.pk/company/HSPI",
+  "management": {
+    "CEO": "Hafiz Abdul Majid",
+    "Chairperson": "Muhammad Hafiz",
+    "Company Secretary": "Usama Ahmed, FCMA"
+  },
+  "announcements": [
+    {
+      "date": "Oct 27, 2025",
+      "title": "Transmission of Annual Accounts for the year Ended June 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 27, 2025",
+      "title": "Financial Result for year ended June 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jan 23, 2024",
+      "title": "Financial Result for the year ended June 30, 2022",
+      "document": "javascript:"
+    },
+    {
+      "date": "May 25, 2023",
+      "title": "Transmission of Annual Report for the year ended June 30, 2021 of Huffaz Pipe",
+      "document": "javascript:"
+    },
+    {
+      "date": "May 15, 2023",
+      "title": "Financial Result of Huffaz Seamless Pipe as on June 30, 2021",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2022": 2022.0,
+      "2021": 2021.0,
+      "2020": 2020.0,
+      "2019": 2019.0
+    },
+    "Sales": {
+      "2022": 134317.0,
+      "2021": 97243.0,
+      "2020": 341615.0,
+      "2019": 501103.0
+    },
+    "Profit after Taxation": {
+      "2022": "(107678)",
+      "2021": "(110053)",
+      "2020": "(6094)",
+      "2019": 2205.0
+    },
+    "EPS": {
+      "2022": "(1.94)",
+      "2021": "(1.98)",
+      "2020": "(0.11)",
+      "2019": 0.04
+    },
+    "Gross Profit Margin (%)": {
+      "2022": "(76.76)",
+      "2021": "(74.70)",
+      "2020": 21.5,
+      "2019": 26.45
+    },
+    "Net Profit Margin (%)": {
+      "2022": "(80.17)",
+      "2021": "(113.17)",
+      "2020": "(1.78)",
+      "2019": 0.44
+    },
+    "EPS Growth (%)": {
+      "2022": 2.02,
+      "2021": "(1700.00)",
+      "2020": "(375.00)",
+      "2019": "(96.72)"
+    },
+    "PEG": {
+      "2022": "(2.55)",
+      "2021": 0.0,
+      "2020": 0.37,
+      "2019": "(3.48)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

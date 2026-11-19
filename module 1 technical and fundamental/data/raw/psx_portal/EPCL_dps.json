@@ -1,0 +1,123 @@
+{
+  "symbol": "EPCL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:49:32.017023",
+  "url": "https://dps.psx.com.pk/company/EPCL",
+  "management": {
+    "CEO": "Abdul Qayoom",
+    "Chairperson": "Ahsan Zafar Syed",
+    "Company Secretary": "Saqib Rafique"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "EPCL | Engro Polymer & Chemicals Limited Transmission of Quarterly Report for the Period Ended September 30, 2026",
+      "document": "/download/attachment/288115-1.pdf"
+    },
+    {
+      "date": "Oct 21, 2026",
+      "title": "Financial Results for the Quarter Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 28, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended June 30, 2026 - Engro Polymer & Chemicals Limited",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 17, 2026",
+      "title": "Financial Results for the period ended June 30, 2026 - Engro Polymer & Chemicals Limited",
+      "document": "javascript:"
+    },
+    {
+      "date": "May 20, 2026",
+      "title": "Shariah Disclosure for the year ended December 31, 2025 - Engro Polymer & Chemicals Limited",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Sales": {
+      "2025": 77405668.0,
+      "2024": 75677747.0,
+      "2023": 81224448.0,
+      "2022": 82059583.0
+    },
+    "Profit after Taxation": {
+      "2025": -3043128.0,
+      "2024": 610340.0,
+      "2023": 9230660.0,
+      "2022": 11709894.0
+    },
+    "EPS": {
+      "2025": -3.35,
+      "2024": 0.45,
+      "2023": 9.45,
+      "2022": 12.39
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Sales": {
+      "Q3 2026": 25458934.0,
+      "Q2 2026": 16668049.0,
+      "Q1 2026": 21816904.0,
+      "Q3 2025": 19679826.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": -1315458.0,
+      "Q2 2026": 1213221.0,
+      "Q1 2026": 501292.0,
+      "Q3 2025": -8802.0
+    },
+    "EPS": {
+      "Q3 2026": -1.45,
+      "Q2 2026": 1.33,
+      "Q1 2026": 0.55,
+      "Q3 2025": -0.01
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2025": 6.81,
+      "2024": 8.68,
+      "2023": 25.52,
+      "2022": 28.49
+    },
+    "Net Profit Margin (%)": {
+      "2025": -3.93,
+      "2024": 0.81,
+      "2023": 11.36,
+      "2022": 14.27
+    },
+    "EPS Growth (%)": {
+      "2025": -844.44,
+      "2024": -95.24,
+      "2023": -23.73,
+      "2022": -24.08
+    },
+    "PEG": {
+      "2025": 0.01,
+      "2024": -0.86,
+      "2023": -0.21,
+      "2022": -0.14
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 32.51,
+    "var_pct": 14.0,
+    "haircut_pct": 17.5,
+    "pe_ttm": 167.401
+  },
+  "status": "success"
+}

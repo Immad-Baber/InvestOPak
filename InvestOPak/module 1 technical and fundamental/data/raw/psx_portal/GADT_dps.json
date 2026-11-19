@@ -1,0 +1,123 @@
+{
+  "symbol": "GADT",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:56:04.625772",
+  "url": "https://dps.psx.com.pk/company/GADT",
+  "management": {
+    "CEO": "Muhammad Sohail Tabba",
+    "Chairperson": "Muhammad Ali Tabba",
+    "Company Secretary": "Fuad Zakaria Bhuri"
+  },
+  "announcements": [
+    {
+      "date": "Nov 2, 2026",
+      "title": "Shariah Disclosures for the period ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2026",
+      "title": "GADT | Gadoon Textile Mills Limited Transmission of Quarterly Report for the Period Ended September 30, 2026",
+      "document": "/download/attachment/288300-1.pdf"
+    },
+    {
+      "date": "Oct 29, 2026",
+      "title": "Financial Results for the Quarter Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 19, 2026",
+      "title": "Corporate Briefing Session for the year ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 9, 2026",
+      "title": "Credit of Final Cash Dividend for the Year Ended June 30, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 75995927.0,
+      "2025": 70979986.0,
+      "2024": 72723982.0,
+      "2023": 57997240.0
+    },
+    "Profit after Taxation": {
+      "2026": 2628528.0,
+      "2025": 2391904.0,
+      "2024": 794548.0,
+      "2023": 3291867.0
+    },
+    "EPS": {
+      "2026": 93.78,
+      "2025": 85.33,
+      "2024": 28.35,
+      "2023": 117.44
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 22250290.0,
+      "Q3 2026": 19572872.0,
+      "Q2 2026": 17245392.0,
+      "Q1 2026": 19727949.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 1140899.0,
+      "Q3 2026": 72709.0,
+      "Q2 2026": 203906.0,
+      "Q1 2026": 561271.0
+    },
+    "EPS": {
+      "Q1 2027": 40.7,
+      "Q3 2026": 2.59,
+      "Q2 2026": 7.27,
+      "Q1 2026": 20.02
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 7.83,
+      "2025": 8.91,
+      "2024": 6.9,
+      "2023": 10.63
+    },
+    "Net Profit Margin (%)": {
+      "2026": 3.46,
+      "2025": 3.37,
+      "2024": 1.09,
+      "2023": 5.68
+    },
+    "EPS Growth (%)": {
+      "2026": 9.9,
+      "2025": 200.99,
+      "2024": -75.86,
+      "2023": -42.39
+    },
+    "PEG": {
+      "2026": 0.33,
+      "2025": 0.02,
+      "2024": -0.08,
+      "2023": -0.05
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 305.7,
+    "var_pct": 28.0,
+    "haircut_pct": 32.5,
+    "pe_ttm": 2.671
+  },
+  "status": "success"
+}

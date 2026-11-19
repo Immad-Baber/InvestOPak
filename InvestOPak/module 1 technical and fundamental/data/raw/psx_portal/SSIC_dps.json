@@ -1,0 +1,75 @@
+{
+  "symbol": "SSIC",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:44:02.001191",
+  "url": "https://dps.psx.com.pk/company/SSIC",
+  "management": {
+    "CEO": "Zahir Muhammad Sadiq",
+    "Chairperson": "Chaudhry Muhammad Sadiq",
+    "Company Secretary": "Tanveer Ahmad Alv"
+  },
+  "announcements": [
+    {
+      "date": "Oct 29, 2014",
+      "title": "Financial Results for the Quater Ended",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 28, 2014",
+      "title": "FINANCIAL RESULTS FOR THE HALF YEARLY ACCOUNTS 30, June 2014",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2014",
+      "title": "Financial Results for the Quater Ended",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 4, 2014",
+      "title": "Financial Results for the Year Ended",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2013": 2013.0,
+      "2012": 2012.0,
+      "2011": 2011.0,
+      "2010": 2010.0
+    },
+    "Profit after Taxation": {
+      "2013": 1444.0,
+      "2012": 41881.0,
+      "2011": 48454.0,
+      "2010": 37291.0
+    },
+    "Gross Profit Margin (%)": {
+      "2013": "(0.99)",
+      "2012": 23.18,
+      "2011": 37.05,
+      "2010": 33.02
+    },
+    "Net Profit Margin (%)": {
+      "2013": 0.63,
+      "2012": 19.03,
+      "2011": 25.71,
+      "2010": 24.2
+    },
+    "EPS Growth (%)": {
+      "2013": "(96.35)",
+      "2012": "(13.84)",
+      "2011": 8.16,
+      "2010": "(9.26)"
+    },
+    "PEG": {
+      "2013": "(1.57)",
+      "2012": "(0.44)",
+      "2011": 0.35,
+      "2010": "(0.52)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

@@ -1,0 +1,68 @@
+{
+  "symbol": "TRIBL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:18.618375",
+  "url": "https://dps.psx.com.pk/company/TRIBL",
+  "management": {
+    "CEO": "Ahsan Rafique",
+    "Chairperson": "Syed Sajjad Hussain Rizvi",
+    "Company Secretary": "Khurram Sabah"
+  },
+  "announcements": [
+    {
+      "date": "Apr 26, 2018",
+      "title": "Financial Results for the Quarter Ended March 31, 2018",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 27, 2018",
+      "title": "Financial Results for the Quarter Ended DECEMBER 31,2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 31, 2017",
+      "title": "Financial Results for the Quarter Ended September 30, 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 4, 2017",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED JUNE 30, 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 28, 2017",
+      "title": "FINANCIAL RESULTS FOR THE QUARTER ENDED MARCH 31, 2017",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2017": 2017.0,
+      "2016": 2016.0,
+      "2015": 2015.0,
+      "2014": 2014.0
+    },
+    "Net Profit Margin (%)": {
+      "2017": 35.95,
+      "2016": 21.45,
+      "2015": 22.09,
+      "2014": 1.91
+    },
+    "EPS Growth (%)": {
+      "2017": 78.26,
+      "2016": 21.05,
+      "2015": 171.43,
+      "2014": 102.83
+    },
+    "PEG": {
+      "2017": 0.11,
+      "2016": 0.19,
+      "2015": 0.05,
+      "2014": 0.2
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

@@ -1,0 +1,69 @@
+{
+  "generated_at_utc": "2026-11-18T09:40:44.261452+00:00",
+  "pit_company_sentiment_features": {
+    "total_processed_articles_scanned": 40496,
+    "distinct_psx_companies_with_sentiment": 132,
+    "daily_pit_company_rows": 1280,
+    "latest_company_snapshot_rows": 132,
+    "pit_lookahead_violations": 0,
+    "latest_global_timestamp": "2026-11-17T00:04:30+05:00",
+    "outputs": {
+      "daily_pit_parquet": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\company_sentiment_daily_pit.parquet",
+      "daily_pit_csv": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\company_sentiment_daily_pit.csv",
+      "latest_parquet": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\company_sentiment_latest_v101.parquet",
+      "latest_csv": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\company_sentiment_latest_v101.csv"
+    }
+  },
+  "blind_evaluation_package": {
+    "sample_size": 250,
+    "instructions_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\ANNOTATION_INSTRUCTIONS_TWO_ANNOTATORS.md",
+    "annotator_1_csv": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\eval_v101_annotator_1.csv",
+    "annotator_2_csv": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\eval_v101_annotator_2.csv",
+    "adjudication_master_csv": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\eval_v101_adjudication_master.csv",
+    "holdout_id_lockfile": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\eval_v101_holdout_article_ids.json",
+    "text_coverage_mix": {
+      "HEADLINE_ONLY": 190,
+      "FULL_TEXT": 60
+    },
+    "source_mix": {
+      "Profit by Pakistan Today": 67,
+      "The Express Tribune": 122,
+      "Business Recorder": 20,
+      "Dawn": 32,
+      "Dawn Business": 9
+    },
+    "company_linked_count": 17,
+    "predictions_hidden_from_annotators": true
+  },
+  "human_evaluation_status": {
+    "status": "WAITING_FOR_HUMAN_ANNOTATIONS",
+    "reason": "0 rows have `is_human_verified=True` and populated adjudicated human sentiment labels.",
+    "verified_count": 0
+  },
+  "api_verification": {
+    "health_status_code": 200,
+    "health_processed_articles_count": 40496,
+    "health_data_freshness": "2026-11-17T00:04:30+05:00",
+    "ogdc_sentiment_as_of_2025_clusters": 72,
+    "ogdc_sentiment_as_of_2025_latest_ts": "2025-12-31T00:00:00+05:00",
+    "ogdc_sentiment_as_of_2026_clusters": 146,
+    "ogdc_sentiment_as_of_2026_latest_ts": "2026-11-11T00:00:00+05:00",
+    "historical_as_of_filtering_verified": true,
+    "news_ogdc_status_code": 200,
+    "news_ogdc_total_matching": 146,
+    "events_mari_status_code": 200,
+    "events_mari_total": 34,
+    "analyze_live_finbert_status_code": 200,
+    "analyze_live_finbert_sentiment": "POSITIVE",
+    "analyze_live_finbert_tickers": [
+      "OGDC"
+    ],
+    "analyze_live_finbert_events": [
+      "DIVIDEND_ANNOUNCEMENT",
+      "PROFIT_INCREASE",
+      "EARNINGS_ANNOUNCEMENT"
+    ],
+    "unknown_ticker_status_code": 404,
+    "invalid_as_of_status_code": 400
+  }
+}

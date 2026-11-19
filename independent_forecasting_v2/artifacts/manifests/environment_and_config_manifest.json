@@ -1,0 +1,58 @@
+{
+  "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "pypdf": "7.1.0",
+    "joblib": "1.6.0",
+    "pytest": "9.1.1",
+    "optuna": "NOT_INSTALLED",
+    "lightgbm": "NOT_INSTALLED",
+    "catboost": "NOT_INSTALLED"
+  },
+  "config": {
+    "data_version_upstream": "v1.0.1",
+    "data_version_v2": "v2.0.0-independent",
+    "feature_version": "v2.0.0",
+    "random_seed": 42,
+    "embargo_sessions": 5,
+    "primary_horizon": 20,
+    "primary_thresholds": [
+      -3.0,
+      3.0
+    ],
+    "horizon_thresholds": {
+      "1": [
+        -1.0,
+        1.0
+      ],
+      "5": [
+        -2.0,
+        2.0
+      ],
+      "10": [
+        -2.5,
+        2.5
+      ],
+      "20": [
+        -3.0,
+        3.0
+      ],
+      "60": [
+        -5.0,
+        5.0
+      ],
+      "120": [
+        -8.0,
+        8.0
+      ]
+    }
+  },
+  "config_sha256": "a29af7e168cdb5c7112676096fe234bb4058c796d03b22f4ffabc2e9b1349934"
+}

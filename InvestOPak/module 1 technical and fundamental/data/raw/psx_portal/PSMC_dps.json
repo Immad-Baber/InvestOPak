@@ -1,0 +1,92 @@
+{
+  "symbol": "PSMC",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:42.841885",
+  "url": "https://dps.psx.com.pk/company/PSMC",
+  "management": {
+    "CEO": "Hiroshi Kawamura",
+    "Chairperson": "Kinji Saito",
+    "Company Secretary": "Abdul Nasir"
+  },
+  "announcements": [
+    {
+      "date": "Apr 8, 2024",
+      "title": "PSMC | Pak Suzuki Motor Company Limited Transmission of Annual Report for the Year Ended 31-12-2023",
+      "document": "/download/attachment/228802-1.pdf"
+    },
+    {
+      "date": "Apr 8, 2024",
+      "title": "Financial Results For The Year Ended 31 December 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2023",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 19, 2023",
+      "title": "Financial Results for the Nine Months Period Ended September 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 30, 2023",
+      "title": "Transmission of Quarterly Report for the Period Ended June 30, 2023",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0,
+      "2020": 2020.0
+    },
+    "Sales": {
+      "2023": 102109380.0,
+      "2022": 202466737.0,
+      "2021": 160082255.0,
+      "2020": 76720132.0
+    },
+    "Profit after Taxation": {
+      "2023": "(10069691)",
+      "2022": "(6336922)",
+      "2021": 2679476.0,
+      "2020": "(1291781)"
+    },
+    "EPS": {
+      "2023": "(122.35)",
+      "2022": "(77.00)",
+      "2021": 32.56,
+      "2020": "(19.31)"
+    },
+    "Gross Profit Margin (%)": {
+      "2023": 16.92,
+      "2022": 5.77,
+      "2021": 5.1,
+      "2020": 4.69
+    },
+    "Net Profit Margin (%)": {
+      "2023": "(9.86)",
+      "2022": "(3.13)",
+      "2021": 1.67,
+      "2020": "(1.68)"
+    },
+    "EPS Growth (%)": {
+      "2023": "(58.90)",
+      "2022": "(336.49)",
+      "2021": 268.62,
+      "2020": 45.59
+    },
+    "PEG": {
+      "2023": 0.08,
+      "2022": 0.01,
+      "2021": 0.03,
+      "2020": "(0.27)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

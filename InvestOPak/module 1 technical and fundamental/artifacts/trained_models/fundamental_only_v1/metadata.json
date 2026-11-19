@@ -1,0 +1,141 @@
+{
+  "experiment": "Experiment B (Fundamental Only)",
+  "version": "fund_only_v1.0",
+  "split_metadata": {
+    "total_samples": 37418,
+    "unique_dates": 6420,
+    "train_samples": 24706,
+    "val_samples": 6164,
+    "test_samples": 6288,
+    "train_date_range": [
+      "2000-08-15",
+      "2018-11-15"
+    ],
+    "val_date_range": [
+      "2018-12-17",
+      "2022-10-06"
+    ],
+    "test_date_range": [
+      "2022-11-04",
+      "2026-10-02"
+    ],
+    "purge_window_days": 20
+  },
+  "metrics": {
+    "experiment": "Experiment B: Fundamental Only",
+    "feature_group": "fundamental_ratios",
+    "feature_count": 15,
+    "split_metadata": {
+      "total_samples": 37418,
+      "unique_dates": 6420,
+      "train_samples": 24706,
+      "val_samples": 6164,
+      "test_samples": 6288,
+      "train_date_range": [
+        "2000-08-15",
+        "2018-11-15"
+      ],
+      "val_date_range": [
+        "2018-12-17",
+        "2022-10-06"
+      ],
+      "test_date_range": [
+        "2022-11-04",
+        "2026-10-02"
+      ],
+      "purge_window_days": 20
+    },
+    "classification_metrics": {
+      "accuracy": 0.4332,
+      "balanced_accuracy": 0.3333,
+      "macro_f1": 0.2015,
+      "macro_precision": 0.1444,
+      "macro_recall": 0.3333,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1701
+        ],
+        [
+          0,
+          0,
+          1863
+        ],
+        [
+          0,
+          0,
+          2724
+        ]
+      ],
+      "per_class": {
+        "BEARISH": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "SIDEWAYS": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "BULLISH": {
+          "f1": 0.6045,
+          "precision": 0.4332,
+          "recall": 1.0
+        }
+      },
+      "roc_auc_ovr": 0.4819,
+      "log_loss": 1.0823
+    },
+    "regression_metrics": {
+      "mae": 7.9723,
+      "rmse": 14.5504,
+      "r2": -0.0054,
+      "r2_score": -0.0054,
+      "directional_hit_rate_pct": 56.84,
+      "directional_accuracy_pct": 56.84,
+      "pearson_correlation": -0.0017,
+      "mean_actual_return_pct": 2.573,
+      "mean_predicted_return_pct": 1.5168
+    },
+    "backtest_metrics": {
+      "total_return_pct": 168.47,
+      "annualized_return_pct": 29.49,
+      "benchmark_return_pct": 169.42,
+      "benchmark_annualized_return_pct": 29.61,
+      "sharpe_ratio": 1.16,
+      "annualized_volatility_pct": 24.98,
+      "max_drawdown_pct": -28.15,
+      "benchmark_max_drawdown_pct": -28.15,
+      "trades_count": 1,
+      "num_trades": 1,
+      "market_exposure_pct": 99.9,
+      "win_rate_pct": 54.3,
+      "transaction_cost_bps": 25.0,
+      "slippage_bps": 10.0,
+      "sessions_evaluated": 963
+    }
+  },
+  "bundle_name": "fundamental_only_v1",
+  "feature_names": [
+    "fund_has_data",
+    "fund_is_bank",
+    "fund_pe_ratio",
+    "fund_pb_ratio",
+    "fund_ps_ratio",
+    "fund_roe_pct",
+    "fund_roa_pct",
+    "fund_net_margin_pct",
+    "fund_debt_to_equity",
+    "fund_equity_ratio",
+    "fund_ocf_to_ni",
+    "fund_yoy_rev_growth",
+    "fund_yoy_ni_growth",
+    "fund_days_since_filing",
+    "fund_is_stale"
+  ],
+  "feature_count": 15,
+  "classifier_path": "classifier.json",
+  "regressor_path": "regressor.json"
+}

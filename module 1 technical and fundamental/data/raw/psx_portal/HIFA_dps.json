@@ -1,0 +1,65 @@
+{
+  "symbol": "HIFA",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:13.708953",
+  "url": "https://dps.psx.com.pk/company/HIFA",
+  "management": {
+    "CEO": "Mir Adil Rashid",
+    "Chairperson": "Shahid Ghaffar",
+    "Company Secretary": "Noman Qurban"
+  },
+  "announcements": [
+    {
+      "date": "Jun 30, 2025",
+      "title": "HIFA | HBL Investment Fund Interim Distribution for the Year Ended June 30 2025",
+      "document": "/download/attachment/255836-1.pdf"
+    },
+    {
+      "date": "Jun 27, 2023",
+      "title": "HIFA | HBL Investment Fund -  Interim Distribution for the year ending June 30, 2023 - Class A",
+      "document": "/download/attachment/211447-1.pdf"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2017": 2017.0,
+      "2016": 2016.0
+    },
+    "Total Income": {
+      "2024": 126765.0,
+      "2023": 162329.0,
+      "2017": 976729.0,
+      "2016": 391130.0
+    },
+    "Profit after Taxation": {
+      "2024": 76010.0,
+      "2023": 117311.0,
+      "2017": 848004.0,
+      "2016": 245059.0
+    },
+    "EPS": {
+      "2024": "",
+      "2023": "",
+      "2017": 2.98,
+      "2016": 0.86
+    },
+    "EPS Growth (%)": {
+      "2024": "",
+      "2023": "",
+      "2017": 246.51,
+      "2016": 407.14
+    },
+    "PEG": {
+      "2024": "",
+      "2023": "",
+      "2017": 0.02,
+      "2016": 0.04
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

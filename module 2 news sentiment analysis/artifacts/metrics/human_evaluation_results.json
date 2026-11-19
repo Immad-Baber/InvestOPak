@@ -1,0 +1,5 @@
+{
+  "status": "WAITING_FOR_HUMAN_ANNOTATIONS",
+  "reason": "0 rows have `is_human_verified=True` and populated adjudicated human sentiment labels.",
+  "verified_count": 0
+}

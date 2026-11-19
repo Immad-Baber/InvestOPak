@@ -1,0 +1,123 @@
+{
+  "symbol": "CHCC",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:45.182817",
+  "url": "https://dps.psx.com.pk/company/CHCC",
+  "management": {
+    "CEO": "Azam Faruque",
+    "Chairperson": "Omar Faruque",
+    "Company Secretary": "Asim Hamid"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 22, 2026",
+      "title": "Financial Results for the Quarter Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "title": "Transmission of Annual Financial Statements for the Year Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 21, 2026",
+      "title": "Financial Results for the Year Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2026",
+      "title": "Revised Shariah Disclosure for the Half Year Ended December 31, 2025",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 36482808.0,
+      "2025": 37810806.0,
+      "2024": 38433747.0,
+      "2023": 37386186.0
+    },
+    "Profit after Taxation": {
+      "2026": 7254568.0,
+      "2025": 8681356.0,
+      "2024": 5499751.0,
+      "2023": 4403932.0
+    },
+    "EPS": {
+      "2026": 37.34,
+      "2025": 44.68,
+      "2024": 28.31,
+      "2023": 22.67
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 10508849.0,
+      "Q3 2026": 7884370.0,
+      "Q2 2026": 9420382.0,
+      "Q1 2026": 10285283.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 2222432.0,
+      "Q3 2026": 1407260.0,
+      "Q2 2026": 2014869.0,
+      "Q1 2026": 2095496.0
+    },
+    "EPS": {
+      "Q1 2027": 11.44,
+      "Q3 2026": 7.24,
+      "Q2 2026": 10.37,
+      "Q1 2026": 10.79
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 33.01,
+      "2025": 36.95,
+      "2024": 30.81,
+      "2023": 27.11
+    },
+    "Net Profit Margin (%)": {
+      "2026": 19.88,
+      "2025": 22.96,
+      "2024": 14.31,
+      "2023": 11.78
+    },
+    "EPS Growth (%)": {
+      "2026": -16.43,
+      "2025": 57.82,
+      "2024": 24.88,
+      "2023": -1.13
+    },
+    "PEG": {
+      "2026": -0.56,
+      "2025": 0.11,
+      "2024": 0.23,
+      "2023": -4.68
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 302.06,
+    "var_pct": 14.5,
+    "haircut_pct": 17.5,
+    "pe_ttm": 7.921
+  },
+  "status": "success"
+}

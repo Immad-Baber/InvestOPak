@@ -1,0 +1,80 @@
+{
+  "symbol": "GASF",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:35.894991",
+  "url": "https://dps.psx.com.pk/company/GASF",
+  "management": {
+    "CEO": "Mr. Imran Motiwala",
+    "Chairman": "Mr. Javaid Bashir Sheikh",
+    "Company Secretary": "Mr. Muhammad Yaqood Sultan"
+  },
+  "announcements": [
+    {
+      "date": "Oct 31, 2019",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 25, 2019",
+      "title": "FINANCIAL RESULTS FOR THE FIRST QUARTER ENDED SEPTEMBER 30, 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 7, 2019",
+      "title": "Transmission of Annual Report for the Year Ended June 30, 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2019",
+      "title": "Transmission of Financial Accounts for the Nine months and Quarter Ended March 31, 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 22, 2019",
+      "title": "FINANCIAL RESULTS FOR THE FOR THE NINE MONTHS PERIOD AND QUARTER ENDED MARCH 31, 2019",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2019": 2019.0,
+      "2018": 2018.0,
+      "2017": 2017.0,
+      "2016": 2016.0
+    },
+    "Total Income": {
+      "2019": "(181003)",
+      "2018": "(24234)",
+      "2017": 926189.0,
+      "2016": 213844.0
+    },
+    "Profit after Taxation": {
+      "2019": "(188704)",
+      "2018": "(34777)",
+      "2017": 838410.0,
+      "2016": 159632.0
+    },
+    "EPS": {
+      "2019": "(1.24)",
+      "2018": "(0.23)",
+      "2017": 5.51,
+      "2016": 1.05
+    },
+    "EPS Growth (%)": {
+      "2019": "(439.13)",
+      "2018": "(104.17)",
+      "2017": 424.76,
+      "2016": "(71.70)"
+    },
+    "PEG": {
+      "2019": 0.01,
+      "2018": 0.38,
+      "2017": 0.01,
+      "2016": "(0.11)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

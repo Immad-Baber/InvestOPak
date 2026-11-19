@@ -40,3 +40,11 @@ STITCH_YEARLY_HISTORY = os.getenv("INVESTOPAK_STITCH_HISTORY", "1").strip().lowe
 # Tickers whose analysis is computed in the background right after the server starts, so the first
 # click on them is instant. Comma separated; empty disables warming (the API still works, just cold).
 WARM_TICKERS = [t.strip().upper() for t in os.getenv("INVESTOPAK_WARM_TICKERS", "KSE100,OGDC,HBL,LUCK,ENGRO,SYS").split(",") if t.strip()]
+
+# Feature flag for Module 1 Technical + Fundamental ML Engine (Default False: keeps legacy engine active)
+USE_MODULE1_PREDICTIONS = os.getenv("INVESTOPAK_USE_MODULE1", "0").strip().lower() in {"1", "true", "yes", "on"}
+
+# Staging mode flag: forces Module 1 to serve strictly V3 Technical-Only (v3_technical_expanded) for all stocks
+MODULE1_STAGING_TECH = os.getenv("INVESTOPAK_MODULE1_STAGING_TECH", "0").strip().lower() in {"1", "true", "yes", "on"}
+
+

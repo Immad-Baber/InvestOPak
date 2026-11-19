@@ -1,0 +1,5 @@
+symbol,date,open,high,low,close,volume,source,raw_close,raw_open,raw_high,raw_low,adj_factor,adj_open,adj_high,adj_low,adj_close
+JSBLTFC4,2024-01-31,94.5,94.5,94.5,94.5,1000,postgresql,94.5,94.5,94.5,94.5,1.0,94.5,94.5,94.5,94.5
+JSBLTFC4,2024-05-31,87.0,87.0,87.0,87.0,6000,postgresql,87.0,87.0,87.0,87.0,1.0,87.0,87.0,87.0,87.0
+JSBLTFC4,2024-06-03,97.5,97.5,97.5,97.5,2100,postgresql,97.5,97.5,97.5,97.5,1.0,97.5,97.5,97.5,97.5
+JSBLTFC4,2024-06-10,91.5,91.5,91.5,91.5,2000,postgresql,91.5,91.5,91.5,91.5,1.0,91.5,91.5,91.5,91.5

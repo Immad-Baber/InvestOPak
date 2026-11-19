@@ -1,0 +1,92 @@
+{
+  "symbol": "DSFL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:20.466463",
+  "url": "https://dps.psx.com.pk/company/DSFL",
+  "management": {
+    "CEO": "Ishtiaq Ahmad",
+    "Chairperson": "Muhammad Irfan Ali",
+    "Company Secretary": "Muhammad Hanif German"
+  },
+  "announcements": [
+    {
+      "date": "Oct 28, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30,2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 28, 2026",
+      "title": "Financial Results for the Quarter Ended September 30,2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 7, 2026",
+      "title": "Transmission of Annual Report for the Year Ended June 30,2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 29, 2026",
+      "title": "Financial Results for the Year Ended June 30,2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31,2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0
+    },
+    "Sales": {
+      "2024": "",
+      "2023": "",
+      "2022": "",
+      "2021": ""
+    },
+    "Profit after Taxation": {
+      "2024": "(204610)",
+      "2023": "(2191928)",
+      "2022": "(1591903)",
+      "2021": "(400851)"
+    },
+    "EPS": {
+      "2024": "(0.56)",
+      "2023": "(5.98)",
+      "2022": "(4.35)",
+      "2021": "(1.09)"
+    },
+    "Gross Profit Margin (%)": {
+      "2024": "",
+      "2023": "",
+      "2022": "",
+      "2021": ""
+    },
+    "Net Profit Margin (%)": {
+      "2024": "",
+      "2023": "",
+      "2022": "",
+      "2021": ""
+    },
+    "EPS Growth (%)": {
+      "2024": 90.64,
+      "2023": "(37.47)",
+      "2022": "(299.08)",
+      "2021": 56.92
+    },
+    "PEG": {
+      "2024": "(0.02)",
+      "2023": 0.0,
+      "2022": 0.0,
+      "2021": "(0.01)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

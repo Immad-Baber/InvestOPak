@@ -1,0 +1,3 @@
+symbol,date,open,high,low,close,volume,source,raw_close,raw_open,raw_high,raw_low,adj_factor,adj_open,adj_high,adj_low,adj_close
+KELSC6,2023-06-12,99.25,99.25,99.25,99.25,500,postgresql,99.25,99.25,99.25,99.25,1.0,99.25,99.25,99.25,99.25
+KELSC6,2025-03-19,102.25,102.25,102.25,102.25,265,postgresql,102.25,102.25,102.25,102.25,1.0,102.25,102.25,102.25,102.25

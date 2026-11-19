@@ -1,0 +1,80 @@
+{
+  "symbol": "PIAA",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:38.972255",
+  "url": "https://dps.psx.com.pk/company/PIAA",
+  "management": {
+    "CEO": "AVM Muhammad Amir Hayat",
+    "Chairperson": "Aslam R. Khan",
+    "Company Secretary": "Rao Muhammad Imran"
+  },
+  "announcements": [
+    {
+      "date": "Apr 8, 2024",
+      "title": "SPECIAL AUDITED ACCOUNTS OF PIACL  FOR THE PERIOD ENDED SEPTEMBER 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Mar 20, 2024",
+      "title": "NON-TRANSMISSION OF QUARTERLY FINANCIAL STATEMENTS FOR THE PERIOD ENDED SEPTEMBER 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 30, 2023",
+      "title": "TRANSMISSION OF SECOND QUARTERLY REPORT FOR THE PERIOD ENDED JUNE 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 29, 2023",
+      "title": "Financial Results for the Second Quarter ended June 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jun 2, 2023",
+      "title": "TRANSMISSION OF FIRST QUARTERLY REPORT FOR THE PERIOD ENDED MARCH 31, 2023",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2022": 2022.0,
+      "2021": 2021.0,
+      "2020": 2020.0,
+      "2019": 2019.0
+    },
+    "Sales": {
+      "2022": 172038132.0,
+      "2021": 86185394.0,
+      "2020": 94989391.0,
+      "2019": 147500129.0
+    },
+    "EPS": {
+      "2022": "",
+      "2021": "",
+      "2020": "",
+      "2019": ""
+    },
+    "Gross Profit Margin (%)": {
+      "2022": "(2.40)",
+      "2021": "(9.82)",
+      "2020": 2.59,
+      "2019": 5.1
+    },
+    "Net Profit Margin (%)": {
+      "2022": "(51.16)",
+      "2021": "(58.13)",
+      "2020": "(36.47)",
+      "2019": "(35.66)"
+    },
+    "EPS Growth (%)": {
+      "2022": "",
+      "2021": "",
+      "2020": "",
+      "2019": ""
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

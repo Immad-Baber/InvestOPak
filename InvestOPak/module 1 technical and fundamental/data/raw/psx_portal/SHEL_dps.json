@@ -1,0 +1,92 @@
+{
+  "symbol": "SHEL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:22.937692",
+  "url": "https://dps.psx.com.pk/company/SHEL",
+  "management": {
+    "CEO": "Waqar I. Siddiqui",
+    "Chairperson": "Zain Khurshid Hak",
+    "Company Secretary": "Lalarukh Hussain-Shaikh"
+  },
+  "announcements": [
+    {
+      "date": "Feb 27, 2025",
+      "title": "Financials Statement for the Year Ended December 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 27, 2025",
+      "title": "Financial Statements for the Year Ended December 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 26, 2025",
+      "title": "Financial Statements for Year Ended 2024.",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 20, 2025",
+      "title": "FINANCIAL RESULTS FOR THE ENDED DECEMBER 31, 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Nov 4, 2024",
+      "title": "Transmission of Quarterly Report for the Period Ended 2024-09-30",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0
+    },
+    "Sales": {
+      "2024": 427946465.0,
+      "2023": 431650228.0,
+      "2022": 412699059.0,
+      "2021": 249209984.0
+    },
+    "Profit after Taxation": {
+      "2024": 3297349.0,
+      "2023": 5851393.0,
+      "2022": "(72313)",
+      "2021": 4466855.0
+    },
+    "EPS": {
+      "2024": 15.41,
+      "2023": 27.34,
+      "2022": "(0.34)",
+      "2021": 21.88
+    },
+    "Gross Profit Margin (%)": {
+      "2024": 5.5,
+      "2023": 7.13,
+      "2022": 8.14,
+      "2021": 9.5
+    },
+    "Net Profit Margin (%)": {
+      "2024": 0.77,
+      "2023": 1.36,
+      "2022": "(0.02)",
+      "2021": 1.79
+    },
+    "EPS Growth (%)": {
+      "2024": "(43.64)",
+      "2023": 8141.18,
+      "2022": "(101.55)",
+      "2021": 170.15
+    },
+    "PEG": {
+      "2024": "(0.32)",
+      "2023": 0.0,
+      "2022": 3.11,
+      "2021": 0.03
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

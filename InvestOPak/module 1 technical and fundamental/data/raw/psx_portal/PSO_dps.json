@@ -1,0 +1,123 @@
+{
+  "symbol": "PSO",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:31.134397",
+  "url": "https://dps.psx.com.pk/company/PSO",
+  "management": {
+    "CEO": "Jawwad Ahmed Cheema",
+    "Chairperson": "Mustafa Ramday",
+    "Company Secretary": "Ambreen Ali"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Report for the period ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2026",
+      "title": "Financial Results for the Quarter ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 7, 2026",
+      "title": "Transmission of Annual Report for the year ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 25, 2026",
+      "title": "Financial Results for the Year Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2026",
+      "title": "Transmission of Quarterly Report for the Period ended March 31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 3050025916.0,
+      "2025": 3149389439.0,
+      "2024": 3571750306.0,
+      "2023": 3391111978.0
+    },
+    "Profit after Taxation": {
+      "2026": 15067770.0,
+      "2025": 20911446.0,
+      "2024": 15862552.0,
+      "2023": 5662145.0
+    },
+    "EPS": {
+      "2026": 32.1,
+      "2025": 44.54,
+      "2024": 33.79,
+      "2023": 12.06
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 846140856.0,
+      "Q3 2026": 742456506.0,
+      "Q2 2026": 761413240.0,
+      "Q1 2026": 737185978.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 25559641.0,
+      "Q3 2026": 25994557.0,
+      "Q2 2026": 2733708.0,
+      "Q1 2026": 9389924.0
+    },
+    "EPS": {
+      "Q1 2027": 54.44,
+      "Q3 2026": 55.37,
+      "Q2 2026": 5.82,
+      "Q1 2026": 20.0
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 3.28,
+      "2025": 3.07,
+      "2024": 2.71,
+      "2023": 2.21
+    },
+    "Net Profit Margin (%)": {
+      "2026": 0.49,
+      "2025": 0.66,
+      "2024": 0.44,
+      "2023": 0.17
+    },
+    "EPS Growth (%)": {
+      "2026": -27.93,
+      "2025": 31.81,
+      "2024": 180.18,
+      "2023": -93.43
+    },
+    "PEG": {
+      "2026": -0.38,
+      "2025": 0.27,
+      "2024": 0.03,
+      "2023": -0.1
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 368.94,
+    "var_pct": 11.5,
+    "haircut_pct": 15.0,
+    "pe_ttm": 5.531
+  },
+  "status": "success"
+}

@@ -1,0 +1,80 @@
+{
+  "symbol": "SERF",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:29.623777",
+  "url": "https://dps.psx.com.pk/company/SERF",
+  "management": {
+    "CEO": "Mr. Atique Ahmad Khan",
+    "Chairman": "Mr. Aftab Ahmad Chaudhry",
+    "Company Secretary": "Mr. Farzand Ali"
+  },
+  "announcements": [
+    {
+      "date": "Oct 29, 2021",
+      "title": "Transmission of Quarterly Report for the 1st Quarter Ended September 30, 2021 - SERVICE FABRICS LIMITED",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 27, 2021",
+      "title": "Financial Results for the 1st Quarter ended September 30, 2021 - SERVICE FABRICS LIMITED",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 7, 2021",
+      "title": "Transmission of Annual Report for the Year Ended June 30, 2021 - SERVICE FABRICS LIMITED",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 27, 2021",
+      "title": "Financial Result for the Year ended June 30, 2021 - Service Fabrics Limited",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2021",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31, 2021",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2021": 2021.0,
+      "2020": 2020.0,
+      "2019": 2019.0,
+      "2018": 2018.0
+    },
+    "Sales": {
+      "2021": "",
+      "2020": "",
+      "2019": "",
+      "2018": ""
+    },
+    "Profit after Taxation": {
+      "2021": "(31126)",
+      "2020": "(2166)",
+      "2019": "(1301)",
+      "2018": "(2536)"
+    },
+    "EPS": {
+      "2021": "(1.98)",
+      "2020": "(0.14)",
+      "2019": "(0.08)",
+      "2018": "(0.16)"
+    },
+    "EPS Growth (%)": {
+      "2021": "(1314.29)",
+      "2020": "(75.00)",
+      "2019": 50.0,
+      "2018": 20.0
+    },
+    "PEG": {
+      "2021": 0.01,
+      "2020": 0.29,
+      "2019": "(0.67)",
+      "2018": "(1.16)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

@@ -1,0 +1,56 @@
+{
+  "symbol": "PNGRS",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:44:10.242349",
+  "url": "https://dps.psx.com.pk/company/PNGRS",
+  "management": {
+    "CEO": "Mr. Abbas Ally Agha",
+    "Chairman": "",
+    "Company Secretary": ""
+  },
+  "announcements": [],
+  "annual_financials": {
+    "": {
+      "2014": 2014.0,
+      "2013": 2013.0
+    },
+    "Sales": {
+      "2014": "",
+      "2013": 136824.0,
+      "2012": "",
+      "2011": ""
+    },
+    "Profit after Taxation": {
+      "2014": "(43742)",
+      "2013": "(112650)",
+      "2012": "",
+      "2011": ""
+    },
+    "EPS": {
+      "2014": "(4.03)",
+      "2013": "(10.38)",
+      "2012": "",
+      "2011": ""
+    },
+    "Gross Profit Margin (%)": {
+      "2014": "",
+      "2013": "(60.33)"
+    },
+    "Net Profit Margin (%)": {
+      "2014": "",
+      "2013": "(82.33)"
+    },
+    "EPS Growth (%)": {
+      "2014": 61.18,
+      "2013": ""
+    },
+    "PEG": {
+      "2014": "(0.01)",
+      "2013": ""
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

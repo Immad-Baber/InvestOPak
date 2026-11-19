@@ -1,0 +1,86 @@
+{
+  "symbol": "ATBA",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:45:09.892931",
+  "url": "https://dps.psx.com.pk/company/ATBA",
+  "management": {
+    "CEO": "Mansoor Jamil Khan",
+    "Chairperson": "Aamir H. Shirazi",
+    "Company Secretary": "Faizan Raza Nayani"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "TRANSMISSION OF QUARTERLY REPORT FOR THE PERIOD ENDED SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 20, 2026",
+      "title": "FINANCIAL RESULTS FOR THE QUARTER ENDED SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 8, 2026",
+      "title": "TRANSMISSION OF ANNUAL REPORT FOR THE YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 25, 2026",
+      "title": "MANDATORY SHARIAH DISCLOSURES FOR THE YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 25, 2026",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Profit after Taxation": {
+      "2026": "(370687)",
+      "2025": 91205.0,
+      "2024": 1343649.0,
+      "2023": 2201242.0
+    },
+    "EPS": {
+      "2026": "(10.59)",
+      "2025": 2.6,
+      "2024": 38.37,
+      "2023": 62.86
+    },
+    "Gross Profit Margin (%)": {
+      "2026": 8.47,
+      "2025": 11.25,
+      "2024": 14.31,
+      "2023": 15.42
+    },
+    "Net Profit Margin (%)": {
+      "2026": "(1.06)",
+      "2025": 0.26,
+      "2024": 3.24,
+      "2023": 5.26
+    },
+    "EPS Growth (%)": {
+      "2026": "(507.31)",
+      "2025": "(93.22)",
+      "2024": "(38.96)",
+      "2023": 219.25
+    },
+    "PEG": {
+      "2026": 0.04,
+      "2025": "(1.12)",
+      "2024": "(0.20)",
+      "2023": 0.01
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

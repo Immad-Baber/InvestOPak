@@ -1,0 +1,123 @@
+{
+  "symbol": "SNGP",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:56:14.259430",
+  "url": "https://dps.psx.com.pk/company/SNGP",
+  "management": {
+    "CEO": "Amer Tufail",
+    "Chairman": "Muhammad Ismail Qureshi",
+    "Company Secretary": "Imtiaz Mehmood"
+  },
+  "announcements": [
+    {
+      "date": "Nov 6, 2026",
+      "title": "TRANSMISSION OF ANNUAL AUDITED ACCOUNTS FOR THE YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Nov 5, 2026",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 21, 2026",
+      "title": "Application for Extension in the Time for filing the First Quarterly Financial Statement for the period Ended September 30, 2026 Under Section 237 of Company Act 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 9, 2026",
+      "title": "APPLICATION FOR EXTENSION IN THE PERIOD FOR SUBMISSION OF 1ST QUARTER ACCOUNTS OF THE COMPANY UNDER SECTION 237 OF THE COMPANIES ACT, 2017 FOR THE PERIOD ENDED SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2026",
+      "title": "TRANSMISSION OF 3RD QUARTER REPORT FOR THE PERIOD ENDED MARCH 31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 1113072594.0,
+      "2025": 1408517267.0,
+      "2024": 1532911219.0,
+      "2023": 1459043969.0
+    },
+    "Profit after Taxation": {
+      "2026": 14808703.0,
+      "2025": 14591947.0,
+      "2024": 18976540.0,
+      "2023": 10563704.0
+    },
+    "EPS": {
+      "2026": 23.35,
+      "2025": 23.01,
+      "2024": 29.92,
+      "2023": 16.66
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Sales": {
+      "Q3 2026": 274691342.0,
+      "Q2 2026": 304909334.0,
+      "Q1 2026": 318599092.0,
+      "Q3 2025": 366826131.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": 2928624.0,
+      "Q2 2026": 3721899.0,
+      "Q1 2026": 3445994.0,
+      "Q3 2025": 2388256.0
+    },
+    "EPS": {
+      "Q3 2026": 4.62,
+      "Q2 2026": 5.87,
+      "Q1 2026": 5.43,
+      "Q3 2025": 3.77
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 6.13,
+      "2025": 5.71,
+      "2024": 2.9,
+      "2023": 8.74
+    },
+    "Net Profit Margin (%)": {
+      "2026": 1.33,
+      "2025": 1.04,
+      "2024": 1.24,
+      "2023": 0.72
+    },
+    "EPS Growth (%)": {
+      "2026": 1.48,
+      "2025": -23.09,
+      "2024": 79.59,
+      "2023": 1.96
+    },
+    "PEG": {
+      "2026": 3.5,
+      "2025": -0.22,
+      "2024": 0.05,
+      "2023": 1.21
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 93.95,
+    "var_pct": 12.5,
+    "haircut_pct": 17.5,
+    "pe_ttm": 4.051
+  },
+  "status": "success"
+}

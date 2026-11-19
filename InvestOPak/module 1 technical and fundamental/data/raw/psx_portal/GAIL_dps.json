@@ -1,0 +1,92 @@
+{
+  "symbol": "GAIL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:00.060503",
+  "url": "https://dps.psx.com.pk/company/GAIL",
+  "management": {
+    "CEO": "Mr. Aftab Ahmad Khan",
+    "Chairman": "Mr. Obaid Ghani",
+    "Company Secretary": "Mr.Hafiz Mohammad Imran Sabir"
+  },
+  "announcements": [
+    {
+      "date": "Apr 28, 2021",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31, 2021",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 26, 2021",
+      "title": "Financial Results for the 3rd Quarter Ended March 31, 2021",
+      "document": "javascript:"
+    },
+    {
+      "date": "Mar 1, 2021",
+      "title": "Transmission of Quarterly Report for the Period Ended December 31, 2020",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 25, 2021",
+      "title": "FINANCIAL RESULTS FOR THE HALF YEAR ENDED DECEMBER 31, 2020",
+      "document": "javascript:"
+    },
+    {
+      "date": "Nov 2, 2020",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2020",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2020": 2020.0,
+      "2019": 2019.0,
+      "2018": 2018.0,
+      "2017": 2017.0
+    },
+    "Sales": {
+      "2020": 70294.0,
+      "2019": 148992.0,
+      "2018": 192037.0,
+      "2017": 116198.0
+    },
+    "Profit after Taxation": {
+      "2020": "(32948)",
+      "2019": "(23747)",
+      "2018": "(7953)",
+      "2017": "(53154)"
+    },
+    "EPS": {
+      "2020": "(0.66)",
+      "2019": "(0.47)",
+      "2018": "(0.16)",
+      "2017": "(1.06)"
+    },
+    "Gross Profit Margin (%)": {
+      "2020": "(25.46)",
+      "2019": "(12.93)",
+      "2018": 1.13,
+      "2017": "(10.42)"
+    },
+    "Net Profit Margin (%)": {
+      "2020": "(46.87)",
+      "2019": "(15.94)",
+      "2018": "(4.14)",
+      "2017": "(45.74)"
+    },
+    "EPS Growth (%)": {
+      "2020": "(40.43)",
+      "2019": "(193.75)",
+      "2018": 84.91,
+      "2017": 29.33
+    },
+    "PEG": {
+      "2020": 0.23,
+      "2019": 0.04,
+      "2018": "(0.51)",
+      "2017": "(0.38)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

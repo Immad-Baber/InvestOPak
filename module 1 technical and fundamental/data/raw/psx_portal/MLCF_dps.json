@@ -1,0 +1,123 @@
+{
+  "symbol": "MLCF",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:49:11.619684",
+  "url": "https://dps.psx.com.pk/company/MLCF",
+  "management": {
+    "CEO": "Sayeed Tariq Saigol",
+    "Chairperson": "Tariq Sayeed Saigol",
+    "Company Secretary": "Muhammad Ashraf"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended 30.09.2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 27, 2026",
+      "title": "Financial Results for the quarter ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 27, 2026",
+      "title": "MLCF Transmission of Annual Report for the Year Ended 30.06.2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jul 31, 2026",
+      "title": "MLCF-Financial Results for the year ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 28, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended 31.03.2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 70731652.0,
+      "2025": 68942446.0,
+      "2024": 66452348.0,
+      "2023": 62075259.0
+    },
+    "Profit after Taxation": {
+      "2026": 8445631.0,
+      "2025": 17036374.0,
+      "2024": 5272527.0,
+      "2023": 4491670.0
+    },
+    "EPS": {
+      "2026": 8.06,
+      "2025": 16.26,
+      "2024": 4.98,
+      "2023": 4.18
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 20070987.0,
+      "Q3 2026": 16931582.0,
+      "Q2 2026": 18935494.0,
+      "Q1 2026": 16483361.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 2135750.0,
+      "Q3 2026": 960727.0,
+      "Q2 2026": 2514286.0,
+      "Q1 2026": 2608289.0
+    },
+    "EPS": {
+      "Q1 2027": 2.04,
+      "Q3 2026": 0.92,
+      "Q2 2026": 2.4,
+      "Q1 2026": 2.49
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 33.85,
+      "2025": 34.44,
+      "2024": 31.55,
+      "2023": 26.46
+    },
+    "Net Profit Margin (%)": {
+      "2026": 11.94,
+      "2025": 24.71,
+      "2024": 7.93,
+      "2023": 7.24
+    },
+    "EPS Growth (%)": {
+      "2026": -50.43,
+      "2025": 226.51,
+      "2024": 19.14,
+      "2023": 26.67
+    },
+    "PEG": {
+      "2026": -0.26,
+      "2025": 0.02,
+      "2024": 0.4,
+      "2023": 0.25
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 103.93,
+    "var_pct": 15.0,
+    "haircut_pct": 22.5,
+    "pe_ttm": 13.781
+  },
+  "status": "success"
+}

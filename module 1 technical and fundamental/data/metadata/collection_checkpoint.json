@@ -1,0 +1,706 @@
+{
+  "completed_symbols": {
+    "WAFI": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:21.052191",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SHEL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:22.937692",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "WASL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:24.677935",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SILK": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:26.467950",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "WAVESAPP": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:28.334933",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "WHALE": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:31.322167",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "PIAHCLA": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:33.321515",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ABL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:35.127851",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SMTM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:36.890880",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "PIAA": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:38.972255",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ENGROH": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:40.839879",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "PSMC": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:42.841885",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "PMI": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:45.647064",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "DAWH": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:47.439860",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "FDPL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:50.264490",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ICI": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:52.300715",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SEPCO": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:55.061215",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "TSMF": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:57.868060",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SPCL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:41:59.641319",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SPLC": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:01.457250",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "BRR": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:03.577334",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "GHNL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:05.337641",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "TRPOL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:07.083910",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SMBL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:09.909877",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "FDIBL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:11.739835",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "HIFA": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:13.708953",
+      "announcements_count": 2,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ADOS": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:15.753642",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "TRIBL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:18.618375",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "DSFL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:20.466463",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "JPGL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:23.405380",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "LPCL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:26.230721",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "PGF": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:28.179159",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "CYAN": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:30.132559",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "BYCO": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:31.950665",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "MODAM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:33.729054",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "GASF": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:35.894991",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "FUDLM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:37.901193",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "LINDE": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:40.710860",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "WYETH": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:42.534002",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "HSPI": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:44.599724",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "PMPK": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:47.417683",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SING": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:50.668435",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "BML": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:52.576529",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "HAL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:54.405121",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "GLPL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:56.234264",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "HADC": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:42:58.252767",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "GAIL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:00.060503",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "HPL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:01.839282",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "IGIIL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:03.897799",
+      "announcements_count": 3,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "IGIBL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:06.776244",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "BILF": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:08.563017",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "NIB": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:10.377841",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "GENP": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:17.087326",
+      "announcements_count": 0,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "AKDCL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:19.080021",
+      "announcements_count": 5,
+      "has_annual": false,
+      "has_quarterly": false
+    },
+    "MZSM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:21.906538",
+      "announcements_count": 3,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "PIF": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:23.662048",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "RAVT": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:25.549322",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "JOVC": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:27.476609",
+      "announcements_count": 5,
+      "has_annual": false,
+      "has_quarterly": false
+    },
+    "SERF": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:29.623777",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "MTIL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:32.920492",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "CWSM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:35.825841",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "KASBM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:37.744580",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "CSM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:40.627829",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "MCBIM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:42.715471",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "MFTM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:45.489458",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SAPL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:47.326484",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "JOPP": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:49.317167",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SRSM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:51.146021",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SLCL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:52.919185",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "MUKT": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:54.686070",
+      "announcements_count": 0,
+      "has_annual": false,
+      "has_quarterly": false
+    },
+    "CLOUD": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:57.427681",
+      "announcements_count": 0,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "BROT": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:43:59.199584",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SSIC": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:02.001191",
+      "announcements_count": 4,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "FNBM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:05.146959",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "TAJT": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:06.943566",
+      "announcements_count": 0,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "PNGRS": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:10.242349",
+      "announcements_count": 0,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SHCI": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:15.662712",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "TPLL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:17.898841",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ICCT": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:21.646046",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "MCBAH": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:24.405211",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "IDSM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:26.342820",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "AKZO": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:29.237272",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "TCORP": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:31.574464",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "EWLA": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:34.522035",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "BCML": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:37.560116",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ZELP": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:40.893353",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "TREI": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:44.546104",
+      "announcements_count": 0,
+      "has_annual": false,
+      "has_quarterly": false
+    },
+    "ARCTM": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:46.476901",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "USMT": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:49.429961",
+      "announcements_count": 0,
+      "has_annual": false,
+      "has_quarterly": false
+    },
+    "COTT": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:51.338436",
+      "announcements_count": 0,
+      "has_annual": false,
+      "has_quarterly": false
+    },
+    "NMFL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:53.739806",
+      "announcements_count": 0,
+      "has_annual": false,
+      "has_quarterly": false
+    },
+    "PGCL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:56.559581",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "SCL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:44:58.421846",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "INMF": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:45:00.234023",
+      "announcements_count": 0,
+      "has_annual": false,
+      "has_quarterly": false
+    },
+    "TREET": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:45:02.537263",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ANL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:45:05.197140",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ASC": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:45:07.026025",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "ATBA": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:45:09.892931",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "YOUW": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:45:12.083384",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    },
+    "WTL": {
+      "status": "success",
+      "timestamp": "2026-11-16T23:45:13.929725",
+      "announcements_count": 5,
+      "has_annual": true,
+      "has_quarterly": false
+    }
+  },
+  "failed_symbols": {},
+  "last_updated": "2026-11-16T23:45:13.943098"
+}

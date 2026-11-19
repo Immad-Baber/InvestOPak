@@ -1,0 +1,90 @@
+{
+  "symbol": "BYCO",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:31.950665",
+  "url": "https://dps.psx.com.pk/company/BYCO",
+  "management": {
+    "Chairperson": "Mohammad Wasi Khan"
+  },
+  "announcements": [
+    {
+      "date": "Oct 29, 2021",
+      "title": "Transmission of Quarterly Report for the Period Ended 30th September 2021",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 28, 2021",
+      "title": "Financial Results for the Quarter Ended 30th September 2021",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 5, 2021",
+      "title": "Transmission of Annual Report for the Year Ended 30th June 2021",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 24, 2021",
+      "title": "Financial Results for the Year Ended 30th June 2021",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 28, 2021",
+      "title": "Transmission of Quarterly Report for the Period Ended 31st March 2021",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2021": 2021.0,
+      "2020": 2020.0,
+      "2019": 2019.0,
+      "2018": 2018.0
+    },
+    "Sales": {
+      "2021": 142150298.0,
+      "2020": 173898930.0,
+      "2019": 197830720.0,
+      "2018": 166290362.0
+    },
+    "Profit after Taxation": {
+      "2021": 3595840.0,
+      "2020": "(2430799)",
+      "2019": "(1683700)",
+      "2018": 5019830.0
+    },
+    "EPS": {
+      "2021": 0.67,
+      "2020": "(0.46)",
+      "2019": "(0.32)",
+      "2018": 0.94
+    },
+    "Gross Profit Margin (%)": {
+      "2021": 5.7,
+      "2020": 1.67,
+      "2019": 0.99,
+      "2018": 5.5
+    },
+    "Net Profit Margin (%)": {
+      "2021": 2.53,
+      "2020": "(1.40)",
+      "2019": "(0.85)",
+      "2018": 3.02
+    },
+    "EPS Growth (%)": {
+      "2021": 245.65,
+      "2020": "(43.75)",
+      "2019": "(134.04)",
+      "2018": 135.0
+    },
+    "PEG": {
+      "2021": 0.07,
+      "2020": 0.3,
+      "2019": 0.15,
+      "2018": 0.1
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

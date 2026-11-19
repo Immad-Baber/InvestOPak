@@ -1,0 +1,123 @@
+{
+  "symbol": "LOTCHEM",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:49:35.012994",
+  "url": "https://dps.psx.com.pk/company/LOTCHEM",
+  "management": {
+    "CEO": "Adnan Afridi",
+    "Chairperson": "Mr. Imtiaz Ahmed",
+    "Company Secretary": "Faisal Abid"
+  },
+  "announcements": [
+    {
+      "date": "Oct 26, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended 30 September 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 15, 2026",
+      "title": "Financial Results for the quarter and nine months period ended 30 September 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jul 28, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended 30-06-2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jul 16, 2026",
+      "title": "Financial Results for the quarter and six months period ended 30 June 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 28, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the period Ended 2026-03-31",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Sales": {
+      "2025": 80906921.0,
+      "2024": 109299177.0,
+      "2023": 81619405.0,
+      "2022": 100265555.0
+    },
+    "Profit after Taxation": {
+      "2025": 1118932.0,
+      "2024": 2642473.0,
+      "2023": 5077654.0,
+      "2022": 10118471.0
+    },
+    "EPS": {
+      "2025": 0.74,
+      "2024": 1.75,
+      "2023": 3.35,
+      "2022": 6.68
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Sales": {
+      "Q3 2026": 18468031.0,
+      "Q2 2026": 23847373.0,
+      "Q1 2026": 20859834.0,
+      "Q3 2025": 20365180.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": 539104.0,
+      "Q2 2026": 2837552.0,
+      "Q1 2026": 1474370.0,
+      "Q3 2025": 94089.0
+    },
+    "EPS": {
+      "Q3 2026": 0.36,
+      "Q2 2026": 1.87,
+      "Q1 2026": 0.97,
+      "Q3 2025": 0.06
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2025": 3.8,
+      "2024": 4.75,
+      "2023": 12.55,
+      "2022": 17.78
+    },
+    "Net Profit Margin (%)": {
+      "2025": 1.38,
+      "2024": 2.42,
+      "2023": 6.22,
+      "2022": 10.09
+    },
+    "EPS Growth (%)": {
+      "2025": -57.71,
+      "2024": -47.76,
+      "2023": -49.85,
+      "2022": 117.59
+    },
+    "PEG": {
+      "2025": -0.68,
+      "2024": -0.25,
+      "2023": -0.16,
+      "2022": 0.03
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 24.69,
+    "var_pct": 13.0,
+    "haircut_pct": 17.5,
+    "pe_ttm": 7.291
+  },
+  "status": "success"
+}

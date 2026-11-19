@@ -1,0 +1,126 @@
+{
+  "generated_at_utc": "2026-11-18T09:37:19.055363+00:00",
+  "module0_schema_verification": {
+    "module0_version": "v1.0.1",
+    "module0_root": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality",
+    "files": {
+      "news_cleaned": {
+        "exists": true,
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\cleaned\\v1.0.1\\news_cleaned.parquet",
+        "rows": 40662,
+        "columns": 29,
+        "missing_columns": []
+      },
+      "news_duplicate_mapping": {
+        "exists": true,
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\cleaned\\v1.0.1\\news_duplicate_mapping.parquet",
+        "rows": 166,
+        "columns": 7,
+        "missing_columns": []
+      },
+      "company_registry_canonical": {
+        "exists": true,
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\cleaned\\v1.0.1\\company_registry_canonical.parquet",
+        "rows": 510,
+        "columns": 12,
+        "missing_columns": []
+      },
+      "ticker_mapping_table": {
+        "exists": true,
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\cleaned\\v1.0.1\\ticker_mapping_table.parquet",
+        "rows": 519,
+        "columns": 12,
+        "missing_columns": []
+      },
+      "news_metadata_features_company": {
+        "exists": true,
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\features\\v1.0.1\\news_metadata_features_company.parquet",
+        "rows": 1281,
+        "columns": 11,
+        "missing_columns": []
+      }
+    },
+    "all_valid": true
+  },
+  "reconciliation": {
+    "module0_canonical_pit_articles": 40496,
+    "raw_existing_predictions_loaded": 3000,
+    "reused_exact_article_id": 2955,
+    "reused_canonical_url_remapped": 43,
+    "total_reused_predictions": 2998,
+    "existing_excluded_not_in_m0_canonical": 2,
+    "remaining_to_process": 37498
+  },
+  "batch_processing": {
+    "model_version": "finbert_prosusai_v1",
+    "total_input_articles": 40496,
+    "skipped_already_processed": 2998,
+    "skipped_invalid": 0,
+    "newly_processed": 37498,
+    "failed_count": 0,
+    "total_persisted_records": 40496,
+    "elapsed_seconds": 1200.41,
+    "output_jsonl_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.jsonl",
+    "output_parquet_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.parquet",
+    "failed_log_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\failed_articles.jsonl"
+  },
+  "final_corpus_audit": {
+    "total_persisted_rows": 40496,
+    "unique_canonical_article_ids": 40496,
+    "duplicate_article_ids_in_output": 0,
+    "m0_canonical_articles_total": 40496,
+    "m0_canonical_articles_remaining_unprocessed": 0,
+    "coverage_pct": 100.0,
+    "sentiment_distribution": {
+      "POSITIVE": 9034,
+      "NEGATIVE": 12416,
+      "NEUTRAL": 19046
+    },
+    "text_coverage_distribution": {
+      "FULL_TEXT": 139,
+      "HEADLINE_AND_SUMMARY": 96,
+      "HEADLINE_ONLY": 40261
+    },
+    "event_distribution": {
+      "OTHER_UNKNOWN": 35396,
+      "GOVERNMENT_POLICY": 1254,
+      "SECTOR_WIDE_DEVELOPMENT": 898,
+      "REGULATORY_DEVELOPMENT": 871,
+      "EARNINGS_ANNOUNCEMENT": 463,
+      "GENERAL_MARKET_NEWS": 455,
+      "MERGER_ACQUISITION": 423,
+      "DEBT_FINANCING": 375,
+      "LITIGATION_LEGAL_RISK": 323,
+      "INTEREST_RATE_MONETARY_POLICY": 146,
+      "CONTRACT_PROJECT": 118,
+      "PROFIT_INCREASE": 75,
+      "DIVIDEND_ANNOUNCEMENT": 48,
+      "PROFIT_DECLINE": 27,
+      "MANAGEMENT_CHANGE": 16
+    },
+    "distinct_psx_tickers_linked": 132,
+    "top_20_tickers": {
+      "OGDC": 146,
+      "PIAA": 138,
+      "SYS": 131,
+      "KEL": 94,
+      "SNGP": 49,
+      "PTC": 40,
+      "MARI": 34,
+      "AHCL": 27,
+      "BAFL": 20,
+      "BOP": 20,
+      "LUCK": 19,
+      "PSX": 17,
+      "ATRL": 17,
+      "PPL": 17,
+      "FFC": 15,
+      "ACPL": 15,
+      "PIOC": 15,
+      "INDU": 15,
+      "SAZEW": 14,
+      "PSMC": 13
+    }
+  },
+  "total_elapsed_seconds": 1203.82
+}

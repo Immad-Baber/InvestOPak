@@ -1,0 +1,123 @@
+{
+  "symbol": "HUBC",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:08.997964",
+  "url": "https://dps.psx.com.pk/company/HUBC",
+  "management": {
+    "CEO": "Muhammad Kamran Kamal",
+    "Chairperson": "Habibullah Khan",
+    "Company Secretary": "Faiza Kapadia"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Newspaper Advertisement of the Notice of Dividend and Book Closure for the first quarter ended September 30, 2026.",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 28, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 28, 2026",
+      "title": "Financial Result for the First Quarter Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 24, 2026",
+      "title": "Transmission of Annual Report for the Year Ended June 30, 2026 - The Hub Power Company Limited",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 3, 2026",
+      "title": "Video Recording of the Corporate Briefing Session of The Hub Power Company Limited for the year ended June 30, 2026.",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": "",
+      "2025": 13209513.0,
+      "2024": 41534404.0,
+      "2023": 44516209.0
+    },
+    "Profit after Taxation": {
+      "2026": 24467399.0,
+      "2025": 19079478.0,
+      "2024": 33879176.0,
+      "2023": 30941707.0
+    },
+    "EPS": {
+      "2026": 18.86,
+      "2025": 14.71,
+      "2024": 26.12,
+      "2023": 23.85
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": "",
+      "Q3 2026": "",
+      "Q2 2026": "",
+      "Q1 2026": ""
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 8118432.0,
+      "Q3 2026": 9273319.0,
+      "Q2 2026": 6750246.0,
+      "Q1 2026": 7894019.0
+    },
+    "EPS": {
+      "Q1 2027": 6.26,
+      "Q3 2026": 7.15,
+      "Q2 2026": 5.2,
+      "Q1 2026": 6.09
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": "",
+      "2025": 68.57,
+      "2024": 73.27,
+      "2023": 57.6
+    },
+    "Net Profit Margin (%)": {
+      "2026": "",
+      "2025": 144.44,
+      "2024": 81.57,
+      "2023": 69.51
+    },
+    "EPS Growth (%)": {
+      "2026": 28.21,
+      "2025": -43.68,
+      "2024": 9.52,
+      "2023": 46.41
+    },
+    "PEG": {
+      "2026": 0.44,
+      "2025": -0.21,
+      "2024": 0.66,
+      "2023": 0.06
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 204.2,
+    "var_pct": 12.5,
+    "haircut_pct": 17.5,
+    "pe_ttm": 10.881
+  },
+  "status": "success"
+}

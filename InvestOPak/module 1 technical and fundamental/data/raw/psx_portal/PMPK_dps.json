@@ -1,0 +1,92 @@
+{
+  "symbol": "PMPK",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:47.417683",
+  "url": "https://dps.psx.com.pk/company/PMPK",
+  "management": {
+    "CEO": "Alireza Takesh",
+    "Chairperson": "Sarfaraz Ahmed Rehman",
+    "Company Secretary": "Ahsan Akbar"
+  },
+  "announcements": [
+    {
+      "date": "Sep 1, 2025",
+      "title": "Transmission of the Half Yearly Report for the Period Ended June 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2025",
+      "title": "PMPK | Philip Morris (Pakistan) Limited Transmission of Quarterly Report for the Period Ended March 31, 2025",
+      "document": "/download/attachment/253239-1.pdf"
+    },
+    {
+      "date": "Apr 3, 2025",
+      "title": "Transmission of Financial Report for the Year Ended 31-12-2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Mar 27, 2025",
+      "title": "Financial Results for the Year 2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2024",
+      "title": "Transmission of Quarterly Report for the Quarter Ended September 30th, 2024",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0
+    },
+    "Sales": {
+      "2024": 32340888.0,
+      "2023": 18219709.0,
+      "2022": 19838541.0,
+      "2021": 17458557.0
+    },
+    "Profit after Taxation": {
+      "2024": 254749.0,
+      "2023": 379801.0,
+      "2022": 2809746.0,
+      "2021": 2306663.0
+    },
+    "EPS": {
+      "2024": 4.14,
+      "2023": 6.17,
+      "2022": 30.33,
+      "2021": 37.46
+    },
+    "Gross Profit Margin (%)": {
+      "2024": 8.71,
+      "2023": 33.69,
+      "2022": 44.84,
+      "2021": 42.86
+    },
+    "Net Profit Margin (%)": {
+      "2024": 0.79,
+      "2023": 2.08,
+      "2022": 14.16,
+      "2021": 13.21
+    },
+    "EPS Growth (%)": {
+      "2024": "(32.90)",
+      "2023": "(79.66)",
+      "2022": "(19.03)",
+      "2021": 123.51
+    },
+    "PEG": {
+      "2024": "(5.24)",
+      "2023": "(1.13)",
+      "2022": "(0.98)",
+      "2021": 0.18
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

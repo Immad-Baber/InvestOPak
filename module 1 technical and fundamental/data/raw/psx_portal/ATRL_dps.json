@@ -1,0 +1,123 @@
+{
+  "symbol": "ATRL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:34.318444",
+  "url": "https://dps.psx.com.pk/company/ATRL",
+  "management": {
+    "CEO": "M. Adil Khattak",
+    "Chairperson": "Shuaib A. Malik",
+    "Company Secretary": "Adil Farooq Qureshi"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Financial Statement for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 20, 2026",
+      "title": "FINANCIAL RESULTS FOR THE QUARTER ENDED SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 28, 2026",
+      "title": "Transmission of Annual Report for the year ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 27, 2026",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2026",
+      "title": "FINANCIAL RESULT FOR THE THIRD QUARTER AND NINE MONTHS PERIOD ENDED MARCH 31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 341588520.0,
+      "2025": 301329807.0,
+      "2024": 382916673.0,
+      "2023": 369221549.0
+    },
+    "Profit after Taxation": {
+      "2026": 22103325.0,
+      "2025": 11972065.0,
+      "2024": 25243861.0,
+      "2023": 29225232.0
+    },
+    "EPS": {
+      "2026": 207.32,
+      "2025": 112.3,
+      "2024": 236.76,
+      "2023": 274.12
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 143816193.0,
+      "Q3 2026": 87726400.0,
+      "Q2 2026": 77752978.0,
+      "Q1 2026": 59310672.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 18645763.0,
+      "Q3 2026": 11344927.0,
+      "Q2 2026": 3568130.0,
+      "Q1 2026": 1451878.0
+    },
+    "EPS": {
+      "Q1 2027": 174.89,
+      "Q3 2026": 106.41,
+      "Q2 2026": 33.46,
+      "Q1 2026": 13.62
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 9.16,
+      "2025": 3.23,
+      "2024": 7.52,
+      "2023": 12.2
+    },
+    "Net Profit Margin (%)": {
+      "2026": 6.47,
+      "2025": 3.97,
+      "2024": 6.59,
+      "2023": 7.92
+    },
+    "EPS Growth (%)": {
+      "2026": 84.61,
+      "2025": -52.57,
+      "2024": -13.63,
+      "2023": 194.31
+    },
+    "PEG": {
+      "2026": 0.05,
+      "2025": -0.12,
+      "2024": -0.11,
+      "2023": 0.0
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 963.89,
+    "var_pct": 12.0,
+    "haircut_pct": 15.0,
+    "pe_ttm": 2.591
+  },
+  "status": "success"
+}

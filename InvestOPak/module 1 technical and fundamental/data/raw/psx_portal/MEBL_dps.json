@@ -1,0 +1,129 @@
+{
+  "symbol": "MEBL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:49:14.622466",
+  "url": "https://dps.psx.com.pk/company/MEBL",
+  "management": {
+    "CEO": "Dr. Syed Amir Ali",
+    "Chairperson": "Riyadh S.A.A. Edrees",
+    "Company Secretary": "Muhammad Sohail Khan"
+  },
+  "announcements": [
+    {
+      "date": "Oct 28, 2026",
+      "title": "TRANSMISSION OF QUARTERLY REPORT OF MEEZAN BANK LIMITED FOR THE PERIOD ENDED SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 22, 2026",
+      "title": "FINANCIAL RESULTS FOR THE QUARTER AND NINE MONTHS  PERIOD ENDED SEPTEMBER 30, 2026 - MEEZAN BANK LIMITED",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 2, 2026",
+      "title": "PUBLICATION OF NOTICES FOR THE CREDIT OF INTERIM CASH DIVIDEND (D-46) OF MEEZAN BANK FOR THE YEAR ENDING DECEMBER 31, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 25, 2026",
+      "title": "TRANSMISSION OF QUARTERLY REPORT OF MEEZAN BANK LIMITED FOR THE PERIOD ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 6, 2026",
+      "title": "FINANCIAL RESULTS FOR THE HALF YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Mark-up Earned": {
+      "2025": 420462297.0,
+      "2024": 494296852.0,
+      "2023": 431722282.0,
+      "2022": 232121232.0
+    },
+    "Total Income": {
+      "2025": 285104330.0,
+      "2024": 315917305.0,
+      "2023": 248535983.0,
+      "2022": 140806813.0
+    },
+    "Profit after Taxation": {
+      "2025": 89041250.0,
+      "2024": 101507524.0,
+      "2023": 84475642.0,
+      "2022": 45006610.0
+    },
+    "EPS": {
+      "2025": 49.54,
+      "2024": 56.62,
+      "2023": 47.18,
+      "2022": 25.15
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Mark-up Earned": {
+      "Q3 2026": 130193985.0,
+      "Q2 2026": 116955530.0,
+      "Q1 2026": 105830947.0,
+      "Q3 2025": 102587804.0
+    },
+    "Total Income": {
+      "Q3 2026": 78589615.0,
+      "Q2 2026": 77834162.0,
+      "Q1 2026": 72577614.0,
+      "Q3 2025": 70393528.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": 25653854.0,
+      "Q2 2026": 25475187.0,
+      "Q1 2026": 23404677.0,
+      "Q3 2025": 21061990.0
+    },
+    "EPS": {
+      "Q3 2026": 14.2,
+      "Q2 2026": 14.15,
+      "Q1 2026": 13.0,
+      "Q3 2025": 11.7
+    }
+  },
+  "ratios": {
+    "Net Profit Margin (%)": {
+      "2025": 21.18,
+      "2024": 20.54,
+      "2023": 19.57,
+      "2022": 19.39
+    },
+    "EPS Growth (%)": {
+      "2025": -12.5,
+      "2024": 20.01,
+      "2023": 87.59,
+      "2022": 58.78
+    },
+    "PEG": {
+      "2025": -0.72,
+      "2024": 0.21,
+      "2023": 0.04,
+      "2022": 0.07
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 556.25,
+    "var_pct": 12.0,
+    "haircut_pct": 15.0,
+    "pe_ttm": 10.331
+  },
+  "status": "success"
+}

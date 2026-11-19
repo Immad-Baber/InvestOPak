@@ -1,0 +1,48 @@
+{
+  "symbol": "GENP",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:17.087326",
+  "url": "https://dps.psx.com.pk/company/GENP",
+  "management": {
+    "CEO": "Mr. Jahangir Elahi",
+    "Chairman": "Mr. Jahangir Elahi",
+    "Company Secretary": "Mr.Tariq Latif"
+  },
+  "announcements": [],
+  "annual_financials": {
+    "": {
+      "2017": 2017.0,
+      "2016": 2016.0
+    },
+    "Sales": {
+      "2017": "",
+      "2016": "",
+      "2015": "",
+      "2014": ""
+    },
+    "Profit after Taxation": {
+      "2017": "(13554)",
+      "2016": "(14917)",
+      "2015": "",
+      "2014": ""
+    },
+    "EPS": {
+      "2017": "(0.68)",
+      "2016": "(0.75)",
+      "2015": "",
+      "2014": ""
+    },
+    "EPS Growth (%)": {
+      "2017": 9.33,
+      "2016": ""
+    },
+    "PEG": {
+      "2017": "(0.14)",
+      "2016": ""
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

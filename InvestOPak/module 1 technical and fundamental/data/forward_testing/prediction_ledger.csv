@@ -1,0 +1,11 @@
+prediction_id,prediction_date,ticker,model_version,entry_price,predicted_direction,expected_return_pct,confidence,matured,maturity_date,actual_exit_price,actual_return_pct,directional_hit,logged_at
+1,2026-11-16,OGDC,v3_technical_expanded,316.21,0,-8.22,0.4959,False,,,,,2026-11-17T00:28:11.495207
+2,2026-11-11,DOL,v3_technical_expanded,30.41,0,-0.88,0.528,False,,,,,2026-11-17T00:28:11.624837
+3,2026-11-11,SYS,v3_technical_expanded,119.48,2,45.54,0.5719,False,,,,,2026-11-17T00:28:11.768100
+4,2026-10-27,ENGRO,v3_technical_expanded,485.38,2,1.14,0.3807,False,,,,,2026-11-17T00:28:11.893855
+5,2026-11-11,LUCK,v3_technical_expanded,445.06,2,16.35,0.478,False,,,,,2026-11-17T00:28:12.010505
+6,2026-11-11,MCB,v3_technical_expanded,409.15,0,-5.84,0.5656,False,,,,,2026-11-17T00:28:12.138238
+7,2026-11-11,FFC,v3_technical_expanded,574.04,0,-18.46,0.6042,False,,,,,2026-11-17T00:28:12.272107
+8,2026-11-11,PSO,v3_technical_expanded,374.68,0,-10.42,0.586,False,,,,,2026-11-17T00:28:12.393722
+9,2026-11-11,HUBC,v3_technical_expanded,208.98,0,0.91,0.3704,False,,,,,2026-11-17T00:28:12.515550
+10,2026-11-11,UBL,v3_technical_expanded,441.72,0,1.62,0.5281,False,,,,,2026-11-17T00:28:12.645629

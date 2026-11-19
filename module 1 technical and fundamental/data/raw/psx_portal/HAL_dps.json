@@ -1,0 +1,92 @@
+{
+  "symbol": "HAL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:54.405121",
+  "url": "https://dps.psx.com.pk/company/HAL",
+  "management": {
+    "CEO": "Mr. Owais G. Habib",
+    "Chairman": "Mr.Ghaffar A.Habib",
+    "Company Secretary": "Mr.Ali Asghar Rajani"
+  },
+  "announcements": [
+    {
+      "date": "Feb 27, 2020",
+      "title": "Transmission of Quarterly Report for the Period Ended - 31 December 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 19, 2020",
+      "title": "Financial Results For the Half Year Ended - 31 Dec 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Nov 4, 2019",
+      "title": "E-Payment of Final Dividend No. 25 For the Year Ended 30 June 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 18, 2019",
+      "title": "Financial Results for the 1st Quarter Ended 30 September 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 27, 2019",
+      "title": "Transmission of Annual Report For the Year Ended - 30 June 2019",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2019": 2019.0,
+      "2018": 2018.0,
+      "2017": 2017.0,
+      "2016": 2016.0
+    },
+    "Sales": {
+      "2019": 1562700.0,
+      "2018": 1430162.0,
+      "2017": 1138211.0,
+      "2016": 1041050.0
+    },
+    "Profit after Taxation": {
+      "2019": 123249.0,
+      "2018": 68882.0,
+      "2017": 38652.0,
+      "2016": 32843.0
+    },
+    "EPS": {
+      "2019": 3.08,
+      "2018": 1.72,
+      "2017": 0.97,
+      "2016": 0.82
+    },
+    "Gross Profit Margin (%)": {
+      "2019": 19.49,
+      "2018": 14.53,
+      "2017": 15.16,
+      "2016": 15.33
+    },
+    "Net Profit Margin (%)": {
+      "2019": 7.89,
+      "2018": 4.82,
+      "2017": 3.4,
+      "2016": 3.15
+    },
+    "EPS Growth (%)": {
+      "2019": 79.07,
+      "2018": 77.32,
+      "2017": 18.29,
+      "2016": "(73.11)"
+    },
+    "PEG": {
+      "2019": 0.16,
+      "2018": 0.39,
+      "2017": 1.22,
+      "2016": "(0.34)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

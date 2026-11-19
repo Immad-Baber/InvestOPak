@@ -1,0 +1,92 @@
+{
+  "symbol": "CWSM",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:35.825841",
+  "url": "https://dps.psx.com.pk/company/CWSM",
+  "management": {
+    "CEO": "Mansoor Bin Saeed",
+    "Chairperson": "Khawaja Mohammad Kaleem",
+    "Company Secretary": "Nadeem Anwar (ACA)"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2025",
+      "title": "Financial Results for the Quarter Ended SEPTEMBER 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2025",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 7, 2025",
+      "title": "Transmission of Annual Accounts For Year Ended June 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 6, 2025",
+      "title": "Financial Result For The Year Ended June 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2025",
+      "title": "Tansmission of Quarterly Report for the Period Ended March 31, 2025",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Sales": {
+      "2025": "",
+      "2024": "",
+      "2023": "",
+      "2022": ""
+    },
+    "Profit after Taxation": {
+      "2025": "(117727)",
+      "2024": "(121746)",
+      "2023": "(30803)",
+      "2022": "(43254)"
+    },
+    "EPS": {
+      "2025": "(0.97)",
+      "2024": "(1.00)",
+      "2023": "(0.25)",
+      "2022": "(0.36)"
+    },
+    "Gross Profit Margin (%)": {
+      "2025": "",
+      "2024": "",
+      "2023": "",
+      "2022": ""
+    },
+    "Net Profit Margin (%)": {
+      "2025": "",
+      "2024": "",
+      "2023": "",
+      "2022": ""
+    },
+    "EPS Growth (%)": {
+      "2025": 3.0,
+      "2024": "(300.00)",
+      "2023": 30.56,
+      "2022": "(2.86)"
+    },
+    "PEG": {
+      "2025": "(14.39)",
+      "2024": 0.08,
+      "2023": "(0.17)",
+      "2022": 1.67
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

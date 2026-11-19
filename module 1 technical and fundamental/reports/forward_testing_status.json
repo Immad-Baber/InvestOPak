@@ -1,0 +1,11 @@
+{
+  "status": "AWAITING_MATURITY",
+  "as_of_timestamp": "2026-11-17T00:28:12.917269",
+  "total_logged_predictions": 10,
+  "matured_predictions_count": 0,
+  "pending_immature_predictions_count": 10,
+  "matured_this_cycle": 0,
+  "minimum_horizon_days": 20,
+  "performance_reportable": false,
+  "note": "Per quantitative protocol, forward-testing performance will not be reported until at least 20 forward observations have fully matured."
+}

@@ -1,0 +1,38 @@
+{
+  "total_pilot_stocks": 20,
+  "usable_stocks_count": 20,
+  "usable_stocks": [
+    "OGDC",
+    "PPL",
+    "POL",
+    "ENGRO",
+    "FFC",
+    "HUBC",
+    "LUCK",
+    "DGKC",
+    "MCB",
+    "UBL",
+    "HBL",
+    "SYS",
+    "TRG",
+    "PSO",
+    "ATRL",
+    "SEARL",
+    "AGP",
+    "EFERT",
+    "CHCC",
+    "DOL"
+  ],
+  "total_observations": 82878,
+  "real_fundamental_observations": 17227,
+  "missing_fundamental_observations": 65651,
+  "real_fundamental_pct": 20.79,
+  "date_coverage": {
+    "start": "2020-09-30",
+    "end": "2026-10-02"
+  },
+  "training_rows": 46881,
+  "training_real_fundamentals": 0,
+  "training_missing_fundamentals": 46881,
+  "pipeline_uses_dps_data": true
+}

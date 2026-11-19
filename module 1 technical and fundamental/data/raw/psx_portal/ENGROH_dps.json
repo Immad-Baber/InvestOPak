@@ -1,0 +1,92 @@
+{
+  "symbol": "ENGROH",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:40.839879",
+  "url": "https://dps.psx.com.pk/company/ENGROH",
+  "management": {
+    "CEO": "Abdul Samad Dawood",
+    "Chairman": "Hussain Dawood",
+    "Company Secretary": "Muhammad Amin"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 28, 2026",
+      "title": "ANNOUNCEMENT OF FINANCIAL RESULTS FOR THE NINE MONTHS ENDED SEPTEMBER 30, 2026 (CONSOLIDATED AND STANDALONE)",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 28, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 21, 2026",
+      "title": "ANNOUNCEMENT OF FINANCIAL RESULTS FOR THE HALF YEAR ENDED JUNE 30, 2026 (CONSOLIDATED AND STANDALONE)",
+      "document": "javascript:"
+    },
+    {
+      "date": "May 21, 2026",
+      "title": "SHARIAH DISCLOSURE FOR THE YEAR ENDED DECEMBER 31, 2025",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Sales": {
+      "2025": "",
+      "2024": "",
+      "2023": "",
+      "2022": ""
+    },
+    "Total Income": {
+      "2025": 548958.0,
+      "2024": 14473158.0,
+      "2023": 14881160.0,
+      "2022": 6222433.0
+    },
+    "Profit after Taxation": {
+      "2025": 253154.0,
+      "2024": 9854391.0,
+      "2023": 10349773.0,
+      "2022": 3692274.0
+    },
+    "EPS": {
+      "2025": 0.21,
+      "2024": 20.48,
+      "2023": 21.5,
+      "2022": 7.67
+    },
+    "Net Profit Margin (%)": {
+      "2025": 46.12,
+      "2024": 68.09,
+      "2023": 69.55,
+      "2022": 59.34
+    },
+    "EPS Growth (%)": {
+      "2025": "(98.97)",
+      "2024": "(4.74)",
+      "2023": 180.31,
+      "2022": "(7.26)"
+    },
+    "PEG": {
+      "2025": "(11.42)",
+      "2024": "(2.67)",
+      "2023": 0.03,
+      "2022": "(1.70)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

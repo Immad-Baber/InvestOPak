@@ -1,0 +1,92 @@
+{
+  "symbol": "LINDE",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:40.710860",
+  "url": "https://dps.psx.com.pk/company/LINDE",
+  "management": {
+    "CEO": "Mr Matin Amjad",
+    "Chairman": "Mr. Waqar Ahmed Malik",
+    "Company Secretary": "Mr. Mazhar Iqbal"
+  },
+  "announcements": [
+    {
+      "date": "Feb 27, 2018",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED 31 DECEMBER 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 26, 2017",
+      "title": "Financial Results for Q3 FY17",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 22, 2017",
+      "title": "FINANCIAL RESULTS FOR THE HALF YEAR ENDED 2017-06-30",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 26, 2017",
+      "title": "FINANCIAL RESULTS FOR THE 1ST QUARTER ENDED 31 MARCH 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 27, 2017",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED 2016-12-31",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2017": 2017.0,
+      "2016": 2016.0,
+      "2015": 2015.0,
+      "2014": 2014.0
+    },
+    "Sales": {
+      "2017": 4412652.0,
+      "2016": 3954638.0,
+      "2015": 3914176.0,
+      "2014": 3925036.0
+    },
+    "Profit after Taxation": {
+      "2017": 240032.0,
+      "2016": 216886.0,
+      "2015": 140854.0,
+      "2014": 126887.0
+    },
+    "EPS": {
+      "2017": 9.59,
+      "2016": 8.66,
+      "2015": 5.63,
+      "2014": 5.07
+    },
+    "Gross Profit Margin (%)": {
+      "2017": 22.47,
+      "2016": 22.66,
+      "2015": 21.19,
+      "2014": 18.1
+    },
+    "Net Profit Margin (%)": {
+      "2017": 5.44,
+      "2016": 5.48,
+      "2015": 3.6,
+      "2014": 3.23
+    },
+    "EPS Growth (%)": {
+      "2017": 10.74,
+      "2016": 53.82,
+      "2015": 11.05,
+      "2014": "(30.07)"
+    },
+    "PEG": {
+      "2017": 2.14,
+      "2016": 0.42,
+      "2015": 1.87,
+      "2014": "(1.36)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

@@ -1,0 +1,79 @@
+{
+  "symbol": "TSMF",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:57.868060",
+  "url": "https://dps.psx.com.pk/company/TSMF",
+  "management": {
+    "CEO": "Asad Ahmad",
+    "Chairperson": "Mariam Ahmad"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended  30/09/2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2026",
+      "title": "Financial Results for the Quarter Ended  2026-09-30",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 9, 2026",
+      "title": "Transmission of Annual Report for the Year Ended 2026-06-30",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 7, 2026",
+      "title": "Financial Results for the Year Ended 2026-06-30",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2026",
+      "title": "Transmission of Quarterly Financial Statements for the Period Ended 2026-03-31",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Total Income": {
+      "2026": 16422.0,
+      "2025": 25083.0,
+      "2024": 26952.0,
+      "2023": "(14887)"
+    },
+    "Profit after Taxation": {
+      "2026": 2556.0,
+      "2025": 21568.0,
+      "2024": 24173.0,
+      "2023": "(16924)"
+    },
+    "EPS": {
+      "2026": 4.53,
+      "2025": 3.9,
+      "2024": 6.07,
+      "2023": "(3.26)"
+    },
+    "EPS Growth (%)": {
+      "2026": 16.15,
+      "2025": "(35.75)",
+      "2024": 286.2,
+      "2023": "(23.02)"
+    },
+    "PEG": {
+      "2026": 0.24,
+      "2025": "(0.06)",
+      "2024": 0.0,
+      "2023": 0.05
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

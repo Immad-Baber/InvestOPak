@@ -1,0 +1,92 @@
+{
+  "symbol": "PGCL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:44:56.559581",
+  "url": "https://dps.psx.com.pk/company/PGCL",
+  "management": {
+    "CEO": "Mr.Sajid Iqbal Hussain",
+    "Chairman": "Mr.Muhammad Moonis",
+    "Company Secretary": "Mr.Zafar Iqbal"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2019",
+      "title": "Transmission of Quarterly Report for the Period Ended 30 September 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 21, 2019",
+      "title": "FINANCIAL RESULTS FOR THE 3rd QUARTER ENDED 30 SEPTEMBER 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 27, 2019",
+      "title": "TRANSMISSION OF QUARTERLY REPORT FOR THE PERIOD ENDED 30 JUNE 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 6, 2019",
+      "title": "FINANCIAL RESULTS FOR THE HALF YEAR ENDED 30 JUNE 2019",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2019",
+      "title": "TRANSMISSION OF QUARTERLY REPORTS FOR THE PERIOD ENDED 31 MARCH 2019",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2018": 2018.0,
+      "2017": 2017.0,
+      "2016": 2016.0,
+      "2015": 2015.0
+    },
+    "Sales": {
+      "2018": 763546.0,
+      "2017": 620394.0,
+      "2016": 486457.0,
+      "2015": 684144.0
+    },
+    "Profit after Taxation": {
+      "2018": 18750.0,
+      "2017": "(28816)",
+      "2016": "(94951)",
+      "2015": "(75471)"
+    },
+    "EPS": {
+      "2018": 4.41,
+      "2017": "(6.78)",
+      "2016": "(22.35)",
+      "2015": "(17.76)"
+    },
+    "Gross Profit Margin (%)": {
+      "2018": 11.93,
+      "2017": 7.26,
+      "2016": "(6.85)",
+      "2015": "(2.00)"
+    },
+    "Net Profit Margin (%)": {
+      "2018": 2.46,
+      "2017": "(4.64)",
+      "2016": "(19.52)",
+      "2015": "(11.03)"
+    },
+    "EPS Growth (%)": {
+      "2018": 165.04,
+      "2017": 69.66,
+      "2016": "(25.84)",
+      "2015": "(197.32)"
+    },
+    "PEG": {
+      "2018": 0.17,
+      "2017": "(0.28)",
+      "2016": 0.26,
+      "2015": 0.04
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

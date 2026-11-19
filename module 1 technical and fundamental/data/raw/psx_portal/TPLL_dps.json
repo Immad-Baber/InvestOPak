@@ -1,0 +1,74 @@
+{
+  "symbol": "TPLL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:44:17.898841",
+  "url": "https://dps.psx.com.pk/company/TPLL",
+  "management": {
+    "CEO": "Saad Nissar",
+    "Chairperson": "Jameel Yusuf (S.St)",
+    "Company Secretary": "Hasnain Wasim Ursani"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 27, 2026",
+      "title": "Financial Results for the Quarter Ended",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 27, 2026",
+      "title": "Financial Results for the Quarter EndedREVOKED",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 28, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 24, 2026",
+      "title": "Financial Results for the Quarter Ended June 30, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Profit after Taxation": {
+      "2025": "(208195)",
+      "2024": "(340211)",
+      "2023": "(11918)",
+      "2022": 228960.0
+    },
+    "EPS": {
+      "2025": "(0.93)",
+      "2024": "(1.54)",
+      "2023": "(1.49)",
+      "2022": 28.62
+    },
+    "EPS Growth (%)": {
+      "2025": 39.61,
+      "2024": "(3.36)",
+      "2023": "(105.21)",
+      "2022": 984.5
+    },
+    "PEG": {
+      "2025": "(0.68)",
+      "2024": 9.92,
+      "2023": 0.05,
+      "2022": 0.0
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

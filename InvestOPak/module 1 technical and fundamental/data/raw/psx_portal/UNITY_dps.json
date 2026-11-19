@@ -1,0 +1,107 @@
+{
+  "symbol": "UNITY",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T22:49:24.438444",
+  "url": "https://dps.psx.com.pk/company/UNITY",
+  "management": {},
+  "announcements": [
+    {
+      "date": "Oct 30, 2025",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 28, 2025",
+      "title": "Financial Results for the Quarter Ended September 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 6, 2025",
+      "title": "Transmission of Annual Report for the Year Ended June 30,2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 26, 2025",
+      "title": "Financial Results for the Year Ended June 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2025",
+      "title": "Transmission of Quarterly Report for the Period Ended 2025-03-31",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Sales": {
+      "2025": 61878486.0,
+      "2024": 60488680.0,
+      "2023": 90158188.0,
+      "2022": 82184553.0
+    },
+    "Profit after Taxation": {
+      "2025": 1229616.0,
+      "2024": -2726401.0,
+      "2023": 567458.0,
+      "2022": 2436418.0
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025",
+      "Q2 2025": "Q2 2025",
+      "Q1 2025": "Q1 2025"
+    },
+    "Sales": {
+      "Q1 2026": 9348884.0,
+      "Q3 2025": 21160922.0,
+      "Q2 2025": 14490036.0,
+      "Q1 2025": 12925408.0
+    },
+    "Profit after Taxation": {
+      "Q1 2026": 95973.0,
+      "Q3 2025": 221885.0,
+      "Q2 2025": 625391.0,
+      "Q1 2025": -141145.0
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2025": 12.44,
+      "2024": 8.76,
+      "2023": 13.46,
+      "2022": 9.55
+    },
+    "Net Profit Margin (%)": {
+      "2025": 1.99,
+      "2024": -4.51,
+      "2023": 0.63,
+      "2022": 2.96
+    },
+    "EPS Growth (%)": {
+      "2025": 145.18,
+      "2024": -575.0,
+      "2023": -76.47,
+      "2022": -42.7
+    },
+    "PEG": {
+      "2025": 0.17,
+      "2024": 0.02,
+      "2023": -0.43,
+      "2022": -0.23
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 8.39,
+    "var_pct": 18.0,
+    "haircut_pct": 22.5,
+    "pe_ttm": 7.591
+  },
+  "status": "success"
+}

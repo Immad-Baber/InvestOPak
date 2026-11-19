@@ -1,0 +1,92 @@
+{
+  "symbol": "LPCL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:26.230721",
+  "url": "https://dps.psx.com.pk/company/LPCL",
+  "management": {
+    "CEO": "Mr. Zammer Mohammed Choudrey",
+    "Chairman": "Sir Mohammad Anwar Pervez",
+    "Company Secretary": "Ms. Sehar Hussain"
+  },
+  "announcements": [
+    {
+      "date": "Apr 21, 2015",
+      "title": "Financial Results for the Quarter Ended March 31, 2015",
+      "document": "javascript:"
+    },
+    {
+      "date": "Mar 11, 2015",
+      "title": "Financial Results for the Year Ended December 2014",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 24, 2014",
+      "title": "Financial Results for the Quater Ended",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 27, 2014",
+      "title": "Financial Results for the Quater Ended JUNE 30, 2014REVOKED",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2014",
+      "title": "Financial Results for the Quater Ended",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2015": 2015.0,
+      "2014": 2014.0,
+      "2013": 2013.0,
+      "2012": 2012.0
+    },
+    "Sales": {
+      "2015": 5588437.0,
+      "2014": 10336120.0,
+      "2013": 10302148.0,
+      "2012": 9624089.0
+    },
+    "Profit after Taxation": {
+      "2015": 593197.0,
+      "2014": 540067.0,
+      "2013": 1802802.0,
+      "2012": 1488210.0
+    },
+    "EPS": {
+      "2015": 0.41,
+      "2014": 0.37,
+      "2013": 1.37,
+      "2012": 1.13
+    },
+    "Gross Profit Margin (%)": {
+      "2015": 29.32,
+      "2014": 29.02,
+      "2013": 31.31,
+      "2012": 32.58
+    },
+    "Net Profit Margin (%)": {
+      "2015": 10.61,
+      "2014": 5.23,
+      "2013": 17.5,
+      "2012": 15.46
+    },
+    "EPS Growth (%)": {
+      "2015": 10.81,
+      "2014": "(72.99)",
+      "2013": 21.24,
+      "2012": 1355.56
+    },
+    "PEG": {
+      "2015": 4.39,
+      "2014": "(0.64)",
+      "2013": 0.35,
+      "2012": 0.0
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

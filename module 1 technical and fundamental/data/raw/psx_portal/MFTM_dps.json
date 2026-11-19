@@ -1,0 +1,57 @@
+{
+  "symbol": "MFTM",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:45.489458",
+  "url": "https://dps.psx.com.pk/company/MFTM",
+  "management": {
+    "CEO": "Sabiha Sumar"
+  },
+  "announcements": [
+    {
+      "date": "May 8, 2017",
+      "title": "Financial Result Quarter Ended 31-03-2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 28, 2017",
+      "title": "FINANCIAL RESULT FOR THE QUARTER ENDED 31-12-2016",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 31, 2016",
+      "title": "Financial Results for the Quarter Ended 30-09-2016",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 10, 2016",
+      "title": "FINANCIAL YEAR ENDED 30-06-2016",
+      "document": "javascript:"
+    },
+    {
+      "date": "May 2, 2016",
+      "title": "Financial Results for the Quater Ended",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2017": 2017.0,
+      "2016": 2016.0,
+      "2015": 2015.0
+    },
+    "EPS Growth (%)": {
+      "2017": "(8.75)",
+      "2016": 89.61,
+      "2015": ""
+    },
+    "PEG": {
+      "2017": 5.24,
+      "2016": "(0.38)",
+      "2015": ""
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

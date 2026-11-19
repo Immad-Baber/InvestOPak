@@ -1,0 +1,80 @@
+{
+  "symbol": "CSM",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:40.627829",
+  "url": "https://dps.psx.com.pk/company/CSM",
+  "management": {
+    "CEO": "Mr. Ayaz Dawood",
+    "Chairman": "Mr. Rafique Dawood",
+    "Company Secretary": "Mr. Tahir Mehmood"
+  },
+  "announcements": [
+    {
+      "date": "Apr 30, 2018",
+      "title": "Financial Results of Crescent Standard Modaraba for the 3rd Quarter ended March 31, 2018",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 28, 2018",
+      "title": "Financial Results of Crescent Standard Modaraba for the 2nd Quarter Ended December 31, 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2017",
+      "title": "Financial Results of  Crescent Standard Modaraba  For the 1st Quarter  ended September 30, 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 2, 2017",
+      "title": "Financial Results of Crescent Standard Modaraba for the year ended June 30, 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 25, 2017",
+      "title": "Financial Results of Crescent Standard Modaraba for the 3rd Quarter Ended March 31, 2017",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2017": 2017.0,
+      "2016": 2016.0,
+      "2015": 2015.0,
+      "2014": 2014.0
+    },
+    "Total Income": {
+      "2017": 39523.0,
+      "2016": 37265.0,
+      "2015": 30686.0,
+      "2014": 49143.0
+    },
+    "Profit after Taxation": {
+      "2017": 3499.0,
+      "2016": 7257.0,
+      "2015": "(7140)",
+      "2014": 5928.0
+    },
+    "EPS": {
+      "2017": 0.17,
+      "2016": 0.36,
+      "2015": "(0.36)",
+      "2014": 0.3
+    },
+    "EPS Growth (%)": {
+      "2017": "(52.78)",
+      "2016": 200.0,
+      "2015": "(220.00)",
+      "2014": 3.45
+    },
+    "PEG": {
+      "2017": "(0.39)",
+      "2016": 0.03,
+      "2015": 0.16,
+      "2014": 4.53
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

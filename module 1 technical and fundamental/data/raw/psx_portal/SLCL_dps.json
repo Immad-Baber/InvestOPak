@@ -1,0 +1,74 @@
+{
+  "symbol": "SLCL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:52.919185",
+  "url": "https://dps.psx.com.pk/company/SLCL",
+  "management": {
+    "CEO": "Muhammad Yaqoob",
+    "Chairperson": "Mujtaba Abbasi",
+    "Company Secretary": "Muhammad Farooq"
+  },
+  "announcements": [
+    {
+      "date": "Oct 29, 2026",
+      "title": "Transmission of quarterly report for the period ended September 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 26, 2026",
+      "title": "Financial Result for the Quarter Ended September 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 23, 2026",
+      "title": "Transmission of Annual Report for the year ended June 30 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 17, 2026",
+      "title": "Financial Result For The Year Ended June 30 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 29, 2026",
+      "title": "Financial Result for Quarter ended March 31 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "EPS": {
+      "2025": "(0.09)",
+      "2024": 0.44,
+      "2023": "(0.58)",
+      "2022": "(0.24)"
+    },
+    "Net Profit Margin (%)": {
+      "2025": "(18.75)",
+      "2024": 47.58,
+      "2023": "(135.21)",
+      "2022": "(100.31)"
+    },
+    "EPS Growth (%)": {
+      "2025": "(120.45)",
+      "2024": 175.86,
+      "2023": "(141.67)",
+      "2022": 35.14
+    },
+    "PEG": {
+      "2025": 0.09,
+      "2024": 0.01,
+      "2023": 0.01,
+      "2022": "(0.12)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

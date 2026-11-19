@@ -1,0 +1,92 @@
+{
+  "symbol": "SMTM",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:36.890880",
+  "url": "https://dps.psx.com.pk/company/SMTM",
+  "management": {
+    "CEO": "Mustafa Kamal Lodhi",
+    "Chairperson": "Khalid Azeem",
+    "Company Secretary": "Muhammad Tayyab"
+  },
+  "announcements": [
+    {
+      "date": "Aug 2, 2022",
+      "title": "SMTM | Samin Textiles Limited - Financial Results for the Period Ended Marc 31 2022",
+      "document": "/download/attachment/190251-1.pdf"
+    },
+    {
+      "date": "Aug 2, 2022",
+      "title": "SMTM | Samin Textiles Limited - Financial Results for the Year Ended December 31 2021",
+      "document": "/download/attachment/190250-1.pdf"
+    },
+    {
+      "date": "May 6, 2022",
+      "title": "Transmission of Quarterly Report for the Period Ended 31 March 2022",
+      "document": "javascript:"
+    },
+    {
+      "date": "May 6, 2022",
+      "title": "Financial Results for the quarter ended 31 March 2022",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 28, 2022",
+      "title": "Transmission of Half Yearly Report for the Period Ended December 31, 2021",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2021": 2021.0,
+      "2020": 2020.0,
+      "2019": 2019.0,
+      "2018": 2018.0
+    },
+    "Sales": {
+      "2021": "",
+      "2020": "",
+      "2019": 44753.0,
+      "2018": 395667.0
+    },
+    "Profit after Taxation": {
+      "2021": "(18695)",
+      "2020": "(1903)",
+      "2019": 91152.0,
+      "2018": "(898118)"
+    },
+    "EPS": {
+      "2021": "(0.70)",
+      "2020": "(0.07)",
+      "2019": 3.41,
+      "2018": "(33.60)"
+    },
+    "Gross Profit Margin (%)": {
+      "2021": "",
+      "2020": "",
+      "2019": "(81.05)",
+      "2018": "(91.68)"
+    },
+    "Net Profit Margin (%)": {
+      "2021": "",
+      "2020": "",
+      "2019": 203.68,
+      "2018": "(226.99)"
+    },
+    "EPS Growth (%)": {
+      "2021": "(900.00)",
+      "2020": "(102.05)",
+      "2019": 110.15,
+      "2018": "(217.28)"
+    },
+    "PEG": {
+      "2021": 0.02,
+      "2020": 0.42,
+      "2019": 0.01,
+      "2018": 0.0
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

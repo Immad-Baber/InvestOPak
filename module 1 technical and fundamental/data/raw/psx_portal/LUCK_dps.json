@@ -1,0 +1,123 @@
+{
+  "symbol": "LUCK",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:12.312140",
+  "url": "https://dps.psx.com.pk/company/LUCK",
+  "management": {
+    "CEO": "Muhammad Ali Tabba",
+    "Chairperson": "Muhammad Sohail Tabba",
+    "Company Secretary": "Ali Shahab"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended - September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2026",
+      "title": "Financial Results for the Quarter Ended 2026-09-30",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 4, 2026",
+      "title": "Transmission of Annual Report for the year ended - June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 10, 2026",
+      "title": "Financial Results for the year ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2026",
+      "title": "Transmission of Quarterly Report for the period ended - Marach 31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Sales": {
+      "2026": 136527017.0,
+      "2025": 124511744.0,
+      "2024": 115324942.0,
+      "2023": 95832147.0
+    },
+    "Profit after Taxation": {
+      "2026": 46629367.0,
+      "2025": 33092162.0,
+      "2024": 28106539.0,
+      "2023": 13725814.0
+    },
+    "EPS": {
+      "2026": 31.83,
+      "2025": 22.59,
+      "2024": 18.91,
+      "2023": 43.06
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q1 2027": "Q1 2027",
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026"
+    },
+    "Sales": {
+      "Q1 2027": 41074258.0,
+      "Q3 2026": 33247128.0,
+      "Q2 2026": 33857499.0,
+      "Q1 2026": 33862449.0
+    },
+    "Profit after Taxation": {
+      "Q1 2027": 17130585.0,
+      "Q3 2026": 13489662.0,
+      "Q2 2026": 8624462.0,
+      "Q1 2026": 14617657.0
+    },
+    "EPS": {
+      "Q1 2027": 11.69,
+      "Q3 2026": 9.21,
+      "Q2 2026": 5.89,
+      "Q1 2026": 9.98
+    }
+  },
+  "ratios": {
+    "Gross Profit Margin (%)": {
+      "2026": 37.48,
+      "2025": 34.28,
+      "2024": 33.65,
+      "2023": 27.19
+    },
+    "Net Profit Margin (%)": {
+      "2026": 34.15,
+      "2025": 26.58,
+      "2024": 24.37,
+      "2023": 14.32
+    },
+    "EPS Growth (%)": {
+      "2026": 40.9,
+      "2025": 19.46,
+      "2024": -56.08,
+      "2023": -8.98
+    },
+    "PEG": {
+      "2026": 0.36,
+      "2025": 0.81,
+      "2024": -0.85,
+      "2023": -1.35
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 443.04,
+    "var_pct": 12.5,
+    "haircut_pct": 17.5,
+    "pe_ttm": 13.251
+  },
+  "status": "success"
+}

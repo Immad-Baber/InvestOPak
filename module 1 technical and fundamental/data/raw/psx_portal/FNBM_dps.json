@@ -1,0 +1,80 @@
+{
+  "symbol": "FNBM",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:44:05.146959",
+  "url": "https://dps.psx.com.pk/company/FNBM",
+  "management": {
+    "CEO": "Shahid Iqbal Choudhri",
+    "Chairperson": "Muhammad Imran Malik",
+    "Company Secretary": "Nadia Jalil (Acting)"
+  },
+  "announcements": [
+    {
+      "date": "Oct 28, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 26, 2026",
+      "title": "Financial Results for the Quarter Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 2, 2026",
+      "title": "Quarterly Progress Report for the Quarter ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 28, 2026",
+      "title": "Transmission of Annual Report for the Year Ended 30-06-2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "title": "Financial Results for the Year Ended June 30, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0
+    },
+    "Total Income": {
+      "2024": 115936.0,
+      "2023": 64181.0,
+      "2022": 53454.0,
+      "2021": 49834.0
+    },
+    "Profit after Taxation": {
+      "2024": 34759.0,
+      "2023": 4101.0,
+      "2022": 2609.0,
+      "2021": 1110.0
+    },
+    "EPS": {
+      "2024": 1.39,
+      "2023": 0.16,
+      "2022": 0.1,
+      "2021": 0.04
+    },
+    "EPS Growth (%)": {
+      "2024": 768.75,
+      "2023": 60.0,
+      "2022": 150.0,
+      "2021": 102.94
+    },
+    "PEG": {
+      "2024": 0.0,
+      "2023": 0.07,
+      "2022": 0.04,
+      "2021": 0.2
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

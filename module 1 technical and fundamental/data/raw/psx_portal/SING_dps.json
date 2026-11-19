@@ -1,0 +1,92 @@
+{
+  "symbol": "SING",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:50.668435",
+  "url": "https://dps.psx.com.pk/company/SING",
+  "management": {
+    "CEO": "Mr. Haroon Ahmad Khan",
+    "Chairman": "Mr. Umair Khan",
+    "Company Secretary": "Mr. Tauseef Ahmed Zakai"
+  },
+  "announcements": [
+    {
+      "date": "Jun 7, 2018",
+      "title": "FINANCIAL RESULTS FOR THREE MONTHS ENDED MARCH 31, 2018",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jun 7, 2018",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED DECEMBER 31, 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 20, 2017",
+      "title": "FINANCIAL RESULTS FOR THE NINE MONTHS ENDED 30TH SEPTEMBER, 2017 AND MATERIAL INFORMATION",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 30, 2017",
+      "title": "FINANCIAL RESULTS FOR THE SIX MONTHS PERIOD ENDED JUNE 30, 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 27, 2017",
+      "title": "Financial Results for the Quarter Ended March 31, 2017",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2017": 2017.0,
+      "2016": 2016.0,
+      "2015": 2015.0,
+      "2014": 2014.0
+    },
+    "Sales": {
+      "2017": 3685623.0,
+      "2016": 1399606.0,
+      "2015": 1487934.0,
+      "2014": 1668291.0
+    },
+    "Profit after Taxation": {
+      "2017": 327508.0,
+      "2016": 95377.0,
+      "2015": "(150766)",
+      "2014": "(285719)"
+    },
+    "EPS": {
+      "2017": 3.5,
+      "2016": 2.1,
+      "2015": "(3.32)",
+      "2014": "(6.29)"
+    },
+    "Gross Profit Margin (%)": {
+      "2017": 29.77,
+      "2016": 34.96,
+      "2015": 20.07,
+      "2014": 23.7
+    },
+    "Net Profit Margin (%)": {
+      "2017": 8.89,
+      "2016": 6.81,
+      "2015": "(10.13)",
+      "2014": "(17.13)"
+    },
+    "EPS Growth (%)": {
+      "2017": 66.67,
+      "2016": 163.25,
+      "2015": 47.22,
+      "2014": "(886.25)"
+    },
+    "PEG": {
+      "2017": 0.16,
+      "2016": 0.15,
+      "2015": "(0.18)",
+      "2014": 0.0
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

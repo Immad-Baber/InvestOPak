@@ -1,0 +1,86 @@
+{
+  "symbol": "MCBIM",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:42.715471",
+  "url": "https://dps.psx.com.pk/company/MCBIM",
+  "management": {
+    "CEO": "Khawaja Khalil Shah",
+    "Chairperson": "Haroun Rashid",
+    "Company Secretary": "Muhammad Rehan Khan"
+  },
+  "announcements": [
+    {
+      "date": "Nov 6, 2026",
+      "title": "CREDIT OF FINAL CASH DIVIDEND FOR THE YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quaterly Financial Statements for the period ended Septembeer 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 20, 2026",
+      "title": "FINANCIAL RESULT FOR THE QUARTER ENDED SEPTEMBER 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 30, 2026",
+      "title": "Transmission of Annual Report for the Year Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 4, 2026",
+      "title": "FINANCIAL RESULT FOR YEAR ENDED JUNE 30, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2026": 2026.0,
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0
+    },
+    "Total Income": {
+      "2026": 5430635.0,
+      "2025": 5410899.0,
+      "2024": 2375897.0,
+      "2023": 1342766.0
+    },
+    "Profit after Taxation": {
+      "2026": 1772478.0,
+      "2025": 1758371.0,
+      "2024": 861302.0,
+      "2023": 378218.0
+    },
+    "EPS": {
+      "2026": 24.62,
+      "2025": 24.42,
+      "2024": 11.96,
+      "2023": 5.25
+    },
+    "Net Profit Margin (%)": {
+      "2026": 32.64,
+      "2025": 32.5,
+      "2024": 36.25,
+      "2023": 28.17
+    },
+    "EPS Growth (%)": {
+      "2026": 0.82,
+      "2025": 104.18,
+      "2024": 127.81,
+      "2023": 117.84
+    },
+    "PEG": {
+      "2026": 8.08,
+      "2025": 0.05,
+      "2024": 0.02,
+      "2023": 0.04
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

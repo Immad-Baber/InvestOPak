@@ -630,6 +630,23 @@ def ml_experiments_benchmark():
         raise HTTPException(500, detail=str(e))
 
 
+_MODULE1_SERVICE = None
+
+
+def _get_module1_service():
+    """Lazy-load the Module 1 Integration Service when feature flag is active."""
+    global _MODULE1_SERVICE
+    if _MODULE1_SERVICE is None:
+        import sys
+        module1_path = config.PROJECT_DIR / "module 1 technical and fundamental"
+        if str(module1_path) not in sys.path:
+            sys.path.insert(0, str(module1_path))
+        from api.integration_adapter import Module1IntegrationService
+        is_staging = getattr(config, "MODULE1_STAGING_TECH", False)
+        _MODULE1_SERVICE = Module1IntegrationService(staging_v3_technical_only=is_staging)
+    return _MODULE1_SERVICE
+
+
 @app.get("/api/ml/explain/{ticker}")
 def ml_explain_stock(
     ticker: str,
@@ -637,6 +654,9 @@ def ml_explain_stock(
 ):
     """Return SHAP feature attributions, factor category breakdowns, waterfall decomposition, and AI narrative."""
     try:
+        if getattr(config, "USE_MODULE1_PREDICTIONS", False):
+            service = _get_module1_service()
+            return service.explain_stock(ticker, current_price=price)
         return explainability_engine.explain_stock_prediction(ticker, current_price=price)
     except KeyError:
         raise HTTPException(404, detail=f"Stock '{ticker.upper()}' not found.")

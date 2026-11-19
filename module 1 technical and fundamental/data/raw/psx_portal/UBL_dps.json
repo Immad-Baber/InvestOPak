@@ -1,0 +1,129 @@
+{
+  "symbol": "UBL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T21:16:20.524791",
+  "url": "https://dps.psx.com.pk/company/UBL",
+  "management": {
+    "CEO": "Muhammad Jawaid Iqbal",
+    "Chairperson": "Lord Zameer M. Choudrey, CBE, SI Pk",
+    "Company Secretary": "Shoukat Ali"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 16, 2026",
+      "title": "Financial Results for the Quarter ended 30 September 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 28, 2026",
+      "title": "Transmission of Half Yearly Report for the Period Ended June 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Jul 22, 2026",
+      "title": "Financial Results for the Quarter ended 30 June 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2026",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Mark-up Earned": {
+      "2025": 1184817602.0,
+      "2024": 1084582857.0,
+      "2023": 521374426.0,
+      "2022": 250678678.0
+    },
+    "Total Income": {
+      "2025": 419560197.0,
+      "2024": 260908948.0,
+      "2023": 165752870.0,
+      "2022": 137651892.0
+    },
+    "Profit after Taxation": {
+      "2025": 128008847.0,
+      "2024": 80527534.0,
+      "2023": 53180413.0,
+      "2022": 32062655.0
+    },
+    "EPS": {
+      "2025": 51.33,
+      "2024": 32.89,
+      "2023": 43.44,
+      "2022": 26.19
+    }
+  },
+  "quarterly_financials": {
+    "": {
+      "Q3 2026": "Q3 2026",
+      "Q2 2026": "Q2 2026",
+      "Q1 2026": "Q1 2026",
+      "Q3 2025": "Q3 2025"
+    },
+    "Mark-up Earned": {
+      "Q3 2026": 355220481.0,
+      "Q2 2026": 341495299.0,
+      "Q1 2026": 323519262.0,
+      "Q3 2025": 297224588.0
+    },
+    "Total Income": {
+      "Q3 2026": 116202074.0,
+      "Q2 2026": 119165690.0,
+      "Q1 2026": 141592539.0,
+      "Q3 2025": 105017302.0
+    },
+    "Profit after Taxation": {
+      "Q3 2026": 30218818.0,
+      "Q2 2026": 35992048.0,
+      "Q1 2026": 48977858.0,
+      "Q3 2025": 34702768.0
+    },
+    "EPS": {
+      "Q3 2026": 12.07,
+      "Q2 2026": 14.37,
+      "Q1 2026": 19.56,
+      "Q3 2025": 13.86
+    }
+  },
+  "ratios": {
+    "Net Profit Margin (%)": {
+      "2025": 10.8,
+      "2024": 7.42,
+      "2023": 10.2,
+      "2022": 12.79
+    },
+    "EPS Growth (%)": {
+      "2025": 56.07,
+      "2024": -24.29,
+      "2023": 65.86,
+      "2022": 3.8
+    },
+    "PEG": {
+      "2025": 0.15,
+      "2024": -0.48,
+      "2023": 0.06,
+      "2022": 1.01
+    }
+  },
+  "risk_and_metrics": {
+    "ldcp": 433.72,
+    "var_pct": 13.5,
+    "haircut_pct": 17.5,
+    "pe_ttm": 7.501
+  },
+  "status": "success"
+}

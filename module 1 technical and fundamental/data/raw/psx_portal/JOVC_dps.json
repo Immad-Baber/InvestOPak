@@ -1,0 +1,46 @@
+{
+  "symbol": "JOVC",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:27.476609",
+  "url": "https://dps.psx.com.pk/company/JOVC",
+  "management": {
+    "Title": "Date",
+    "Financial Results for the Year Ended 2018": "Jun 11, 2019",
+    "Financial Results for the Year Ended 2017": "Oct 9, 2017",
+    "Financial Results for the Quarter Ended March 31st, 2017": "Apr 28, 2017",
+    "Financial Results for the Quarter Ended Dec 31, 2016": "Mar 1, 2017",
+    "Financial Results for the Quarter ended 30 Sept 2016": "Oct 31, 2016"
+  },
+  "announcements": [
+    {
+      "date": "Apr 5, 2019",
+      "title": "Resolution passed at the the Board Meeting",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 1, 2019",
+      "title": "Board Meeting",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 5, 2017",
+      "title": "Board of Director's Meeting",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 29, 2017",
+      "title": "Board Meeting for the year ended June, 2017",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 25, 2017",
+      "title": "Board Meeting for the Quarter ended March 31st, 2017",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {},
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

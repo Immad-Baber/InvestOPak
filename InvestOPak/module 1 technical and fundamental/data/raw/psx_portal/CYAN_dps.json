@@ -1,0 +1,86 @@
+{
+  "symbol": "CYAN",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:42:30.132559",
+  "url": "https://dps.psx.com.pk/company/CYAN",
+  "management": {
+    "CEO": "Muhammad Bilal Ahmed",
+    "Chairperson": "Abdul Samad Dawood",
+    "Company Secretary": "Khawaja Osama Musharraf"
+  },
+  "announcements": [
+    {
+      "date": "Oct 30, 2025",
+      "title": "Transmission of Quarterly Report for the Period Ended September 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2025",
+      "title": "Financial Results For The Nine Months Period Ended September 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 29, 2025",
+      "title": "Transmission of Half Yearly Report for the period ended June 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Aug 26, 2025",
+      "title": "Financial Results for the Half Year ended June 30, 2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 30, 2025",
+      "title": "Transmission of Quarterly Report for the Period Ended March 31, 2025",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0
+    },
+    "Total Income": {
+      "2024": 747096.0,
+      "2023": 418862.0,
+      "2022": "(343621)",
+      "2021": 435170.0
+    },
+    "Profit after Taxation": {
+      "2024": 557684.0,
+      "2023": 324604.0,
+      "2022": "(439010)",
+      "2021": 203393.0
+    },
+    "EPS": {
+      "2024": 9.06,
+      "2023": 5.27,
+      "2022": "(7.13)",
+      "2021": 3.3
+    },
+    "Net Profit Margin (%)": {
+      "2024": 74.65,
+      "2023": 77.5,
+      "2022": 127.76,
+      "2021": 46.74
+    },
+    "EPS Growth (%)": {
+      "2024": 71.92,
+      "2023": 173.91,
+      "2022": "(316.06)",
+      "2021": "(43.10)"
+    },
+    "PEG": {
+      "2024": 0.06,
+      "2023": 0.03,
+      "2022": 0.01,
+      "2021": "(0.24)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

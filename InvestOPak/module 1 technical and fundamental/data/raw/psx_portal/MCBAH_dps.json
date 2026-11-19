@@ -1,0 +1,82 @@
+{
+  "symbol": "MCBAH",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:44:24.405211",
+  "url": "https://dps.psx.com.pk/company/MCBAH",
+  "management": {},
+  "announcements": [
+    {
+      "date": "Jul 27, 2023",
+      "title": "Financial Results for the Year Ended June 30, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 26, 2023",
+      "title": "Transmission of Quarterly Report of MCBAH for the Period Ended March 31, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Apr 17, 2023",
+      "title": "Financial Results for the Quarter ended March31, 2023",
+      "document": "javascript:"
+    },
+    {
+      "date": "Feb 27, 2023",
+      "title": "MCBAH | MCB-Arif Habib Savings and Investments Limited - Transmission of Quarterly Report for the Period Ended December 31, 2022",
+      "document": "/download/attachment/202920-1.pdf"
+    },
+    {
+      "date": "Feb 27, 2023",
+      "title": "Transmission of Quarterly Report for the Period Ended December 31, 2022",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0,
+      "2020": 2020.0
+    },
+    "Total Income": {
+      "2023": 1342766.0,
+      "2022": 883462.0,
+      "2021": 997136.0,
+      "2020": 840450.0
+    },
+    "Profit after Taxation": {
+      "2023": 378218.0,
+      "2022": 173362.0,
+      "2021": 376434.0,
+      "2020": 257669.0
+    },
+    "EPS": {
+      "2023": 5.25,
+      "2022": 2.41,
+      "2021": 5.23,
+      "2020": 3.58
+    },
+    "Net Profit Margin (%)": {
+      "2023": 28.17,
+      "2022": 19.62,
+      "2021": 37.75,
+      "2020": 30.66
+    },
+    "EPS Growth (%)": {
+      "2023": 117.84,
+      "2022": "(53.92)",
+      "2021": 46.09,
+      "2020": 952.94
+    },
+    "PEG": {
+      "2023": 0.04,
+      "2022": "(0.17)",
+      "2021": 0.15,
+      "2020": 0.01
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

@@ -1,0 +1,92 @@
+{
+  "symbol": "ABL",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:41:35.127851",
+  "url": "https://dps.psx.com.pk/company/ABL",
+  "management": {
+    "CEO": "Aizid Razzaq Gill",
+    "Chairperson": "Mohammad Naeem Mukhtar",
+    "Company Secretary": "Adeel Javaid"
+  },
+  "announcements": [
+    {
+      "date": "Nov 2, 2026",
+      "title": "Notices regarding Declaration of 3rd Interim Cash Dividend (D-69) for the year ending December 31, 2026 and Closure of Share Transfer Books of Allied Bank Limited - (Prior to Publication)",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2026",
+      "title": "Transmission of Quarterly Report for the period ended September 30, 2026",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2026",
+      "title": "Notices regarding Placement of Financial Statements of Allied Bank Limited on Banks Website for the period ended September 30, 2026 - Prior to Publication",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 29, 2026",
+      "title": "Financial Results for the 3rd Quarter and Nine Months period ended September 30, 2026 of Allied Bank Limited",
+      "document": "javascript:"
+    },
+    {
+      "date": "Sep 10, 2026",
+      "title": "Credit of 2nd Interim Cash Dividend (D-68) for the year ending December 31, 2026 and Notices to be published in the Newspapers on September 11, 2026",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2025": 2025.0,
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0
+    },
+    "Mark-up Earned": {
+      "2025": 297227795.0,
+      "2024": 376760270.0,
+      "2023": 357307440.0,
+      "2022": 215468650.0
+    },
+    "Total Income": {
+      "2025": 133556529.0,
+      "2024": 143203233.0,
+      "2023": 137706353.0,
+      "2022": 87394213.0
+    },
+    "Profit after Taxation": {
+      "2025": 35175279.0,
+      "2024": 43115904.0,
+      "2023": 40682987.0,
+      "2022": 21193821.0
+    },
+    "EPS": {
+      "2025": 30.72,
+      "2024": 37.65,
+      "2023": 35.53,
+      "2022": 18.51
+    },
+    "Net Profit Margin (%)": {
+      "2025": 11.83,
+      "2024": 11.44,
+      "2023": 11.39,
+      "2022": 9.84
+    },
+    "EPS Growth (%)": {
+      "2025": "(18.41)",
+      "2024": 5.97,
+      "2023": 91.95,
+      "2022": 22.42
+    },
+    "PEG": {
+      "2025": "(0.32)",
+      "2024": 0.61,
+      "2023": 0.03,
+      "2022": 0.15
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}

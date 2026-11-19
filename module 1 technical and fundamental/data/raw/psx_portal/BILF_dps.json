@@ -1,0 +1,92 @@
+{
+  "symbol": "BILF",
+  "source": "dps_psx",
+  "collected_at": "2026-11-16T23:43:08.563017",
+  "url": "https://dps.psx.com.pk/company/BILF",
+  "management": {
+    "CEO": "Naeem Omer",
+    "Chairperson": "Muhammad Omer",
+    "Company Secretary": "Muhammad Ijaz Shahid"
+  },
+  "announcements": [
+    {
+      "date": "Jul 4, 2025",
+      "title": "QUARTERLY PROGRESS REPORT FOR THE PERIOD ENDED JUNE 30,2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "May 2, 2025",
+      "title": "FINANCIAL RESULTS FOR THE QUARTER ENDED MARCH-2025",
+      "document": "javascript:"
+    },
+    {
+      "date": "Mar 3, 2025",
+      "title": "FINANCIAL RESULTS FOR THE QUARTER ENDED DEC-2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 30, 2024",
+      "title": "FINANCIAL RESULTS FOR THE QUARTER ENDED SEP-2024",
+      "document": "javascript:"
+    },
+    {
+      "date": "Oct 7, 2024",
+      "title": "FINANCIAL RESULTS FOR THE YEAR ENDED JUNE-2024",
+      "document": "javascript:"
+    }
+  ],
+  "annual_financials": {
+    "": {
+      "2024": 2024.0,
+      "2023": 2023.0,
+      "2022": 2022.0,
+      "2021": 2021.0
+    },
+    "Sales": {
+      "2024": "",
+      "2023": "",
+      "2022": "",
+      "2021": ""
+    },
+    "Profit after Taxation": {
+      "2024": "(20180)",
+      "2023": "(23466)",
+      "2022": "(55558)",
+      "2021": "(5296)"
+    },
+    "EPS": {
+      "2024": "(1.43)",
+      "2023": "(1.66)",
+      "2022": "(3.94)",
+      "2021": "(0.38)"
+    },
+    "Gross Profit Margin (%)": {
+      "2024": "",
+      "2023": "",
+      "2022": "",
+      "2021": ""
+    },
+    "Net Profit Margin (%)": {
+      "2024": "",
+      "2023": "",
+      "2022": "",
+      "2021": ""
+    },
+    "EPS Growth (%)": {
+      "2024": 13.86,
+      "2023": 57.87,
+      "2022": "(936.84)",
+      "2021": 82.08
+    },
+    "PEG": {
+      "2024": "(0.15)",
+      "2023": "(0.02)",
+      "2022": 0.0,
+      "2021": "(0.12)"
+    }
+  },
+  "quarterly_financials": {},
+  "ratios": {},
+  "risk_and_metrics": {},
+  "status": "success"
+}
