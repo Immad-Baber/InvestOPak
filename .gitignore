@@ -45,6 +45,9 @@ InvestGen-Landing/docs/walkforward/**/predictions.csv.gz
 # Uncompressed large JSONL (>100MB; compressed .jsonl.gz and .parquet are tracked)
 **/processed_data/processed_articles.jsonl
 
+# Large regenerable data files (>100MB)
+technical_only_forecasting/data/
+
 # Temporary checkpoint files (>100MB in-flight memory dumps; final artifacts/models are tracked)
 independent_forecasting_v2/artifacts/checkpoints/
 
