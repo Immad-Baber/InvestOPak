@@ -4,6 +4,13 @@ from __future__ import annotations
 import json
 import logging
 from pathlib import Path
+import sys
+
+# Ensure module directory is in sys.path for direct imports
+_MODULE_DIR = Path(__file__).resolve().parent
+if str(_MODULE_DIR) not in sys.path:
+    sys.path.insert(0, str(_MODULE_DIR))
+
 import joblib
 import numpy as np
 import pandas as pd
