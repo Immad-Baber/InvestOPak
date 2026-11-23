@@ -1,0 +1,150 @@
+{
+  "dataset_summary": {
+    "total_rows": 137270,
+    "unique_tickers": 101,
+    "min_date": "2021-01-01",
+    "max_date": "2026-09-24",
+    "feature_count": 14
+  },
+  "missing_values": {
+    "features": {
+      "ret_1d": 6,
+      "ret_5d": 30,
+      "ret_20d": 120,
+      "vol_20d": 120,
+      "dist_sma_20": 114,
+      "dist_sma_50": 294,
+      "dist_sma_200": 1479,
+      "vol_ratio_20d": 114,
+      "rel_ret_20d_vs_kse100": 359,
+      "rolling_beta_60d": 9630,
+      "cs_rank_ret_20d": 120,
+      "cs_rank_volume": 114,
+      "cs_rank_volatility": 120,
+      "cs_rank_rel_ret": 359
+    },
+    "fwd_ret_20d_nans": 0,
+    "target_raw_cls_20d_nans": 0,
+    "interpretation": "Feature NaNs occur solely in initial 50-day and 200-day warm-up periods for rolling indicators in 2021. Target has zero missing values."
+  },
+  "date_integrity": {
+    "duplicate_ticker_date_pairs": 0,
+    "tickers_with_non_monotonic_dates": 0,
+    "interpretation": "Zero duplicate keys; strict date monotonicity per stock."
+  },
+  "price_volume_integrity": {
+    "close_le_zero": 0,
+    "volume_lt_zero": 0,
+    "zero_volume_rows": 4,
+    "zero_volume_pct": 0.0029,
+    "high_lt_low": 0,
+    "open_outside_high_low": 0,
+    "close_outside_high_low": 0,
+    "stale_price_rows": 3408,
+    "stale_price_pct": 2.48,
+    "interpretation": "Zero bar-level geometric anomalies. Stale prices (2.48%) reflect PSX upper/lower circuit breaker locks and low-liquidity scrip sessions."
+  },
+  "corporate_actions_and_returns": {
+    "split_bonus_events_flagged": 1990,
+    "forward_return_calculation_formula": "(adj_close.shift(-20) / adj_close - 1) * 100",
+    "max_formula_error_vs_adj_close": 1.4210854715202004e-14,
+    "quantiles": {
+      "min": -92.12,
+      "p001": -71.03,
+      "p01": -24.24,
+      "p05": -14.55,
+      "median": -0.01,
+      "p95": 22.8,
+      "p99": 43.69,
+      "p999": 95.9,
+      "max": 1207.72
+    },
+    "interpretation": "Forward returns are strictly total returns based on adj_close, insulating the models from false price-drop shocks caused by bonus shares and splits."
+  },
+  "class_distributions": {
+    "three_class": {
+      "definitions": "0: Bearish (<-3%), 1: Sideways ([-3%, +3%]), 2: Bullish (>+3%)",
+      "counts": {
+        "0": 47896,
+        "1": 39516,
+        "2": 49858
+      },
+      "percentages": {
+        "0": 34.89,
+        "1": 28.79,
+        "2": 36.32
+      },
+      "by_year": {
+        "2021": {
+          "0": 39.58,
+          "1": 32.13,
+          "2": 28.29
+        },
+        "2022": {
+          "0": 45.61,
+          "1": 31.84,
+          "2": 22.56
+        },
+        "2023": {
+          "0": 29.61,
+          "1": 26.25,
+          "2": 44.14
+        },
+        "2024": {
+          "0": 26.43,
+          "1": 26.42,
+          "2": 47.15
+        },
+        "2025": {
+          "0": 27.35,
+          "1": 29.09,
+          "2": 43.56
+        },
+        "2026": {
+          "0": 44.08,
+          "1": 26.41,
+          "2": 29.5
+        }
+      },
+      "majority_baseline_accuracy_pct": 36.32
+    },
+    "binary": {
+      "definitions": "0: Non-Positive (<=0%), 1: Positive (>0%)",
+      "counts": {
+        "0": 69178,
+        "1": 68092
+      },
+      "percentages": {
+        "0": 50.4,
+        "1": 49.6
+      },
+      "by_year": {
+        "2021": {
+          "0": 57.62,
+          "1": 42.38
+        },
+        "2022": {
+          "0": 63.54,
+          "1": 36.46
+        },
+        "2023": {
+          "0": 43.18,
+          "1": 56.82
+        },
+        "2024": {
+          "0": 40.14,
+          "1": 59.86
+        },
+        "2025": {
+          "0": 42.12,
+          "1": 57.88
+        },
+        "2026": {
+          "0": 59.04,
+          "1": 40.96
+        }
+      },
+      "majority_baseline_accuracy_pct": 50.4
+    }
+  }
+}

@@ -1,0 +1,7 @@
+Pipeline_Stage,File_Source,Total_Rows,Unique_Entities,Attrition_Delta,Reason_For_Delta
+1. Raw Price Records,psx all data/1_market_and_prices/stock_prices_clean.csv,475244,100,0,Initial raw OHLCV price database from historical scrapers.
+2. Cleaned Technical Panel,PSX-prototype-/independent_forecasting_v2/data_v2/track_a_technical_panel.parquet,230414,102,-244830,Pruned illiquid pre-2020 stocks (retained 14-20 core blue chips pre-2020); removed flat non-trading bars and weekends; resolved ticker changes to 102 canonical entities.
+3. Warmup Indicator Eligible,track_a_technical_panel.parquet [is_warmup_200d_v2 == True],208842,102,-21572,"Excluded first 200 trading days per stock (including 2000-2001 rows) required to initialize rolling indicators (SMA-200, MACD, RSI)."
+4. Feature-Ready (10d Target Clean),track_a_technical_panel.parquet [is_warmup & target_clean_10d],206496,102,-2346,Excluded trailing 10 sessions where future return outcomes are censored / incomplete.
+5. Out-of-Fold Test Cohort (2021-2026),track_a_technical_panel.parquet [2021-2026 OOF],135951,102,-72644,Restricted strictly to the out-of-fold walk-forward evaluation period (2021-2026).
+6. Inner Merged KSE-100 Cohort,market_index_kse100_v2.parquet inner join,135675,102,-276,9 missing dates in market_index_kse100_v2.parquet dropped 276 rows when inner merged. Repaired in Left Merge protocol.

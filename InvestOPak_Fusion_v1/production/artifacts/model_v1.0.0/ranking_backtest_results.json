@@ -1,0 +1,170 @@
+{
+  "status": "BACKTEST_COMPLETE",
+  "model_version": "v1.0.0-tech-ref",
+  "sample_period": "2023-01-02 to 2026-09-24",
+  "execution_lag_sessions": 1,
+  "execution_timing_policy": "Signal at date T close -> Order execution at date T+1 (zero same-close lookahead)",
+  "holding_period_sessions": 20,
+  "total_discrete_rebalances": 45,
+  "liquidity_filter": {
+    "min_median_volume": 50000.0,
+    "retained_tickers_count": 69,
+    "excluded_tickers_count": 32,
+    "excluded_tickers": [
+      "ABL",
+      "ABOT",
+      "APL",
+      "ATLH",
+      "BNWM",
+      "BWCL",
+      "COLG",
+      "ENGROH",
+      "FHAM",
+      "GADT",
+      "HALEON",
+      "HGFA",
+      "HINOON",
+      "IBFL",
+      "INDU",
+      "JDWS",
+      "JVDC",
+      "KTML",
+      "LCI",
+      "MUREB",
+      "NESTLE",
+      "PAKT",
+      "PGLC",
+      "PKGS",
+      "PSEL",
+      "SCBPL",
+      "SHFA",
+      "SRVI",
+      "SSOM",
+      "THALL",
+      "TPLRF1",
+      "UPFL"
+    ]
+  },
+  "overall_rank_ic": {
+    "mean": 0.0835,
+    "t_statistic": 2.92
+  },
+  "average_turnover_per_rebalance": 0.6911,
+  "gross_performance": {
+    "top_quintile": {
+      "mean_period_return": 0.0427,
+      "annualized_return": 0.538,
+      "annualized_volatility": 0.2729,
+      "sharpe_ratio": 1.97,
+      "cumulative_return": 4.8025,
+      "max_drawdown": -0.3064
+    },
+    "bottom_quintile": {
+      "mean_period_return": 0.0216,
+      "annualized_return": 0.2727,
+      "annualized_volatility": 0.324,
+      "sharpe_ratio": 0.84,
+      "cumulative_return": 1.2042,
+      "max_drawdown": -0.2882
+    },
+    "long_short_spread": {
+      "mean_period_return": 0.0211,
+      "annualized_return": 0.2652,
+      "annualized_volatility": 0.2178,
+      "sharpe_ratio": 1.22,
+      "cumulative_return": 1.3538,
+      "max_drawdown": -0.3168
+    },
+    "equal_weight_universe": {
+      "mean_period_return": 0.0355,
+      "annualized_return": 0.4473,
+      "annualized_volatility": 0.2757,
+      "sharpe_ratio": 1.62,
+      "cumulative_return": 3.2442,
+      "max_drawdown": -0.2718
+    },
+    "kse100_benchmark": {
+      "mean_period_return": 0.0352,
+      "annualized_return": 0.4434,
+      "annualized_volatility": 0.2256,
+      "sharpe_ratio": 1.97,
+      "cumulative_return": 3.3643,
+      "max_drawdown": -0.2205
+    }
+  },
+  "cost_adjusted_performance": {
+    "cost_25bps": {
+      "round_trip_cost_pct": 0.25,
+      "top_quintile_net": {
+        "mean_period_return": 0.041,
+        "annualized_return": 0.5162,
+        "annualized_volatility": 0.2729,
+        "sharpe_ratio": 1.89,
+        "cumulative_return": 4.383,
+        "max_drawdown": -0.3093
+      },
+      "alpha_vs_kse100": 0.0728,
+      "alpha_vs_equal_weight": 0.0689
+    },
+    "cost_50bps": {
+      "round_trip_cost_pct": 0.5,
+      "top_quintile_net": {
+        "mean_period_return": 0.0392,
+        "annualized_return": 0.4944,
+        "annualized_volatility": 0.273,
+        "sharpe_ratio": 1.81,
+        "cumulative_return": 3.9932,
+        "max_drawdown": -0.3121
+      },
+      "alpha_vs_kse100": 0.051,
+      "alpha_vs_equal_weight": 0.0471
+    },
+    "cost_100bps": {
+      "round_trip_cost_pct": 1.0,
+      "top_quintile_net": {
+        "mean_period_return": 0.0358,
+        "annualized_return": 0.4509,
+        "annualized_volatility": 0.273,
+        "sharpe_ratio": 1.65,
+        "cumulative_return": 3.2945,
+        "max_drawdown": -0.3178
+      },
+      "alpha_vs_kse100": 0.0075,
+      "alpha_vs_equal_weight": 0.0036
+    }
+  },
+  "yearly_performance": {
+    "2023": {
+      "rebalance_periods": 13,
+      "top_quintile_cumulative": 0.5955,
+      "bottom_quintile_cumulative": 0.3517,
+      "spread_top_minus_bottom": 0.2438,
+      "kse100_cumulative": 0.5737,
+      "mean_rank_ic": 0.0623
+    },
+    "2024": {
+      "rebalance_periods": 12,
+      "top_quintile_cumulative": 1.5313,
+      "bottom_quintile_cumulative": 0.1273,
+      "spread_top_minus_bottom": 1.404,
+      "kse100_cumulative": 0.7955,
+      "mean_rank_ic": 0.1983
+    },
+    "2025": {
+      "rebalance_periods": 13,
+      "top_quintile_cumulative": 0.7097,
+      "bottom_quintile_cumulative": 0.4291,
+      "spread_top_minus_bottom": 0.2806,
+      "kse100_cumulative": 0.6409,
+      "mean_rank_ic": 0.0714
+    },
+    "2026": {
+      "rebalance_periods": 7,
+      "top_quintile_cumulative": -0.1596,
+      "bottom_quintile_cumulative": 0.0122,
+      "spread_top_minus_bottom": -0.1718,
+      "kse100_cumulative": -0.0587,
+      "mean_rank_ic": -0.0514
+    }
+  }
+}

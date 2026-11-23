@@ -1,0 +1,34 @@
+[
+  {
+    "name": "alpha_gp_1",
+    "formula": "Ts_Mean(Ts_Mean(rolling_beta_60d, 60), 60)",
+    "training_mean_daily_ic": -0.13086,
+    "training_ic_ir": -0.46,
+    "depth": 3,
+    "nodes": 3
+  },
+  {
+    "name": "alpha_gp_2",
+    "formula": "Sub(Add(dist_sma_20, ret_5d), Sub(cs_rank_ret_20d, vol_20d))",
+    "training_mean_daily_ic": -0.11222,
+    "training_ic_ir": -0.6401,
+    "depth": 3,
+    "nodes": 7
+  },
+  {
+    "name": "alpha_gp_3",
+    "formula": "Ts_Std(ProtectedDiv(cs_rank_ret_20d, cs_rank_volatility), 60)",
+    "training_mean_daily_ic": 0.11089,
+    "training_ic_ir": 0.4327,
+    "depth": 3,
+    "nodes": 4
+  },
+  {
+    "name": "alpha_gp_4",
+    "formula": "Mul(cs_rank_volatility, volume)",
+    "training_mean_daily_ic": -0.09837,
+    "training_ic_ir": -0.4451,
+    "depth": 2,
+    "nodes": 3
+  }
+]

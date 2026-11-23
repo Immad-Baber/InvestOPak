@@ -1,0 +1,354 @@
+{
+  "audit_phase4": {
+    "status": "AUDIT_COMPLETE",
+    "factor_analysis": {
+      "alpha_gp_1": {
+        "formula": "Ts_Mean(Ts_Mean(rolling_beta_60d, 60), 60)",
+        "train_ic_spearman": -0.0578,
+        "test_ic_spearman": 0.0288,
+        "sign_flip": true,
+        "implied_direction": "Negative / Reversal (Higher = Bearish)"
+      },
+      "alpha_gp_2": {
+        "formula": "Sub(Add(dist_sma_20, ret_5d), Sub(cs_rank_ret_20d, vol_20d))",
+        "train_ic_spearman": -0.0639,
+        "test_ic_spearman": 0.014,
+        "sign_flip": true,
+        "implied_direction": "Negative / Reversal (Higher = Bearish)"
+      },
+      "alpha_gp_3": {
+        "formula": "Ts_Std(ProtectedDiv(cs_rank_ret_20d, cs_rank_volatility), 60)",
+        "train_ic_spearman": 0.0945,
+        "test_ic_spearman": 0.0209,
+        "sign_flip": false,
+        "implied_direction": "Positive / Momentum (Higher = Bullish)"
+      },
+      "alpha_gp_4": {
+        "formula": "Mul(cs_rank_volatility, volume)",
+        "train_ic_spearman": -0.0858,
+        "test_ic_spearman": 0.018,
+        "sign_flip": true,
+        "implied_direction": "Negative / Reversal (Higher = Bearish)"
+      }
+    },
+    "raw_volume_issue": {
+      "formula": "Mul(cs_rank_volatility, volume)",
+      "min_ticker_avg_volume": 226.4,
+      "max_ticker_avg_volume": 32359317.3,
+      "ticker_volume_scale_disparity": "142933.9x",
+      "diagnosis": "Multiplying cross-sectional percentile rank by raw volume causes alpha_gp_4 to be dominated by large-cap liquidity giants (e.g. KEL, PRL) rather than true cross-sectional volatility signal.",
+      "recommendation": "Replace raw volume with normalized volume ratio (vol_ratio_20d) or cross-sectional volume rank (cs_rank_volume)."
+    },
+    "ga_optimizer_issue": {
+      "finding": "In Phase 4 in_fold_ga.py, best_ic was initialized to -999.0 and compared as abs(score) > abs(best_ic). Because abs(score) was ~0.02, 0.02 > 999.0 evaluated to False. As a result, the default parameter set was never updated across any fold.",
+      "impact": "Model C in Phase 4 was evaluated with static default parameters rather than dynamically optimized parameters.",
+      "fix_in_phase5": "Initialize best_ic to -inf or 0.0 correctly, and ensure contiguous time-series slices per ticker during indicator evaluation."
+    },
+    "holdout_verification": {
+      "verification": "The 2025-2026 test split was strictly withheld during all factor discovery and model training phases.",
+      "train_range": "2021-01-01 to 2022-12-02 (Discovery) | Expanding to 2024 for 2025 eval, and to 2025 for 2026 eval.",
+      "holdout_leakage_status": "ZERO_LEAKAGE"
+    }
+  },
+  "horizon_experiments": {
+    "Horizon_5d": {
+      "target_column": "target_fixed_cls_5d",
+      "purge_sessions": 6,
+      "Model_A_M1_Baseline": {
+        "accuracy": 0.3898,
+        "macro_f1": 0.3881,
+        "balanced_accuracy": 0.3932,
+        "log_loss": 1.0813,
+        "brier_score": 0.6554,
+        "ece": 0.0259,
+        "train_majority_acc": 0.3297,
+        "prior_loss": 1.1015,
+        "uniform_loss": 1.0986,
+        "logloss_skill_vs_prior": 0.0202,
+        "pearson_ic": 0.0246,
+        "spearman_rank_ic": 0.0323,
+        "daily_ic_mean": 0.0648,
+        "daily_ic_nw_t": 6.32,
+        "class_distribution": {
+          "Bearish_0": 29413,
+          "Sideways_1": 27553,
+          "Bullish_2": 32233
+        },
+        "n_samples": 89199
+      },
+      "Model_B_M1_Plus_Alpha": {
+        "accuracy": 0.3897,
+        "macro_f1": 0.3882,
+        "balanced_accuracy": 0.3927,
+        "log_loss": 1.0807,
+        "brier_score": 0.655,
+        "ece": 0.0294,
+        "train_majority_acc": 0.3297,
+        "prior_loss": 1.1015,
+        "uniform_loss": 1.0986,
+        "logloss_skill_vs_prior": 0.0208,
+        "pearson_ic": 0.0189,
+        "spearman_rank_ic": 0.0283,
+        "daily_ic_mean": 0.0598,
+        "daily_ic_nw_t": 5.55,
+        "class_distribution": {
+          "Bearish_0": 29413,
+          "Sideways_1": 27553,
+          "Bullish_2": 32233
+        },
+        "n_samples": 89199
+      },
+      "paired_bootstrap_B_vs_A": {
+        "delta_log_loss": {
+          "mean": -0.00058,
+          "ci95": [
+            -0.00319,
+            0.00213
+          ],
+          "p_value": 0.668
+        },
+        "delta_accuracy": {
+          "mean": -0.00038,
+          "ci95": [
+            -0.00714,
+            0.00665
+          ],
+          "p_value": 0.922
+        },
+        "delta_rank_ic": {
+          "mean": -0.00303,
+          "ci95": [
+            -0.02685,
+            0.02513
+          ],
+          "p_value": 0.788
+        }
+      }
+    },
+    "Horizon_10d": {
+      "target_column": "target_fixed_cls_10d",
+      "purge_sessions": 11,
+      "Model_A_M1_Baseline": {
+        "accuracy": 0.3815,
+        "macro_f1": 0.3784,
+        "balanced_accuracy": 0.38,
+        "log_loss": 1.0902,
+        "brier_score": 0.6616,
+        "ece": 0.0405,
+        "train_majority_acc": 0.3211,
+        "prior_loss": 1.102,
+        "uniform_loss": 1.0986,
+        "logloss_skill_vs_prior": 0.0118,
+        "pearson_ic": 0.0111,
+        "spearman_rank_ic": 0.0204,
+        "daily_ic_mean": 0.052,
+        "daily_ic_nw_t": 3.52,
+        "class_distribution": {
+          "Bearish_0": 28478,
+          "Sideways_1": 25912,
+          "Bullish_2": 34304
+        },
+        "n_samples": 88694
+      },
+      "Model_B_M1_Plus_Alpha": {
+        "accuracy": 0.384,
+        "macro_f1": 0.3813,
+        "balanced_accuracy": 0.3827,
+        "log_loss": 1.0902,
+        "brier_score": 0.6618,
+        "ece": 0.0465,
+        "train_majority_acc": 0.3211,
+        "prior_loss": 1.102,
+        "uniform_loss": 1.0986,
+        "logloss_skill_vs_prior": 0.0118,
+        "pearson_ic": 0.0048,
+        "spearman_rank_ic": 0.0201,
+        "daily_ic_mean": 0.0464,
+        "daily_ic_nw_t": 2.95,
+        "class_distribution": {
+          "Bearish_0": 28478,
+          "Sideways_1": 25912,
+          "Bullish_2": 34304
+        },
+        "n_samples": 88694
+      },
+      "paired_bootstrap_B_vs_A": {
+        "delta_log_loss": {
+          "mean": 7e-05,
+          "ci95": [
+            -0.00576,
+            0.00582
+          ],
+          "p_value": 0.984
+        },
+        "delta_accuracy": {
+          "mean": 0.00227,
+          "ci95": [
+            -0.01151,
+            0.01605
+          ],
+          "p_value": 0.748
+        },
+        "delta_rank_ic": {
+          "mean": 0.00135,
+          "ci95": [
+            -0.03784,
+            0.04836
+          ],
+          "p_value": 1.01
+        }
+      }
+    },
+    "Horizon_20d": {
+      "target_column": "target_fixed_cls_20d",
+      "purge_sessions": 21,
+      "Model_A_M1_Baseline": {
+        "accuracy": 0.382,
+        "macro_f1": 0.3629,
+        "balanced_accuracy": 0.3709,
+        "log_loss": 1.1007,
+        "brier_score": 0.668,
+        "ece": 0.0549,
+        "train_majority_acc": 0.3017,
+        "prior_loss": 1.1049,
+        "uniform_loss": 1.0986,
+        "logloss_skill_vs_prior": 0.0042,
+        "pearson_ic": -0.0155,
+        "spearman_rank_ic": 0.0143,
+        "daily_ic_mean": 0.0648,
+        "daily_ic_nw_t": 4.14,
+        "class_distribution": {
+          "Bearish_0": 26451,
+          "Sideways_1": 23718,
+          "Bullish_2": 37515
+        },
+        "n_samples": 87684
+      },
+      "Model_B_M1_Plus_Alpha": {
+        "accuracy": 0.39,
+        "macro_f1": 0.3745,
+        "balanced_accuracy": 0.379,
+        "log_loss": 1.0999,
+        "brier_score": 0.6679,
+        "ece": 0.0571,
+        "train_majority_acc": 0.3017,
+        "prior_loss": 1.1049,
+        "uniform_loss": 1.0986,
+        "logloss_skill_vs_prior": 0.005,
+        "pearson_ic": -0.0102,
+        "spearman_rank_ic": 0.0214,
+        "daily_ic_mean": 0.053,
+        "daily_ic_nw_t": 2.96,
+        "class_distribution": {
+          "Bearish_0": 26451,
+          "Sideways_1": 23718,
+          "Bullish_2": 37515
+        },
+        "n_samples": 87684
+      },
+      "paired_bootstrap_B_vs_A": {
+        "delta_log_loss": {
+          "mean": -0.00057,
+          "ci95": [
+            -0.00992,
+            0.00898
+          ],
+          "p_value": 0.916
+        },
+        "delta_accuracy": {
+          "mean": 0.00749,
+          "ci95": [
+            -0.01285,
+            0.02792
+          ],
+          "p_value": 0.474
+        },
+        "delta_rank_ic": {
+          "mean": 0.00547,
+          "ci95": [
+            -0.04587,
+            0.06568
+          ],
+          "p_value": 0.89
+        }
+      }
+    }
+  },
+  "target_experiments": {
+    "Target_1_Fixed_Symmetrical_3pct": {
+      "accuracy": 0.382,
+      "macro_f1": 0.3629,
+      "balanced_accuracy": 0.3709,
+      "log_loss": 1.1007,
+      "brier_score": 0.668,
+      "ece": 0.0549,
+      "train_majority_acc": 0.3017,
+      "prior_loss": 1.1049,
+      "uniform_loss": 1.0986,
+      "logloss_skill_vs_prior": 0.0042,
+      "pearson_ic": -0.0155,
+      "spearman_rank_ic": 0.0143,
+      "daily_ic_mean": 0.0648,
+      "daily_ic_nw_t": 4.14,
+      "class_distribution": {
+        "Bearish_0": 26451,
+        "Sideways_1": 23718,
+        "Bullish_2": 37515
+      },
+      "n_samples": 87684
+    },
+    "Target_2_Volatility_Adjusted": {
+      "accuracy": 0.4349,
+      "macro_f1": 0.3645,
+      "balanced_accuracy": 0.3856,
+      "log_loss": 1.0765,
+      "brier_score": 0.6472,
+      "ece": 0.0291,
+      "train_majority_acc": 0.4198,
+      "prior_loss": 1.0921,
+      "uniform_loss": 1.0986,
+      "logloss_skill_vs_prior": 0.0156,
+      "pearson_ic": -0.0262,
+      "spearman_rank_ic": -0.0084,
+      "daily_ic_mean": 0.0503,
+      "daily_ic_nw_t": 3.45,
+      "class_distribution": {
+        "Bearish_0": 19425,
+        "Sideways_1": 36797,
+        "Bullish_2": 31432
+      },
+      "n_samples": 87654
+    },
+    "Target_3_Cross_Sectional_Rank_Tercile": {
+      "accuracy": 0.3684,
+      "macro_f1": 0.3684,
+      "balanced_accuracy": 0.3684,
+      "log_loss": 1.0963,
+      "brier_score": 0.6651,
+      "ece": 0.0252,
+      "train_majority_acc": 0.3402,
+      "prior_loss": 1.0985,
+      "uniform_loss": 1.0986,
+      "logloss_skill_vs_prior": 0.0022,
+      "pearson_ic": 0.0,
+      "spearman_rank_ic": 0.0,
+      "daily_ic_mean": 0.0605,
+      "daily_ic_nw_t": 3.6,
+      "class_distribution": {
+        "Bearish_0": 29005,
+        "Sideways_1": 28988,
+        "Bullish_2": 29904
+      },
+      "n_samples": 87897
+    },
+    "Target_4_Continuous_Return_Prediction": {
+      "rmse": 14.7435,
+      "mae": 9.5535,
+      "pearson_ic": 0.0025,
+      "spearman_rank_ic": -0.006,
+      "daily_ic_mean": 0.0526,
+      "daily_ic_nw_t": 3.45,
+      "n_samples": 87684
+    }
+  }
+}

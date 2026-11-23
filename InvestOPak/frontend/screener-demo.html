@@ -857,6 +857,51 @@
       </div>
     </div>
 
+    <!-- Institutional Cross-Sectional Stock Rankings Panel -->
+    <div class="confidence-box" id="institutional-rankings-panel" style="margin-top: 14px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+        <div>
+          <h4 style="margin:0; font-size: 0.82rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-layer-group" style="color: var(--accent-color);"></i> Institutional Cross-Sectional Stock Rankings
+          </h4>
+          <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 2px;">
+            Model: <span class="badge" style="font-size:0.62rem; padding:1px 5px; background:rgba(59,130,246,0.1); color:var(--accent-color);">v1.0.0-tech-ref</span> · 20D Horizon · Backtest Rank IC: <strong>+0.0835</strong> (t=2.92, p=0.0055)
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <span id="rankings-asof-badge" class="badge" style="font-size: 0.65rem; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-secondary);">As of: --</span>
+          <div class="tab-group" style="margin: 0; padding: 2px;">
+            <button class="tab-btn active" id="btn-rank-top" onclick="switchRankingView('top')" style="font-size: 0.68rem; padding: 2px 7px;">Top Q5 (Longs)</button>
+            <button class="tab-btn" id="btn-rank-bottom" onclick="switchRankingView('bottom')" style="font-size: 0.68rem; padding: 2px 7px;">Bottom Q1 (High Risk)</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 0.70rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.4; background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 5px 8px; border-radius: 6px;">
+        <i class="fas fa-shield-halved" style="color: #10b981; margin-right: 4px;"></i>
+        <strong>Research Benchmark:</strong> 45 non-overlapping 20-day rebalances with strictly tradable next-day (T+1) execution. Top quintile achieved <strong>+51.62%</strong> net annualized return (25 bps costs) vs KSE-100 (+44.34%).
+      </div>
+
+      <div style="overflow-x: auto; max-height: 240px; border-radius: 6px; border: 1px solid var(--border-color);">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.72rem; text-align: left;">
+          <thead>
+            <tr style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.66rem; text-transform: uppercase;">
+              <th style="padding: 5px 6px;">Rank</th>
+              <th style="padding: 5px 6px;">Ticker</th>
+              <th style="padding: 5px 6px;">Score (P<sub>Bull</sub> - P<sub>Bear</sub>)</th>
+              <th style="padding: 5px 6px;">Quintile</th>
+              <th style="padding: 5px 6px;">Direction</th>
+              <th style="padding: 5px 6px;">Bull / Side / Bear</th>
+              <th style="padding: 5px 6px; text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="rankings-table-body">
+            <tr><td colspan="7" style="padding: 10px; text-align: center; color: var(--text-muted);">Loading cross-sectional rankings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <!-- Decision Audit Trail Panel -->
     <div class="confidence-box" id="decision-history-panel" style="margin-top: 14px;">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
@@ -1058,6 +1103,75 @@
             } catch {}
         }
 
+        // Institutional Cross-Sectional Stock Rankings
+        let currentRankingView = 'top';
+
+        async function loadStockRankings(view = 'top') {
+            currentRankingView = view;
+            const btnTop = document.getElementById('btn-rank-top');
+            const btnBottom = document.getElementById('btn-rank-bottom');
+            if (btnTop && btnBottom) {
+                btnTop.className = view === 'top' ? 'tab-btn active' : 'tab-btn';
+                btnBottom.className = view === 'bottom' ? 'tab-btn active' : 'tab-btn';
+            }
+            const tbody = document.getElementById('rankings-table-body');
+            const asofBadge = document.getElementById('rankings-asof-badge');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="7" style="padding: 10px; text-align: center; color: var(--text-muted);"><i class="fas fa-spinner fa-spin"></i> Fetching rankings...</td></tr>';
+            }
+            try {
+                const res = await fetch(`${API_BASE}/api/rankings?view=${encodeURIComponent(view)}&limit=10`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                if (asofBadge && data.as_of_date) {
+                    asofBadge.textContent = `As of: ${data.as_of_date}`;
+                }
+                if (!data.rankings || data.rankings.length === 0) {
+                    if (tbody) tbody.innerHTML = '<tr><td colspan="7" style="padding: 10px; text-align: center; color: var(--text-muted);">No stocks found for view.</td></tr>';
+                    return;
+                }
+                if (tbody) {
+                    tbody.innerHTML = data.rankings.map(r => {
+                        const isBull = r.classification_label === 'Bullish';
+                        const isBear = r.classification_label === 'Bearish';
+                        const labelColor = isBull ? '#10b981' : (isBear ? '#ef4444' : '#f59e0b');
+                        const labelBg = isBull ? 'rgba(16,185,129,0.1)' : (isBear ? 'rgba(239,68,68,0.1)' : 'rgba(245,158,11,0.1)');
+                        const scoreColor = r.ranking_score > 0 ? '#10b981' : (r.ranking_score < 0 ? '#ef4444' : 'var(--text-secondary)');
+                        const probs = r.probability_distribution || {};
+                        const pBull = Math.round((probs.bullish || 0) * 100);
+                        const pSide = Math.round((probs.sideways || 0) * 100);
+                        const pBear = Math.round((probs.bearish || 0) * 100);
+                        const qBadge = r.quintile === 5 ? '<span class="badge" style="background:rgba(16,185,129,0.15);color:#10b981;font-size:0.62rem;">Q5 (Top)</span>' : (r.quintile === 1 ? '<span class="badge" style="background:rgba(239,68,68,0.15);color:#ef4444;font-size:0.62rem;">Q1 (Btm)</span>' : `<span class="badge" style="font-size:0.62rem;">Q${r.quintile}</span>`);
+
+                        return `
+                          <tr style="border-bottom: 1px solid var(--border-color); cursor: pointer;" onclick="window.location.href='stock-details.html?ticker=${encodeURIComponent(r.ticker)}'">
+                            <td style="padding: 5px 6px; font-weight: 700; color: var(--text-muted);">${r.rank}</td>
+                            <td style="padding: 5px 6px;"><strong style="color: var(--text-primary);">${r.ticker}</strong></td>
+                            <td style="padding: 5px 6px; font-weight: 700; color: ${scoreColor};">${(r.ranking_score > 0 ? '+' : '') + r.ranking_score.toFixed(4)}</td>
+                            <td style="padding: 5px 6px;">${qBadge}</td>
+                            <td style="padding: 5px 6px;"><span class="badge" style="background:${labelBg};color:${labelColor};font-size:0.62rem;">${r.classification_label}</span></td>
+                            <td style="padding: 5px 6px; font-family: monospace; font-size: 0.66rem; color: var(--text-secondary);">
+                              <span style="color:#10b981;">${pBull}%</span> / 
+                              <span style="color:#f59e0b;">${pSide}%</span> / 
+                              <span style="color:#ef4444;">${pBear}%</span>
+                            </td>
+                            <td style="padding: 5px 6px; text-align: right;">
+                              <a href="screener-demo.html?ticker=${encodeURIComponent(r.ticker)}" class="btn btn-secondary btn-sm" style="font-size:0.62rem; padding: 2px 5px;" onclick="event.stopPropagation();" title="Load into AI Screener">Screen</a>
+                            </td>
+                          </tr>
+                        `;
+                    }).join('');
+                }
+            } catch (err) {
+                console.error('Error fetching rankings:', err);
+                if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="padding: 10px; text-align: center; color: #ef4444;">Failed to load rankings: ${err.message}</td></tr>`;
+            }
+        }
+
+        function switchRankingView(view) {
+            loadStockRankings(view);
+        }
+
         // On load: tell the user immediately whether the backend is connected
         let availableTickers = [];
         fetch(`${API_BASE}/api/health`).then(r => r.json()).then(h => {
@@ -1067,11 +1181,13 @@
             if (banner) banner.style.display = 'none';
             if (el) { el.textContent = `Backend connected \u00b7 ${h.stocks_available} stocks`; el.style.background = 'rgba(16,185,129,0.14)'; el.style.color = '#10b981'; }
             loadDecisionHistory();
+            loadStockRankings('top');
         }).catch(() => {
             const el = document.getElementById('backend-status');
             const banner = document.getElementById('backend-offline-banner');
             if (banner) banner.style.display = 'flex';
             if (el) { el.textContent = 'Backend offline'; el.style.background = 'rgba(239,68,68,0.14)'; el.style.color = '#ef4444'; }
+            loadStockRankings('top');
         });
 
         function setBackendStatus(ok, a) {

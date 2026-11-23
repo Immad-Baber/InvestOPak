@@ -1,0 +1,550 @@
+{
+  "M1_Technical_Baseline": [
+    {
+      "threshold": 0.0,
+      "coverage_pct": 100.0,
+      "n_accepted": 89704,
+      "n_abstained": 0,
+      "accuracy": 0.385,
+      "macro_f1": 0.366,
+      "accepted_class_dist": {
+        "Bearish_0": 42255,
+        "Sideways_1": 12460,
+        "Bullish_2": 34989
+      },
+      "ece": 0.0515,
+      "note": "Full coverage baseline (no abstention)"
+    },
+    {
+      "threshold": 0.35,
+      "coverage_pct": 97.63,
+      "n_accepted": 87579,
+      "n_abstained": 2125,
+      "accuracy": 0.3864,
+      "macro_f1": 0.3669,
+      "accepted_class_dist": {
+        "Bearish_0": 41344,
+        "Sideways_1": 11924,
+        "Bullish_2": 34311
+      },
+      "ece": 0.0523,
+      "note": "Accepted at tau=0.35 (97.6% coverage)"
+    },
+    {
+      "threshold": 0.38,
+      "coverage_pct": 82.81,
+      "n_accepted": 74286,
+      "n_abstained": 15418,
+      "accuracy": 0.394,
+      "macro_f1": 0.373,
+      "accepted_class_dist": {
+        "Bearish_0": 34986,
+        "Sideways_1": 9604,
+        "Bullish_2": 29696
+      },
+      "ece": 0.0576,
+      "note": "Accepted at tau=0.38 (82.8% coverage)"
+    },
+    {
+      "threshold": 0.4,
+      "coverage_pct": 68.48,
+      "n_accepted": 61429,
+      "n_abstained": 28275,
+      "accuracy": 0.4001,
+      "macro_f1": 0.3795,
+      "accepted_class_dist": {
+        "Bearish_0": 29045,
+        "Sideways_1": 7863,
+        "Bullish_2": 24521
+      },
+      "ece": 0.0643,
+      "note": "Accepted at tau=0.40 (68.5% coverage)"
+    },
+    {
+      "threshold": 0.42,
+      "coverage_pct": 53.89,
+      "n_accepted": 48343,
+      "n_abstained": 41361,
+      "accuracy": 0.4043,
+      "macro_f1": 0.3854,
+      "accepted_class_dist": {
+        "Bearish_0": 23262,
+        "Sideways_1": 6243,
+        "Bullish_2": 18838
+      },
+      "ece": 0.0748,
+      "note": "Accepted at tau=0.42 (53.9% coverage)"
+    },
+    {
+      "threshold": 0.45,
+      "coverage_pct": 35.09,
+      "n_accepted": 31480,
+      "n_abstained": 58224,
+      "accuracy": 0.4058,
+      "macro_f1": 0.3931,
+      "accepted_class_dist": {
+        "Bearish_0": 16204,
+        "Sideways_1": 4260,
+        "Bullish_2": 11016
+      },
+      "ece": 0.0973,
+      "note": "Accepted at tau=0.45 (35.1% coverage)"
+    },
+    {
+      "threshold": 0.48,
+      "coverage_pct": 21.82,
+      "n_accepted": 19574,
+      "n_abstained": 70130,
+      "accuracy": 0.4117,
+      "macro_f1": 0.4051,
+      "accepted_class_dist": {
+        "Bearish_0": 11008,
+        "Sideways_1": 2817,
+        "Bullish_2": 5749
+      },
+      "ece": 0.1154,
+      "note": "Accepted at tau=0.48 (21.8% coverage)"
+    },
+    {
+      "threshold": 0.5,
+      "coverage_pct": 15.62,
+      "n_accepted": 14012,
+      "n_abstained": 75692,
+      "accuracy": 0.4176,
+      "macro_f1": 0.4154,
+      "accepted_class_dist": {
+        "Bearish_0": 8243,
+        "Sideways_1": 2124,
+        "Bullish_2": 3645
+      },
+      "ece": 0.1244,
+      "note": "Accepted at tau=0.50 (15.6% coverage)"
+    },
+    {
+      "threshold": 0.55,
+      "coverage_pct": 5.03,
+      "n_accepted": 4513,
+      "n_abstained": 85191,
+      "accuracy": 0.4339,
+      "macro_f1": 0.4344,
+      "accepted_class_dist": {
+        "Bearish_0": 2792,
+        "Sideways_1": 829,
+        "Bullish_2": 892
+      },
+      "ece": 0.1494,
+      "note": "Accepted at tau=0.55 (5.0% coverage)"
+    }
+  ],
+  "M2_Flat_Feature_Fusion": [
+    {
+      "threshold": 0.0,
+      "coverage_pct": 100.0,
+      "n_accepted": 89704,
+      "n_abstained": 0,
+      "accuracy": 0.3773,
+      "macro_f1": 0.3435,
+      "accepted_class_dist": {
+        "Bearish_0": 36990,
+        "Sideways_1": 8669,
+        "Bullish_2": 44045
+      },
+      "ece": 0.1043,
+      "note": "Full coverage baseline (no abstention)"
+    },
+    {
+      "threshold": 0.35,
+      "coverage_pct": 98.63,
+      "n_accepted": 88473,
+      "n_abstained": 1231,
+      "accuracy": 0.3777,
+      "macro_f1": 0.3433,
+      "accepted_class_dist": {
+        "Bearish_0": 36555,
+        "Sideways_1": 8322,
+        "Bullish_2": 43596
+      },
+      "ece": 0.1058,
+      "note": "Accepted at tau=0.35 (98.6% coverage)"
+    },
+    {
+      "threshold": 0.38,
+      "coverage_pct": 89.69,
+      "n_accepted": 80454,
+      "n_abstained": 9250,
+      "accuracy": 0.3803,
+      "macro_f1": 0.3421,
+      "accepted_class_dist": {
+        "Bearish_0": 33840,
+        "Sideways_1": 6663,
+        "Bullish_2": 39951
+      },
+      "ece": 0.1149,
+      "note": "Accepted at tau=0.38 (89.7% coverage)"
+    },
+    {
+      "threshold": 0.4,
+      "coverage_pct": 79.81,
+      "n_accepted": 71591,
+      "n_abstained": 18113,
+      "accuracy": 0.3824,
+      "macro_f1": 0.3417,
+      "accepted_class_dist": {
+        "Bearish_0": 30724,
+        "Sideways_1": 5423,
+        "Bullish_2": 35444
+      },
+      "ece": 0.1257,
+      "note": "Accepted at tau=0.40 (79.8% coverage)"
+    },
+    {
+      "threshold": 0.42,
+      "coverage_pct": 68.65,
+      "n_accepted": 61586,
+      "n_abstained": 28118,
+      "accuracy": 0.3852,
+      "macro_f1": 0.3428,
+      "accepted_class_dist": {
+        "Bearish_0": 27200,
+        "Sideways_1": 4280,
+        "Bullish_2": 30106
+      },
+      "ece": 0.139,
+      "note": "Accepted at tau=0.42 (68.7% coverage)"
+    },
+    {
+      "threshold": 0.45,
+      "coverage_pct": 52.81,
+      "n_accepted": 47369,
+      "n_abstained": 42335,
+      "accuracy": 0.3893,
+      "macro_f1": 0.3434,
+      "accepted_class_dist": {
+        "Bearish_0": 22032,
+        "Sideways_1": 2802,
+        "Bullish_2": 22535
+      },
+      "ece": 0.1616,
+      "note": "Accepted at tau=0.45 (52.8% coverage)"
+    },
+    {
+      "threshold": 0.48,
+      "coverage_pct": 40.01,
+      "n_accepted": 35890,
+      "n_abstained": 53814,
+      "accuracy": 0.3987,
+      "macro_f1": 0.3471,
+      "accepted_class_dist": {
+        "Bearish_0": 17837,
+        "Sideways_1": 1630,
+        "Bullish_2": 16423
+      },
+      "ece": 0.1799,
+      "note": "Accepted at tau=0.48 (40.0% coverage)"
+    },
+    {
+      "threshold": 0.5,
+      "coverage_pct": 33.18,
+      "n_accepted": 29768,
+      "n_abstained": 59936,
+      "accuracy": 0.4041,
+      "macro_f1": 0.3483,
+      "accepted_class_dist": {
+        "Bearish_0": 15468,
+        "Sideways_1": 1114,
+        "Bullish_2": 13186
+      },
+      "ece": 0.1927,
+      "note": "Accepted at tau=0.50 (33.2% coverage)"
+    },
+    {
+      "threshold": 0.55,
+      "coverage_pct": 21.28,
+      "n_accepted": 19093,
+      "n_abstained": 70611,
+      "accuracy": 0.4102,
+      "macro_f1": 0.3475,
+      "accepted_class_dist": {
+        "Bearish_0": 11114,
+        "Sideways_1": 506,
+        "Bullish_2": 7473
+      },
+      "ece": 0.228,
+      "note": "Accepted at tau=0.55 (21.3% coverage)"
+    }
+  ],
+  "M3_Hierarchical_Stacking": [
+    {
+      "threshold": 0.0,
+      "coverage_pct": 100.0,
+      "n_accepted": 89704,
+      "n_abstained": 0,
+      "accuracy": 0.3604,
+      "macro_f1": 0.3313,
+      "accepted_class_dist": {
+        "Bearish_0": 44551,
+        "Sideways_1": 8491,
+        "Bullish_2": 36662
+      },
+      "ece": 0.142,
+      "note": "Full coverage baseline (no abstention)"
+    },
+    {
+      "threshold": 0.35,
+      "coverage_pct": 98.96,
+      "n_accepted": 88769,
+      "n_abstained": 935,
+      "accuracy": 0.3607,
+      "macro_f1": 0.3312,
+      "accepted_class_dist": {
+        "Bearish_0": 44233,
+        "Sideways_1": 8214,
+        "Bullish_2": 36322
+      },
+      "ece": 0.1434,
+      "note": "Accepted at tau=0.35 (99.0% coverage)"
+    },
+    {
+      "threshold": 0.38,
+      "coverage_pct": 92.25,
+      "n_accepted": 82756,
+      "n_abstained": 6948,
+      "accuracy": 0.3605,
+      "macro_f1": 0.3295,
+      "accepted_class_dist": {
+        "Bearish_0": 41898,
+        "Sideways_1": 7043,
+        "Bullish_2": 33815
+      },
+      "ece": 0.1535,
+      "note": "Accepted at tau=0.38 (92.3% coverage)"
+    },
+    {
+      "threshold": 0.4,
+      "coverage_pct": 84.26,
+      "n_accepted": 75589,
+      "n_abstained": 14115,
+      "accuracy": 0.3601,
+      "macro_f1": 0.3285,
+      "accepted_class_dist": {
+        "Bearish_0": 38806,
+        "Sideways_1": 6118,
+        "Bullish_2": 30665
+      },
+      "ece": 0.1657,
+      "note": "Accepted at tau=0.40 (84.3% coverage)"
+    },
+    {
+      "threshold": 0.42,
+      "coverage_pct": 74.16,
+      "n_accepted": 66528,
+      "n_abstained": 23176,
+      "accuracy": 0.3623,
+      "macro_f1": 0.3301,
+      "accepted_class_dist": {
+        "Bearish_0": 34665,
+        "Sideways_1": 5182,
+        "Bullish_2": 26681
+      },
+      "ece": 0.1793,
+      "note": "Accepted at tau=0.42 (74.2% coverage)"
+    },
+    {
+      "threshold": 0.45,
+      "coverage_pct": 58.98,
+      "n_accepted": 52911,
+      "n_abstained": 36793,
+      "accuracy": 0.3671,
+      "macro_f1": 0.3329,
+      "accepted_class_dist": {
+        "Bearish_0": 28345,
+        "Sideways_1": 3742,
+        "Bullish_2": 20824
+      },
+      "ece": 0.2019,
+      "note": "Accepted at tau=0.45 (59.0% coverage)"
+    },
+    {
+      "threshold": 0.48,
+      "coverage_pct": 44.81,
+      "n_accepted": 40196,
+      "n_abstained": 49508,
+      "accuracy": 0.3723,
+      "macro_f1": 0.3344,
+      "accepted_class_dist": {
+        "Bearish_0": 22356,
+        "Sideways_1": 2506,
+        "Bullish_2": 15334
+      },
+      "ece": 0.2297,
+      "note": "Accepted at tau=0.48 (44.8% coverage)"
+    },
+    {
+      "threshold": 0.5,
+      "coverage_pct": 36.48,
+      "n_accepted": 32727,
+      "n_abstained": 56977,
+      "accuracy": 0.3738,
+      "macro_f1": 0.3332,
+      "accepted_class_dist": {
+        "Bearish_0": 18628,
+        "Sideways_1": 1854,
+        "Bullish_2": 12245
+      },
+      "ece": 0.2538,
+      "note": "Accepted at tau=0.50 (36.5% coverage)"
+    },
+    {
+      "threshold": 0.55,
+      "coverage_pct": 20.75,
+      "n_accepted": 18611,
+      "n_abstained": 71093,
+      "accuracy": 0.373,
+      "macro_f1": 0.3239,
+      "accepted_class_dist": {
+        "Bearish_0": 12273,
+        "Sideways_1": 761,
+        "Bullish_2": 5577
+      },
+      "ece": 0.3341,
+      "note": "Accepted at tau=0.55 (20.7% coverage)"
+    }
+  ],
+  "M4_Hybrid_Stacking": [
+    {
+      "threshold": 0.0,
+      "coverage_pct": 100.0,
+      "n_accepted": 89704,
+      "n_abstained": 0,
+      "accuracy": 0.3609,
+      "macro_f1": 0.3341,
+      "accepted_class_dist": {
+        "Bearish_0": 40886,
+        "Sideways_1": 9541,
+        "Bullish_2": 39277
+      },
+      "ece": 0.157,
+      "note": "Full coverage baseline (no abstention)"
+    },
+    {
+      "threshold": 0.35,
+      "coverage_pct": 99.3,
+      "n_accepted": 89076,
+      "n_abstained": 628,
+      "accuracy": 0.3609,
+      "macro_f1": 0.3338,
+      "accepted_class_dist": {
+        "Bearish_0": 40658,
+        "Sideways_1": 9327,
+        "Bullish_2": 39091
+      },
+      "ece": 0.1582,
+      "note": "Accepted at tau=0.35 (99.3% coverage)"
+    },
+    {
+      "threshold": 0.38,
+      "coverage_pct": 93.63,
+      "n_accepted": 83987,
+      "n_abstained": 5717,
+      "accuracy": 0.3628,
+      "macro_f1": 0.3343,
+      "accepted_class_dist": {
+        "Bearish_0": 38523,
+        "Sideways_1": 8239,
+        "Bullish_2": 37225
+      },
+      "ece": 0.1655,
+      "note": "Accepted at tau=0.38 (93.6% coverage)"
+    },
+    {
+      "threshold": 0.4,
+      "coverage_pct": 86.68,
+      "n_accepted": 77752,
+      "n_abstained": 11952,
+      "accuracy": 0.365,
+      "macro_f1": 0.3347,
+      "accepted_class_dist": {
+        "Bearish_0": 35744,
+        "Sideways_1": 7092,
+        "Bullish_2": 34916
+      },
+      "ece": 0.1743,
+      "note": "Accepted at tau=0.40 (86.7% coverage)"
+    },
+    {
+      "threshold": 0.42,
+      "coverage_pct": 77.61,
+      "n_accepted": 69620,
+      "n_abstained": 20084,
+      "accuracy": 0.3692,
+      "macro_f1": 0.3361,
+      "accepted_class_dist": {
+        "Bearish_0": 32094,
+        "Sideways_1": 5820,
+        "Bullish_2": 31706
+      },
+      "ece": 0.1852,
+      "note": "Accepted at tau=0.42 (77.6% coverage)"
+    },
+    {
+      "threshold": 0.45,
+      "coverage_pct": 63.41,
+      "n_accepted": 56883,
+      "n_abstained": 32821,
+      "accuracy": 0.3782,
+      "macro_f1": 0.3386,
+      "accepted_class_dist": {
+        "Bearish_0": 26230,
+        "Sideways_1": 3919,
+        "Bullish_2": 26734
+      },
+      "ece": 0.203,
+      "note": "Accepted at tau=0.45 (63.4% coverage)"
+    },
+    {
+      "threshold": 0.48,
+      "coverage_pct": 50.44,
+      "n_accepted": 45246,
+      "n_abstained": 44458,
+      "accuracy": 0.3857,
+      "macro_f1": 0.3386,
+      "accepted_class_dist": {
+        "Bearish_0": 20986,
+        "Sideways_1": 2553,
+        "Bullish_2": 21707
+      },
+      "ece": 0.2254,
+      "note": "Accepted at tau=0.48 (50.4% coverage)"
+    },
+    {
+      "threshold": 0.5,
+      "coverage_pct": 42.91,
+      "n_accepted": 38490,
+      "n_abstained": 51214,
+      "accuracy": 0.3898,
+      "macro_f1": 0.3381,
+      "accepted_class_dist": {
+        "Bearish_0": 18179,
+        "Sideways_1": 1903,
+        "Bullish_2": 18408
+      },
+      "ece": 0.2426,
+      "note": "Accepted at tau=0.50 (42.9% coverage)"
+    },
+    {
+      "threshold": 0.55,
+      "coverage_pct": 28.17,
+      "n_accepted": 25271,
+      "n_abstained": 64433,
+      "accuracy": 0.3954,
+      "macro_f1": 0.3309,
+      "accepted_class_dist": {
+        "Bearish_0": 13395,
+        "Sideways_1": 693,
+        "Bullish_2": 11183
+      },
+      "ece": 0.2943,
+      "note": "Accepted at tau=0.55 (28.2% coverage)"
+    }
+  ]
+}

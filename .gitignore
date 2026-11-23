@@ -51,3 +51,7 @@ independent_forecasting_v2/artifacts/checkpoints/
 .env
 .env.*
 !.env.example
+
+# Research large prediction parquets
+*.parquet
+!PSX-prototype-/InvestOPak_Fusion_v1/artifacts/hmm_kse100_cache.parquet

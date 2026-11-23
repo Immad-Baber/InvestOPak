@@ -95,6 +95,27 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 # Full-history JSON is a few MB of repetitive text; gzip makes it roughly 6x smaller on the wire.
 app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
 
+# Include Phase 6 Production Decision-Support Engine (Shadow Mode)
+try:
+    from InvestOPak_Fusion_v1.production.api import router as production_decision_router
+    app.include_router(production_decision_router)
+    print("InvestOPak: Production Decision Support Router mounted successfully (Shadow Mode).")
+except Exception as _e:
+    print(f"InvestOPak: Production Decision Support Router mount skipped: {_e}")
+
+# Include FYP-2 Candidate Multi-Horizon Model Registry (Shadow Mode / Feature Flagged)
+try:
+    from model_registry import candidate_router
+    app.include_router(candidate_router)
+    print("InvestOPak: Candidate Model Registry Router mounted successfully.")
+except Exception as _e:
+    try:
+        from backend.model_registry import candidate_router
+        app.include_router(candidate_router)
+        print("InvestOPak: Candidate Model Registry Router mounted successfully.")
+    except Exception as _e2:
+        print(f"InvestOPak: Candidate Model Registry Router mount skipped: {_e2}")
+
 # The static mount below serves the whole project folder. Keep secrets and source out of it:
 # .env (API keys), anything starting with ".", the backend/tests folders, databases, caches and source files.
 _BLOCKED_DIRS = ("backend", "tests", "node_modules", "__pycache__")
@@ -180,6 +201,8 @@ def ga_result(ticker: str):
     """Return the latest saved GA experiment for a ticker, if one exists."""
     import json
     path = config.PROJECT_DIR / "docs" / "ga_results" / f"{ticker.upper().strip()}.json"
+    if not path.is_file():
+        path = config.PROJECT_DIR.parent / "docs" / "ga_results" / f"{ticker.upper().strip()}.json"
     if not path.is_file():
         raise HTTPException(404, detail=f"No saved GA experiment for {ticker.upper().strip()}. Run backend.ga for this ticker first.")
     try:

@@ -1,0 +1,78 @@
+{
+  "model_name": "InvestOPak_Technical_Reference",
+  "version": "v1.0.0-tech-ref",
+  "model_type": "XGBClassifier",
+  "training_cutoff_date": "2024-12-31",
+  "target_definition": {
+    "name": "target_fixed_cls_20d",
+    "horizon_sessions": 20,
+    "class_mapping": {
+      "0": "Bearish",
+      "1": "Sideways",
+      "2": "Bullish"
+    },
+    "bearish_cutoff_pct": -3.0,
+    "bullish_cutoff_pct": 3.0
+  },
+  "feature_schema": [
+    "ret_1d",
+    "ret_5d",
+    "ret_20d",
+    "vol_20d",
+    "dist_sma_20",
+    "dist_sma_50",
+    "dist_sma_200",
+    "vol_ratio_20d",
+    "rel_ret_20d_vs_kse100",
+    "rolling_beta_60d",
+    "cs_rank_ret_20d",
+    "cs_rank_volume",
+    "cs_rank_volatility",
+    "cs_rank_rel_ret"
+  ],
+  "hyperparameters": {
+    "n_estimators": 100,
+    "max_depth": 4,
+    "learning_rate": 0.04,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 1.0,
+    "reg_lambda": 3.0,
+    "objective": "multi:softprob",
+    "eval_metric": "mlogloss",
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "confidence_threshold": 0.4,
+  "training_samples": 96569,
+  "holdout_samples": 40701,
+  "metrics": {
+    "train_accuracy": 0.4664,
+    "train_log_loss": 1.0411,
+    "holdout_accuracy": 0.405,
+    "holdout_balanced_accuracy": 0.3861,
+    "holdout_macro_f1": 0.3768,
+    "holdout_log_loss": 1.0798,
+    "holdout_daily_ic_mean": 0.0613,
+    "holdout_selective_accuracy_tau_0_40": 0.4245,
+    "holdout_selective_coverage": 0.6705
+  },
+  "feature_importances": {
+    "dist_sma_200": 0.11440039426088333,
+    "dist_sma_50": 0.11310242861509323,
+    "vol_20d": 0.09575741738080978,
+    "rolling_beta_60d": 0.0948258712887764,
+    "dist_sma_20": 0.0926370844244957,
+    "cs_rank_volatility": 0.08689675480127335,
+    "ret_20d": 0.0826013833284378,
+    "cs_rank_rel_ret": 0.0761733129620552,
+    "rel_ret_20d_vs_kse100": 0.06830708682537079,
+    "cs_rank_ret_20d": 0.056489456444978714,
+    "ret_5d": 0.03724640980362892,
+    "vol_ratio_20d": 0.029689310118556023,
+    "ret_1d": 0.028083374723792076,
+    "cs_rank_volume": 0.02378976345062256
+  },
+  "model_sha256": "03be31491d6e62b44b1f3fe1f7c1adc519c329e59d4c1d47582a2eddc793e4fa",
+  "n_features": 14
+}

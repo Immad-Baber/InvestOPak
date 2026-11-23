@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-11-20T13:55:36.290566+00:00",
+  "total_runtime_seconds": 3122.93,
+  "evaluation_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "calibrated_k_vol": 0.25,
+  "winning_target": "target_vol_scaled_cls_20d",
+  "targets_evaluated": [
+    "target_raw_cls_20d",
+    "target_excess_cls_20d",
+    "target_vol_scaled_cls_20d",
+    "target_rank_tercile_cls_20d"
+  ],
+  "ablations_evaluated": [
+    "model_1_stock_only",
+    "model_2_plus_market",
+    "model_3_plus_cross_sectional",
+    "model_4_full_plus_hmm"
+  ]
+}

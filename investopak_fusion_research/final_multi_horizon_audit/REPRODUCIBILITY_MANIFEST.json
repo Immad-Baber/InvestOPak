@@ -1,0 +1,54 @@
+{
+  "manifest_date": "2026-11-23 16:39:43",
+  "production_model_sha256": "703a64b1b31f923a045e60f604be0e26c4080321b9f1ac3f609e5426609ddb7c",
+  "raw_price_data": {
+    "path": "psx all data/1_market_and_prices/stock_prices_clean.csv",
+    "rows": 475244,
+    "sha256": "31ffb4f6463bc91e125f16c3f1a07975dbb74d7c5647d284baaba99ba4163398"
+  },
+  "panel_artifacts": {
+    "track_a": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\independent_forecasting_v2\\data_v2\\track_a_technical_panel.parquet",
+      "rows": 230414,
+      "sha256": "9ec3f5eae8ad497dc17c941f472f546ed7e8cae5cf5d19506b0c5afd47e6a8b1"
+    },
+    "track_b": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\independent_forecasting_v2\\data_v2\\track_b_fundamental_panel.parquet",
+      "rows": 230414,
+      "sha256": "25ef6b87b741028777cc4b5b0c6d89035b4298bb682ac5dfb3532a8609cb34b5"
+    },
+    "track_c": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\independent_forecasting_v2\\data_v2\\track_c_news_panel.parquet",
+      "rows": 229876,
+      "sha256": "8064dd7b3999c7f74d28c858f86b6a1b353bb9e587179fac1f52881c1f3d9ccf"
+    },
+    "market_index": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\independent_forecasting_v2\\data_v2\\market_index_kse100_v2.parquet",
+      "rows": 6127,
+      "sha256": "4ea5d23be277a4045c97a461933ba89b1d1effd228999f9a34cb1a6f2e5193f4"
+    },
+    "news_corpus": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\master_news_corpus.parquet",
+      "rows": 40430,
+      "sha256": "819a0e9a6ec244b1d1979a49007e980cbb4676ca7a1c976b8fed78e9beea2e03"
+    }
+  },
+  "experiment_dimensions": {
+    "horizons": [
+      5,
+      10,
+      20
+    ],
+    "targets": [
+      "3Class",
+      "BinaryDir",
+      "CondBreakout"
+    ],
+    "validation_methods": [
+      "Expanding",
+      "Rolling_5yr"
+    ],
+    "combinations_count": 15,
+    "total_core_experiments": 270
+  }
+}

@@ -172,7 +172,7 @@
                         </span>
                         <div>
                             <h3 style="margin:0;font-size:1.05rem;">AI Multi-Factor Forecast &amp; SHAP Explainability</h3>
-                            <div style="font-size:0.75rem;color:var(--text-secondary);">28 Technical Indicators + 16 Fundamental Ratios via 120 Gradient-Boosted Trees</div>
+                            <div style="font-size:0.75rem;color:var(--text-secondary);">InvestOPak Production Reference Model (v1.0.0-tech-ref) · 20D Horizon · Selective Threshold &tau; = 0.40</div>
                         </div>
                     </div>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
@@ -199,6 +199,9 @@
                             <div style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4;">Eliminates "black-box" AI: calculates the exact percentage boost or drag contributed by every single financial variable.</div>
                         </div>
                     </div>
+
+                    <!-- Selective Abstention Alert Banner -->
+                    <div id="ml-abstention-alert" style="display:none; padding:9px 12px; border-radius:6px; font-size:0.75rem; margin-bottom:1.25rem;"></div>
 
                     <!-- Top Metrics 4-Box Grid -->
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1.25rem;">
@@ -488,173 +491,264 @@
                 // Fetch AI Multi-Factor Forecast & SHAP Explainability (Layer 3 & 4)
                 async function loadMLExplainability() {
                     const stBadge = document.getElementById('ml-status-badge');
+                    let predSuccess = false;
+
+                    // 1. Query Production Reference Decision Engine (/api/predict)
+                    try {
+                        const predRes = await fetch('/api/predict', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ ticker: cleanTicker })
+                        });
+                        if (predRes.ok) {
+                            const pred = await predRes.json();
+                            predSuccess = true;
+
+                            // Model Status Badge & Selective Abstention Pill
+                            if (stBadge) {
+                                if (pred.abstention_recommended) {
+                                    stBadge.innerHTML = `<i class="fas fa-triangle-exclamation" style="margin-right:4px;"></i> ABSTAIN (Conf < ${(pred.confidence_threshold * 100).toFixed(0)}%)`;
+                                    stBadge.className = 'badge';
+                                    stBadge.style.cssText = 'font-size:0.75rem; background:rgba(245,158,11,0.15); color:#f59e0b; border:1px solid rgba(245,158,11,0.3);';
+                                } else {
+                                    const isBull = pred.predicted_class_label === 'Bullish';
+                                    const isBear = pred.predicted_class_label === 'Bearish';
+                                    stBadge.innerHTML = `<i class="fas fa-circle-check" style="margin-right:4px;"></i> HIGH CONFIDENCE (${(pred.maximum_class_confidence * 100).toFixed(1)}%)`;
+                                    stBadge.className = 'badge ' + (isBull ? 'bullish-badge' : isBear ? 'bearish-badge' : 'neutral-badge');
+                                }
+                            }
+
+                            // Direction Card
+                            const dirVal = document.getElementById('ml-dir-val');
+                            if (dirVal) {
+                                const isBull = pred.predicted_class_label === 'Bullish';
+                                const isBear = pred.predicted_class_label === 'Bearish';
+                                const icon = isBull ? '<i class="fas fa-arrow-trend-up" style="color:#10b981;"></i>' : (isBear ? '<i class="fas fa-arrow-trend-down" style="color:#ef4444;"></i>' : '<i class="fas fa-arrows-left-right" style="color:#f59e0b;"></i>');
+                                const color = isBull ? '#10b981' : (isBear ? '#ef4444' : '#f59e0b');
+                                dirVal.innerHTML = `${icon} <span style="color:${color};">${pred.predicted_class_label.toUpperCase()}</span>`;
+                            }
+
+                            const dirSub = document.getElementById('ml-dir-sub');
+                            if (dirSub) {
+                                dirSub.innerHTML = `20D Horizon · As of ${pred.data_as_of_timestamp} · <span style="color:${pred.abstention_recommended ? '#f59e0b' : '#10b981'};font-weight:600;">${pred.abstention_recommended ? 'Abstention Advised' : 'Active Forecast'}</span>`;
+                            }
+
+                            // Conviction & Calibrated Probabilities
+                            const confVal = document.getElementById('ml-probs-summary');
+                            if (confVal) {
+                                confVal.textContent = `${(pred.maximum_class_confidence * 100).toFixed(1)}% Max Conf (τ=${(pred.confidence_threshold * 100).toFixed(0)}%)`;
+                            }
+
+                            const bB = document.getElementById('ml-bar-bull');
+                            const bS = document.getElementById('ml-bar-side');
+                            const bR = document.getElementById('ml-bar-bear');
+                            if (bB && bS && bR && pred.probabilities) {
+                                const pBull = (pred.probabilities.bullish * 100).toFixed(1);
+                                const pSide = (pred.probabilities.sideways * 100).toFixed(1);
+                                const pBear = (pred.probabilities.bearish * 100).toFixed(1);
+                                bB.style.width = `${pBull}%`;
+                                bS.style.width = `${pSide}%`;
+                                bR.style.width = `${pBear}%`;
+                                bB.title = `Bullish: ${pBull}%`;
+                                bS.title = `Sideways: ${pSide}%`;
+                                bR.title = `Bearish: ${pBear}%`;
+                            }
+
+                            // Abstention Alert Banner
+                            const alertEl = document.getElementById('ml-abstention-alert');
+                            if (alertEl) {
+                                alertEl.style.display = 'block';
+                                if (pred.abstention_recommended) {
+                                    alertEl.style.background = 'rgba(245,158,11,0.1)';
+                                    alertEl.style.border = '1px solid rgba(245,158,11,0.3)';
+                                    alertEl.style.color = '#f59e0b';
+                                    alertEl.innerHTML = `<i class="fas fa-shield-halved" style="margin-right:6px;"></i> <strong>Selective Abstention Active:</strong> ${pred.decision_support_message}`;
+                                } else {
+                                    alertEl.style.background = 'rgba(16,185,129,0.1)';
+                                    alertEl.style.border = '1px solid rgba(16,185,129,0.3)';
+                                    alertEl.style.color = '#10b981';
+                                    alertEl.innerHTML = `<i class="fas fa-circle-check" style="margin-right:6px;"></i> <strong>High-Confidence Forecast:</strong> Model confidence ${(pred.maximum_class_confidence * 100).toFixed(1)}% satisfies selective threshold (&tau; = ${(pred.confidence_threshold * 100).toFixed(0)}%).`;
+                                }
+                            }
+                        }
+                    } catch (e) {
+                        console.warn('Production /api/predict fetch issue:', e);
+                    }
+
+                    // 2. Query Explainability Engine (/api/ml/explain) for SHAP Attribution & Narrative
                     try {
                         let r = await fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker)}`);
                         if (!r.ok && cleanTicker.endsWith('H')) {
                             r = await fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker.replace(/H$/, ''))}`);
                         }
-                        if (!r.ok) throw new Error(`ML Explainability API returned ${r.status}`);
-                        const exp = await r.json();
+                        if (r.ok) {
+                            const exp = await r.json();
 
-                        if (stBadge) {
-                            stBadge.textContent = exp.mode_badge || 'Ensemble Calibrated';
-                            stBadge.className = 'badge ' + (exp.forecast.direction === 'Bullish' ? 'bullish-badge' : exp.forecast.direction === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
-                        }
+                            if (!predSuccess && stBadge) {
+                                stBadge.textContent = exp.mode_badge || 'Ensemble Calibrated';
+                                stBadge.className = 'badge ' + (exp.forecast.direction === 'Bullish' ? 'bullish-badge' : exp.forecast.direction === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
+                            }
 
-                        // 1. Predicted Direction Card
-                        const dirVal = document.getElementById('ml-dir-val');
-                        if (dirVal) {
-                            const isBull = exp.forecast.direction === 'Bullish';
-                            const isBear = exp.forecast.direction === 'Bearish';
-                            const icon = isBull ? '<i class="fas fa-arrow-trend-up" style="color:#10b981;"></i>' : (isBear ? '<i class="fas fa-arrow-trend-down" style="color:#ef4444;"></i>' : '<i class="fas fa-arrows-left-right" style="color:#f59e0b;"></i>');
-                            const color = isBull ? '#10b981' : (isBear ? '#ef4444' : '#f59e0b');
-                            dirVal.innerHTML = `${icon} <span style="color:${color};">${exp.forecast.direction.toUpperCase()}</span>`;
-                        }
+                            // 1. Predicted Direction Card (fallback if predict failed)
+                            if (!predSuccess) {
+                                const dirVal = document.getElementById('ml-dir-val');
+                                if (dirVal) {
+                                    const isBull = exp.forecast.direction === 'Bullish';
+                                    const isBear = exp.forecast.direction === 'Bearish';
+                                    const icon = isBull ? '<i class="fas fa-arrow-trend-up" style="color:#10b981;"></i>' : (isBear ? '<i class="fas fa-arrow-trend-down" style="color:#ef4444;"></i>' : '<i class="fas fa-arrows-left-right" style="color:#f59e0b;"></i>');
+                                    const color = isBull ? '#10b981' : (isBear ? '#ef4444' : '#f59e0b');
+                                    dirVal.innerHTML = `${icon} <span style="color:${color};">${exp.forecast.direction.toUpperCase()}</span>`;
+                                }
+                            }
 
-                        // 2. Expected Return Card
-                        const retVal = document.getElementById('ml-ret-val');
-                        if (retVal) {
-                            const retSign = exp.forecast.expected_return_pct >= 0 ? '+' : '';
-                            const retColor = exp.forecast.expected_return_pct >= 0 ? '#10b981' : '#ef4444';
-                            retVal.innerHTML = `<span style="color:${retColor};">${retSign}${exp.forecast.expected_return_pct.toFixed(2)}%</span>`;
-                        }
+                            // 2. Expected Return Card
+                            const retVal = document.getElementById('ml-ret-val');
+                            if (retVal && exp.forecast) {
+                                const retSign = exp.forecast.expected_return_pct >= 0 ? '+' : '';
+                                const retColor = exp.forecast.expected_return_pct >= 0 ? '#10b981' : '#ef4444';
+                                retVal.innerHTML = `<span style="color:${retColor};">${retSign}${exp.forecast.expected_return_pct.toFixed(2)}%</span>`;
+                            }
 
-                        const retSub = document.getElementById('ml-ret-sub');
-                        if (retSub) {
-                            const baseSign = exp.forecast.baseline_return_pct >= 0 ? '+' : '';
-                            const excess = exp.forecast.expected_return_pct - exp.forecast.baseline_return_pct;
-                            const excessSign = excess >= 0 ? '+' : '';
-                            retSub.textContent = `Baseline: ${baseSign}${exp.forecast.baseline_return_pct.toFixed(2)}% · Alpha: ${excessSign}${excess.toFixed(2)}%`;
-                        }
+                            const retSub = document.getElementById('ml-ret-sub');
+                            if (retSub && exp.forecast) {
+                                const baseSign = exp.forecast.baseline_return_pct >= 0 ? '+' : '';
+                                const excess = exp.forecast.expected_return_pct - exp.forecast.baseline_return_pct;
+                                const excessSign = excess >= 0 ? '+' : '';
+                                retSub.textContent = `Baseline: ${baseSign}${exp.forecast.baseline_return_pct.toFixed(2)}% · Alpha: ${excessSign}${excess.toFixed(2)}%`;
+                            }
 
-                        // 3. Model Conviction & Probabilities Bar
-                        const confVal = document.getElementById('ml-probs-summary');
-                        if (confVal) {
-                            confVal.textContent = `${exp.forecast.confidence_pct}% Conviction`;
-                        }
+                            // 3. Probabilities (fallback if predict failed)
+                            if (!predSuccess) {
+                                const confVal = document.getElementById('ml-probs-summary');
+                                if (confVal) {
+                                    confVal.textContent = `${exp.forecast.confidence_pct}% Conviction`;
+                                }
+                                const bB = document.getElementById('ml-bar-bull');
+                                const bS = document.getElementById('ml-bar-side');
+                                const bR = document.getElementById('ml-bar-bear');
+                                if (bB && bS && bR) {
+                                    const isBull = exp.forecast.direction === 'Bullish';
+                                    const isBear = exp.forecast.direction === 'Bearish';
+                                    const pBull = isBull ? exp.forecast.confidence_pct : (isBear ? Math.max(3, (100 - exp.forecast.confidence_pct)/2) : 20);
+                                    const pBear = isBear ? exp.forecast.confidence_pct : (isBull ? Math.max(3, (100 - exp.forecast.confidence_pct)/2) : 20);
+                                    const pSide = Math.max(5, 100 - pBull - pBear);
+                                    bB.style.width = `${pBull}%`;
+                                    bS.style.width = `${pSide}%`;
+                                    bR.style.width = `${pBear}%`;
+                                }
+                            }
 
-                        const bB = document.getElementById('ml-bar-bull');
-                        const bS = document.getElementById('ml-bar-side');
-                        const bR = document.getElementById('ml-bar-bear');
-                        if (bB && bS && bR) {
-                            const isBull = exp.forecast.direction === 'Bullish';
-                            const isBear = exp.forecast.direction === 'Bearish';
-                            const pBull = isBull ? exp.forecast.confidence_pct : (isBear ? Math.max(3, (100 - exp.forecast.confidence_pct)/2) : 20);
-                            const pBear = isBear ? exp.forecast.confidence_pct : (isBull ? Math.max(3, (100 - exp.forecast.confidence_pct)/2) : 20);
-                            const pSide = Math.max(5, 100 - pBull - pBear);
-                            bB.style.width = `${pBull}%`;
-                            bS.style.width = `${pSide}%`;
-                            bR.style.width = `${pBear}%`;
-                        }
+                            // 4. Primary Decision Pillar
+                            const pillarVal = document.getElementById('ml-pillar-val');
+                            if (pillarVal && exp.narrative) {
+                                const pillarIcons = {
+                                    'Trend': '<i class="fas fa-chart-line" style="margin-right:6px;"></i>',
+                                    'Momentum': '<i class="fas fa-bolt" style="margin-right:6px;"></i>',
+                                    'Valuation': '<i class="fas fa-scale-balanced" style="margin-right:6px;"></i>',
+                                    'Profitability': '<i class="fas fa-sack-dollar" style="margin-right:6px;"></i>',
+                                    'Solvency': '<i class="fas fa-shield-halved" style="margin-right:6px;"></i>',
+                                    'Volatility & Volume': '<i class="fas fa-wave-square" style="margin-right:6px;"></i>'
+                                };
+                                const icon = pillarIcons[exp.narrative.primary_pillar] || '<i class="fas fa-brain" style="margin-right:6px;"></i>';
+                                pillarVal.innerHTML = `${icon}${exp.narrative.primary_pillar}`;
+                            }
 
-                        // 4. Primary Decision Pillar
-                        const pillarVal = document.getElementById('ml-pillar-val');
-                        if (pillarVal && exp.narrative) {
-                            const pillarIcons = {
-                                'Trend': '<i class="fas fa-chart-line" style="margin-right:6px;"></i>',
-                                'Momentum': '<i class="fas fa-bolt" style="margin-right:6px;"></i>',
-                                'Valuation': '<i class="fas fa-scale-balanced" style="margin-right:6px;"></i>',
-                                'Profitability': '<i class="fas fa-sack-dollar" style="margin-right:6px;"></i>',
-                                'Solvency': '<i class="fas fa-shield-halved" style="margin-right:6px;"></i>',
-                                'Volatility & Volume': '<i class="fas fa-wave-square" style="margin-right:6px;"></i>'
-                            };
-                            const icon = pillarIcons[exp.narrative.primary_pillar] || '<i class="fas fa-brain" style="margin-right:6px;"></i>';
-                            pillarVal.innerHTML = `${icon}${exp.narrative.primary_pillar}`;
-                        }
+                            // 5. Plain Language AI Investment Narrative Box
+                            const narrHead = document.getElementById('ml-narrative-headline');
+                            if (narrHead && exp.narrative) narrHead.textContent = exp.narrative.headline;
 
-                        // 5. Plain Language AI Investment Narrative Box
-                        const narrHead = document.getElementById('ml-narrative-headline');
-                        if (narrHead && exp.narrative) narrHead.textContent = exp.narrative.headline;
+                            const narrBody = document.getElementById('ml-narrative-body');
+                            if (narrBody && exp.narrative) narrBody.textContent = exp.narrative.executive_summary;
 
-                        const narrBody = document.getElementById('ml-narrative-body');
-                        if (narrBody && exp.narrative) narrBody.textContent = exp.narrative.executive_summary;
+                            // 6. Return Waterfall Flow Journey
+                            const flowEl = document.getElementById('ml-waterfall-flow');
+                            if (flowEl && exp.top_positive_drivers && exp.top_negative_drivers && exp.forecast) {
+                                const sumPos = exp.top_positive_drivers.reduce((acc, p) => acc + (p.return_impact_pct || 0), 0);
+                                const sumNeg = exp.top_negative_drivers.reduce((acc, n) => acc + (n.return_impact_pct || 0), 0);
+                                flowEl.innerHTML = `
+                                    <span style="background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:4px;border:1px solid var(--border-color);">
+                                        Baseline: <strong>${exp.forecast.baseline_return_pct >= 0 ? '+' : ''}${exp.forecast.baseline_return_pct.toFixed(2)}%</strong>
+                                    </span>
+                                    <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
+                                    <span style="background:rgba(16,185,129,0.12);color:#10b981;padding:3px 8px;border-radius:4px;border:1px solid rgba(16,185,129,0.3);">
+                                        Upside Boost: <strong>+${sumPos.toFixed(2)}%</strong>
+                                    </span>
+                                    <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
+                                    <span style="background:rgba(239,68,68,0.12);color:#ef4444;padding:3px 8px;border-radius:4px;border:1px solid rgba(239,68,68,0.3);">
+                                        Downside Drag: <strong>${sumNeg.toFixed(2)}%</strong>
+                                    </span>
+                                    <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
+                                    <span style="background:rgba(59,130,246,0.15);color:var(--accent-color);padding:3px 10px;border-radius:4px;border:1px solid rgba(59,130,246,0.4);font-weight:700;">
+                                        Expected: ${exp.forecast.expected_return_pct >= 0 ? '+' : ''}${exp.forecast.expected_return_pct.toFixed(2)}%
+                                    </span>
+                                `;
+                            }
 
-                        // 6. Return Waterfall Flow Journey
-                        const flowEl = document.getElementById('ml-waterfall-flow');
-                        if (flowEl && exp.top_positive_drivers && exp.top_negative_drivers) {
-                            const sumPos = exp.top_positive_drivers.reduce((acc, p) => acc + (p.return_impact_pct || 0), 0);
-                            const sumNeg = exp.top_negative_drivers.reduce((acc, n) => acc + (n.return_impact_pct || 0), 0);
-                            flowEl.innerHTML = `
-                                <span style="background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:4px;border:1px solid var(--border-color);">
-                                    Baseline: <strong>${exp.forecast.baseline_return_pct >= 0 ? '+' : ''}${exp.forecast.baseline_return_pct.toFixed(2)}%</strong>
-                                </span>
-                                <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
-                                <span style="background:rgba(16,185,129,0.12);color:#10b981;padding:3px 8px;border-radius:4px;border:1px solid rgba(16,185,129,0.3);">
-                                    Upside Boost: <strong>+${sumPos.toFixed(2)}%</strong>
-                                </span>
-                                <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
-                                <span style="background:rgba(239,68,68,0.12);color:#ef4444;padding:3px 8px;border-radius:4px;border:1px solid rgba(239,68,68,0.3);">
-                                    Downside Drag: <strong>${sumNeg.toFixed(2)}%</strong>
-                                </span>
-                                <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
-                                <span style="background:rgba(59,130,246,0.15);color:var(--accent-color);padding:3px 10px;border-radius:4px;border:1px solid rgba(59,130,246,0.4);font-weight:700;">
-                                    Expected: ${exp.forecast.expected_return_pct >= 0 ? '+' : ''}${exp.forecast.expected_return_pct.toFixed(2)}%
-                                </span>
-                            `;
-                        }
-
-                        // 7. Factor Category Impact Bars
-                        const catList = document.getElementById('ml-category-list');
-                        if (catList && exp.factor_category_breakdown) {
-                            catList.innerHTML = exp.factor_category_breakdown.map(c => {
-                                const isPos = c.net_impact_pct >= 0;
-                                const color = isPos ? '#10b981' : '#ef4444';
-                                const sign = isPos ? '+' : '';
-                                const barWidth = Math.min(100, Math.max(10, Math.abs(c.net_impact_pct) * 8));
-                                return `
-                                    <div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
-                                        <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.8rem;margin-bottom:3px;">
-                                            <span style="color:var(--text-primary);font-weight:600;">${c.category}</span>
-                                            <div style="display:flex;align-items:center;gap:8px;">
-                                                <span style="color:var(--text-muted);font-size:0.70rem;">${c.weight_pct}% weight</span>
-                                                <span style="color:${color};font-weight:700;min-width:55px;text-align:right;">${sign}${c.net_impact_pct.toFixed(2)}%</span>
+                            // 7. Factor Category Impact Bars
+                            const catList = document.getElementById('ml-category-list');
+                            if (catList && exp.factor_category_breakdown) {
+                                catList.innerHTML = exp.factor_category_breakdown.map(c => {
+                                    const isPos = c.net_impact_pct >= 0;
+                                    const color = isPos ? '#10b981' : '#ef4444';
+                                    const sign = isPos ? '+' : '';
+                                    const barWidth = Math.min(100, Math.max(10, Math.abs(c.net_impact_pct) * 8));
+                                    return `
+                                        <div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
+                                            <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.8rem;margin-bottom:3px;">
+                                                <span style="color:var(--text-primary);font-weight:600;">${c.category}</span>
+                                                <div style="display:flex;align-items:center;gap:8px;">
+                                                    <span style="color:var(--text-muted);font-size:0.70rem;">${c.weight_pct}% weight</span>
+                                                    <span style="color:${color};font-weight:700;min-width:55px;text-align:right;">${sign}${c.net_impact_pct.toFixed(2)}%</span>
+                                                </div>
+                                            </div>
+                                            <div style="height:4px;width:100%;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;">
+                                                <div style="height:100%;background:${color};width:${barWidth}%;border-radius:2px;"></div>
                                             </div>
                                         </div>
-                                        <div style="height:4px;width:100%;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;">
-                                            <div style="height:100%;background:${color};width:${barWidth}%;border-radius:2px;"></div>
+                                    `;
+                                }).join('');
+                            }
+
+                            // 8. Top Positive Catalysts
+                            const posList = document.getElementById('ml-positive-drivers');
+                            if (posList && exp.top_positive_drivers) {
+                                posList.innerHTML = exp.top_positive_drivers.slice(0, 4).map(p => {
+                                    const valStr = p.value !== null && p.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof p.value === 'number' ? p.value.toFixed(1) : p.value})</span>` : '';
+                                    return `
+                                        <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(16,185,129,0.06);padding:4px 6px;border-radius:4px;border:1px solid rgba(16,185,129,0.15);">
+                                            <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${p.display_name}">${p.display_name}${valStr}</span>
+                                            <span style="color:#10b981;font-weight:700;margin-left:4px;font-size:0.75rem;">+${p.return_impact_pct.toFixed(2)}%</span>
                                         </div>
-                                    </div>
-                                `;
-                            }).join('');
-                        }
+                                    `;
+                                }).join('');
+                            }
 
-                        // 8. Top Positive Catalysts
-                        const posList = document.getElementById('ml-positive-drivers');
-                        if (posList && exp.top_positive_drivers) {
-                            posList.innerHTML = exp.top_positive_drivers.slice(0, 4).map(p => {
-                                const valStr = p.value !== null && p.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof p.value === 'number' ? p.value.toFixed(1) : p.value})</span>` : '';
-                                return `
-                                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(16,185,129,0.06);padding:4px 6px;border-radius:4px;border:1px solid rgba(16,185,129,0.15);">
-                                        <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${p.display_name}">${p.display_name}${valStr}</span>
-                                        <span style="color:#10b981;font-weight:700;margin-left:4px;font-size:0.75rem;">+${p.return_impact_pct.toFixed(2)}%</span>
-                                    </div>
-                                `;
-                            }).join('');
-                        }
-
-                        // 9. Top Negative Headwinds
-                        const negList = document.getElementById('ml-negative-drivers');
-                        if (negList && exp.top_negative_drivers) {
-                            negList.innerHTML = exp.top_negative_drivers.slice(0, 4).map(n => {
-                                const valStr = n.value !== null && n.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof n.value === 'number' ? n.value.toFixed(1) : n.value})</span>` : '';
-                                return `
-                                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(239,68,68,0.06);padding:4px 6px;border-radius:4px;border:1px solid rgba(239,68,68,0.15);">
-                                        <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${n.display_name}">${n.display_name}${valStr}</span>
-                                        <span style="color:#ef4444;font-weight:700;margin-left:4px;font-size:0.75rem;">${n.return_impact_pct.toFixed(2)}%</span>
-                                    </div>
-                                `;
-                            }).join('');
+                            // 9. Top Negative Headwinds
+                            const negList = document.getElementById('ml-negative-drivers');
+                            if (negList && exp.top_negative_drivers) {
+                                negList.innerHTML = exp.top_negative_drivers.slice(0, 4).map(n => {
+                                    const valStr = n.value !== null && n.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof n.value === 'number' ? n.value.toFixed(1) : n.value})</span>` : '';
+                                    return `
+                                        <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(239,68,68,0.06);padding:4px 6px;border-radius:4px;border:1px solid rgba(239,68,68,0.15);">
+                                            <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${n.display_name}">${n.display_name}${valStr}</span>
+                                            <span style="color:#ef4444;font-weight:700;margin-left:4px;font-size:0.75rem;">${n.return_impact_pct.toFixed(2)}%</span>
+                                        </div>
+                                    `;
+                                }).join('');
+                            }
                         }
                     } catch(err) {
                         console.warn('Explainability fetch issue:', err);
-                        if (stBadge) {
-                            stBadge.textContent = 'Ensemble Standby';
-                            stBadge.className = 'badge neutral-badge';
+                        if (!predSuccess) {
+                            if (stBadge) {
+                                stBadge.textContent = 'Ensemble Standby';
+                                stBadge.className = 'badge neutral-badge';
+                            }
+                            const narrHead = document.getElementById('ml-narrative-headline');
+                            if (narrHead) narrHead.textContent = 'Multi-Factor Model Inactive for ' + cleanTicker;
+                            const narrBody = document.getElementById('ml-narrative-body');
+                            if (narrBody) narrBody.textContent = 'Historical financial ratios and price candles are synchronizing. Live quotes remain active above.';
                         }
-                        const narrHead = document.getElementById('ml-narrative-headline');
-                        if (narrHead) narrHead.textContent = 'Multi-Factor Model Inactive for ' + cleanTicker;
-                        const narrBody = document.getElementById('ml-narrative-body');
-                        if (narrBody) narrBody.textContent = 'Historical financial ratios and price candles are synchronizing. Live quotes remain active above.';
                     }
                 }
                 loadMLExplainability();
