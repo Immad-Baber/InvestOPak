@@ -422,9 +422,6 @@
                     <button class="btn btn-secondary btn-sm" id="btn-supervisor-demo" title="Quick-load OGDC on November 11, 2026">
                         <i class="fas fa-play" style="color: #6366f1;"></i> Benchmark Demo (Nov 11, 2026)
                     </button>
-                    <button class="btn btn-secondary btn-sm" id="btn-open-assessment">
-                        <i class="fas fa-clipboard-check" style="color: var(--accent-color);"></i> Panel Assessment
-                    </button>
                     <button class="btn btn-secondary btn-sm" id="btn-export-pdf">
                         <i class="fas fa-file-pdf" style="color: #ef4444;"></i> Export PDF Dossier
                     </button>
@@ -993,75 +990,7 @@
                 </div>
             </div>
 
-            <!-- Saved Assessments History Section -->
-            <div class="widget-card">
-                <div class="widget-header">
-                    <h3><i class="fas fa-history" style="color: var(--accent-color);"></i> Recent Supervisor & Panel Assessments (SQLite)</h3>
-                    <button class="btn btn-secondary btn-sm" id="btn-refresh-assessments"><i class="fas fa-rotate"></i> Refresh</button>
-                </div>
-                <div class="widget-body" style="padding: 0; overflow-x: auto;">
-                    <table class="matrix-table" id="assessments-history-table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Stock</th>
-                                <th>As-Of Date</th>
-                                <th>Evaluator / Supervisor</th>
-                                <th>Verdict</th>
-                                <th>Notes / Remarks</th>
-                                <th>Recorded At</th>
-                            </tr>
-                        </thead>
-                        <tbody id="assessments-tbody">
-                            <tr>
-                                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
-                                    No assessments recorded yet. Click "Panel Assessment" to save your evaluation.
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
         </main>
-    </div>
-
-    <!-- Supervisor Assessment Modal -->
-    <div class="modal-overlay" id="assessment-modal">
-        <div class="modal-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
-                <h3 style="margin: 0; font-size: 1.15rem;"><i class="fas fa-clipboard-check" style="color: var(--accent-color);"></i> Record Supervisor Assessment</h3>
-                <button id="btn-close-modal" style="background: none; border: none; font-size: 1.25rem; color: var(--text-muted); cursor: pointer;">&times;</button>
-            </div>
-            <form id="assessment-form">
-                <div style="margin-bottom: 0.85rem;">
-                    <label class="lab-control-label" style="display: block; margin-bottom: 0.35rem;">Stock & Cutoff Date</label>
-                    <div style="font-weight: 600; color: var(--text-primary); font-size: 0.92rem;" id="modal-stock-date-summary">OGDC · 2026-11-11</div>
-                </div>
-                <div style="margin-bottom: 0.85rem;">
-                    <label class="lab-control-label" for="evaluator-name" style="display: block; margin-bottom: 0.35rem;">Evaluator Name</label>
-                    <input type="text" id="evaluator-name" class="lab-input" style="width: 100%; box-sizing: border-box;" value="Senior Quantitative Analyst" required/>
-                </div>
-                <div style="margin-bottom: 0.85rem;">
-                    <label class="lab-control-label" for="evaluator-verdict" style="display: block; margin-bottom: 0.35rem;">Forecasting Panel Verdict</label>
-                    <select id="evaluator-verdict" class="lab-select" style="width: 100%;">
-                        <option value="Approved & Verified">Approved & Verified (Models Follow PIT Rules)</option>
-                        <option value="Strongly Bullish">Bullish Alignment (Technical + Regime Support)</option>
-                        <option value="Neutral / Balanced">Neutral / Mixed Signals (Cautious Position)</option>
-                        <option value="Bearish">Bearish Alignment (Downside Protected)</option>
-                        <option value="High Uncertainty / Conflict">High Uncertainty (Multi-Horizon Conflict)</option>
-                    </select>
-                </div>
-                <div style="margin-bottom: 1.25rem;">
-                    <label class="lab-control-label" for="evaluator-notes" style="display: block; margin-bottom: 0.35rem;">Assessment Notes / Quantitative Feedback</label>
-                    <textarea id="evaluator-notes" class="lab-input" style="width: 100%; height: 90px; box-sizing: border-box; resize: vertical;" placeholder="Enter assessment notes regarding point-in-time integrity, model confidence, or real-market outcome..."></textarea>
-                </div>
-                <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
-                    <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm" id="btn-save-assessment"><i class="fas fa-save"></i> Save Assessment</button>
-                </div>
-            </form>
-        </div>
     </div>
 
     <!-- Core Scripts -->
@@ -1815,37 +1744,6 @@
             }
         }
 
-        // Load Saved Assessments History
-        async function loadAssessments(ticker = null) {
-            try {
-                let url = '/api/v2/forecasting-lab/assessments';
-                if (ticker) url += `?ticker=${encodeURIComponent(ticker)}`;
-                const res = await fetch(url);
-                if (!res.ok) return;
-                const data = await res.json();
-                const tbody = document.getElementById('assessments-tbody');
-                
-                if (!data.assessments || data.assessments.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No assessments recorded yet.</td></tr>`;
-                    return;
-                }
-
-                tbody.innerHTML = data.assessments.map(a => `
-                    <tr>
-                        <td><strong>#${a.id}</strong></td>
-                        <td><span class="badge" style="background: var(--bg-tertiary); font-weight: 700;">${a.ticker}</span></td>
-                        <td>${a.as_of_date}</td>
-                        <td><strong>${a.supervisor_name || 'Panel Evaluator'}</strong></td>
-                        <td><span class="status-pill live-ready">${a.analyst_verdict || 'Neutral'}</span></td>
-                        <td><small>${a.notes || 'No remarks entered'}</small></td>
-                        <td><small style="color: var(--text-muted);">${(a.created_at || '').substring(0, 16).replace('T', ' ')}</small></td>
-                    </tr>
-                `).join('');
-            } catch (err) {
-                console.error('Error loading assessments:', err);
-            }
-        }
-
         // Focus Cutoff range helper
         function focusOnCutoff(cutoffDateStr) {
             if (!chart || !currentCandles.length || !cutoffDateStr) return;
@@ -1923,7 +1821,6 @@
             // 3. Load initial stock candles & run initial forecast
             await loadCandles(tickerSelect.value);
             await runForecast(tickerSelect.value, dateInput.value, horizonSelect.value);
-            loadAssessments(tickerSelect.value);
 
             // 4. Event: Run Forecast button
             document.getElementById('btn-run-forecast').addEventListener('click', async () => {
@@ -1941,7 +1838,6 @@
                 const hz = horizonSelect.value;
                 await loadCandles(tick);
                 await runForecast(tick, dt, hz);
-                loadAssessments(tick);
             });
 
             // 5b. Event: Cutoff Date change
@@ -2018,59 +1914,6 @@
                 const dt = dateInput.value;
                 const url = `/api/v2/forecasting-lab/export-pdf/${encodeURIComponent(tick)}?as_of_date=${encodeURIComponent(dt)}`;
                 window.open(url, '_blank');
-            });
-
-            // 13. Supervisor Assessment Modal Handling
-            const modal = document.getElementById('assessment-modal');
-            const openModalBtn = document.getElementById('btn-open-assessment');
-            const closeModalBtn = document.getElementById('btn-close-modal');
-            const cancelModalBtn = document.getElementById('btn-cancel-modal');
-            const assessForm = document.getElementById('assessment-form');
-
-            openModalBtn.addEventListener('click', () => {
-                document.getElementById('modal-stock-date-summary').textContent = `${tickerSelect.value} · Cutoff: ${dateInput.value}`;
-                modal.classList.add('active');
-            });
-            closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
-            cancelModalBtn.addEventListener('click', () => modal.classList.remove('active'));
-
-            assessForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const saveBtn = document.getElementById('btn-save-assessment');
-                const origText = saveBtn.innerHTML;
-                saveBtn.disabled = true;
-                saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Saving...`;
-
-                const payload = {
-                    ticker: tickerSelect.value,
-                    as_of_date: dateInput.value,
-                    supervisor_name: document.getElementById('evaluator-name').value,
-                    analyst_verdict: document.getElementById('evaluator-verdict').value,
-                    notes: document.getElementById('evaluator-notes').value,
-                    payload_json: currentAnalysis || {}
-                };
-
-                try {
-                    const res = await fetch('/api/v2/forecasting-lab/assessment', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    const result = await res.json();
-                    alert(`Assessment Saved: ID #${result.assessment_id}\nRecorded to SQLite database investopak.db.`);
-                    modal.classList.remove('active');
-                    loadAssessments(tickerSelect.value);
-                } catch (err) {
-                    alert(`Failed to save assessment: ${err.message}`);
-                } finally {
-                    saveBtn.disabled = false;
-                    saveBtn.innerHTML = origText;
-                }
-            });
-
-            document.getElementById('btn-refresh-assessments').addEventListener('click', () => {
-                loadAssessments(tickerSelect.value);
             });
         });
     </script>
