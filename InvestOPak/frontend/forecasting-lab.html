@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>InvestOPak | Stock Forecasting Lab (FYP-2 Evaluation)</title>
+    <title>InvestOPak | Stock Forecasting Lab</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
     <link href="css/style.css?v=20261017_3" rel="stylesheet"/>
@@ -390,7 +390,6 @@
                 </button>
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                     <span style="font-weight: 700; font-family: 'Outfit', sans-serif; font-size: 1.05rem; color: var(--text-primary);">Stock Forecasting Lab</span>
-                    <span class="badge" style="background: var(--accent-light); color: var(--accent-color); font-size: 0.72rem; font-weight: 700;">FYP-2 Evaluation</span>
                 </div>
             </div>
             <div class="top-nav-actions">
@@ -421,7 +420,7 @@
                 </div>
                 <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
                     <button class="btn btn-secondary btn-sm" id="btn-supervisor-demo" title="Quick-load OGDC on November 11, 2026">
-                        <i class="fas fa-graduation-cap" style="color: #6366f1;"></i> Supervisor Demo (Nov 11, 2026)
+                        <i class="fas fa-play" style="color: #6366f1;"></i> Benchmark Demo (Nov 11, 2026)
                     </button>
                     <button class="btn btn-secondary btn-sm" id="btn-open-assessment">
                         <i class="fas fa-clipboard-check" style="color: var(--accent-color);"></i> Panel Assessment
@@ -551,6 +550,9 @@
                         </button>
                         <button class="btn btn-secondary btn-sm" id="toggle-ema20" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;">
                             <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; margin-right: 4px;"></span>EMA-20
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="toggle-patterns" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;">
+                            <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ec4899; margin-right: 4px;"></span>Patterns
                         </button>
                     </div>
                 </div>
@@ -780,6 +782,10 @@
                             <div class="explain-stat-row">
                                 <span class="explain-stat-label">Bollinger %B</span>
                                 <span class="explain-stat-value" id="exp-bb">0.50</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Candlestick Pattern</span>
+                                <span class="explain-stat-value" id="exp-pattern">None Detected</span>
                             </div>
                         </div>
 
@@ -1033,8 +1039,8 @@
                     <div style="font-weight: 600; color: var(--text-primary); font-size: 0.92rem;" id="modal-stock-date-summary">OGDC · 2026-11-11</div>
                 </div>
                 <div style="margin-bottom: 0.85rem;">
-                    <label class="lab-control-label" for="evaluator-name" style="display: block; margin-bottom: 0.35rem;">Evaluator / Supervisor Name</label>
-                    <input type="text" id="evaluator-name" class="lab-input" style="width: 100%; box-sizing: border-box;" value="Dr. Supervisor / FYP Panel" required/>
+                    <label class="lab-control-label" for="evaluator-name" style="display: block; margin-bottom: 0.35rem;">Evaluator Name</label>
+                    <input type="text" id="evaluator-name" class="lab-input" style="width: 100%; box-sizing: border-box;" value="Senior Quantitative Analyst" required/>
                 </div>
                 <div style="margin-bottom: 0.85rem;">
                     <label class="lab-control-label" for="evaluator-verdict" style="display: block; margin-bottom: 0.35rem;">Forecasting Panel Verdict</label>
@@ -1047,8 +1053,8 @@
                     </select>
                 </div>
                 <div style="margin-bottom: 1.25rem;">
-                    <label class="lab-control-label" for="evaluator-notes" style="display: block; margin-bottom: 0.35rem;">Assessment Notes / FYP-2 Feedback</label>
-                    <textarea id="evaluator-notes" class="lab-input" style="width: 100%; height: 90px; box-sizing: border-box; resize: vertical;" placeholder="Enter supervisor notes regarding point-in-time integrity, model confidence, or real-market outcome..."></textarea>
+                    <label class="lab-control-label" for="evaluator-notes" style="display: block; margin-bottom: 0.35rem;">Assessment Notes / Quantitative Feedback</label>
+                    <textarea id="evaluator-notes" class="lab-input" style="width: 100%; height: 90px; box-sizing: border-box; resize: vertical;" placeholder="Enter assessment notes regarding point-in-time integrity, model confidence, or real-market outcome..."></textarea>
                 </div>
                 <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
                     <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Cancel</button>
@@ -1072,6 +1078,8 @@
         let currentAnalysis = null;
         let showSMA = true;
         let showEMA = true;
+        let showPatterns = true;
+        let currentDetectedPatterns = [];
 
         // Colors
         const THEME_COLORS = {
@@ -1205,12 +1213,247 @@
             return result;
         }
 
+        // 20-Formation Candlestick Pattern Recognition Engine
+        function detectPatterns(candles) {
+            const patterns = [];
+            if (!candles || candles.length < 3) return patterns;
+
+            for (let i = 2; i < candles.length; i++) {
+                const c0 = candles[i - 2], c1 = candles[i - 1], c2 = candles[i];
+                const range2 = Math.max(0.001, c2.high - c2.low);
+                const body2 = Math.abs(c2.close - c2.open);
+                const isGreen2 = c2.close >= c2.open;
+                const isRed2 = c2.close < c2.open;
+                const upperWick2 = Math.max(0, c2.high - Math.max(c2.open, c2.close));
+                const lowerWick2 = Math.max(0, Math.min(c2.open, c2.close) - c2.low);
+
+                const range1 = Math.max(0.001, c1.high - c1.low);
+                const body1 = Math.abs(c1.close - c1.open);
+                const isGreen1 = c1.close >= c1.open;
+                const isRed1 = c1.close < c1.open;
+                const upperWick1 = Math.max(0, c1.high - Math.max(c1.open, c1.close));
+                const lowerWick1 = Math.max(0, Math.min(c1.open, c1.close) - c1.low);
+
+                const isGreen0 = c0.close >= c0.open;
+                const isRed0 = c0.close < c0.open;
+
+                // 1. Three Black Crows
+                if (isRed0 && isRed1 && isRed2 &&
+                    c2.close < c1.close && c1.close < c0.close &&
+                    c2.open <= (c1.open * 1.002) && c2.open >= (c1.close * 0.99) &&
+                    c1.open <= (c0.open * 1.002) && c1.open >= (c0.close * 0.99)) {
+                    patterns.push({
+                        time: c2.time, name: 'Three Black Crows', type: 'bearish', signal: 'SELL',
+                        shape: 'arrowDown', position: 'aboveBar', color: '#ef4444', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 2. Three White Soldiers
+                if (isGreen0 && isGreen1 && isGreen2 &&
+                    c2.close > c1.close && c1.close > c0.close &&
+                    c2.open >= (c1.open * 0.998) && c2.open <= (c1.close * 1.01) &&
+                    c1.open >= (c0.open * 0.998) && c1.open <= (c0.close * 1.01)) {
+                    patterns.push({
+                        time: c2.time, name: 'Three White Soldiers', type: 'bullish', signal: 'BUY',
+                        shape: 'arrowUp', position: 'belowBar', color: '#10b981', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 3. Evening Star
+                if (isGreen0 && (c0.close - c0.open) > (c0.high - c0.low) * 0.35 &&
+                    body1 < (c0.close - c0.open) * 0.4 &&
+                    isRed2 && c2.close < ((c0.open + c0.close) / 2)) {
+                    patterns.push({
+                        time: c2.time, name: 'Evening Star', type: 'bearish', signal: 'SELL',
+                        shape: 'arrowDown', position: 'aboveBar', color: '#ef4444', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 4. Morning Star
+                if (isRed0 && (c0.open - c0.close) > (c0.high - c0.low) * 0.35 &&
+                    body1 < (c0.open - c0.close) * 0.4 &&
+                    isGreen2 && c2.close > ((c0.open + c0.close) / 2)) {
+                    patterns.push({
+                        time: c2.time, name: 'Morning Star', type: 'bullish', signal: 'BUY',
+                        shape: 'arrowUp', position: 'belowBar', color: '#10b981', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 5. Bearish Engulfing
+                if (isGreen1 && isRed2 && c2.open >= (c1.close * 0.995) && c2.close <= (c1.open * 1.005) && body2 > body1 && body2 >= (range2 * 0.2)) {
+                    patterns.push({
+                        time: c2.time, name: 'Bearish Engulfing', type: 'bearish', signal: 'SELL',
+                        shape: 'arrowDown', position: 'aboveBar', color: '#ef4444', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 6. Bullish Engulfing
+                if (isRed1 && isGreen2 && c2.open <= (c1.close * 1.005) && c2.close >= (c1.open * 0.995) && body2 > body1 && body2 >= (range2 * 0.2)) {
+                    patterns.push({
+                        time: c2.time, name: 'Bullish Engulfing', type: 'bullish', signal: 'BUY',
+                        shape: 'arrowUp', position: 'belowBar', color: '#10b981', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 7. Piercing Line
+                if (isRed1 && isGreen2 && c2.open <= (c1.close * 1.002) && c2.close > (c1.open + c1.close) / 2 && c2.close < c1.open) {
+                    patterns.push({
+                        time: c2.time, name: 'Piercing Line', type: 'bullish', signal: 'BUY',
+                        shape: 'arrowUp', position: 'belowBar', color: '#10b981', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 8. Dark Cloud Cover
+                if (isGreen1 && isRed2 && c2.open >= (c1.close * 0.998) && c2.close < (c1.open + c1.close) / 2 && c2.close > c1.open) {
+                    patterns.push({
+                        time: c2.time, name: 'Dark Cloud Cover', type: 'bearish', signal: 'SELL',
+                        shape: 'arrowDown', position: 'aboveBar', color: '#ef4444', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 9. Bullish Harami
+                if (isRed1 && isGreen2 && c2.open >= (c1.close * 0.998) && c2.close <= (c1.open * 1.002) && body2 < (body1 * 0.65)) {
+                    patterns.push({
+                        time: c2.time, name: 'Bullish Harami', type: 'bullish', signal: 'BUY',
+                        shape: 'arrowUp', position: 'belowBar', color: '#10b981', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 10. Bearish Harami
+                if (isGreen1 && isRed2 && c2.open <= (c1.close * 1.002) && c2.close >= (c1.open * 0.998) && body2 < (body1 * 0.65)) {
+                    patterns.push({
+                        time: c2.time, name: 'Bearish Harami', type: 'bearish', signal: 'SELL',
+                        shape: 'arrowDown', position: 'aboveBar', color: '#ef4444', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 11. Bullish Marubozu
+                if (isGreen2 && body2 >= (0.85 * range2) && range2 > 0) {
+                    patterns.push({
+                        time: c2.time, name: 'Bullish Marubozu', type: 'bullish', signal: 'BUY',
+                        shape: 'arrowUp', position: 'belowBar', color: '#10b981', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 12. Bearish Marubozu
+                if (isRed2 && body2 >= (0.85 * range2) && range2 > 0) {
+                    patterns.push({
+                        time: c2.time, name: 'Bearish Marubozu', type: 'bearish', signal: 'SELL',
+                        shape: 'arrowDown', position: 'aboveBar', color: '#ef4444', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 13. Tweezer Bottom
+                if (isRed1 && isGreen2 && Math.abs(c1.low - c2.low) <= (range2 * 0.05) && lowerWick2 >= (0.25 * range2) && lowerWick1 >= (0.25 * range1)) {
+                    patterns.push({
+                        time: c2.time, name: 'Tweezer Bottom', type: 'bullish', signal: 'BUY',
+                        shape: 'arrowUp', position: 'belowBar', color: '#10b981', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 14. Tweezer Top
+                if (isGreen1 && isRed2 && Math.abs(c1.high - c2.high) <= (range2 * 0.05) && upperWick2 >= (0.25 * range2) && upperWick1 >= (0.25 * range1)) {
+                    patterns.push({
+                        time: c2.time, name: 'Tweezer Top', type: 'bearish', signal: 'SELL',
+                        shape: 'arrowDown', position: 'aboveBar', color: '#ef4444', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 15. Hammer / Hanging Man
+                if (lowerWick2 >= (2.0 * body2) && upperWick2 <= (0.25 * range2) && body2 >= (0.08 * range2)) {
+                    const isAfterUp = c1.close > c0.close;
+                    patterns.push({
+                        time: c2.time,
+                        name: isAfterUp ? 'Hanging Man' : 'Hammer',
+                        type: isAfterUp ? 'bearish' : 'bullish',
+                        signal: isAfterUp ? 'SELL' : 'BUY',
+                        shape: isAfterUp ? 'arrowDown' : 'arrowUp',
+                        position: isAfterUp ? 'aboveBar' : 'belowBar',
+                        color: isAfterUp ? '#ef4444' : '#10b981',
+                        price: c2.close
+                    });
+                    continue;
+                }
+
+                // 16. Inverted Hammer / Shooting Star
+                if (upperWick2 >= (2.0 * body2) && lowerWick2 <= (0.25 * range2) && body2 >= (0.08 * range2)) {
+                    const isAfterUp = c1.close > c0.close;
+                    patterns.push({
+                        time: c2.time,
+                        name: isAfterUp ? 'Shooting Star' : 'Inverted Hammer',
+                        type: isAfterUp ? 'bearish' : 'bullish',
+                        signal: isAfterUp ? 'SELL' : 'BUY',
+                        shape: isAfterUp ? 'arrowDown' : 'arrowUp',
+                        position: isAfterUp ? 'aboveBar' : 'belowBar',
+                        color: isAfterUp ? '#ef4444' : '#10b981',
+                        price: c2.close
+                    });
+                    continue;
+                }
+
+                // 17. Dragonfly Doji
+                if (body2 <= (0.05 * range2) && lowerWick2 >= (0.7 * range2) && range2 > 0) {
+                    patterns.push({
+                        time: c2.time, name: 'Dragonfly Doji', type: 'bullish', signal: 'BUY',
+                        shape: 'arrowUp', position: 'belowBar', color: '#10b981', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 18. Gravestone Doji
+                if (body2 <= (0.05 * range2) && upperWick2 >= (0.7 * range2) && range2 > 0) {
+                    patterns.push({
+                        time: c2.time, name: 'Gravestone Doji', type: 'bearish', signal: 'SELL',
+                        shape: 'arrowDown', position: 'aboveBar', color: '#ef4444', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 19. Standard Doji
+                if (body2 <= (0.08 * range2) && range2 > 0) {
+                    patterns.push({
+                        time: c2.time, name: 'Doji', type: 'neutral', signal: 'REVERSAL',
+                        shape: 'circle', position: 'aboveBar', color: '#f59e0b', price: c2.close
+                    });
+                    continue;
+                }
+
+                // 20. Spinning Top
+                if (body2 > (0.08 * range2) && body2 <= (0.35 * range2) && upperWick2 >= body2 && lowerWick2 >= body2) {
+                    patterns.push({
+                        time: c2.time, name: 'Spinning Top', type: 'neutral', signal: 'REVERSAL',
+                        shape: 'circle', position: 'aboveBar', color: '#f59e0b', price: c2.close
+                    });
+                }
+            }
+            return patterns;
+        }
+
         // Load Stock Candles from backend API
         async function loadCandles(ticker) {
             try {
-                const res = await fetch(`/api/stocks/${encodeURIComponent(ticker)}/candles`);
+                const cleanTicker = (ticker || 'OGDC').toUpperCase();
+                let res = await fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/candles`);
+                if (!res.ok && cleanTicker === 'ENGRO') {
+                    res = await fetch(`/api/stocks/ENGROH/candles`);
+                }
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
+                const json = await res.json();
+                const data = Array.isArray(json) ? json : (json.candles || []);
                 if (!Array.isArray(data) || data.length === 0) return [];
 
                 // Sort ascending by time
@@ -1241,6 +1484,9 @@
                 smaSeries.setData(smaData);
                 emaSeries.setData(emaData);
 
+                // Candlestick Pattern Recognition Engine
+                currentDetectedPatterns = detectPatterns(formattedCandles);
+
                 chart.timeScale().fitContent();
                 return formattedCandles;
             } catch (err) {
@@ -1249,13 +1495,13 @@
             }
         }
 
-        // Update Cutoff Marker and Target Pins on Chart
+        // Update Cutoff Marker, Horizon Targets, and Candlestick Patterns on Chart
         function updateChartMarkers(actualDateStr, forecasts) {
             if (!chart || !candleSeries || !currentCandles.length) return;
 
             const markers = [];
 
-            // Cutoff Date Marker
+            // 1. Cutoff Date Marker
             const cutoffCandle = currentCandles.find(c => c.time === actualDateStr);
             if (cutoffCandle) {
                 markers.push({
@@ -1268,10 +1514,10 @@
                 });
             }
 
-            // Target markers for resolved/pending horizons
+            // 2. Target markers for resolved/pending horizons
             const horizonColors = { '5d': '#3b82f6', '10d': '#8b5cf6', '20d': '#ec4899' };
             ['5d', '10d', '20d'].forEach(h => {
-                const fc = forecasts[h];
+                const fc = (forecasts || {})[h];
                 if (!fc || !fc.realized_outcome) return;
                 const ro = fc.realized_outcome;
                 const resDate = ro.resolution_date ? ro.resolution_date.substring(0, 10) : null;
@@ -1291,9 +1537,38 @@
                 }
             });
 
+            // 3. Candlestick Pattern Markers
+            if (showPatterns && currentDetectedPatterns && currentDetectedPatterns.length > 0) {
+                currentDetectedPatterns.forEach(p => {
+                    const isCutoff = p.time === actualDateStr;
+                    markers.push({
+                        time: p.time,
+                        position: isCutoff ? 'belowBar' : (p.position || 'aboveBar'),
+                        color: p.color || '#ec4899',
+                        shape: p.shape || 'circle',
+                        text: `${p.name} (${p.signal || 'PAT'})`,
+                        size: 1
+                    });
+                });
+            }
+
             // Sort markers chronologically
             markers.sort((a, b) => (a.time > b.time ? 1 : -1));
             candleSeries.setMarkers(markers);
+
+            // 4. Update pattern field in Technical Signals card
+            const expPat = document.getElementById('exp-pattern');
+            if (expPat) {
+                const cutoffPat = currentDetectedPatterns.find(p => p.time === actualDateStr) ||
+                                  currentDetectedPatterns.filter(p => p.time <= actualDateStr).slice(-1)[0];
+                if (cutoffPat && cutoffPat.time === actualDateStr) {
+                    expPat.innerHTML = `<span style="color: ${cutoffPat.color}; font-weight: 700;">${cutoffPat.name}</span> <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: ${cutoffPat.color}; font-size: 0.68rem; padding: 2px 5px;">${cutoffPat.signal}</span>`;
+                } else if (cutoffPat) {
+                    expPat.innerHTML = `<span style="color: ${cutoffPat.color}; font-weight: 600;">${cutoffPat.name}</span> <small style="color: var(--text-muted); font-size: 0.72rem;">(${cutoffPat.time})</small>`;
+                } else {
+                    expPat.textContent = 'None on Cutoff';
+                }
+            }
         }
 
         // Populate Analysis UI with Backend Data
@@ -1560,7 +1835,7 @@
                         <td><strong>#${a.id}</strong></td>
                         <td><span class="badge" style="background: var(--bg-tertiary); font-weight: 700;">${a.ticker}</span></td>
                         <td>${a.as_of_date}</td>
-                        <td><strong>${a.supervisor_name || 'FYP Panel'}</strong></td>
+                        <td><strong>${a.supervisor_name || 'Panel Evaluator'}</strong></td>
                         <td><span class="status-pill live-ready">${a.analyst_verdict || 'Neutral'}</span></td>
                         <td><small>${a.notes || 'No remarks entered'}</small></td>
                         <td><small style="color: var(--text-muted);">${(a.created_at || '').substring(0, 16).replace('T', ' ')}</small></td>
@@ -1669,6 +1944,14 @@
                 loadAssessments(tick);
             });
 
+            // 5b. Event: Cutoff Date change
+            dateInput.addEventListener('change', async () => {
+                const tick = tickerSelect.value;
+                const dt = dateInput.value;
+                const hz = horizonSelect.value;
+                await runForecast(tick, dt, hz);
+            });
+
             // 6. Event: Supervisor Demo Preset button
             document.getElementById('btn-supervisor-demo').addEventListener('click', async () => {
                 tickerSelect.value = 'OGDC';
@@ -1712,6 +1995,13 @@
                 showEMA = !showEMA;
                 emaSeries.applyOptions({ visible: showEMA });
                 e.currentTarget.style.opacity = showEMA ? '1' : '0.4';
+            });
+            document.getElementById('toggle-patterns').addEventListener('click', (e) => {
+                showPatterns = !showPatterns;
+                e.currentTarget.style.opacity = showPatterns ? '1' : '0.4';
+                if (currentAnalysis) {
+                    updateChartMarkers(currentAnalysis.actual_as_of_date, currentAnalysis.forecasts || {});
+                }
             });
 
             // 11. Collapsible Research Panel

@@ -59,6 +59,7 @@ COMPANY_METADATA = {
     "PSO": {"name": "Pakistan State Oil Company Limited", "sector": "Oil & Gas Marketing Companies"},
     "SEARL": {"name": "The Searle Company Limited", "sector": "Pharmaceuticals"},
     "ENGRO": {"name": "Engro Corporation Limited", "sector": "Fertilizer / Conglomerate"},
+    "ENGROH": {"name": "Engro Holdings Limited", "sector": "Fertilizer / Conglomerate"},
     "MCB": {"name": "MCB Bank Limited", "sector": "Commercial Banks"},
     "MEBL": {"name": "Meezan Bank Limited", "sector": "Commercial Banks"},
     "EFERT": {"name": "Engro Fertilizers Limited", "sector": "Fertilizer"},
@@ -198,7 +199,7 @@ class CandidatePredictionResponse(BaseModel):
 class AssessmentRequest(BaseModel):
     ticker: str
     as_of_date: str
-    supervisor_name: Optional[str] = "FYP Panel / Supervisor"
+    supervisor_name: Optional[str] = "Panel Evaluator / Supervisor"
     analyst_verdict: Optional[str] = "Neutral"
     notes: Optional[str] = ""
     payload_json: Dict[str, Any]
@@ -363,10 +364,46 @@ def get_forecasting_lab_analysis(
     horizon: Optional[str] = Query(default="all", description="Horizon filter: '5', '10', '20', or 'all'")
 ):
     """Unified master analysis endpoint for the Stock Forecasting Lab."""
-    ticker_clean = ticker.upper()
+    import math
+
+    def _to_float(v, default=0.0):
+        if v is None or pd.isna(v):
+            return default
+        try:
+            val = float(v)
+            if math.isnan(val) or math.isinf(val):
+                return default
+            return val
+        except (ValueError, TypeError):
+            return default
+
+    def _to_opt_float(v):
+        if v is None or pd.isna(v):
+            return None
+        try:
+            val = float(v)
+            if math.isnan(val) or math.isinf(val):
+                return None
+            return val
+        except (ValueError, TypeError):
+            return None
+
+    ticker_clean = ticker.upper().strip()
     df_panel = _get_merged_data_panel()
     if df_panel.empty:
         raise HTTPException(status_code=500, detail="Merged feature panel unavailable.")
+
+    # Resolve ticker aliases (e.g. ENGRO -> ENGROH)
+    ALIAS_MAP = {
+        "ENGRO": "ENGROH",
+        "ENGROH": "ENGROH",
+        "KSE100": "KSE-100",
+        "KSE-100": "KSE-100"
+    }
+    if ticker_clean in ALIAS_MAP:
+        mapped = ALIAS_MAP[ticker_clean]
+        if mapped in df_panel["effective_ticker"].values:
+            ticker_clean = mapped
 
     sub_full = df_panel[df_panel["effective_ticker"] == ticker_clean].sort_values("trading_date").reset_index(drop=True)
     if len(sub_full) == 0:
@@ -397,17 +434,17 @@ def get_forecasting_lab_analysis(
         sub_asof = sub_full
         actual_date_str = max_date_str
 
-    asof_pos = sub_full[sub_full["trading_date"] == pd.to_datetime(actual_date_str)].index[0]
+    asof_pos = int(sub_full[sub_full["trading_date"] == pd.to_datetime(actual_date_str)].index[0])
     current_row = sub_full.iloc[[asof_pos]]
     
-    current_close = float(current_row["close"].iloc[0])
-    current_adj_close = float(current_row["adj_close"].iloc[0])
+    current_close = _to_float(current_row["close"].iloc[0], default=100.0)
+    current_adj_close = _to_float(current_row["adj_close"].iloc[0], default=current_close)
     meta_info = COMPANY_METADATA.get(ticker_clean, {"name": f"{ticker_clean} Limited", "sector": "PSX Equities"})
 
     # 2. Latest market snapshot
     latest_row_full = sub_full.iloc[-1]
-    prev_close = float(sub_full.iloc[-2]["close"]) if len(sub_full) >= 2 else current_close
-    latest_close = float(latest_row_full["close"])
+    prev_close = _to_float(sub_full.iloc[-2]["close"] if len(sub_full) >= 2 else current_close, default=current_close)
+    latest_close = _to_float(latest_row_full["close"], default=current_close)
     change_val = round(latest_close - prev_close, 2)
     change_pct = round((change_val / prev_close) * 100.0, 2) if prev_close else 0.0
 
@@ -419,9 +456,9 @@ def get_forecasting_lab_analysis(
         "previous_close": prev_close,
         "change": change_val,
         "change_pct": change_pct,
-        "high": float(latest_row_full["high"]),
-        "low": float(latest_row_full["low"]),
-        "volume": float(latest_row_full["volume"]),
+        "high": _to_float(latest_row_full["high"], default=latest_close),
+        "low": _to_float(latest_row_full["low"], default=latest_close),
+        "volume": _to_float(latest_row_full["volume"], default=0.0),
         "last_updated_session": str(latest_row_full["trading_date"])[:10],
         "feed_type": "Cached End-of-Day (PSX CSV)",
         "feed_freshness": "Daily Verified EOD Archive",
@@ -470,8 +507,8 @@ def get_forecasting_lab_analysis(
             exit_pos = asof_pos + h
             exit_row = sub_full.iloc[exit_pos]
             exit_date = str(exit_row["trading_date"])[:10]
-            exit_close = float(exit_row["close"])
-            exit_adj_close = float(exit_row["adj_close"])
+            exit_close = _to_float(exit_row["close"], default=current_close)
+            exit_adj_close = _to_float(exit_row["adj_close"], default=current_adj_close)
 
             ret_raw = round(((exit_close / current_close) - 1.0) * 100.0, 2)
             ret_adj = round(((exit_adj_close / current_adj_close) - 1.0) * 100.0, 2)
@@ -534,21 +571,21 @@ def get_forecasting_lab_analysis(
         }
 
     # 4. Explainable Technical & Regime Context
-    rsi_14 = float(current_row["rsi_14"].iloc[0]) if "rsi_14" in current_row.columns else 50.0
-    macd_val = float(current_row["macd_line"].iloc[0]) if "macd_line" in current_row.columns else 0.0
-    macd_sig = float(current_row["macd_signal"].iloc[0]) if "macd_signal" in current_row.columns else 0.0
-    macd_hist = float(current_row["macd_hist"].iloc[0]) if "macd_hist" in current_row.columns else 0.0
-    ema_20 = float(current_row["ema_20"].iloc[0]) if "ema_20" in current_row.columns else current_close
-    sma_50 = float(current_row["sma_50"].iloc[0]) if "sma_50" in current_row.columns else current_close
-    bb_upper = float(current_row["bb_upper"].iloc[0]) if "bb_upper" in current_row.columns else current_close * 1.05
-    bb_lower = float(current_row["bb_lower"].iloc[0]) if "bb_lower" in current_row.columns else current_close * 0.95
-    bb_pct = float(current_row["bb_pct"].iloc[0]) if "bb_pct" in current_row.columns else 0.5
-    vol_20d = float(current_row["vol_20d"].iloc[0]) if "vol_20d" in current_row.columns else 0.02
+    rsi_14 = _to_float(current_row["rsi_14"].iloc[0] if "rsi_14" in current_row.columns else None, default=50.0)
+    macd_val = _to_float(current_row["macd_line"].iloc[0] if "macd_line" in current_row.columns else None, default=0.0)
+    macd_sig = _to_float(current_row["macd_signal"].iloc[0] if "macd_signal" in current_row.columns else None, default=0.0)
+    macd_hist = _to_float(current_row["macd_hist"].iloc[0] if "macd_hist" in current_row.columns else None, default=0.0)
+    ema_20 = _to_float(current_row["ema_20"].iloc[0] if "ema_20" in current_row.columns else None, default=current_close)
+    sma_50 = _to_float(current_row["sma_50"].iloc[0] if "sma_50" in current_row.columns else None, default=current_close)
+    bb_upper = _to_float(current_row["bb_upper"].iloc[0] if "bb_upper" in current_row.columns else None, default=current_close * 1.05)
+    bb_lower = _to_float(current_row["bb_lower"].iloc[0] if "bb_lower" in current_row.columns else None, default=current_close * 0.95)
+    bb_pct = _to_float(current_row["bb_pct"].iloc[0] if "bb_pct" in current_row.columns else None, default=0.5)
+    vol_20d = _to_float(current_row["vol_20d"].iloc[0] if "vol_20d" in current_row.columns else None, default=0.02)
 
     # HMM Regime interpretation
-    hmm_bull = float(current_row["hmm_regime_bull"].iloc[0]) if "hmm_regime_bull" in current_row.columns else 0.33
-    hmm_bear = float(current_row["hmm_regime_bear"].iloc[0]) if "hmm_regime_bear" in current_row.columns else 0.33
-    hmm_side = float(current_row["hmm_regime_sideways"].iloc[0]) if "hmm_regime_sideways" in current_row.columns else 0.34
+    hmm_bull = _to_float(current_row["hmm_regime_bull"].iloc[0] if "hmm_regime_bull" in current_row.columns else None, default=0.33)
+    hmm_bear = _to_float(current_row["hmm_regime_bear"].iloc[0] if "hmm_regime_bear" in current_row.columns else None, default=0.33)
+    hmm_side = _to_float(current_row["hmm_regime_sideways"].iloc[0] if "hmm_regime_sideways" in current_row.columns else None, default=0.34)
     
     if hmm_bull >= max(hmm_bear, hmm_side):
         regime_label = "Bull Market Expansion"
@@ -561,17 +598,18 @@ def get_forecasting_lab_analysis(
         regime_conf = hmm_side
 
     # News sentiment features
-    news_mkt_7d = float(current_row["news_mkt_sent_7d"].iloc[0]) if "news_mkt_sent_7d" in current_row.columns else 0.0
-    news_comp_7d = float(current_row["news_comp_sent_7d"].iloc[0]) if "news_comp_sent_7d" in current_row.columns else 0.0
-    news_count_7d = int(current_row["news_comp_count_7d"].iloc[0]) if "news_comp_count_7d" in current_row.columns and pd.notna(current_row["news_comp_count_7d"].iloc[0]) else 0
+    news_mkt_7d = _to_float(current_row["news_mkt_sent_7d"].iloc[0] if "news_mkt_sent_7d" in current_row.columns else None, default=0.0)
+    news_comp_7d = _to_float(current_row["news_comp_sent_7d"].iloc[0] if "news_comp_sent_7d" in current_row.columns else None, default=0.0)
+    news_count_7d = int(_to_float(current_row["news_comp_count_7d"].iloc[0] if "news_comp_count_7d" in current_row.columns else None, default=0.0))
 
     # Fundamental features
-    pe_ratio = float(current_row["fund_pe_ratio"].iloc[0]) if "fund_pe_ratio" in current_row.columns and pd.notna(current_row["fund_pe_ratio"].iloc[0]) else None
-    roe_val = float(current_row["fund_roe_v2"].iloc[0]) if "fund_roe_v2" in current_row.columns and pd.notna(current_row["fund_roe_v2"].iloc[0]) else None
-    debt_equity = float(current_row["fund_debt_to_equity_v2"].iloc[0]) if "fund_debt_to_equity_v2" in current_row.columns and pd.notna(current_row["fund_debt_to_equity_v2"].iloc[0]) else None
-    net_margin = float(current_row["fund_net_profit_margin_v2"].iloc[0]) if "fund_net_profit_margin_v2" in current_row.columns and pd.notna(current_row["fund_net_profit_margin_v2"].iloc[0]) else None
-    yoy_growth = float(current_row["fund_earnings_growth_yoy"].iloc[0]) if "fund_earnings_growth_yoy" in current_row.columns and pd.notna(current_row["fund_earnings_growth_yoy"].iloc[0]) else None
-    filing_age = int(current_row["fund_statement_age_days"].iloc[0]) if "fund_statement_age_days" in current_row.columns and pd.notna(current_row["fund_statement_age_days"].iloc[0]) else None
+    pe_ratio = _to_opt_float(current_row["fund_pe_ratio"].iloc[0] if "fund_pe_ratio" in current_row.columns else None)
+    roe_val = _to_opt_float(current_row["fund_roe_v2"].iloc[0] if "fund_roe_v2" in current_row.columns else None)
+    debt_equity = _to_opt_float(current_row["fund_debt_to_equity_v2"].iloc[0] if "fund_debt_to_equity_v2" in current_row.columns else None)
+    net_margin = _to_opt_float(current_row["fund_net_profit_margin_v2"].iloc[0] if "fund_net_profit_margin_v2" in current_row.columns else None)
+    yoy_growth = _to_opt_float(current_row["fund_earnings_growth_yoy"].iloc[0] if "fund_earnings_growth_yoy" in current_row.columns else None)
+    raw_age = _to_opt_float(current_row["fund_statement_age_days"].iloc[0] if "fund_statement_age_days" in current_row.columns else None)
+    filing_age = int(raw_age) if raw_age is not None else None
     has_pit = bool(current_row["has_verified_pit_fundamental"].iloc[0]) if "has_verified_pit_fundamental" in current_row.columns else False
 
     # Conflict detection
