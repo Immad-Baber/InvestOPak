@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>InvestOPak | Stock Forecasting Lab (FYP-2 Evaluation)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="css/style.css?v=20261017_3" rel="stylesheet"/>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <style>
+        /* Specific Styles for Forecasting Lab */
+        .lab-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-xs);
+        }
+        .lab-controls-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .lab-control-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .lab-control-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+        .lab-select, .lab-input {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 0.85rem;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .lab-select:focus, .lab-input:focus {
+            border-color: var(--accent-color);
+        }
+        .feed-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        .feed-badge.eod-verified {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-color);
+            border-color: var(--accent-border);
+        }
+        .alert-banner {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            margin-bottom: 1.25rem;
+        }
+        .alert-banner.warning {
+            background: var(--neutral-bg);
+            border: 1px solid var(--neutral-border);
+            color: var(--neutral-text);
+        }
+        .alert-banner.info {
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            color: var(--accent-color);
+        }
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .forecast-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .forecast-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            box-shadow: var(--shadow-xs);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .forecast-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .forecast-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+        .horizon-badge {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .model-tag {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+        .pred-verdict-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            margin: 0.25rem 0;
+        }
+        .pred-verdict-box.bullish {
+            background: var(--bullish-bg);
+            border: 1px solid var(--bullish-border);
+            color: var(--bullish-text);
+        }
+        .pred-verdict-box.bearish {
+            background: var(--bearish-bg);
+            border: 1px solid var(--bearish-border);
+            color: var(--bearish-text);
+        }
+        .pred-verdict-box.neutral {
+            background: var(--neutral-bg);
+            border: 1px solid var(--neutral-border);
+            color: var(--neutral-text);
+        }
+        .prob-bar-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .prob-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+        }
+        .prob-bar-label {
+            width: 55px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .prob-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        .prob-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        .prob-bar-fill.bearish { background: var(--bearish); }
+        .prob-bar-fill.neutral { background: var(--neutral); }
+        .prob-bar-fill.bullish { background: var(--bullish); }
+        .prob-bar-val {
+            width: 45px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .outcome-box {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 0.75rem;
+            margin-top: auto;
+            font-size: 0.8rem;
+        }
+        .outcome-resolved-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.35rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+        }
+        .outcome-correct {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--bullish);
+            font-weight: 600;
+        }
+        .outcome-incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--bearish);
+            font-weight: 600;
+        }
+        .outcome-pending {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .explain-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .explain-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .explain-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .explain-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+        }
+        .explain-card h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .explain-stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .explain-stat-row:last-child {
+            border-bottom: none;
+        }
+        .explain-stat-label {
+            color: var(--text-muted);
+        }
+        .explain-stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .matrix-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .matrix-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        .matrix-table tr:hover td {
+            background: var(--bg-hover);
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .status-pill.live-ready {
+            background: rgba(16, 185, 129, 0.15);
+            color: #059669;
+        }
+        .status-pill.research-only {
+            background: rgba(245, 158, 11, 0.15);
+            color: #d97706;
+        }
+        .status-pill.unimplemented {
+            background: rgba(148, 163, 184, 0.15);
+            color: #64748b;
+        }
+        .collapsible-trigger {
+            cursor: pointer;
+            user-select: none;
+        }
+        .collapsible-trigger i.chevron {
+            transition: transform 0.2s ease;
+        }
+        .collapsible-trigger.collapsed i.chevron {
+            transform: rotate(-90deg);
+        }
+        /* Modal for Supervisor Assessment */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(2px);
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 580px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a class="logo" href="index.html">Invest<span>OPak</span></a>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a class="active" href="forecasting-lab.html"><i class="fas fa-flask"></i> Forecasting Lab</a></li>
+            <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
+            <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
+            <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
+            <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+            <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
+            <li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
+            <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header class="top-nav">
+            <div class="top-nav-left">
+                <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-weight: 700; font-family: 'Outfit', sans-serif; font-size: 1.05rem; color: var(--text-primary);">Stock Forecasting Lab</span>
+                    <span class="badge" style="background: var(--accent-light); color: var(--accent-color); font-size: 0.72rem; font-weight: 700;">FYP-2 Evaluation</span>
+                </div>
+            </div>
+            <div class="top-nav-actions">
+                <button aria-label="Toggle Theme" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a class="nav-icon-btn" href="notifications.html" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">2</span>
+                </a>
+                <a class="user-profile" href="profile.html">
+                    <div class="avatar">IB</div>
+                    <span>Immad Baber</span>
+                    <i class="fas fa-chevron-down" style="font-size: 0.65rem; color: var(--text-muted);"></i>
+                </a>
+            </div>
+        </header>
+
+        <main class="dashboard-content" style="padding-bottom: 3rem;">
+
+            <!-- Header Title -->
+            <div class="welcome-header" style="margin-bottom: 1rem; align-items: flex-start; justify-content: space-between;">
+                <div>
+                    <h1 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Multi-Horizon Forecasting & Backtesting Lab</h1>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 0;">
+                        Institutional Point-in-Time Inference Engine · Early Fusion Checkpoints · Automated Realized Outcome Verification
+                    </p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                    <button class="btn btn-secondary btn-sm" id="btn-supervisor-demo" title="Quick-load OGDC on November 11, 2026">
+                        <i class="fas fa-graduation-cap" style="color: #6366f1;"></i> Supervisor Demo (Nov 11, 2026)
+                    </button>
+                    <button class="btn btn-secondary btn-sm" id="btn-open-assessment">
+                        <i class="fas fa-clipboard-check" style="color: var(--accent-color);"></i> Panel Assessment
+                    </button>
+                    <button class="btn btn-secondary btn-sm" id="btn-export-pdf">
+                        <i class="fas fa-file-pdf" style="color: #ef4444;"></i> Export PDF Dossier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lab Interactive Toolbar -->
+            <div class="lab-toolbar">
+                <div class="lab-controls-group">
+                    <!-- Ticker Select -->
+                    <div class="lab-control-item">
+                        <label class="lab-control-label" for="lab-ticker-select"><i class="fas fa-building"></i> Stock Symbol</label>
+                        <select id="lab-ticker-select" class="lab-select" style="min-width: 170px;">
+                            <option value="OGDC" selected>OGDC — Oil & Gas Dev</option>
+                            <option value="PPL">PPL — Pak Petroleum</option>
+                            <option value="MARI">MARI — Mari Petroleum</option>
+                            <option value="FFC">FFC — Fauji Fertilizer</option>
+                            <option value="LUCK">LUCK — Lucky Cement</option>
+                            <option value="SYS">SYS — Systems Limited</option>
+                            <option value="HBL">HBL — Habib Bank</option>
+                            <option value="UBL">UBL — United Bank</option>
+                            <option value="PSO">PSO — Pak State Oil</option>
+                            <option value="SEARL">SEARL — The Searle Co</option>
+                            <option value="ENGRO">ENGRO — Engro Corp</option>
+                            <option value="MCB">MCB — MCB Bank</option>
+                            <option value="MEBL">MEBL — Meezan Bank</option>
+                            <option value="EFERT">EFERT — Engro Fertilizers</option>
+                            <option value="DGKC">DGKC — D.G. Khan Cement</option>
+                            <option value="ILP">ILP — Interloop Limited</option>
+                            <option value="KAPCO">KAPCO — Kot Addu Power</option>
+                            <option value="POL">POL — Pak Oilfields</option>
+                            <option value="ATRL">ATRL — Attock Refinery</option>
+                            <option value="NBP">NBP — National Bank</option>
+                        </select>
+                    </div>
+
+                    <!-- Cutoff Date Input -->
+                    <div class="lab-control-item">
+                        <label class="lab-control-label" for="lab-cutoff-date"><i class="fas fa-calendar-alt"></i> Point-in-Time Cutoff Date</label>
+                        <input type="date" id="lab-cutoff-date" class="lab-input" value="2026-11-11" min="2020-01-01" max="2026-11-20"/>
+                    </div>
+
+                    <!-- Horizon Filter -->
+                    <div class="lab-control-item">
+                        <label class="lab-control-label" for="lab-horizon-filter"><i class="fas fa-layer-group"></i> Horizon View</label>
+                        <select id="lab-horizon-filter" class="lab-select">
+                            <option value="all" selected>All Horizons (5D, 10D, 20D)</option>
+                            <option value="5">5-Day Short Momentum</option>
+                            <option value="10">10-Day Swing Forecast</option>
+                            <option value="20">20-Day Position Direction</option>
+                        </select>
+                    </div>
+
+                    <!-- Quick buttons -->
+                    <div style="display: flex; gap: 0.5rem; align-self: flex-end;">
+                        <button class="btn btn-secondary btn-sm" id="btn-latest-date" title="Set to latest available PSX session" style="height: 38px;">
+                            <i class="fas fa-clock-rotate-left"></i> Latest Date
+                        </button>
+                        <button class="btn btn-primary btn-sm" id="btn-run-forecast" style="height: 38px; min-width: 140px;">
+                            <i class="fas fa-play"></i> Run Forecast
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feed Badge & Mode indicator -->
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div class="feed-badge eod-verified" id="feed-status-badge" title="Daily Verified EOD Archive — Real-Time WebSocket stream is suspended for historical backtest verification">
+                        <i class="fas fa-database"></i> <span id="feed-badge-text">Cached End-of-Day (PSX CSV)</span>
+                    </div>
+                    <span id="market-mode-badge" class="badge" style="background: var(--bg-tertiary); color: var(--text-secondary); font-size: 0.75rem;">
+                        Backtesting Mode
+                    </span>
+                </div>
+            </div>
+
+            <!-- Non-trading date alignment alert banner -->
+            <div id="non-trading-warning" class="alert-banner warning" style="display: none;">
+                <i class="fas fa-circle-exclamation" style="font-size: 1.1rem;"></i>
+                <div id="non-trading-warning-text">
+                    Notice: Selected date was a non-trading session (weekend/holiday). Point-in-time state aligned to the nearest prior trading day.
+                </div>
+            </div>
+
+            <!-- Stock Metadata Strip -->
+            <div style="display: flex; gap: 1.5rem; background: var(--bg-secondary); padding: 0.85rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-secondary); border: 1px solid var(--border-color); align-items: center; flex-wrap: wrap;">
+                <div><strong>Company:</strong> <span id="strip-company-name" style="color: var(--text-primary); font-weight: 600;">Oil & Gas Development Company Limited</span></div>
+                <div><strong>Sector:</strong> <span id="strip-sector" style="color: var(--text-primary); font-weight: 500;">Oil & Gas Exploration</span></div>
+                <div><strong>As-of Price:</strong> <span id="strip-as-of-price" style="color: var(--text-primary); font-weight: 700; font-size: 0.95rem;">Rs 316.09</span></div>
+                <div><strong>Latest Daily Move:</strong> <span id="strip-change" class="bullish" style="font-weight: 600;">+0.00 (+0.00%)</span></div>
+                <div><strong>Volume:</strong> <span id="strip-volume" style="color: var(--text-primary); font-weight: 500;">4,120,500</span></div>
+                <div style="margin-left: auto;">
+                    <a id="link-to-stock-details" href="stock-details.html?ticker=OGDC" class="btn btn-secondary btn-sm" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Full Stock View
+                    </a>
+                </div>
+            </div>
+
+            <!-- Interactive Candlestick Chart -->
+            <div class="widget-card" style="margin-bottom: 1.5rem;">
+                <div class="widget-header" style="flex-wrap: wrap; gap: 0.75rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <h3><i class="fas fa-chart-candlestick" style="color: var(--accent-color);"></i> Point-in-Time Candlestick Chart</h3>
+                        <span class="badge" style="background: rgba(99, 102, 241, 0.12); color: #6366f1; font-weight: 600; font-size: 0.72rem;">
+                            Cutoff Line & Forecast Targets
+                        </span>
+                    </div>
+
+                    <!-- Chart Controls & Overlays -->
+                    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                        <div class="tab-group" id="chart-range-buttons">
+                            <button class="tab-btn filter-btn" data-range="1M">1M</button>
+                            <button class="tab-btn filter-btn" data-range="3M">3M</button>
+                            <button class="tab-btn filter-btn" data-range="6M">6M</button>
+                            <button class="tab-btn filter-btn active" data-range="1Y">1Y</button>
+                            <button class="tab-btn filter-btn" data-range="ALL">All</button>
+                            <button class="tab-btn filter-btn" data-range="FOCUS" title="Focus ±30 bars around cutoff date">Focus Cutoff</button>
+                        </div>
+
+                        <div style="height: 18px; width: 1px; background: var(--border-color); margin: 0 4px;"></div>
+
+                        <button class="btn btn-secondary btn-sm" id="toggle-sma50" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;">
+                            <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; margin-right: 4px;"></span>SMA-50
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="toggle-ema20" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;">
+                            <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; margin-right: 4px;"></span>EMA-20
+                        </button>
+                    </div>
+                </div>
+
+                <div class="widget-body" style="padding: 0.75rem;">
+                    <div id="lab-chart-container" style="height: 400px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center; position: relative;">
+                        <span style="color: var(--text-muted); font-size: 0.88rem;"><i class="fas fa-circle-notch fa-spin"></i> Initializing Lightweight Chart Engine...</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; padding: 0 0.5rem; font-size: 0.75rem; color: var(--text-muted);">
+                        <div>
+                            <span style="color: #6366f1; font-weight: 700;">● Red/Purple Marker:</span> Cutoff Date (Point-in-Time boundary, zero lookahead)
+                            &nbsp;·&nbsp;
+                            <span style="color: #10b981; font-weight: 700;">▲▼ Target Pins:</span> Realized Outcomes (T+5, T+10, T+20)
+                        </div>
+                        <div>
+                            Powered by TradingView Lightweight Charts v4.1.1
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Three Forecast Cards -->
+            <div class="forecast-grid" id="forecast-cards-container">
+                <!-- 5-Day Card -->
+                <div class="forecast-card" id="card-5d">
+                    <div class="forecast-card-header">
+                        <div>
+                            <div class="horizon-badge">5-Day Short Momentum</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Task: Three-Class (±2.0% Vol Band)</div>
+                        </div>
+                        <span class="model-tag" id="tag-5d">candidate_5d_tn.joblib</span>
+                    </div>
+
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">
+                        Features: Technical (32) + FinBERT News Sentiment (7) · Chance: 33.33%
+                    </div>
+
+                    <div class="pred-verdict-box bearish" id="verdict-box-5d">
+                        <div>
+                            <div style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; opacity: 0.8;">Predicted Signal</div>
+                            <div style="font-size: 1.25rem; font-weight: 800;" id="pred-class-5d">Bearish</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.72rem; opacity: 0.8;">Confidence</div>
+                            <div style="font-size: 1.25rem; font-weight: 800;" id="conf-val-5d">55.1%</div>
+                        </div>
+                    </div>
+
+                    <!-- Probability Bars -->
+                    <div class="prob-bar-container">
+                        <div class="prob-bar-row">
+                            <span class="prob-bar-label">Bearish</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill bearish" id="prob-bar-bear-5d" style="width: 55.1%;"></div></div>
+                            <span class="prob-bar-val" id="prob-txt-bear-5d">55.1%</span>
+                        </div>
+                        <div class="prob-bar-row">
+                            <span class="prob-bar-label">Neutral</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill neutral" id="prob-bar-neut-5d" style="width: 25.8%;"></div></div>
+                            <span class="prob-bar-val" id="prob-txt-neut-5d">25.8%</span>
+                        </div>
+                        <div class="prob-bar-row">
+                            <span class="prob-bar-label">Bullish</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill bullish" id="prob-bar-bull-5d" style="width: 19.1%;"></div></div>
+                            <span class="prob-bar-val" id="prob-txt-bull-5d">19.1%</span>
+                        </div>
+                    </div>
+
+                    <!-- Outcome Box -->
+                    <div class="outcome-box">
+                        <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.75rem; color: var(--text-muted);">
+                            <span>Realized Outcome (T+5)</span>
+                            <span id="outcome-date-5d">2026-11-18 (Est.)</span>
+                        </div>
+                        <div class="outcome-resolved-strip outcome-pending" id="outcome-strip-5d">
+                            <span id="outcome-desc-5d"><i class="fas fa-hourglass-half"></i> Future Outcome Pending</span>
+                            <span id="outcome-ret-5d">5 sessions left</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10-Day Card -->
+                <div class="forecast-card" id="card-10d">
+                    <div class="forecast-card-header">
+                        <div>
+                            <div class="horizon-badge">10-Day Swing Forecast</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Task: Three-Class (±2.5% Return Band)</div>
+                        </div>
+                        <span class="model-tag" id="tag-10d">candidate_10d_tnh.joblib</span>
+                    </div>
+
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">
+                        Features: Technical (32) + News (7) + KSE HMM Regime (6) · Chance: 33.33%
+                    </div>
+
+                    <div class="pred-verdict-box bearish" id="verdict-box-10d">
+                        <div>
+                            <div style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; opacity: 0.8;">Predicted Signal</div>
+                            <div style="font-size: 1.25rem; font-weight: 800;" id="pred-class-10d">Bearish</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.72rem; opacity: 0.8;">Confidence</div>
+                            <div style="font-size: 1.25rem; font-weight: 800;" id="conf-val-10d">45.3%</div>
+                        </div>
+                    </div>
+
+                    <!-- Probability Bars -->
+                    <div class="prob-bar-container">
+                        <div class="prob-bar-row">
+                            <span class="prob-bar-label">Bearish</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill bearish" id="prob-bar-bear-10d" style="width: 45.3%;"></div></div>
+                            <span class="prob-bar-val" id="prob-txt-bear-10d">45.3%</span>
+                        </div>
+                        <div class="prob-bar-row">
+                            <span class="prob-bar-label">Neutral</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill neutral" id="prob-bar-neut-10d" style="width: 32.1%;"></div></div>
+                            <span class="prob-bar-val" id="prob-txt-neut-10d">32.1%</span>
+                        </div>
+                        <div class="prob-bar-row">
+                            <span class="prob-bar-label">Bullish</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill bullish" id="prob-bar-bull-10d" style="width: 22.6%;"></div></div>
+                            <span class="prob-bar-val" id="prob-txt-bull-10d">22.6%</span>
+                        </div>
+                    </div>
+
+                    <!-- Outcome Box -->
+                    <div class="outcome-box">
+                        <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.75rem; color: var(--text-muted);">
+                            <span>Realized Outcome (T+10)</span>
+                            <span id="outcome-date-10d">2026-11-25 (Est.)</span>
+                        </div>
+                        <div class="outcome-resolved-strip outcome-pending" id="outcome-strip-10d">
+                            <span id="outcome-desc-10d"><i class="fas fa-hourglass-half"></i> Future Outcome Pending</span>
+                            <span id="outcome-ret-10d">10 sessions left</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 20-Day Card -->
+                <div class="forecast-card" id="card-20d">
+                    <div class="forecast-card-header">
+                        <div>
+                            <div class="horizon-badge">20-Day Position Direction</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Task: Binary Directional (R20 > 0%)</div>
+                        </div>
+                        <span class="model-tag" id="tag-20d">candidate_20d_tfn.joblib</span>
+                    </div>
+
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">
+                        Features: Technical (32) + PIT Fundamentals (12) + News (7) · Chance: 50.00%
+                    </div>
+
+                    <div class="pred-verdict-box bullish" id="verdict-box-20d">
+                        <div>
+                            <div style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; opacity: 0.8;">Predicted Signal</div>
+                            <div style="font-size: 1.25rem; font-weight: 800;" id="pred-class-20d">Up</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.72rem; opacity: 0.8;">Confidence</div>
+                            <div style="font-size: 1.25rem; font-weight: 800;" id="conf-val-20d">76.8%</div>
+                        </div>
+                    </div>
+
+                    <!-- Probability Bars -->
+                    <div class="prob-bar-container">
+                        <div class="prob-bar-row">
+                            <span class="prob-bar-label">Down</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill bearish" id="prob-bar-bear-20d" style="width: 23.2%;"></div></div>
+                            <span class="prob-bar-val" id="prob-txt-bear-20d">23.2%</span>
+                        </div>
+                        <div class="prob-bar-row">
+                            <span class="prob-bar-label">Up</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill bullish" id="prob-bar-bull-20d" style="width: 76.8%;"></div></div>
+                            <span class="prob-bar-val" id="prob-txt-bull-20d">76.8%</span>
+                        </div>
+                        <div class="prob-bar-row" style="opacity: 0.4;">
+                            <span class="prob-bar-label">Neutral</span>
+                            <div class="prob-bar-track"><div class="prob-bar-fill neutral" style="width: 0%;"></div></div>
+                            <span class="prob-bar-val">N/A (Binary)</span>
+                        </div>
+                    </div>
+
+                    <!-- Outcome Box -->
+                    <div class="outcome-box">
+                        <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.75rem; color: var(--text-muted);">
+                            <span>Realized Outcome (T+20)</span>
+                            <span id="outcome-date-20d">2026-12-09 (Est.)</span>
+                        </div>
+                        <div class="outcome-resolved-strip outcome-pending" id="outcome-strip-20d">
+                            <span id="outcome-desc-20d"><i class="fas fa-hourglass-half"></i> Future Outcome Pending</span>
+                            <span id="outcome-ret-20d">20 sessions left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signal Conflict Warning Banner (if any) -->
+            <div id="conflicts-container" class="alert-banner warning" style="display: none; flex-direction: column; align-items: flex-start; gap: 0.4rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700;">
+                    <i class="fas fa-triangle-exclamation"></i> Signal Tension / Conflict Detected:
+                </div>
+                <ul id="conflicts-list" style="margin: 0; padding-left: 1.5rem; font-size: 0.82rem; line-height: 1.4;"></ul>
+            </div>
+
+            <!-- Explainable Analysis Section -->
+            <div class="widget-card" style="margin-bottom: 1.5rem;">
+                <div class="widget-header">
+                    <h3><i class="fas fa-brain" style="color: var(--accent-color);"></i> Explainable Analysis — Why Did InvestOPak Predict This?</h3>
+                    <span class="badge" style="background: var(--bg-tertiary); color: var(--text-muted); font-size: 0.72rem;">Point-in-Time Verified</span>
+                </div>
+                <div class="widget-body" style="padding: 1.25rem;">
+                    <div class="explain-grid">
+                        <!-- Technical Indicators -->
+                        <div class="explain-card">
+                            <h4><i class="fas fa-chart-line" style="color: #3b82f6;"></i> Technical Signals</h4>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">RSI-14</span>
+                                <span class="explain-stat-value" id="exp-rsi">62.46 (Neutral)</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">MACD Trend</span>
+                                <span class="explain-stat-value" id="exp-macd">Bearish Divergence</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Price vs EMA-20</span>
+                                <span class="explain-stat-value" id="exp-ema">Above EMA-20</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Bollinger %B</span>
+                                <span class="explain-stat-value" id="exp-bb">0.50</span>
+                            </div>
+                        </div>
+
+                        <!-- Macro HMM Regime -->
+                        <div class="explain-card">
+                            <h4><i class="fas fa-mountain-sun" style="color: #f59e0b;"></i> Macro HMM Regime</h4>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Index Regime</span>
+                                <span class="explain-stat-value" id="exp-regime-label">Bear Market Drawdown</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Posterior Conf.</span>
+                                <span class="explain-stat-value" id="exp-regime-conf">100.0%</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Bear Probability</span>
+                                <span class="explain-stat-value" id="exp-regime-bear">1.000</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Bull Probability</span>
+                                <span class="explain-stat-value" id="exp-regime-bull">0.000</span>
+                            </div>
+                        </div>
+
+                        <!-- News Sentiment -->
+                        <div class="explain-card">
+                            <h4><i class="fas fa-newspaper" style="color: #10b981;"></i> FinBERT News Sentiment</h4>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Company 7D Score</span>
+                                <span class="explain-stat-value" id="exp-news-comp">0.000</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Market 7D Score</span>
+                                <span class="explain-stat-value" id="exp-news-mkt">0.000</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Articles Count</span>
+                                <span class="explain-stat-value" id="exp-news-count">0 items</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Sentiment State</span>
+                                <span class="explain-stat-value" id="exp-news-state">Balanced Coverage</span>
+                            </div>
+                        </div>
+
+                        <!-- Point-in-Time Fundamentals -->
+                        <div class="explain-card">
+                            <h4><i class="fas fa-file-invoice-dollar" style="color: #8b5cf6;"></i> PIT Fundamentals</h4>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">P/E Ratio</span>
+                                <span class="explain-stat-value" id="exp-fund-pe">N/A</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">ROE %</span>
+                                <span class="explain-stat-value" id="exp-fund-roe">N/A</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Debt-to-Equity</span>
+                                <span class="explain-stat-value" id="exp-fund-de">N/A</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Filing Age (Days)</span>
+                                <span class="explain-stat-value" id="exp-fund-age">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Approaches Comparison Table -->
+            <div class="widget-card" style="margin-bottom: 1.5rem;">
+                <div class="widget-header">
+                    <h3><i class="fas fa-table-list" style="color: var(--accent-color);"></i> Multi-Model Approaches Comparison Matrix</h3>
+                    <span class="badge" style="background: var(--bg-tertiary); color: var(--text-muted); font-size: 0.72rem;">Model Diversity Ledger</span>
+                </div>
+                <div class="widget-body" style="padding: 0; overflow-x: auto;">
+                    <table class="matrix-table" id="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>Approach / Architecture</th>
+                                <th>Modality</th>
+                                <th>Horizon</th>
+                                <th>Target Type</th>
+                                <th>Status</th>
+                                <th>Predicted Signal</th>
+                                <th>Confidence</th>
+                                <th>Holdout Accuracy</th>
+                                <th>Baseline</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-tbody">
+                            <!-- Populated dynamically -->
+                            <tr>
+                                <td><strong>5-Day Early Fusion (TN)</strong><br><small style="color: var(--text-muted);">candidate_5d_tn.joblib</small></td>
+                                <td>Technical + News</td>
+                                <td>5 Days</td>
+                                <td>Three-Class (±2.0%)</td>
+                                <td><span class="status-pill live-ready">Live Inference</span></td>
+                                <td><strong id="mat-sig-5d">Bearish</strong></td>
+                                <td id="mat-conf-5d">55.1%</td>
+                                <td><strong>42.20%</strong></td>
+                                <td>40.65% (Majority)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>10-Day Full Fusion (TNH)</strong><br><small style="color: var(--text-muted);">candidate_10d_tnh.joblib</small></td>
+                                <td>Technical + News + HMM</td>
+                                <td>10 Days</td>
+                                <td>Three-Class (±2.5%)</td>
+                                <td><span class="status-pill live-ready">Live Inference</span></td>
+                                <td><strong id="mat-sig-10d">Bearish</strong></td>
+                                <td id="mat-conf-10d">45.3%</td>
+                                <td><strong>39.64%</strong></td>
+                                <td>35.73% (Majority)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>20-Day Directional Fusion (TFN)</strong><br><small style="color: var(--text-muted);">candidate_20d_tfn.joblib</small></td>
+                                <td>Tech + Fund + News</td>
+                                <td>20 Days</td>
+                                <td>Binary (R20 > 0%)</td>
+                                <td><span class="status-pill live-ready">Live Inference</span></td>
+                                <td><strong id="mat-sig-20d">Up</strong></td>
+                                <td id="mat-conf-20d">76.8%</td>
+                                <td><strong>56.04%</strong></td>
+                                <td>54.12% (Majority) / 46.93% (Mom)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>20-Day Production Baseline</strong><br><small style="color: var(--text-muted);">investopak_production_models.pkl</small></td>
+                                <td>Tech + Fundamental (65 feats)</td>
+                                <td>20 Days</td>
+                                <td>Three-Class + Cont. Return</td>
+                                <td><span class="status-pill live-ready">Active in Backend</span></td>
+                                <td>Active in Backend</td>
+                                <td>75.0%</td>
+                                <td>N/A (Trained 2026-11-09)</td>
+                                <td>50.00% (Binary)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Two-Stage Breakout System</strong><br><small style="color: var(--text-muted);">Module 1 Research Ledger</small></td>
+                                <td>Vol Gate + HistGBDT</td>
+                                <td>20 Days</td>
+                                <td>Conditional High Conviction</td>
+                                <td><span class="status-pill research-only">Historical Research</span></td>
+                                <td>Research Strategy</td>
+                                <td>Sharpe 0.87</td>
+                                <td>61.20% on Breakouts</td>
+                                <td>Sits in Cash 72%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Deep Learning LSTM / GRU</strong><br><small style="color: var(--text-muted);">Recurrent Sequence Architecture</small></td>
+                                <td>Sequential Price Windows</td>
+                                <td>5-20 Days</td>
+                                <td>Directional Probability</td>
+                                <td><span class="status-pill unimplemented">Not Implemented</span></td>
+                                <td>Not Implemented</td>
+                                <td>N/A</td>
+                                <td>N/A</td>
+                                <td>N/A</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Collapsible Out-of-Sample Performance Panel -->
+            <div class="widget-card" style="margin-bottom: 1.5rem;">
+                <div class="widget-header collapsible-trigger" id="benchmark-collapse-toggle">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <i class="fas fa-chevron-down chevron"></i>
+                        <h3><i class="fas fa-chart-simple" style="color: var(--accent-color);"></i> Continuous Holdout Research Benchmark (Jan 2025 – Oct 2026)</h3>
+                    </div>
+                    <span class="badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; font-weight: 700; font-size: 0.72rem;">
+                        4,350 Out-of-Sample Evaluations · 10 Stocks
+                    </span>
+                </div>
+                <div class="widget-body" id="benchmark-collapse-body" style="padding: 1.25rem;">
+                    <div style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                        Strict out-of-sample continuous holdout verification executed across all 435 common trading sessions from January 1, 2025 to October 1, 2026. Models were trained strictly on data through December 31, 2024, with point-in-time features and zero lookahead leakage.
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">5-Day Early Fusion (TN)</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">42.20% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Random Chance: 33.33%</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Majority Baseline: 40.65%</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Bootstrap CI: [39.20%, 44.83%]</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE (Calibration): 0.0074</div>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">10-Day Full Fusion (TNH)</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">39.64% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Random Chance: 33.33%</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Majority Baseline: 35.73%</div>
+                            <div style="font-size: 0.78rem; color: #10b981; font-weight: 600;">p-value vs Majority: 0.025 (Sig.)</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Bootstrap CI: [35.73%, 42.53%]</div>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">20-Day Directional (TFN)</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">56.04% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(Binary)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Random Chance: 50.00%</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Momentum Baseline: 46.93%</div>
+                            <div style="font-size: 0.78rem; color: #10b981; font-weight: 600;">p-value vs Momentum: 0.006 (Sig.)</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Bootstrap CI: [49.37%, 63.02%]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Assessments History Section -->
+            <div class="widget-card">
+                <div class="widget-header">
+                    <h3><i class="fas fa-history" style="color: var(--accent-color);"></i> Recent Supervisor & Panel Assessments (SQLite)</h3>
+                    <button class="btn btn-secondary btn-sm" id="btn-refresh-assessments"><i class="fas fa-rotate"></i> Refresh</button>
+                </div>
+                <div class="widget-body" style="padding: 0; overflow-x: auto;">
+                    <table class="matrix-table" id="assessments-history-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Stock</th>
+                                <th>As-Of Date</th>
+                                <th>Evaluator / Supervisor</th>
+                                <th>Verdict</th>
+                                <th>Notes / Remarks</th>
+                                <th>Recorded At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assessments-tbody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
+                                    No assessments recorded yet. Click "Panel Assessment" to save your evaluation.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Supervisor Assessment Modal -->
+    <div class="modal-overlay" id="assessment-modal">
+        <div class="modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+                <h3 style="margin: 0; font-size: 1.15rem;"><i class="fas fa-clipboard-check" style="color: var(--accent-color);"></i> Record Supervisor Assessment</h3>
+                <button id="btn-close-modal" style="background: none; border: none; font-size: 1.25rem; color: var(--text-muted); cursor: pointer;">&times;</button>
+            </div>
+            <form id="assessment-form">
+                <div style="margin-bottom: 0.85rem;">
+                    <label class="lab-control-label" style="display: block; margin-bottom: 0.35rem;">Stock & Cutoff Date</label>
+                    <div style="font-weight: 600; color: var(--text-primary); font-size: 0.92rem;" id="modal-stock-date-summary">OGDC · 2026-11-11</div>
+                </div>
+                <div style="margin-bottom: 0.85rem;">
+                    <label class="lab-control-label" for="evaluator-name" style="display: block; margin-bottom: 0.35rem;">Evaluator / Supervisor Name</label>
+                    <input type="text" id="evaluator-name" class="lab-input" style="width: 100%; box-sizing: border-box;" value="Dr. Supervisor / FYP Panel" required/>
+                </div>
+                <div style="margin-bottom: 0.85rem;">
+                    <label class="lab-control-label" for="evaluator-verdict" style="display: block; margin-bottom: 0.35rem;">Forecasting Panel Verdict</label>
+                    <select id="evaluator-verdict" class="lab-select" style="width: 100%;">
+                        <option value="Approved & Verified">Approved & Verified (Models Follow PIT Rules)</option>
+                        <option value="Strongly Bullish">Bullish Alignment (Technical + Regime Support)</option>
+                        <option value="Neutral / Balanced">Neutral / Mixed Signals (Cautious Position)</option>
+                        <option value="Bearish">Bearish Alignment (Downside Protected)</option>
+                        <option value="High Uncertainty / Conflict">High Uncertainty (Multi-Horizon Conflict)</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1.25rem;">
+                    <label class="lab-control-label" for="evaluator-notes" style="display: block; margin-bottom: 0.35rem;">Assessment Notes / FYP-2 Feedback</label>
+                    <textarea id="evaluator-notes" class="lab-input" style="width: 100%; height: 90px; box-sizing: border-box; resize: vertical;" placeholder="Enter supervisor notes regarding point-in-time integrity, model confidence, or real-market outcome..."></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="btn-save-assessment"><i class="fas fa-save"></i> Save Assessment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="js/main.js?v=20261017_2"></script>
+    <script>
+        // State variables
+        let chart = null;
+        let candleSeries = null;
+        let volumeSeries = null;
+        let smaSeries = null;
+        let emaSeries = null;
+        let cutoffLine = null;
+        let currentCandles = [];
+        let currentAnalysis = null;
+        let showSMA = true;
+        let showEMA = true;
+
+        // Colors
+        const THEME_COLORS = {
+            light: {
+                bg: '#ffffff',
+                text: '#475569',
+                grid: '#f1f5f9',
+                border: '#e2e8f0',
+                up: '#059669',
+                down: '#dc2626'
+            },
+            dark: {
+                bg: '#131b2e',
+                text: '#94a3b8',
+                grid: '#1e293b',
+                border: '#334155',
+                up: '#10b981',
+                down: '#ef4444'
+            }
+        };
+
+        function getThemeColors() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            return isDark ? THEME_COLORS.dark : THEME_COLORS.light;
+        }
+
+        // Initialize Lightweight Charts
+        function initChart() {
+            const container = document.getElementById('lab-chart-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const colors = getThemeColors();
+
+            chart = LightweightCharts.createChart(container, {
+                width: container.clientWidth || 800,
+                height: 400,
+                layout: {
+                    background: { color: colors.bg },
+                    textColor: colors.text,
+                    fontFamily: "'Plus Jakarta Sans', sans-serif",
+                    fontSize: 11
+                },
+                grid: {
+                    vertLines: { color: colors.grid },
+                    horzLines: { color: colors.grid }
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                rightPriceScale: {
+                    borderColor: colors.border,
+                    scaleMargins: { top: 0.1, bottom: 0.25 }
+                },
+                timeScale: {
+                    borderColor: colors.border,
+                    timeVisible: true,
+                    secondsVisible: false
+                }
+            });
+
+            // Candlestick series
+            candleSeries = chart.addCandlestickSeries({
+                upColor: colors.up,
+                downColor: colors.down,
+                borderUpColor: colors.up,
+                borderDownColor: colors.down,
+                wickUpColor: colors.up,
+                wickDownColor: colors.down
+            });
+
+            // Volume series
+            volumeSeries = chart.addHistogramSeries({
+                color: '#94a3b8',
+                priceFormat: { type: 'volume' },
+                priceScaleId: '',
+                scaleMargins: { top: 0.82, bottom: 0 }
+            });
+
+            // SMA-50 line
+            smaSeries = chart.addLineSeries({
+                color: '#3b82f6',
+                lineWidth: 2,
+                title: 'SMA-50'
+            });
+
+            // EMA-20 line
+            emaSeries = chart.addLineSeries({
+                color: '#f59e0b',
+                lineWidth: 2,
+                title: 'EMA-20'
+            });
+
+            window.addEventListener('resize', () => {
+                if (chart && container.clientWidth > 0) {
+                    chart.resize(container.clientWidth, 400);
+                }
+            });
+        }
+
+        // Calculate simple moving average
+        function calculateSMA(data, period) {
+            const result = [];
+            for (let i = 0; i < data.length; i++) {
+                if (i < period - 1) continue;
+                let sum = 0;
+                for (let j = 0; j < period; j++) {
+                    sum += data[i - j].close;
+                }
+                result.push({ time: data[i].time, value: sum / period });
+            }
+            return result;
+        }
+
+        // Calculate exponential moving average
+        function calculateEMA(data, period) {
+            const result = [];
+            const k = 2 / (period + 1);
+            let prevEMA = null;
+            for (let i = 0; i < data.length; i++) {
+                if (i < period - 1) continue;
+                if (prevEMA === null) {
+                    let sum = 0;
+                    for (let j = 0; j < period; j++) sum += data[i - j].close;
+                    prevEMA = sum / period;
+                } else {
+                    prevEMA = (data[i].close - prevEMA) * k + prevEMA;
+                }
+                result.push({ time: data[i].time, value: prevEMA });
+            }
+            return result;
+        }
+
+        // Load Stock Candles from backend API
+        async function loadCandles(ticker) {
+            try {
+                const res = await fetch(`/api/stocks/${encodeURIComponent(ticker)}/candles`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                if (!Array.isArray(data) || data.length === 0) return [];
+
+                // Sort ascending by time
+                data.sort((a, b) => (a.time > b.time ? 1 : -1));
+                currentCandles = data;
+
+                // Format for Lightweight Charts
+                const formattedCandles = data.map(d => ({
+                    time: d.time,
+                    open: Number(d.open),
+                    high: Number(d.high),
+                    low: Number(d.low),
+                    close: Number(d.close)
+                }));
+
+                const formattedVolume = data.map(d => ({
+                    time: d.time,
+                    value: Number(d.volume || 0),
+                    color: Number(d.close) >= Number(d.open) ? 'rgba(5, 150, 105, 0.4)' : 'rgba(220, 38, 38, 0.4)'
+                }));
+
+                candleSeries.setData(formattedCandles);
+                volumeSeries.setData(formattedVolume);
+
+                // Indicators
+                const smaData = calculateSMA(formattedCandles, 50);
+                const emaData = calculateEMA(formattedCandles, 20);
+                smaSeries.setData(smaData);
+                emaSeries.setData(emaData);
+
+                chart.timeScale().fitContent();
+                return formattedCandles;
+            } catch (err) {
+                console.error('Error loading candles:', err);
+                return [];
+            }
+        }
+
+        // Update Cutoff Marker and Target Pins on Chart
+        function updateChartMarkers(actualDateStr, forecasts) {
+            if (!chart || !candleSeries || !currentCandles.length) return;
+
+            const markers = [];
+
+            // Cutoff Date Marker
+            const cutoffCandle = currentCandles.find(c => c.time === actualDateStr);
+            if (cutoffCandle) {
+                markers.push({
+                    time: actualDateStr,
+                    position: 'aboveBar',
+                    color: '#6366f1',
+                    shape: 'arrowDown',
+                    text: `CUTOFF (${actualDateStr})`,
+                    size: 2
+                });
+            }
+
+            // Target markers for resolved/pending horizons
+            const horizonColors = { '5d': '#3b82f6', '10d': '#8b5cf6', '20d': '#ec4899' };
+            ['5d', '10d', '20d'].forEach(h => {
+                const fc = forecasts[h];
+                if (!fc || !fc.realized_outcome) return;
+                const ro = fc.realized_outcome;
+                const resDate = ro.resolution_date ? ro.resolution_date.substring(0, 10) : null;
+                if (!resDate) return;
+
+                const candle = currentCandles.find(c => c.time === resDate);
+                if (candle) {
+                    const isCorrect = ro.is_correct === true;
+                    markers.push({
+                        time: resDate,
+                        position: 'belowBar',
+                        color: isCorrect ? '#059669' : (ro.is_correct === false ? '#dc2626' : horizonColors[h]),
+                        shape: 'arrowUp',
+                        text: `T+${fc.horizon_days} (${fc.predicted_class}${ro.outcome_status === 'RESOLVED' ? ': ' + (isCorrect ? '✓' : '✗') : ' ⏳'})`,
+                        size: 1
+                    });
+                }
+            });
+
+            // Sort markers chronologically
+            markers.sort((a, b) => (a.time > b.time ? 1 : -1));
+            candleSeries.setMarkers(markers);
+        }
+
+        // Populate Analysis UI with Backend Data
+        function renderAnalysis(data) {
+            currentAnalysis = data;
+
+            // 1. Metadata Strip
+            const snap = data.market_snapshot || {};
+            document.getElementById('strip-company-name').textContent = snap.company_name || data.ticker;
+            document.getElementById('strip-sector').textContent = snap.sector || 'PSX Equities';
+            document.getElementById('strip-as-of-price').textContent = `Rs ${Number(data.as_of_price || snap.latest_close || 0).toFixed(2)}`;
+            
+            const chgEl = document.getElementById('strip-change');
+            const chgVal = Number(snap.change || 0);
+            const chgPct = Number(snap.change_pct || 0);
+            chgEl.textContent = `${chgVal >= 0 ? '+' : ''}${chgVal.toFixed(2)} (${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%)`;
+            chgEl.className = chgVal > 0 ? 'bullish' : (chgVal < 0 ? 'bearish' : 'neutral');
+            
+            document.getElementById('strip-volume').textContent = Number(snap.volume || 0).toLocaleString();
+            document.getElementById('link-to-stock-details').href = `stock-details.html?ticker=${encodeURIComponent(data.ticker)}`;
+
+            // Feed & Market Mode
+            const feedBadge = document.getElementById('feed-status-badge');
+            const feedText = document.getElementById('feed-badge-text');
+            const modeBadge = document.getElementById('market-mode-badge');
+            
+            feedText.textContent = snap.feed_type || 'Cached End-of-Day (PSX CSV)';
+            feedBadge.title = snap.feed_freshness || 'Daily Verified EOD Archive';
+            
+            if (snap.is_realtime_feed) {
+                modeBadge.textContent = 'Latest Live Market Mode';
+                modeBadge.style.background = 'rgba(16, 185, 129, 0.15)';
+                modeBadge.style.color = '#059669';
+            } else {
+                modeBadge.textContent = 'Historical Backtesting Mode';
+                modeBadge.style.background = 'var(--bg-tertiary)';
+                modeBadge.style.color = 'var(--text-secondary)';
+            }
+
+            // 2. Non-trading day warning
+            const warnBanner = document.getElementById('non-trading-warning');
+            const warnText = document.getElementById('non-trading-warning-text');
+            if (data.is_exact_trading_session === false && data.date_warning) {
+                warnText.textContent = data.date_warning;
+                warnBanner.style.display = 'flex';
+            } else {
+                warnBanner.style.display = 'none';
+            }
+
+            // 3. Render 3 Horizon Forecast Cards
+            const forecasts = data.forecasts || {};
+            ['5d', '10d', '20d'].forEach(h => {
+                const fc = forecasts[h];
+                if (!fc) return;
+
+                // Model tag
+                const tagEl = document.getElementById(`tag-${h}`);
+                if (tagEl) tagEl.textContent = fc.model_file || fc.model_id;
+
+                // Verdict Box
+                const box = document.getElementById(`verdict-box-${h}`);
+                const predCls = document.getElementById(`pred-class-${h}`);
+                const confVal = document.getElementById(`conf-val-${h}`);
+                
+                predCls.textContent = fc.predicted_class;
+                confVal.textContent = `${Number(fc.confidence_pct).toFixed(1)}%`;
+                
+                box.className = 'pred-verdict-box';
+                if (fc.predicted_class === 'Bullish' || fc.predicted_class === 'Up') {
+                    box.classList.add('bullish');
+                } else if (fc.predicted_class === 'Bearish' || fc.predicted_class === 'Down') {
+                    box.classList.add('bearish');
+                } else {
+                    box.classList.add('neutral');
+                }
+
+                // Probability Bars
+                const probs = fc.probabilities || {};
+                if (h === '20d') {
+                    // Binary
+                    const downPct = ((probs['Down'] || 0) * 100).toFixed(1);
+                    const upPct = ((probs['Up'] || 0) * 100).toFixed(1);
+                    document.getElementById('prob-bar-bear-20d').style.width = `${downPct}%`;
+                    document.getElementById('prob-txt-bear-20d').textContent = `${downPct}%`;
+                    document.getElementById('prob-bar-bull-20d').style.width = `${upPct}%`;
+                    document.getElementById('prob-txt-bull-20d').textContent = `${upPct}%`;
+                } else {
+                    // 3-class
+                    const bearPct = ((probs['Bearish'] || 0) * 100).toFixed(1);
+                    const neutPct = ((probs['Neutral'] || 0) * 100).toFixed(1);
+                    const bullPct = ((probs['Bullish'] || 0) * 100).toFixed(1);
+                    
+                    document.getElementById(`prob-bar-bear-${h}`).style.width = `${bearPct}%`;
+                    document.getElementById(`prob-txt-bear-${h}`).textContent = `${bearPct}%`;
+                    document.getElementById(`prob-bar-neut-${h}`).style.width = `${neutPct}%`;
+                    document.getElementById(`prob-txt-neut-${h}`).textContent = `${neutPct}%`;
+                    document.getElementById(`prob-bar-bull-${h}`).style.width = `${bullPct}%`;
+                    document.getElementById(`prob-txt-bull-${h}`).textContent = `${bullPct}%`;
+                }
+
+                // Outcome Box
+                const dateEl = document.getElementById(`outcome-date-${h}`);
+                const stripEl = document.getElementById(`outcome-strip-${h}`);
+                const descEl = document.getElementById(`outcome-desc-${h}`);
+                const retEl = document.getElementById(`outcome-ret-${h}`);
+                
+                const ro = fc.realized_outcome || {};
+                dateEl.textContent = ro.resolution_date || 'N/A';
+
+                stripEl.className = 'outcome-resolved-strip';
+                if (ro.outcome_status === 'RESOLVED') {
+                    const retPct = ro.realized_return_pct !== null ? Number(ro.realized_return_pct).toFixed(2) : '0.00';
+                    const isCorrect = ro.is_correct === true;
+                    
+                    stripEl.classList.add(isCorrect ? 'outcome-correct' : 'outcome-incorrect');
+                    descEl.innerHTML = isCorrect ? 
+                        `<i class="fas fa-circle-check"></i> Correct (${ro.realized_class})` : 
+                        `<i class="fas fa-circle-xmark"></i> Incorrect (Actual: ${ro.realized_class})`;
+                    retEl.textContent = `Return: ${retPct > 0 ? '+' : ''}${retPct}%`;
+                } else {
+                    stripEl.classList.add('outcome-pending');
+                    descEl.innerHTML = `<i class="fas fa-hourglass-half"></i> Outcome Pending`;
+                    retEl.textContent = `${ro.sessions_remaining || fc.horizon_days} sessions left`;
+                }
+            });
+
+            // 4. Signal Conflicts
+            const conflicts = (data.explainability && data.explainability.conflicting_signals) || [];
+            const confBox = document.getElementById('conflicts-container');
+            const confList = document.getElementById('conflicts-list');
+            if (conflicts.length > 0) {
+                confList.innerHTML = conflicts.map(c => `<li>${c}</li>`).join('');
+                confBox.style.display = 'flex';
+            } else {
+                confBox.style.display = 'none';
+            }
+
+            // 5. Explainability Grid
+            const exp = data.explainability || {};
+            // Technical
+            const tech = exp.technical_indicators || {};
+            document.getElementById('exp-rsi').textContent = `${tech.rsi_14 || '50.0'} (${tech.rsi_signal || 'Neutral'})`;
+            document.getElementById('exp-macd').textContent = tech.macd_trend || 'Neutral';
+            document.getElementById('exp-ema').textContent = tech.price_vs_ema20 || 'Near EMA-20';
+            document.getElementById('exp-bb').textContent = tech.bollinger_pct !== undefined ? Number(tech.bollinger_pct).toFixed(2) : '0.50';
+
+            // Regime
+            const reg = exp.hmm_regime || {};
+            document.getElementById('exp-regime-label').textContent = reg.regime_label || 'Neutral';
+            document.getElementById('exp-regime-conf').textContent = `${reg.posterior_confidence_pct || 0}%`;
+            document.getElementById('exp-regime-bear').textContent = Number(reg.bear_probability || 0).toFixed(3);
+            document.getElementById('exp-regime-bull').textContent = Number(reg.bull_probability || 0).toFixed(3);
+
+            // News
+            const nws = exp.news_sentiment || {};
+            document.getElementById('exp-news-comp').textContent = Number(nws.company_sentiment_7d || 0).toFixed(3);
+            document.getElementById('exp-news-mkt').textContent = Number(nws.market_sentiment_7d || 0).toFixed(3);
+            document.getElementById('exp-news-count').textContent = `${nws.company_news_coverage_count_7d || 0} items`;
+            document.getElementById('exp-news-state').textContent = nws.sentiment_state || 'Balanced Coverage';
+
+            // Fundamentals
+            const fnd = exp.point_in_time_fundamentals || {};
+            document.getElementById('exp-fund-pe').textContent = fnd.pe_ratio !== 'N/A' && fnd.pe_ratio !== undefined ? Number(fnd.pe_ratio).toFixed(2) : 'N/A';
+            document.getElementById('exp-fund-roe').textContent = fnd.roe_pct !== 'N/A' && fnd.roe_pct !== undefined ? `${Number(fnd.roe_pct).toFixed(1)}%` : 'N/A';
+            document.getElementById('exp-fund-de').textContent = fnd.debt_to_equity !== 'N/A' && fnd.debt_to_equity !== undefined ? Number(fnd.debt_to_equity).toFixed(2) : 'N/A';
+            document.getElementById('exp-fund-age').textContent = fnd.statement_age_days !== 'N/A' && fnd.statement_age_days !== undefined ? `${fnd.statement_age_days}d` : 'N/A';
+
+            // 6. Update Matrix Signals
+            if (forecasts['5d']) {
+                document.getElementById('mat-sig-5d').textContent = forecasts['5d'].predicted_class;
+                document.getElementById('mat-conf-5d').textContent = `${Number(forecasts['5d'].confidence_pct).toFixed(1)}%`;
+            }
+            if (forecasts['10d']) {
+                document.getElementById('mat-sig-10d').textContent = forecasts['10d'].predicted_class;
+                document.getElementById('mat-conf-10d').textContent = `${Number(forecasts['10d'].confidence_pct).toFixed(1)}%`;
+            }
+            if (forecasts['20d']) {
+                document.getElementById('mat-sig-20d').textContent = forecasts['20d'].predicted_class;
+                document.getElementById('mat-conf-20d').textContent = `${Number(forecasts['20d'].confidence_pct).toFixed(1)}%`;
+            }
+
+            // 7. Update Chart Markers
+            updateChartMarkers(data.actual_as_of_date, forecasts);
+        }
+
+        // Fetch Analysis from API
+        async function runForecast(ticker, asOfDate, horizon = 'all') {
+            const btn = document.getElementById('btn-run-forecast');
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Analyzing...`;
+
+            try {
+                let url = `/api/v2/forecasting-lab/analysis?ticker=${encodeURIComponent(ticker)}`;
+                if (asOfDate) url += `&as_of_date=${encodeURIComponent(asOfDate)}`;
+                if (horizon && horizon !== 'all') url += `&horizon=${encodeURIComponent(horizon)}`;
+
+                const res = await fetch(url);
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.detail || `Server responded with ${res.status}`);
+                }
+                const data = await res.json();
+                renderAnalysis(data);
+
+                // Update date picker value if server aligned it
+                if (data.actual_as_of_date) {
+                    document.getElementById('lab-cutoff-date').value = data.actual_as_of_date;
+                }
+
+                // Filter horizon cards if selected
+                applyHorizonFilter(horizon);
+            } catch (err) {
+                alert(`Forecasting Lab Error: ${err.message}`);
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        // Horizon filter display toggle
+        function applyHorizonFilter(horizon) {
+            const c5 = document.getElementById('card-5d');
+            const c10 = document.getElementById('card-10d');
+            const c20 = document.getElementById('card-20d');
+
+            if (horizon === '5') {
+                c5.style.display = 'flex';
+                c10.style.display = 'none';
+                c20.style.display = 'none';
+            } else if (horizon === '10') {
+                c5.style.display = 'none';
+                c10.style.display = 'flex';
+                c20.style.display = 'none';
+            } else if (horizon === '20') {
+                c5.style.display = 'none';
+                c10.style.display = 'none';
+                c20.style.display = 'flex';
+            } else {
+                c5.style.display = 'flex';
+                c10.style.display = 'flex';
+                c20.style.display = 'flex';
+            }
+        }
+
+        // Load Saved Assessments History
+        async function loadAssessments(ticker = null) {
+            try {
+                let url = '/api/v2/forecasting-lab/assessments';
+                if (ticker) url += `?ticker=${encodeURIComponent(ticker)}`;
+                const res = await fetch(url);
+                if (!res.ok) return;
+                const data = await res.json();
+                const tbody = document.getElementById('assessments-tbody');
+                
+                if (!data.assessments || data.assessments.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No assessments recorded yet.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = data.assessments.map(a => `
+                    <tr>
+                        <td><strong>#${a.id}</strong></td>
+                        <td><span class="badge" style="background: var(--bg-tertiary); font-weight: 700;">${a.ticker}</span></td>
+                        <td>${a.as_of_date}</td>
+                        <td><strong>${a.supervisor_name || 'FYP Panel'}</strong></td>
+                        <td><span class="status-pill live-ready">${a.analyst_verdict || 'Neutral'}</span></td>
+                        <td><small>${a.notes || 'No remarks entered'}</small></td>
+                        <td><small style="color: var(--text-muted);">${(a.created_at || '').substring(0, 16).replace('T', ' ')}</small></td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error('Error loading assessments:', err);
+            }
+        }
+
+        // Focus Cutoff range helper
+        function focusOnCutoff(cutoffDateStr) {
+            if (!chart || !currentCandles.length || !cutoffDateStr) return;
+            const idx = currentCandles.findIndex(c => c.time === cutoffDateStr);
+            if (idx === -1) return;
+
+            const startIdx = Math.max(0, idx - 45);
+            const endIdx = Math.min(currentCandles.length - 1, idx + 30);
+            
+            chart.timeScale().setVisibleRange({
+                from: currentCandles[startIdx].time,
+                to: currentCandles[endIdx].time
+            });
+        }
+
+        // Range Preset buttons
+        function applyChartRange(rangePreset) {
+            if (!chart || !currentCandles.length) return;
+            if (rangePreset === 'ALL') {
+                chart.timeScale().fitContent();
+                return;
+            }
+            if (rangePreset === 'FOCUS') {
+                const cutoff = document.getElementById('lab-cutoff-date').value;
+                focusOnCutoff(cutoff);
+                return;
+            }
+
+            const daysMap = { '1M': 30, '3M': 90, '6M': 180, '1Y': 365 };
+            const days = daysMap[rangePreset] || 365;
+            const lastCandle = currentCandles[currentCandles.length - 1];
+            const lastDate = new Date(lastCandle.time);
+            const fromDate = new Date(lastDate.getTime() - days * 24 * 60 * 60 * 1000);
+            const fromStr = fromDate.toISOString().substring(0, 10);
+
+            chart.timeScale().setVisibleRange({
+                from: fromStr,
+                to: lastCandle.time
+            });
+        }
+
+        // DOM Ready Initializer
+        document.addEventListener('DOMContentLoaded', async () => {
+            initChart();
+
+            // 1. Check URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramTicker = (urlParams.get('ticker') || 'OGDC').toUpperCase();
+            const paramDate = urlParams.get('as_of_date') || '2026-11-11';
+            const paramHorizon = urlParams.get('horizon') || 'all';
+
+            const tickerSelect = document.getElementById('lab-ticker-select');
+            const dateInput = document.getElementById('lab-cutoff-date');
+            const horizonSelect = document.getElementById('lab-horizon-filter');
+
+            if (tickerSelect) tickerSelect.value = paramTicker;
+            if (dateInput) dateInput.value = paramDate;
+            if (horizonSelect) horizonSelect.value = paramHorizon;
+
+            // 2. Fetch full tickers catalog to enrich dropdown
+            try {
+                const tRes = await fetch('/api/v2/forecasting-lab/tickers');
+                if (tRes.ok) {
+                    const tData = await tRes.json();
+                    if (tData.tickers && tData.tickers.length > 0) {
+                        tickerSelect.innerHTML = tData.tickers.map(t => 
+                            `<option value="${t.ticker}" ${t.ticker === paramTicker ? 'selected' : ''}>${t.ticker} — ${t.company_name}</option>`
+                        ).join('');
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not load full ticker list:', e);
+            }
+
+            // 3. Load initial stock candles & run initial forecast
+            await loadCandles(tickerSelect.value);
+            await runForecast(tickerSelect.value, dateInput.value, horizonSelect.value);
+            loadAssessments(tickerSelect.value);
+
+            // 4. Event: Run Forecast button
+            document.getElementById('btn-run-forecast').addEventListener('click', async () => {
+                const tick = tickerSelect.value;
+                const dt = dateInput.value;
+                const hz = horizonSelect.value;
+                await loadCandles(tick);
+                await runForecast(tick, dt, hz);
+            });
+
+            // 5. Event: Ticker selection change
+            tickerSelect.addEventListener('change', async () => {
+                const tick = tickerSelect.value;
+                const dt = dateInput.value;
+                const hz = horizonSelect.value;
+                await loadCandles(tick);
+                await runForecast(tick, dt, hz);
+                loadAssessments(tick);
+            });
+
+            // 6. Event: Supervisor Demo Preset button
+            document.getElementById('btn-supervisor-demo').addEventListener('click', async () => {
+                tickerSelect.value = 'OGDC';
+                dateInput.value = '2026-11-11';
+                horizonSelect.value = 'all';
+                await loadCandles('OGDC');
+                await runForecast('OGDC', '2026-11-11', 'all');
+                focusOnCutoff('2026-11-11');
+            });
+
+            // 7. Event: Latest Available button
+            document.getElementById('btn-latest-date').addEventListener('click', async () => {
+                if (currentCandles.length > 0) {
+                    const latest = currentCandles[currentCandles.length - 1].time;
+                    dateInput.value = latest;
+                    await runForecast(tickerSelect.value, latest, horizonSelect.value);
+                }
+            });
+
+            // 8. Event: Horizon Filter change
+            horizonSelect.addEventListener('change', () => {
+                applyHorizonFilter(horizonSelect.value);
+            });
+
+            // 9. Chart Range buttons
+            document.querySelectorAll('#chart-range-buttons .filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('#chart-range-buttons .filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    applyChartRange(btn.getAttribute('data-range'));
+                });
+            });
+
+            // 10. Overlay Toggles
+            document.getElementById('toggle-sma50').addEventListener('click', (e) => {
+                showSMA = !showSMA;
+                smaSeries.applyOptions({ visible: showSMA });
+                e.currentTarget.style.opacity = showSMA ? '1' : '0.4';
+            });
+            document.getElementById('toggle-ema20').addEventListener('click', (e) => {
+                showEMA = !showEMA;
+                emaSeries.applyOptions({ visible: showEMA });
+                e.currentTarget.style.opacity = showEMA ? '1' : '0.4';
+            });
+
+            // 11. Collapsible Research Panel
+            const colToggle = document.getElementById('benchmark-collapse-toggle');
+            const colBody = document.getElementById('benchmark-collapse-body');
+            colToggle.addEventListener('click', () => {
+                colToggle.classList.toggle('collapsed');
+                colBody.style.display = colToggle.classList.contains('collapsed') ? 'none' : 'block';
+            });
+
+            // 12. PDF Export Button
+            document.getElementById('btn-export-pdf').addEventListener('click', () => {
+                const tick = tickerSelect.value;
+                const dt = dateInput.value;
+                const url = `/api/v2/forecasting-lab/export-pdf/${encodeURIComponent(tick)}?as_of_date=${encodeURIComponent(dt)}`;
+                window.open(url, '_blank');
+            });
+
+            // 13. Supervisor Assessment Modal Handling
+            const modal = document.getElementById('assessment-modal');
+            const openModalBtn = document.getElementById('btn-open-assessment');
+            const closeModalBtn = document.getElementById('btn-close-modal');
+            const cancelModalBtn = document.getElementById('btn-cancel-modal');
+            const assessForm = document.getElementById('assessment-form');
+
+            openModalBtn.addEventListener('click', () => {
+                document.getElementById('modal-stock-date-summary').textContent = `${tickerSelect.value} · Cutoff: ${dateInput.value}`;
+                modal.classList.add('active');
+            });
+            closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
+            cancelModalBtn.addEventListener('click', () => modal.classList.remove('active'));
+
+            assessForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const saveBtn = document.getElementById('btn-save-assessment');
+                const origText = saveBtn.innerHTML;
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Saving...`;
+
+                const payload = {
+                    ticker: tickerSelect.value,
+                    as_of_date: dateInput.value,
+                    supervisor_name: document.getElementById('evaluator-name').value,
+                    analyst_verdict: document.getElementById('evaluator-verdict').value,
+                    notes: document.getElementById('evaluator-notes').value,
+                    payload_json: currentAnalysis || {}
+                };
+
+                try {
+                    const res = await fetch('/api/v2/forecasting-lab/assessment', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const result = await res.json();
+                    alert(`Assessment Saved: ID #${result.assessment_id}\nRecorded to SQLite database investopak.db.`);
+                    modal.classList.remove('active');
+                    loadAssessments(tickerSelect.value);
+                } catch (err) {
+                    alert(`Failed to save assessment: ${err.message}`);
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = origText;
+                }
+            });
+
+            document.getElementById('btn-refresh-assessments').addEventListener('click', () => {
+                loadAssessments(tickerSelect.value);
+            });
+        });
+    </script>
+</body>
+</html>

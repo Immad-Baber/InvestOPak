@@ -21,6 +21,7 @@
         </div>
         <ul class="sidebar-nav">
             <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="forecasting-lab.html"><i class="fas fa-flask"></i> Forecasting Lab</a></li>
             <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
             <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
             <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
@@ -61,7 +62,8 @@
                     <h1 id="stock-report-title" style="font-size: 1.5rem; margin-bottom: 2px;">Loading...</h1>
                     <div id="stock-price-header" style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Loading...</div>
                 </div>
-                <div style="display: flex; gap: 0.5rem;">
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <a class="btn btn-secondary btn-sm" id="btn-open-forecasting-lab" href="forecasting-lab.html"><i class="fas fa-flask" style="color: var(--accent-color);"></i> Forecasting Lab</a>
                     <a class="btn btn-secondary btn-sm" id="btn-open-terminal" href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a>
                     <button class="btn btn-secondary btn-sm" id="btn-toggle-watchlist"><i class="fas fa-star"></i> Add to Watchlist</button>
                     <button class="btn btn-primary btn-sm" id="btn-run-ai"><i class="fas fa-bolt"></i> Run Full AI Analysis</button>
@@ -413,6 +415,8 @@
                 
                 let mockData = [];
                 const cleanTicker = ticker.replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
+                const labBtn = document.getElementById('btn-open-forecasting-lab');
+                if (labBtn) labBtn.href = `forecasting-lab.html?ticker=${encodeURIComponent(cleanTicker)}`;
                 
                 try {
                     // Full history from the light endpoint: no regime model to wait for, so the chart draws at once.

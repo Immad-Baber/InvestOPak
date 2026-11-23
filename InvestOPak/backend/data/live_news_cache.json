@@ -1,15 +1,65 @@
 [
   {
+    "source": "Business Recorder",
+    "category": "Sectoral Catalysts",
+    "market_domain": "Sectoral Catalysts",
+    "relevance_score": 0.82,
+    "title": "Govt cuts petrol price by Rs3 per litre, keeps diesel rate unchanged",
+    "summary": "Pakistan government decreased the price of petrol by Rs3 to Rs319 per litre and kept the diesel rate unchanged at Rs357 per litre, effective for Tuesday, November 24, 2026. The Oil and Gas Regulatory Authority (OGRA) announced the revised ex-depot prices in a notification issued on Monday, saying they were worked out under the petroleum products pricing mechanism approved by the federal government. The new prices are effective for Tuesday, November 24. In the previous review on Friday, the government reduced the price of petrol by Re1 to Rs322 per litre, while increasing the diesel rate by Rs2 to Rs357 per litre. Globally, oil prices fell on Monday as a rise in supplies from the Middle East and the restart of a Libyan oil pipeline offset unease about persistent shipping and refinery attacks in the region. Brent crude futures fell $2.02, or 2.18%, to $90.55 a barrel by 1436 GMT. US West Texas Intermediate futures were down $1.59, or 1.91%, at $81.82 a barrel. Earlier in the session, both contracts fell by more than 3%, with Brent hitting its lowest level in two weeks at $89.48 a barrel while WTI fell to its lowest since August 27 at $80.55.",
+    "url": "https://www.brecorder.com/news/40450376/govt-cuts-petrol-price-by-rs3-per-litre-keeps-diesel-rate-unchanged",
+    "published_at": "2026-11-23T23:10:11+05:00",
+    "minutes_offset": 69,
+    "time_ago": "1 hr ago",
+    "sectors": "Oil & Gas / Energy, Geopolitics & Macro Economy",
+    "sector_list": [
+      "Oil & Gas / Energy",
+      "Geopolitics & Macro Economy"
+    ],
+    "stocks": [
+      "KSE100"
+    ],
+    "sentiment": "NEUTRAL",
+    "sentiment_score": 0.0,
+    "confidence": 60,
+    "content_hash": "2c9ca48bbb879e403b4739a8930a39908d1d62e88fb34fdc4525dd90aff48cfd",
+    "is_live": true
+  },
+  {
+    "source": "Dawn",
+    "category": "Sectoral Catalysts",
+    "market_domain": "Sectoral Catalysts",
+    "relevance_score": 0.82,
+    "title": "Petrol price reduced by Rs3 per litre; diesel remains unchanged",
+    "summary": "&middot; &#9679; &#9679;",
+    "url": "https://www.dawn.com/news/2046566/petrol-price-reduced-by-rs3-per-litre-diesel-remains-unchanged",
+    "published_at": "2026-11-23T23:04:59+05:00",
+    "minutes_offset": 74,
+    "time_ago": "1 hr ago",
+    "sectors": "Oil & Gas / Energy, Technology & Telecom",
+    "sector_list": [
+      "Oil & Gas / Energy",
+      "Technology & Telecom"
+    ],
+    "stocks": [
+      "KSE100"
+    ],
+    "sentiment": "BEARISH",
+    "sentiment_score": -1.0,
+    "confidence": 74,
+    "content_hash": "accc4efb4e1fb0eb7e7b984b38616cb435fb96d13654177a8eedf0964ab94506",
+    "is_live": true
+  },
+  {
     "source": "Dawn",
     "category": "PSX Equities & Bourses",
     "market_domain": "PSX Equities & Bourses",
     "relevance_score": 0.95,
     "title": "'No national security risk': Nvidia reinstates Jensen Huang as CEO after affair scandal",
-    "summary": "Nvidia on Monday reinstated Jensen Huang as chief executive after input from senior US government officials left its board confident he posed no national security risk, less than two weeks after the co-founder resigned due to an alleged spy scandal. The board voted unanimously to bring Huang back as president, chief executive and board member, effective immediately, after a series of meetings left directors satisfied with his \u201ccandour and ability to lead,\u201d the company said in a statement. Nvidia did not name the government officials it consulted or say what they told the board. Nvidia shares surged on the news, jumping more than 25 per cent in premarket trading. The decision came three days after US President Donald Trump publicly urged Nvidia to take Huang back, calling him \u201cone of the truly most brilliant minds in the world\u201d and saying he would \u201clove to see Jensen be given a second chance.\u201d Trump described Huang as \u201ca good man\u201d who \u201cmade some bad decisions,\u201d and said the company should rehire him \u201cif they were smart.\u201d Huang had offered to return, but the board initially refused. Board chair Harvey Jones had said on an earnings call last week that directors had unanimously accepted his resignation and did \u201cnot intend to reinstate Jensen as CEO.\u201d \u201cI take this responsibility with the greatest humility and renewed commitment,\u201d Huang said, thanking the board, staff, shareholders and his family. \u201cI can\u2019t wait to get back to work.\u201d Huang, 63, stepped down on November 12 following reports that he had a relationship with Alice Huang \u2014 no relation \u2014 a former executive at Singapore-based Megaspeed, a company that bought billions of dollars worth of Nvidia. US intelligence services reportedly concluded she passed information to Beijing, which has denied the allegations. Board chair Harvey Jones said Monday that directors now believe Huang \u201cis the right person to lead Nvidia\u201d and that his return serves the interests of shareholders, employees, partners and customers. Jones, a former Synopsys chief executive who was named Nvidia\u2019s first-ever board chair during the crisis, will stay in the role. Chief financial officer Colette Kress , who served as interim CEO, will continue as CFO. Nvidia said a committee of independent directors set up earlier this month to investigate whether Huang was targeted by a foreign intelligence effort will see its probe through to the end. Huang supports the investigation and has committed to cooperating, the company said. Trump, who had previously called on the AI giant to reinstate Huang, congratulated him in a post on Truth Social. \u201cThe Nvidia board of directors has made the correct and proper decision to return Jensen Huang to the position of CEO. The country needs Jensen\u2019s leadership at Nvidia in order to ensure the success and prosperity of not only the company, but the American economy,\u201d he wrote. The US president clarified that the US government had \u201cno reason\u201d to believe that Huang\u2019s reinstatement posed risks to national security, adding that the US attorney general had confirmed that the government did not possess evidence against Huang. Trump further said that he had gotten to know Huang, describing him as a \u201cgreat patriot and national treasure\u201d. Trump directed that Nvidia should continue its internal investigation into compliance with US export controls. Alice Huang had contact with China spy agency: NYT Alice Huang, the alleged spy at the centre of the Nvidia scandal, was in touch with an official from China\u2019s top spy agency during an affair with the chip giant\u2019s former chief executive, the New York Times reported on Sunday. She was in contact with an officer of China\u2019s Ministry of State Security from the spring of 2025 until the fall of this year, the Times reported, citing people with knowledge of the intelligence. According to the Times , Alice Huang\u2019s contacts with the Chinese spy agency correspond to the affair as well as a period when Megaspeed was acquiring large amounts of advanced Nvidia chips. The Times also reported that US intelligence agencies have gathered evidence that Alice Huang\u2019s business partner Kang Wei \u2014 who the newspaper said was often introduced as her husband \u2014 worked with the same Chinese spy agency. He is to be questioned by US lawmakers on December 1 over national security concerns.",
+    "summary": "Nvidia on Monday reinstated Jensen Huang as chief executive after input from senior US government officials left its board confident he posed no national security risk, less than two weeks after the co-founder resigned due to an alleged spy scandal. The board voted unanimously to bring Huang back as president, chief executive and board member, effective immediately, after a series of meetings left directors satisfied with his \u201ccandour and ability to lead,\u201d the company said in a statement. Nvidia did not name the government officials it consulted or say what they told the board. Nvidia shares surged on the news, jumping more than 25 per cent in premarket trading. The decision came three days after US President Donald Trump publicly urged Nvidia to take Huang back, calling him \u201cone of the truly most brilliant minds in the world\u201d and saying he would \u201clove to see Jensen be given a second chance\u201d. Trump described Huang as \u201ca good man\u201d who \u201cmade some bad decisions,\u201d and said the company should rehire him \u201cif they were smart.\u201d Huang had offered to return, but the board initially refused. Board chair Harvey Jones had said on an earnings call last week that directors had unanimously accepted his resignation and did \u201cnot intend to reinstate Jensen as CEO\u201d. \u201cI take this responsibility with the greatest humility and renewed commitment,\u201d Huang said, thanking the board, staff, shareholders and his family. \u201cI can\u2019t wait to get back to work.\u201d Huang, 63, stepped down on Nov 12 following reports that he had a relationship with Alice Huang \u2014 no relation \u2014 a former executive at Singapore-based Megaspeed, a company that bought billions of dollars worth of Nvidia. US intelligence services reportedly concluded she passed information to Beijing, which has denied the allegations. Board chair Harvey Jones said Monday that directors now believe Huang \u201cis the right person to lead Nvidia\u201d and that his return serves the interests of shareholders, employees, partners and customers. Jones, a former Synopsys chief executive who was named Nvidia\u2019s first-ever board chair during the crisis, will stay in the role. Chief financial officer Colette Kress , who served as interim CEO, will continue as CFO. Nvidia said a committee of independent directors set up earlier this month to investigate whether Huang was targeted by a foreign intelligence effort will see its probe through to the end. Huang supports the investigation and has committed to cooperating, the company said. Trump, who had previously called on the AI giant to reinstate Huang, congratulated him in a post on Truth Social. \u201cThe Nvidia board of directors has made the correct and proper decision to return Jensen Huang to the position of CEO. The country needs Jensen\u2019s leadership at Nvidia in order to ensure the success and prosperity of not only the company, but the American economy,\u201d he wrote. The US president clarified that the US government had \u201cno reason\u201d to believe that Huang\u2019s reinstatement posed risks to national security, adding that the US attorney general had confirmed that the government did not possess evidence against Huang. Trump further said that he had gotten to know Huang, describing him as a \u201cgreat patriot and national treasure\u201d. Trump directed that Nvidia should continue its internal investigation into compliance with US export controls. Trump told CNBC on Monday that Huang \u201cdidn\u2019t know about\u201d advanced Nvidia chips going to China. The US president described him as a \u201c genius \u201d and a \u201c brilliant guy \u201d, adding: \u201cLosing the brainpower of somebody like Jensen \u2014 to me, that would be a far bigger threat than anything we\u2019re talking about.\u201c \u201cAs far as the woman is concerned, every time you have a Chinese woman that\u2019s good-looking or beautiful, they say she\u2019s a spy. Now with Swalwell, she probably was a spy \u2014 but with Jensen, I don\u2019t believe that\u2019s true,\u201d Trump said. Jack Gold of J. Gold Associates called the reinstatement \u201ca big mistake\u201d, noting that the investigation into whether Huang was compromised by the alleged spy was still under way. \u201cThis action further amplifies the notion that big \u2018tech bros\u2019 don\u2019t need to play by the rules like the rest of us do,\u201d Gold said, adding that the board\u2019s decision appeared \u201cdriven more by financial influences than ethical practices\u201d. US Senate Democratic leader Chuck Schumer vowed to investigate potential wrongdoing surrounding Huang\u2019s reinstatement, accusing Trump of putting personal financial interests ahead of national security. \u201cDemocrats will wield their full power to investigate any wrongdoing by the Trump Administration, Jensen Huang, other Nvidia executives, and anyone selling out our national security for financial gain,\u201d said the veteran New Yorker, who is seen as likely to remain in his position when Democrats take control of Congress in January. Alice Huang had contact with China spy agency: NYT Alice Huang, the alleged spy at the centre of the Nvidia scandal, was in touch with an official from China\u2019s top spy agency during an affair with the chip giant\u2019s former chief executive, the New York Times reported on Sunday. She was in contact with an officer of China\u2019s Ministry of State Security from the spring of 2025 until the fall of this year, the Times reported, citing people with knowledge of the intelligence. According to the Times , Alice Huang\u2019s contacts with the Chinese spy agency correspond to the affair as well as a period when Megaspeed was acquiring large amounts of advanced Nvidia chips. The Times also reported that US intelligence agencies have gathered evidence that Alice Huang\u2019s business partner Kang Wei \u2014 who the newspaper said was often introduced as her husband \u2014 worked with the same Chinese spy agency. He is to be questioned by US lawmakers on December 1 over national security concerns.",
     "url": "https://www.dawn.com/news/2046556/no-national-security-risk-nvidia-reinstates-jensen-huang-as-ceo-after-affair-scandal",
-    "published_at": "2026-11-23T19:36:54+05:00",
-    "minutes_offset": 2,
-    "time_ago": "2 mins ago",
+    "published_at": "2026-11-23T21:55:16+05:00",
+    "minutes_offset": 144,
+    "time_ago": "2 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -27,6 +77,63 @@
     "is_live": true
   },
   {
+    "source": "Dawn",
+    "category": "Macro, SBP & Forex",
+    "market_domain": "Macro, SBP & Forex",
+    "relevance_score": 0.88,
+    "title": "PM Shehbaz vows no cap on homes for poor, sets Rs1,000bn disbursement target under Apna Ghar scheme",
+    "summary": "Prime Minister Shehbaz Sharif on Monday set a target of Rs1,000 billion in disbursements under the Prime Minister Apna Ghar Programme over the next six months. He declared that there was no limit on the number of homes the government would build for the poor, vowing to construct millions if needed. Addressing a ceremony held to mark the milestone of over Rs100bn in loans reaching citizens under the scheme, PM Shehbaz said it was a matter of deep concern that while a few enjoy every comfort, a vast number of people are deprived of shelter, education, healthcare and dignified employment. This, he said, was not the Pakistan envisioned by Quaid-i-Azam Muhammad Ali Jinnah. The premier said that housing schemes in the past had mostly served the elite, who did not need bank loans, while the real need was among labourers, widows, orphans and low-income families across Pakistan, including Azad Jammu and Kashmir and Gilgit-Baltistan. \u201cIf the state cannot provide even a roof to such families, it has no right to rule.\u201d The prime minister recalled that the programme was launched in April 2026. \u201cIn about six and a half months, banks have disbursed Rs112bn against loan sanctions of about Rs500 billion,\u201d PM Shehbaz said, calling this a good start. However, he maintained that the journey ahead is long and must be covered at \u201clightning speed\u201d. He directed the finance and housing ministers, the State Bank of Pakistan (SBP) governor, and banks to aim for Rs1,000bn in disbursements in the next six months. \u201cAny hurdles and legal impediments will be removed jointly, without exposing banks to undue risk,\u201d he assured the banks. The premier noted that banks had initially been reluctant to enter this segment because of comfortable returns on treasury bills and government deposits. He praised those that came forward and said he was told the scheme was free of corruption and nepotism. The ceremony also featured the presentation of awards to the top five high-performing banks: United Bank Limited Deputy CEO Abdul Aleem Qureshi, Habib Bank Limited President Muhammad Nassir Salim, Bank Alfalah President Atif Bajwa, Meezan Bank Retail Acting CEO/COO Ziaul Hasan, and Mobilink Microfinance Bank Chief Business Officer Attaur Rehman. Announcing recognition for the top five high-performing banks, he said its leaders would be given blue passports, with a notification to be issued the same day. He said it would be for each bank\u2019s owners or CEOs to decide who would hold them. He added that the recognition also carries responsibility, as any delay in genuine loan approvals would now be attributed to them. \u201cAn unencumbered and clear title property is the main requirement for a loan, and that other documentation should be handled by banks by helping applicants rather than turning them away,\u201d the prime minister stated. He said some banks had claimed to be unaware of the scheme, which he described as unacceptable, and urged them to set up dedicated cells. Responding to the suggestions of the Association of Builders and Developers (Abad) chairman, PM Shehbaz said he welcomed a proposed tripartite coordination involving Abad, the SBP governor, the builders and banks, and directed the finance minister to hold a meeting with the housing minister and housing secretary. \u201cWe want results,\u201d he said, adding he was ready to support the effort if it truly helped build homes. He thanked Housing and Works Minister Riaz Hussain Pirzada, Finance Minister Muhammad Aurangzeb, Economic Affairs Minister Ahad Khan Cheema, and SBP Governor Jameel Ahmad for their efforts, and appreciated Information Minister Attaullah Tarar for the publicity. Abad Chairman Hanif Kohari appreciated the prime minister for turning the housing initiative into a practical programme, and said it had created opportunities for the construction sector. \u201cAbad, representing about 1,500 members nationwide, is working with the government and banks,\u201d Kohari said. He expressed confidence that the target of 500,000 homes would be met through continued cooperation. The programme beneficiaries also shared their experiences, including Musarrat Qamar (AJK), Dr Asad Ali (Quetta), Anam Akhtar (Rawalpindi), Jameela Bibi (Rahim Yar Khan), and Karachi couple Babar Zaib and Tayyaba Qazi, along with others from Khyber Pakhtunkhwa. They said the financing helped them complete or buy homes after years in rented accommodation.",
+    "url": "https://www.dawn.com/news/2046567/pm-shehbaz-vows-no-cap-on-homes-for-poor-sets-rs1000bn-disbursement-target-under-apna-ghar-scheme",
+    "published_at": "2026-11-23T21:15:34+05:00",
+    "minutes_offset": 184,
+    "time_ago": "3 hrs ago",
+    "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
+    "sector_list": [
+      "Commercial Banks & Financials",
+      "Oil & Gas / Energy",
+      "Cement & Construction",
+      "Technology & Telecom",
+      "Automobile Assemblers",
+      "Geopolitics & Macro Economy"
+    ],
+    "stocks": [
+      "KSE100"
+    ],
+    "sentiment": "NEUTRAL",
+    "sentiment_score": 0.0,
+    "confidence": 60,
+    "content_hash": "2ff59e5c4fbd32624824fc35c3497bcdf80f0f33507c8115d0a0d6e1647455fb",
+    "is_live": true
+  },
+  {
+    "source": "Business Recorder",
+    "category": "PSX Equities & Bourses",
+    "market_domain": "PSX Equities & Bourses",
+    "relevance_score": 0.95,
+    "title": "US stocks surge after last week's losses, Nvidia +33%",
+    "summary": "NEW YORK: Wall Street stocks bounced early Monday after last week\u2019s bruising losses, with Nvidia rocketing about 33 percent higher as the artificial intelligence company reinstated Jensen Huang as CEO. Major indices had lost between seven and 10 percent last week in a rout that began with chip companies and extended more broadly. But investors engaged in bargain hunting at the start of a holiday-abbreviated week, with the Nasdaq leading major indices thanks in part to Nvidia\u2019s jump. About 35 minutes into trading, the Dow Jones Industrial Average was up 2.8 percent at 49,499.93. The broad-based S P 500 gained 4.7 percent to 7231.63, while the tech-rich Nasdaq Composite Index jumped 6.6 percent to 24,107.54. Nvidia\u2019s bombshell announcement came about 30 minutes before stock exchange opened. Futures had already been signaling a rebound session, but gains increased after Nvidia brought back Huang following input from senior US government officials that left its board confident Huang posed no national security risk. Briefing.com analyst Patrick O\u2019Hare said the factors that have pressured stocks in recent weeks are still present, including worries about how to finance the artificial intelligence buildout, which has exacerbated inflation and boosted the odds of Federal Reserve interest rate hikes. \u201cThose things will come back into focus, but they\u2019re being set aside given the giddiness of the Jensen Huang news,\u201d O\u2019Hare said.",
+    "url": "https://www.brecorder.com/news/40450371/us-stocks-surge-after-last-weeks-losses-nvidia-33",
+    "published_at": "2026-11-23T20:24:39+05:00",
+    "minutes_offset": 235,
+    "time_ago": "3 hrs ago",
+    "sectors": "Commercial Banks & Financials, Cement & Construction, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
+    "sector_list": [
+      "Commercial Banks & Financials",
+      "Cement & Construction",
+      "Technology & Telecom",
+      "Automobile Assemblers",
+      "Geopolitics & Macro Economy"
+    ],
+    "stocks": [
+      "KSE100"
+    ],
+    "sentiment": "BEARISH",
+    "sentiment_score": -0.33,
+    "confidence": 95,
+    "content_hash": "a2983665757a81cc06a2fd16d0a5ed4726106610e68dbc32648aa1c61adde128",
+    "is_live": true
+  },
+  {
     "source": "Business Recorder",
     "category": "Sectoral Catalysts",
     "market_domain": "Sectoral Catalysts",
@@ -35,8 +142,8 @@
     "summary": "Pakistan and Oman agreed on Monday to expand bilateral trade and investment cooperation, particularly in non-oil sectors, and resolve visa-related hurdles to boost business-to-business linkages. The development came during a meeting between Federal Minister for Petroleum Ali Pervaiz Malik and Oman\u2019s Minister of Commerce, Industry and Investment Promotion Anwar bin Hilal bin Hamdoon Al Jabri, according to a statement from the Petroleum Division. Both sides discussed avenues for enhancing bilateral trade and investment cooperation between the two countries. \u201cFederal Minister Ali Pervaiz Malik congratulated His Excellency Anwar Al Jabri on Oman\u2019s National Day and extended his best wishes for the continued peace, progress and prosperity of the Sultanate. The Omani Minister, in turn, congratulated the Federal Minister on the signing of the Sales and Purchase Agreement (SPA) for petroleum products between Pakistan and Oman, expressing hope that the agreement would pave the way for a long-term, mutually beneficial partnership between the two countries in the oil and gas sector. \u201cDuring the meeting, both sides discussed opportunities to expand mutually beneficial trade and investment ties, particularly in non-oil sectors. The Ministers noted that the exceptionally cordial bilateral relations and geographical proximity of the two countries provided a strong foundation for further strengthening economic cooperation,\u201d the statement read. They observed that the comprehensive Protocol signed during the 8th Pakistan-Oman Joint Ministerial Commission (JMC) session had established an \u201ceffective roadmap for advancing bilateral cooperation across diverse sectors, particularly trade and investment\u201d. Both ministers emphasised the importance of strengthening engagement among businessmen, industrialists, and traders of the two countries to promote greater commercial linkages. They also resolved to take up visa-related issues with relevant ministries, while discussing the utilisation of the recently established Pakistan-Oman Joint Working Group on Trade and Investment to identify and capitalise on existing opportunities in both countries, the statement said. A day earlier, the two countries signed an agreement for the purchase and sale of petroleum products between Pakistan State Oil (PSO) and Oman\u2019s OQ Trading.",
     "url": "https://www.brecorder.com/news/40450370/pakistan-oman-aim-to-expand-economic-cooperation-beyond-energy-sector",
     "published_at": "2026-11-23T19:33:33+05:00",
-    "minutes_offset": 5,
-    "time_ago": "5 mins ago",
+    "minutes_offset": 286,
+    "time_ago": "4 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -63,8 +170,8 @@
     "summary": "Most Gulf bourses ended higher on Monday, buoyed by diplomatic momentum and recovering from losses in recent sessions that followed strikes in the region. Iranian Foreign Minister Abbas Araqchi said diplomacy was still Tehran\u2019s preferred route out of its conflict with Washington, although US President Donald Trump said the deal Iran sought was not acceptable to him. The Qatari benchmark rose 0.8%, with Qatar Islamic Bank rising 0.4%. Dubai\u2019s main index rose 1.3%, with sharia-compliant lender Dubai Islamic Bank jumping 11% \u2014 its biggest intraday gain since December 2014 \u2014 after the lender said its board will meet on November 25 to explore and evaluate a strategic acquisition. In Abu Dhabi, the index edged 0.1% higher. Global stocks found their footing again as US futures bounced from Friday\u2019s AI-fuelled slump, though Asian shares still looked jittery. Qatar\u2019s ongoing mediation is keeping de-escalation hopes alive and VT Markets\u2019 Mahmoud Mashal, senior market analyst in Dubai, said the mood was lifting. Saudi Arabia\u2019s benchmark index gave up early gains to finish 0.2% lower, hit by a 2% slide in Saudi Telecom Company and an 8% plunge in Jarir Marketing Company, after a preliminary assessment showed the kingdom\u2019s domestic minimum top-up tax will have a material effect on the company\u2019s net profit from 2027 onward. Elsewhere, oil major Saudi Aramco eased 0.5%. Yemen\u2019s Houthis said on Sunday that they had launched an operation against the Rabigh refinery, located on the western Red Sea coast, extending their campaign against Saudi energy targets. However, shares of Rabigh Refining and Petrochemical Co advanced 2.3%, a day after retreating 4.4%. Separately, OPEC+ ministers will hold meetings on November 29 to decide their 2027 output policy. The group comprises the Organization of the Petroleum Exporting Countries and allies, including Russia. Outside the Gulf, Egypt\u2019s blue-chip index concluded 1.4% higher. Saudi Arabia eased 0.2% to 9,937 Abu Dhabi added 0.1% to 9,772 Dubai advanced 1.3% to 6,307 Qatar rose 0.8% to 9,978 Egypt rose 1.4% to 50,712 Bahrain eased 0.2% to 1,810 Oman inched up 0.1% to 7,210 Kuwait down 0.2% to 8,895",
     "url": "https://www.brecorder.com/news/40450367/most-gulf-bourses-end-higher-buoyed-by-diplomatic-momentum",
     "published_at": "2026-11-23T19:02:00+05:00",
-    "minutes_offset": 37,
-    "time_ago": "37 mins ago",
+    "minutes_offset": 317,
+    "time_ago": "5 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -90,8 +197,8 @@
     "summary": "The Pakistani rupee continued its marginal gain against the US dollar in the inter-bank market on Monday. The local unit closed the day at 276.50, a gain of Re0.01 against the greenback. During the previous week, the Pakistani rupee extended its marginal gain against the US dollar, appreciating 0.03% in the inter-bank market. The local unit closed at 276.51 against the greenback, according to State Bank of Pakistan (SBP) data. Globally, the US dollar eased off its highest level in more than a year and a half at the start \u200bof Asian trading on Monday, as investor confidence recovered after \u200ca selloff last week and traders pared bets that the Federal Reserve could hike interest rates aggressively at its meeting next month. The euro was up 0.1% at $1.0974, while \u200bthe Australian dollar was 0.2% stronger at $0.6629. The British pound was \u200bflat at $1.3091, while the New Zealand dollar was steady at $0.5474. \u2060The US dollar was up 0.2% against the yen at 158.63 \u200byen as a safe-haven bid for the Japanese currency eased. The US dollar \u200bindex, which measures the greenback\u2019s strength against a basket of six currencies, was flat at 103.80, retreating from its highest levels since April 2025. Oil prices fall amid equity selloff though Iran war attacks limit losses After last week\u2019s market \u200brout, aggressive action \u200bfrom the Fed \u2060to fight inflation now looks to be off the table. Fed funds futures are pricing an implied 88.6% probability \u200bof a 25-basis-point hike at the US central bank\u2019s \u200bDecember 8-9 \u2060policy meeting, compared with an 11.4% chance of a hold, according to the CME Group\u2019s FedWatch tool. A larger 50-basis-point increase, seen as carrying a 11.5% \u200blikelihood a week ago, is now completely \u200bpriced out. Cryptocurrencies pared a rebound from a sharp drop on Friday, with bitcoin down 0.1% at $60,795.03 and \u200bether 0.2% lower at $1,714.96. Oil prices , a key indicator of currency parity, fell on Monday as an increase in supplies from the Middle East offset investor unease about persistent shipping and refinery attacks in the region. Brent crude futures fell $1.62, or 1.75%, to $90.95 a barrel by 1125 GMT. US West Texas Intermediate futures were down $1.24, or 1.49%, to $82.17 a barrel. Brent declined 4% last week and WTI 5%. Inter-bank market rates for dollar on Monday BID Rs 276.50 OFFER Rs 276.70 Open-market movement In the open market, the PKR gained 1 paisa for buying and lost 7 paise for selling against USD, closing at 277.27 and 278.47, respectively. Against Euro, the PKR lost 1 paisa for buying and gained 9 paise for selling, closing at 304.33 and 307.23, respectively. Against UAE Dirham, the PKR gained 2 paise for both buying and selling, closing at 75.57 and 76.14, respectively. Against Saudi Riyal, the PKR remained unchanged for both buying and selling, closing at 73.99 and 74.49, respectively. Open-market rates for dollar on Monday BID Rs 277.27 OFFER Rs 278.47",
     "url": "https://www.brecorder.com/news/40450359/intra-day-update-rupee-records-gain-against-us-dollar",
     "published_at": "2026-11-23T19:01:49+05:00",
-    "minutes_offset": 37,
-    "time_ago": "37 mins ago",
+    "minutes_offset": 317,
+    "time_ago": "5 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -118,8 +225,8 @@
     "summary": "The Pakistan Stock Exchange (PSX) observed a volatile trading session, with the benchmark KSE-100 Index closing on a flat note after profit-taking erased most of the intra-day gains on Monday. Trading began on a positive note as the benchmark index built momentum through the morning and touched an intra-day high of 178,746.44 in the midday trade. However, selling pressure emerged in the afternoon, with a sharp fall in the final minutes of trading, dragging the market to a low of 177,357.46. However, a modest recovery in the final minutes helped it close in positive territory. At close, the benchmark index settled at 177,473.85, gaining 91.28 points or 0.05%. \u201cThe market remained volatile throughout the day, with early buying interest across key sectors lifting the index higher. However, profit-taking and cautious investor sentiment trimmed gains towards the close, limiting the market\u2019s overall upside,\u201d brokerage house Topline Securities said in its post-market report. On the contribution front, ENGROH, HUBC, MARI, PSEL, and SEARL emerged as the leading positive contributors, collectively adding approximately 411 points to the benchmark index. Conversely, EFERT, OGDC, and SYS collectively dragged the index down by approximately 135 points, partially offsetting the gains, it added. During the previous week , the PSX closed marginally lower as domestic political uncertainty surrounding a proposed referendum on the creation of new provinces weighed on investor sentiment, offsetting support from softer international oil prices and reduced domestic fuel costs. The KSE-100 Index lost 491.32 points to settle at 177,382.56 points. Globally, US stock futures rose on Monday while authorities scrambled to shore up sliding stock markets in Asia , after a wipeout last week for the tech \u200band chip stocks at the centre of the AI boom. Investors are questioning whether vast \u200csums of mostly borrowed money spent building data centres to power AI tools will generate returns fast enough to repay lenders or big enough to justify some of the high stock prices. Last week\u2019s 10% drop in the Nasdaq was its \u200blargest weekly decline since pandemic panic gripped markets in March 2020 while the fall in \u200bTaiwan\u2019s benchmark was the biggest since 1990. Taiwan is home to the world\u2019s \u2060dominant advanced chipmakers and a critical link in the AI supply chain. On Monday, Nasdaq 100 futures bounced nearly \u200b3% in early trade and S P 500 futures rose by 2%, while Taiwan stocks steadied and South \u200bKorean shares fell about 4% to a 10-month trough before finding support. Meanwhile, the Pakistani rupee continued its marginal gain against the US dollar in the inter-bank market on Monday. The local unit closed the day at 276.50, a gain of Re0.01 against the greenback. Volume on the all-share index decreased to 551.45 million from 620.70 million recorded in the previous close. The value of shares declined to Rs22.50 billion from Rs22.60 billion in the previous session. WorldCall Telecom was the volume leader with 88.80 million shares, followed by Pervez Ahmed Co with 62.47 million shares, and TPL Life Insurance with 16.10 million shares. Shares of 496 companies were traded on Monday, of which 199 registered an increase, 270 recorded a fall, and 27 remained unchanged.",
     "url": "https://www.brecorder.com/news/40450317/psx-kse-100-settles-on-a-flat-note-amid-profit-taking",
     "published_at": "2026-11-23T18:37:47+05:00",
-    "minutes_offset": 61,
-    "time_ago": "1 hr ago",
+    "minutes_offset": 342,
+    "time_ago": "5 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Fertilizer & Agriculture, Technology & Telecom",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -151,8 +258,8 @@
     "summary": "TEHRAN: Iranian courts have demanded that the United States pay $290 billion in damages, a judiciary official said on Monday. \u201cWe have secured court rulings in domestic courts awarding $290 billion in damages against the Americans,\u201d said Hassan Abdolianpour, head of the judiciary\u2019s centre for lawyers, according to state television. He also said that several lawsuits have been filed against the Gulf Arab nations for \u201callowing their territory to be used by America to launch attacks against Iran\u201d. According to state TV, the damages cover US actions going back decades. The Middle East war began on February 28 when the United States and Israel launched a wave of strikes that killed Iran\u2019s supreme leader Ayatollah Ali Khamenei. Iran responded by launching missiles and drones at countries across the region saying it is targeting US-Israeli bases and assets in those countries. The Islamabad memorandum of understanding signed in June between the US and Iran, which aimed to pave the way to a peace deal, included a clause that would see Washington and its regional partners drawing up a plan with at least $300 billion \u201cfor the reconstruction and economic development\u201d of Iran. Moreover, Iran has been under crippling sanctions by the United States for decades mainly over its nuclear program.",
     "url": "https://www.brecorder.com/news/40450364/iran-seeks-290bn-in-damages-against-the-us",
     "published_at": "2026-11-23T18:15:18+05:00",
-    "minutes_offset": 84,
-    "time_ago": "1 hr ago",
+    "minutes_offset": 364,
+    "time_ago": "6 hrs ago",
     "sectors": "Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Oil & Gas / Energy",
@@ -170,6 +277,30 @@
     "is_live": true
   },
   {
+    "source": "The Express Tribune",
+    "category": "Sectoral Catalysts",
+    "market_domain": "Sectoral Catalysts",
+    "relevance_score": 0.82,
+    "title": "Govt cuts petrol by Rs3, keeps diesel unchanged for Nov 24",
+    "summary": "New petrol price is Rs319 while HSD is Rs357",
+    "url": "https://tribune.com.pk/story/2641912/govt-cuts-petrol-by-rs3-keeps-diesel-unchanged-for-nov-24",
+    "published_at": "2026-11-23T17:27:47+05:00",
+    "minutes_offset": 412,
+    "time_ago": "6 hrs ago",
+    "sectors": "Oil & Gas / Energy",
+    "sector_list": [
+      "Oil & Gas / Energy"
+    ],
+    "stocks": [
+      "KSE100"
+    ],
+    "sentiment": "NEUTRAL",
+    "sentiment_score": 0.05,
+    "confidence": 62,
+    "content_hash": "a93d22644728f043c76fdb99e98b14fe30fc2521453a09626210d12f2d46e988",
+    "is_live": true
+  },
+  {
     "source": "Business Recorder",
     "category": "Macro, SBP & Forex",
     "market_domain": "Macro, SBP & Forex",
@@ -178,8 +309,8 @@
     "summary": "Copper recovered after briefly dipping below the psychological $12,000 level on Monday as investors sought a floor for the metal after this month\u2019s AI-driven selloff, while lead slumped to a more than four-year low. Benchmark three-month copper on the London Metal Exchange was up 0.3% at $12,193.50 per metric ton as of 1111 GMT, after falling as much as 1.7% earlier in the session to $11,948, its lowest since March 24. Copper, used to build AI data centres, has shed almost 14% this month, caught in a sharp selloff as investors question whether returns from massive spending on the technology will materialise quickly enough. \u201cThe jury is still out as to whether we\u2019ve seen the bottom,\u201d said Marex senior base metals strategist Alastair Munro, noting that commodity trading advisors (CTAs) were still selling medium-term copper. The dollar eased off its highest in 19 months as traders pared bets that the US Federal Reserve could hike interest rates aggressively at its meeting next month. A weaker greenback makes dollar-denominated metals more affordable for holders of other currencies. In top copper consumer China, the physical market remains tight and stocks are low, although the Yangshan premium eased to $450 on Monday from a record $500 last week. There were 11,225 tons of copper warrant cancellations \u2014 or orders to remove metal from LME warehouses \u2014 in Asia on Friday, LME data showed. All that copper is set to flow to China, according to a trader and a warehousing manager. China is also set to receive shipments from the US. Elsewhere, aluminium added 0.4% to reach $2,836 a ton, with the cash LME aluminium contract last trading at a historical high premium of $360 per ton over the three-month forward. One entity holds 40% to 49% of the LME aluminium warrants, exacerbating the tightness. The rest of the complex was mixed. Zinc fell 0.4% to $3,487.50, nickel was flat at $15,425 and tin gained 0.4% to $40,910, while lead was down 0.6% at $1,835 after touching $1,834, its lowest since September 2022.",
     "url": "https://www.brecorder.com/news/40450362/copper-steadies-after-ai-rout-lead-hits-four-year-low",
     "published_at": "2026-11-23T17:15:19+05:00",
-    "minutes_offset": 143,
-    "time_ago": "2 hrs ago",
+    "minutes_offset": 424,
+    "time_ago": "7 hrs ago",
     "sectors": "Commercial Banks & Financials, Cement & Construction, Technology & Telecom",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -204,8 +335,8 @@
     "summary": "Sri Lankan shares closed lower on Monday, dragged down by healthcare and real estate stocks, extending losses after last week\u2019s surprise interest-rate hike. Data released after the close showed consumer inflation accelerated in October. The CSE All Share index settled down 0.6% at 21,242.52, falling for a second straight session after dropping 0.8% on Friday Sri Lanka\u2019s consumer prices climbed 8.5% year-on-year in October, after rising 8.1% in September Dilmah Ceylon Tea and Bansei Royal Resorts were the top percentage losers on the CSE All Share index, falling 10.9% and 10.2%, respectively Trading volume on the CSE All Share index fell to 46.5 million shares from 121.8 million in the previous session The equity market\u2019s turnover fell to 1.05 billion Sri Lankan rupees ($3.16 million) from 2.33 billion rupees in the previous session, according to exchange data Foreign investors were net buyers, purchasing stocks worth 63.6 million rupees, while domestic investors were net sellers, selling shares worth 1.02 billion rupees, the data showed.",
     "url": "https://www.brecorder.com/news/40450360/sri-lankan-shares-fall-for-second-session",
     "published_at": "2026-11-23T17:02:04+05:00",
-    "minutes_offset": 157,
-    "time_ago": "2 hrs ago",
+    "minutes_offset": 437,
+    "time_ago": "7 hrs ago",
     "sectors": "Commercial Banks & Financials, Cement & Construction, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -232,8 +363,8 @@
     "summary": "JAKARTA: Malaysian palm oil futures extended losses to a fifth straight session on Monday to their lowest level in nearly nine months, as weakness in Dalian and Chicago vegetable oils weighed on sentiment. The benchmark palm oil contract for February delivery on the Bursa Malaysia Derivatives Exchange lost 77 ringgit, or 1.83%, to 4,140 ringgit ($1,005.59) a metric ton, its lowest closing level since February 27. The contract fell 5.49% last week. \u201cBursa Malaysia crude palm oil futures extended last week\u2019s losing streak. The benchmark February contract came under further pressure after failing to sustain above the psychological 4,200 ringgit level, triggering additional technical selling,\u201d a Kuala Lumpur-based trader said. Market participants were waiting for further clues on Malaysia\u2019s palm oil supply outlook during November 1 to 20 from the Malaysian Palm Oil Association and Southern Peninsula Palm Oil Millers Association, the trader added. Exports of Malaysian palm oil products for November 1 to 20 likely fell about 10% from a month earlier, according to estimates by cargo surveyors Intertek Testing Services and AmSpec Agri Malaysia. Dalian\u2019s most-active soyoil contract fell 0.3%, while its palm oil contract shed 1.84%. Soyoil prices on the Chicago Board of Trade were down 1.22%. Palm oil tracks the price movements of rival edible oils, as it competes for a share of the global vegetable oils market. Oil prices fell slightly on Monday as investors focused on Middle East oil flows, with persistent shipping and refinery attacks in the Middle East offering support. Weaker crude oil prices made palm oil a less attractive option for biodiesel. Palm oil may revisit its November 10 low of 4,088 ringgit per ton, as it has broken a key support at 4,276 ringgit, according to Reuters technical analyst Wang Tao.",
     "url": "https://www.brecorder.com/news/40450351/palm-extends-losses-nears-9-month-low-on-weak-dalian-chicago-oils",
     "published_at": "2026-11-23T16:01:33+05:00",
-    "minutes_offset": 217,
-    "time_ago": "3 hrs ago",
+    "minutes_offset": 498,
+    "time_ago": "8 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -260,8 +391,8 @@
     "summary": "DUBAI: Iran will use all its tools to confront the US naval blockade, Iran\u2019s Foreign Ministry spokesperson Esmaeil Baghaei said in a weekly news conference on Monday. The US blockade on Iran-related oil exports was imposed on April 13, lifted in June after Washington reached a draft understanding with Tehran, then restored on July 14 after the agreement collapsed. \u201cWe will definitely not tolerate it (the blockade) and we will use all our tools to confront this US aggression,\u201d Baghaei said. \u201cThe naval blockade \u2026 is considered a military aggression,\u201d he added. \u201cIran has the right to use any available tool to defend itself in this regard.\u201d TankerTrackers.com said last week that a tanker was loading Iranian crude oil in the Gulf via ship-to-ship transfer and could become the first vessel to successfully export the country\u2019s crude since the US reimposed the blockade in July. Expanding on naval blockade, US military looks to restrict Iranian land commerce Baghaei said on Monday that reports about Iranian ships loading oil are \u201cspeculations\u201d. Visible Iranian crude exports decreased to near zero in recent months due to the blockade. Iran says it controls passage through the strategic Strait of Hormuz and will only reopen it when Washington meets its conditions including halting hostilities, lifting the blockade and waiving sanctions. \u201cIf the other side (the US) fulfils the related conditions we will be able to execute our commitments in the shortest time possible\u201d, Baghaei said, referring to the reopening of the Strait.",
     "url": "https://www.brecorder.com/news/40450349/iran-says-it-will-use-all-its-tools-to-confront-us-naval-blockade",
     "published_at": "2026-11-23T15:51:36+05:00",
-    "minutes_offset": 227,
-    "time_ago": "3 hrs ago",
+    "minutes_offset": 508,
+    "time_ago": "8 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -287,8 +418,8 @@
     "summary": "Indian shares fell on Monday as broad-based profit-taking set in after a four-week winning streak driven by renewed foreign inflows, easing oil prices and a global selloff in AI-linked stocks. The Nifty 50 fell 1.75% to 25,349.65 and the Sensex dropped 1.77% to 82,435.99, reversing early gains on weekly Nifty derivatives expiry. Fourteen of the 16 major sectors logged losses. The broader small-caps and mid-caps lost 0.7% and 1%, respectively. Banks, private banks, financials and state-owned lenders which had climbed between 18% and 22.5% over the past four weeks, dropped 2.4% to 3.3%, dragging the benchmarks. HDFC Bank, ICICI Bank and Reliance Industries lost 3.3%, 3.3% and 1.9%, respectively. Metals slid 3.7%, tracking weaker global metal prices and a stronger dollar as concerns over the AI outlook and US rate hikes weighed on sentiment. \u201cThe session\u2019s decline is largely profit-taking after the recent rally, compounded by positioning ahead of weekly Nifty derivatives expiry and Tuesday\u2019s market holiday,\u201d Aishvarya Dadheech, founder and chief investment officer at Fident Asset Management, said. \u201cIt is not unhealthy, strong rallies are naturally punctuated by bouts of intermittent consolidation.\u201d Despite the session\u2019s losses, the Nifty and Sensex are up 10% and 10.7% in November, powered by record monthly foreign inflows of $13 billion in Indian stocks. Indian markets are attracting foreign investors diversifying beyond the crowded global AI trade, supported by limited listed AI exposure, a revival in earnings growth, and steady economic momentum. MSCI\u2019s broadest index of Asia Pacific stocks outside Japan fell as the AI trade reversal continued Among stocks, APL Apollo Tubes tumbled 21.3%, its worst day since March 2020, after Tata Steel said it would buy a 26.4% stake in APL Apollo for $1.67 billion, a day after agreeing to sell its tubes and colour-coated steel business to the APL Apollo. Analysts said the drop in APL Apollo was driven by concerns over funding the acquisition of tubes and colour-coated steel business. Shriram Finance rose 2.5% after its inclusion in the Sensex, effective December 21. Trent fell 1.5% upon its removal from Sensex.",
     "url": "https://www.brecorder.com/news/40450348/financials-drag-indian-shares-down-on-profit-taking-after-four-week-rally",
     "published_at": "2026-11-23T15:34:16+05:00",
-    "minutes_offset": 244,
-    "time_ago": "4 hrs ago",
+    "minutes_offset": 525,
+    "time_ago": "8 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -315,8 +446,8 @@
     "summary": "MUMBAI: The Indian rupee on Monday snapped a five-session winning streak that had lifted it to a more than seven-month high, as dollar demand from large corporates picked up and support from a rally in domestic stocks faded on profit-taking. The Indian rupee closed at 92.91 per dollar, down 0.26% from its close at 92.67 in the previous session. While the South Asian currency had perked up to a high of 92.44 in early trading - its strongest level since April - it turned lower afterwards, with traders pointing to strong importer dollar demand, including from two large conglomerates. Weakness in local stocks also became a sentiment drag on the unit, with the benchmark Nifty 50 down nearly 2% after touching its highest level since February earlier in the day. Indian equities and the rupee have been regional outperformers in November so far as worries over crowded global AI trades drew over $10 billion of foreign investor money. Analysts and traders expect both stocks and currencies to cling to a positive bias in the near term as markets assess just how far the ongoing AI rout may extend. \u201cIn the near term, the Reserve Bank of India is likely to allow the INR to strengthen before rebuilding FX reserves. We see key support for USD/INR at 90.0\u201391.0,\u201d ANZ said in a note. Brokerages including Goldman Sachs, Citi, HSBC, TS Lombard and Bernstein have also turned more bullish on Indian stocks. Elsewhere, the dollar index eased off its highest in 19 months on Monday as traders pared bets that the Federal Reserve could deliver a larger-than-usual interest rate hike at its meeting next month.",
     "url": "https://www.brecorder.com/news/40450346/indian-rupee-retreats-with-stocks-as-rally-takes-a-breather-positive-bias-lingers",
     "published_at": "2026-11-23T15:27:56+05:00",
-    "minutes_offset": 251,
-    "time_ago": "4 hrs ago",
+    "minutes_offset": 531,
+    "time_ago": "8 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -340,8 +471,8 @@
     "summary": "ISLAMABAD: Pakistan\u2019s mobile phone import bill declined by 7.20 percent in dollar terms during the first four months (July-October) of current fiscal year 2026-27, falling to $598.147 million from $644.574 million in the same period last year. Official data revealed that during July-October fiscal year 2027, the cumulative mobile phone import bill fell to Rs166.205 billion in rupee term, down 8.74 percent from Rs182.117 billion in the corresponding period of the previous fiscal year. In October 2026, mobile phone imports increased by 26.54 percent month-on-month to $181.006 million, compared to $143.046 million in September. Imports registered around 25.21 percent higher than the $144.563 million recorded in October 2025. In rupee terms, the mobile phone import bill stood at Rs 50.222 billion in October, up 26.42% from Rs39.725 billion in September. On a year-on-year basis, it increased by 23.39 percent from Rs40.702 billion. Pakistan\u2019s demand for telecom infrastructure remained strong during the period under review, with imports of telecom equipment increasing 7.30 percent to $932.753 million during July-October 2026, compared to $869.269 million in the corresponding period of last year. In rupee terms, telecom equipment imports rose 5.59 percent to Rs259.330 billion during the first four months of the current fiscal year, compared to Rs245.595 billion during the same period of last year. The increase in telecom equipment imports comes amid continued investment in the country\u2019s telecom infrastructure, including network expansion and preparations for the rollout of next-generation mobile services. On a year-on-year basis, telecom equipment imports increased 38.43 percent to $281.615 million in October 2026 from $204.439 million in August 2025. On a month-on-month basis, telecom equipment imports increased by 28.35 percent in October 2026 compared to $219.411 million in September 2026. Pakistan\u2019s local mobile phone manufacturing and assembly plants produced 23.03 million handsets during January-October 2026, almost six times the 3.85 million units imported commercially during the same period, reflecting the growing contribution of domestic production to meeting the country\u2019s mobile phone demand. The production figures indicate a significant shift towards locally assembled devices, with manufacturers producing substantially more handsets than the volume entering the country through commercial imports. According to official data, local manufacturers assembled 2.95 million mobile phones in October 2026, compared with commercial imports of around one million units during the month. Of the 23.03 million locally assembled handsets during the first 10 months of 2026, approximately 9.62 million were smartphones, while around 13 million were 2G handsets, indicating that conventional mobile phones continue to account for a substantial share of domestic production. VGO TEL has emerged as Pakistan\u2019s leading locally assembled mobile phone brand during January-October 2026, overtaking Infinix, which had dominated the market in 2024 and 2025, according to brand-wise production data. VGO TEL recorded local assembly/manufacturing of 3.50 million mobile devices during the first ten months of 2026, followed by Infinix at 2.27 million and itel at 2.03 million, reflecting a significant shift in the ranking of leading mobile phone brands. TECNO ranked fourth with 1.38 million units, followed by Nokia at 1.28 million, Samsung at 1.20 million and vivo at 1.17 million. Club Mobile, Q Mobile and E-TACHI completed the top ten with 0.93 million, 0.77 million and 0.76 million units, respectively. The latest figures indicate a notable change in the competitive landscape of Pakistan\u2019s local mobile phone assembly industry, with VGO TEL consolidating its position at the top. In 2025, Infinix had led the market with 3.65 million units, narrowly ahead of VGO TEL at 3.57 million. vivo stood third with 2.80 million units, followed by itel at 2.34 million. However, VGO TEL\u2019s assembly volume of 3.50 million units in just ten months of 2026 has almost matched its entire 2025 output, indicating sustained momentum in its local manufacturing operations. Infinix, meanwhile, recorded 2.27 million units during January-October 2026, compared with 3.65 million in the whole of 2025. The brand-wise ranking also shows Nokia\u2019s re-emergence among the top ten locally assembled brands, with 1.28 million units during January-October 2026, while Club Mobile and E-TACHI also featured in the latest list.",
     "url": "https://www.brecorder.com/news/40450341/pakistans-mobile-phone-import-bill-falls-72-in-first-four-months-of-fy27",
     "published_at": "2026-11-23T13:13:45+05:00",
-    "minutes_offset": 385,
-    "time_ago": "6 hrs ago",
+    "minutes_offset": 666,
+    "time_ago": "11 hrs ago",
     "sectors": "Commercial Banks & Financials, Cement & Construction, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -367,8 +498,8 @@
     "summary": "Baluchistan Wheels Ltd has signed an agreement with Reon Energy Ltd for the supply and installation of a 1 megawatt-peak (MWp) solar photovoltaic system at its plant in Hub, Balochistan. The listed company disclosed the development in a notice to the Pakistan Stock Exchange (PSX) on Monday. \u201cThis is to inform that Baluchistan Wheels Limited has signed an agreement with Reon Energy Limited, 3rd Floor, Dawood Centre, MT Khan Road, Karachi, for the supply and erection of a 1 MWp solar PV system at our plant located in Hub, Balochistan. \u201cThe project is expected to start power generation in April, 2027,\u201d read the notice. Masood Textile successfully operationalizes 6.2 MW solar PV capacity, plans to expand to 10 MW Solar photovoltaic (PV) technology is a clean, cheap, and environmentally friendly method of generating electricity, and it is rapidly emerging as a leading energy source globally and in Pakistan. The total installed capacity of solar PV panels across Pakistan reached 33 gigawatts by October 2025. The market is expected to grow at a Compound Annual Growth Rate (CAGR) of 2.5% from 2022 to 2027. Baluchistan Wheels Limited was incorporated in Pakistan as a public limited company in 1980. It was established with the technical collaboration of GKN Sankey Limited, UK, and is located in Hub, Baluchistan. The company\u2019s principal activity is the manufacturing and sale of automotive wheel rims for cars, buses, trucks, tractors, and mini-commercial vehicles. BWHL has an annual production capacity of approximately 2.5 million wheels. The future outlook for the company suggests potential challenges from higher fuel prices, a reversal of the monetary easing cycle, and supply chain disruptions stemming from the Middle East crisis, which could negatively impact automobile sales and, consequently, BWHL\u2019s sales.",
     "url": "https://www.brecorder.com/news/40450337/baluchistan-wheels-to-install-1mw-solar-at-hub-plant",
     "published_at": "2026-11-23T12:33:55+05:00",
-    "minutes_offset": 425,
-    "time_ago": "7 hrs ago",
+    "minutes_offset": 705,
+    "time_ago": "11 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Power & Utilities, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -396,8 +527,8 @@
     "summary": "NEW DELHI: Nepal\u2019s Prime Minister Balendra Shah was given the red-carpet treatment Monday, as he was greeted by Indian counterpart Narendra Modi ahead of talks on economic and energy ties. The rapper-turned-politician, who came to power following a wave of youth-led anti-corruption protests in September 2025, is on his first trip to a neighbouring country since taking office in March. Shah, 36, wearing his trademark sunglasses and dressed in black, gripped the hand of Modi, 76, dressed all in white. Nepal, a landlocked Himalayan nation of 30 million people, has long had to balance its relations with its two giant neighbours India and China. India is Nepal\u2019s largest trading partner, accounting for more than 60 percent of its imports, worth $8.6 billion, while China accounts for 13 percent, or $1.8 billion, according to World Bank figures. Shah was given a military honour guard parade at the presidential palace in New Delhi. India\u2019s foreign ministry has said Shah\u2019s visit will provide an opportunity to \u201cfurther strengthen\u201d ties between New Delhi and Kathmandu Shah arrived in India on Sunday and met Foreign Minister Subrahmanyam Jaishankar to discuss \u201ctrade, transit commerce, energy\u201d, Nepal\u2019s foreign ministry said. Unlike his predecessors, Shah had initially refrained from foreign visits since becoming prime minister. His first overseas trip was to New York in September, where he addressed the United Nations General Assembly as Nepal reeled from a deadly tsunami-like flood, triggered by a high-altitude glacial mountain collapse, that killed more than 1,400 people and left 5,000 missing. Nepal, a largely rural country that contributes little to global greenhouse gas emissions, estimates reconstruction will cost $4.78 billion.",
     "url": "https://www.brecorder.com/news/40450336/nepal-pm-in-india-for-economic-energy-talks",
     "published_at": "2026-11-23T12:28:06+05:00",
-    "minutes_offset": 431,
-    "time_ago": "7 hrs ago",
+    "minutes_offset": 711,
+    "time_ago": "11 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -417,34 +548,6 @@
     "is_live": true
   },
   {
-    "source": "Dawn",
-    "category": "Macro, SBP & Forex",
-    "market_domain": "Macro, SBP & Forex",
-    "relevance_score": 0.88,
-    "title": "ADB invests in Pakistan-based B2B fintech company Neem",
-    "summary": "ISLAMABAD: The Asian Development Bank (ADB) on Monday said it invested an undisclosed amount in Neem, a Pakistan-based B2B fintech company that helps businesses receive, manage, and pay out money digitally. In a statement, the Manila-based lending agency said its investment will flow through ADB Ventures, the venture capital arm of the ADB. The seed investment will support Neem\u2019s product development, help expand its team, and accelerate the onboarding of enterprise and merchant clients across Pakistan, the ADB said. Pakistan has made strong progress in digitising consumer payments , with the State Bank of Pakistan (SBP)\u2019s instant payment system, Raast, and mobile wallets bringing millions of people onto digital rails. Business payments, however, have not kept pace. According to SBP, an estimated 71 per cent of retail transaction value is still settled in cash, and companies looking to go digital must integrate separately with banks, wallets, payroll providers and reconciliation tools, a process that can be slow, costly, and hard to scale. Neem aims to close this gap by giving businesses a single platform to manage how money comes in, how it is tracked, and how it is paid out. Its API-first system combines collections, disbursements, a programmable ledger and finance workflows, and connects directly with a company\u2019s existing operating systems to automate settlement and reconciliation in real time. Neem currently serves more than 70 enterprise clients across logistics, utilities, insurance, manufacturing and retail. \u201cPakistan is laying a strong foundation for digital payments, and the next step is ensuring that businesses of all sizes can fully benefit from this progress,\u201d said Emma Fan, ADB Country Director for Pakistan. \u201cNeem is helping enterprises move away from cash and fragmented systems toward payment solutions that are faster, more transparent and easier to manage.\u201d The impact extends well beyond the enterprises Neem serves directly. As businesses digitise their payments, the suppliers, small merchants and gig workers they pay are brought into the formal financial system. Neem\u2019s solutions are built to meet the payment needs of businesses of every size, including women-owned businesses and micro-entrepreneurs, so access to modern financial infrastructure is not limited to large enterprises. As part of its lending portfolio, Neem also gives employees responsible access to wages they have already earned. The offering focuses on blue-collar workers in industries that employ large workforces across Pakistan and helps reduce reliance on informal borrowing. ADB Ventures invests in early-stage technology companies building solutions that address the most pressing challenges across Asia and the Pacific, with a focus on sectors including financial technology, agricultural technology, climate resilience and inclusive growth.",
-    "url": "https://www.dawn.com/news/2046518/adb-invests-in-pakistan-based-b2b-fintech-company-neem",
-    "published_at": "2026-11-23T12:12:17+05:00",
-    "minutes_offset": 447,
-    "time_ago": "7 hrs ago",
-    "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Automobile Assemblers",
-    "sector_list": [
-      "Commercial Banks & Financials",
-      "Oil & Gas / Energy",
-      "Cement & Construction",
-      "Technology & Telecom",
-      "Automobile Assemblers"
-    ],
-    "stocks": [
-      "KSE100"
-    ],
-    "sentiment": "NEUTRAL",
-    "sentiment_score": 0.0,
-    "confidence": 60,
-    "content_hash": "704e8415ee481572ea628000d064b7e71ac5247ca11b1a1b3ae1dbabeec79b7e",
-    "is_live": true
-  },
-  {
     "source": "Business Recorder",
     "category": "Macro, SBP & Forex",
     "market_domain": "Macro, SBP & Forex",
@@ -453,8 +556,8 @@
     "summary": "JOHANNESBURG: The South African rand strengthened on Monday, supported by firmer commodity prices and \u200ba weaker US dollar, which came under \u200cpressure after a Federal Reserve Governor said that the central bank\u2019s current policy rate was not high enough \u200bto curb inflation. The rand traded at \u200b17.4325 against the dollar as of 0634 GMT, \u2060about 0.9% up from its previous close. The \u200bdollar was softer after Fed Governor Lisa Cook made \u200ba case for more rate hikes on Friday, saying the Fed\u2019s current policy rate was not high enough \u200bto deal with inflation levels she viewed with \u201cgreat \u200bconcern\u201d. Gold, South Africa\u2019s key export, regained some ground on Monday \u200cafter \u2060falling to a 14-month low last week, while platinum gained 1.2%. \u201cThe big number is on Wednesday when PCE inflation data in the US \u200bis tabled\u2026 \u200bA softer \u2060or harder number will certainly push the USD this week, one way \u200bor the other, although we have \u200bseen \u2060a very sizeable move in the ZAR,\u201d said Adam Phillips, treasury specialist at Umkhulu Treasury. South Africa\u2019s \u2060benchmark 2035 \u200bgovernment bond was firmer \u200bin early deals, as the yield fell 7.5 basis points to \u200b8.63%.",
     "url": "https://www.brecorder.com/news/40450333/south-african-rand-gains-as-commodity-prices-rise-and-dollar-weakens",
     "published_at": "2026-11-23T12:04:20+05:00",
-    "minutes_offset": 454,
-    "time_ago": "7 hrs ago",
+    "minutes_offset": 735,
+    "time_ago": "12 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -479,8 +582,8 @@
     "summary": "The Securities and Exchange Commission of Pakistan (SECP) has registered two new Real Estate Investment Trust schemes, \u2018ATMT Dual REIT Series 1\u2019 and \u2018Imperium Tower REIT Scheme\u2019, bringing the country\u2019s total to 31. According to a statement, ATMT Dual REIT Series 1 is a hybrid scheme involving both property development and rental income in Islamabad. The Imperium Tower REIT Scheme is a rental scheme that invests in commercial real estate in Lahore through a Special Purpose Vehicle (SPV). With this addition, Pakistan\u2019s REIT sector now comprises 31 registered schemes and 43 licensed REIT Management Companies. Of these, seven are listed on the stock exchange, while 21 are Shariah-compliant. As of 30 September 2026, the sector\u2019s total assets stood at Rs275.85 billion. SECP registers three new REIT schemes in January 2026 \u201cREIT schemes are an effective means of providing organised investment and new opportunities in the real estate sector,\u201d said Dr Kabir Ahmed Sidhu, SECP Chairman. He reiterated that the SECP will continue to promote the sector through a regulatory framework based on transparency, best governance, and investor protection.",
     "url": "https://www.brecorder.com/news/40450332/secp-registers-two-new-reit-schemes",
     "published_at": "2026-11-23T12:02:48+05:00",
-    "minutes_offset": 456,
-    "time_ago": "7 hrs ago",
+    "minutes_offset": 737,
+    "time_ago": "12 hrs ago",
     "sectors": "Cement & Construction, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Cement & Construction",
@@ -505,8 +608,8 @@
     "summary": "SEOUL: South Korean shares fell roughly 3% on Monday as a government pledge to deploy market stabilisation funds failed to ease concerns over the AI trade and a broader technology selloff. The benchmark KOSPI was down 132.98 points, or 2.73%, at 4,736.98 by 0034 GMT, hovering at the lowest level since January. On Sunday, authorities said they would deploy market stabilisation funds immediately if conditions worsened, after the South Korean benchmark index tumbled to a 10-month low last week. Shares of chipmaker Samsung Electronics fell 3.44%, while peer SK Hynix lost 2.16%. Among other index heavyweights, battery maker LG Energy Solution slid 1.00%, while Hyundai Motor and sister automaker Kia Corp were down 3.14% and 2.95%, respectively. The muted response to Seoul\u2019s policy rollout suggested investors remain more concerned about the outlook for global technology stocks than local efforts to shore up sentiment. The sharp selloff on Monday underscores how rapidly changes in Wall Street sentiment toward AI-related spending can ripple through Asia\u2019s technology supply chain. Investors have increasingly questioned whether massive AI investments will generate returns quickly enough to justify the costs. The market breadth remained negative, with 810 of the 896 traded issues declining against only 68 advancers. The benchmark bond yield held flat in early trading as investors weighed domestic policy interventions against global equity headwinds.",
     "url": "https://www.brecorder.com/news/40450330/south-korean-shares-slump-nearly-3-on-ai-driven-tech-selloff-despite-policy-pledge",
     "published_at": "2026-11-23T11:55:49+05:00",
-    "minutes_offset": 463,
-    "time_ago": "7 hrs ago",
+    "minutes_offset": 743,
+    "time_ago": "12 hrs ago",
     "sectors": "Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Oil & Gas / Energy",
@@ -532,8 +635,8 @@
     "summary": "Iron ore prices slid on Monday , dragged down by persistently falling demand and shrinking steel margins in top consumer China. The most-traded iron ore contract on China\u2019s Dalian Commodity Exchange fell 0.69% to 651.5 yuan ($97.57) a metric ton, as of 0153 GMT. By 0143 GMT, the benchmark December iron ore on the Singapore Exchange was 0.25% lower at $88.25 a ton. The contract has stayed well below a key psychological level of $90 for five straight sessions. Demand for the key steelmaking ingredient remained weak as thinner steel margins and lacklustre steel demand curbed the restocking appetite for feedstocks. The average daily hot metal output, a gauge of iron ore demand, slipped for six consecutive weeks, down 0.3% from the week before to an eight-month low at 2.3 million tons as of November 19, data from consultancy Mysteel showed. Meanwhile, only around 10% of Chinese steelmakers were operating at a profit as of November 19, versus 38% in the same period a year before, according to Mysteel data. However, analysts at broker Yongan Futures said: \u201cOre prices will likely bottom out following a wave of steep falls, given that its valuation has stayed relatively low.\u201d Coking coal and coke, other steelmaking ingredients, dropped 0.86% and 0.15%, respectively. Steel benchmarks on the Shanghai Futures Exchange were broadly weaker. Rebar shed 0.63%, hot-rolled coil slipped 0.83% and stainless steel lost 0.84%.",
     "url": "https://www.brecorder.com/news/40450329/iron-ore-slides-on-weakening-china-demand-falling-steel-margins",
     "published_at": "2026-11-23T11:53:07+05:00",
-    "minutes_offset": 466,
-    "time_ago": "7 hrs ago",
+    "minutes_offset": 746,
+    "time_ago": "12 hrs ago",
     "sectors": "Oil & Gas / Energy, Technology & Telecom",
     "sector_list": [
       "Oil & Gas / Energy",
@@ -557,8 +660,8 @@
     "summary": "SYDNEY: The Australian dollar bounced on Monday after nine consecutive sessions of losses, drawing support from gains in Wall Street futures, while the kiwi steadied above a 17-year low, though both currencies remained vulnerable to renewed selling pressure. The Aussie rose 0.4% to $0.6645 after tumbling 2.3% last week to as low as $0.6609, its weakest level since December 22. The decline erased all of its 2026 gains, leaving it down nearly 9% from the four-year high in May. \u201cIn the first half of this year, the story for FX was just buy the high yielders because they\u2019re getting even higher yield,\u201d said Ben Jarmen, chief economist for Australia and NZ at JPMorgan. \u201cWe\u2019ve started to see higher rates have started to crack the high yielding currencies because it\u2019s starting to become \u2018bad hikes\u2019.\u201d \u201cThey\u2019re the kind of hikes which reflect problematic inflation and it\u2019s making a growth downturn worse. It\u2019s eroding the outlook to where interest rates will be next year. And so Aussie\u2019s been going as the poster child for that.\u201c After five interest-rate hikes this year lifted the cash rate to an 18-year high of 4.85%, markets are betting the Reserve Bank of Australia is done tightening after the unemployment rate jumped to a five-year high of 4.9%. A rate cut in August is now fully priced in, with investors expecting a total of 50 basis points of easing by year-end. The sharp selloff in tech stocks have also hit the risk-sensitive Aussie hard, while declines in gold, copper and iron ore prices among Australia\u2019s key exports added to the pressure. The kiwi has held up better than the Aussie, though its lower interest-rate backdrop meant it started from a much weaker position. The currency rose 0.2% to $0.5479 on Monday after skidding 0.9% last week to a 17-year low of $0.5464. Technical support remains fragile around the COVID-era low of $0.5469. Data showed retail sales jumped 2.2% in the third quarter, well above expectations and signalling a sharp recovery in consumer spending that has improved the economic outlook. Swaps now imply an 80% probability that the Reserve Bank of New Zealand will raise interest rates by a quarter percentage point to 3%, with 90 basis points of tightening priced in by the end of next year. \u201cThe relative policy story is turning more supportive for the NZD, with the RBNZ signalling that tighter policy will likely be required,\u201d analysts at OCBC said in a note. \u201cLower energy prices should also offer greater terms-of-trade relief to New Zealand than Australia, adding to the case for some further unwinding of AUDNZD gains.\u201d The Aussie rebounded 0.2% to NZ$1.2123, after losing 1.3% last week to hit the lowest since late August. It is down nearly 4% from its 13-year peak of $1.2601 in October.",
     "url": "https://www.brecorder.com/news/40450328/australia-nz-dollars-track-wall-street-futures-higher-but-risks-linger",
     "published_at": "2026-11-23T11:42:24+05:00",
-    "minutes_offset": 476,
-    "time_ago": "7 hrs ago",
+    "minutes_offset": 757,
+    "time_ago": "12 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -583,8 +686,8 @@
     "summary": "ANTALYA: As the COP31 climate conference drifted into what proved to be record overtime, a negotiator from a small island state complained that a promised meeting with the talks\u2019 Turkish and Australian presidents had been cancelled yet again. Saudi officials, meanwhile, had regular access, allowing them disproportionate influence at the Antalya conference, according to negotiators from Europe, small island states, Latin America, Asia and Africa. Riyadh was at the forefront of resisting language on reducing reliance on fossil fuels, the negotiators said, adding that was chiefly why a political agreement could not be reached for the first time since 2009. The European Union , several small island states, and other nations particularly vulnerable to climate change said they could not accept a text that failed to mention the oil, gas, and coal that scientists say drive global warming. \u201cThis COP, I believe, was hijacked by some oil states,\u201d Ireland\u2019s climate minister Darragh O\u2019Brien told Reuters on behalf of the European Union when asked about Saudi Arabia\u2019s role in the negotiations. The Turkish COP presidency said in a statement no group or country was given \u201cpreferential treatment\u201d. Representatives for Saudi Arabia and Australia did not immediately comment for this story. Saudi Arabia and fellow members of the Organization of the Petroleum Exporting Countries have long opposed climate language targeting fossil fuels, saying they need to be part of the global energy mix for the foreseeable future. Fossil fuels were explicitly mentioned in texts from previous COPs in 2021 in Glasgow and 2023 in Dubai. But several negotiators said Riyadh\u2019s hand was strengthened at Antalya by the absence of active US engagement at COP31 and the lack of close US-China coordination that has helped broker compromises at previous COPs. \u201cInstead of having one or two major players helping define the boundaries of the discussion, those boundaries have become less clear,\u201d Singapore Environment Minister Grace Fu said. LOW Expectations from the outset COP31 began with modest expectations. Host Turkey was pushing a pledge to boost global electrification, and promising to emphasize implementation of past climate deals meant to help the planet avoid the worst consequences of global warming. But divisions deepened after the Turkish presidency released a revised draft cover text that omitted any reference to fossil fuels. As countries spent the second week of the talks trying to forge consensus around the wide range of options, delegates and observers said Saudi Arabia kept a fixed position: the text must not mention fossil fuels, and it should include language boosting carbon capture technologies that can reduce their emissions. One delegate from an Asian country involved in the talks said Riyadh framed the positions as non-negotiable, even existential. Saudi Arabia was not the only side unwilling to compromise, however. The European Union also hardened its position. When asked how talks were going on Saturday, EU Climate Commissioner Wopke Hoekstra said: \u201cIt\u2019s either going to be a good deal or it\u2019s going to be no deal.\u201d Germany convened meetings with small island states and other members of the High Ambition Coalition, which groups vulnerable nations, African countries and developed countries, including Singapore and Canada. Together they produced a letter, backed by around 130 countries, that said any deal at Antalya must include mention of transitioning away from fossil fuels, and sent it to the presidency. Around the same time, and as Saturday slipped into Sunday, Saudi, Chinese and Russian officials frequently visited the presidency\u2019s offices, even as representatives from other groups struggled to get meetings, delegates told Reuters. An angry reaction to sunday\u2019s collapse When the revised text finally emerged early on Sunday, many countries reacted angrily. The text largely ignored the coalition letter: it still had no mention of fossil fuels and kept strong language promoting carbon capture. \u201cIt seems like we are negotiating with the Saudis,\u201d Maina Talia, Tuvalu\u2019s climate minister, said at the time. As Sunday wore on, negotiators openly discussed the possibility that the talks could collapse without achieving a political statement. Delegates were leaving Antalya to catch flights. Countries race to secure COP31 deal after fossil fuel row Time was running out. After the closing plenary started on Sunday afternoon in Antalya, COP31 president Murat Kurum said he could see there was no agreement and confirmed he would not advance any new text. Some negotiators were left with the feeling the producers of the fossil fuels that have contributed to climate change wielded more power than those who want to accelerate the transition to a low-carbon world. \u201cIt seems like when fossil fuels cannot be mentioned in the cover text, then somehow the oil countries have a larger voice at this COP,\u201d said Danish Climate Minister Samira Nawa.",
     "url": "https://www.brecorder.com/news/40450326/saudi-arabias-influence-loomed-large-over-failed-cop31-deal",
     "published_at": "2026-11-23T11:35:18+05:00",
-    "minutes_offset": 484,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 764,
+    "time_ago": "12 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -610,8 +713,8 @@
     "summary": "SEJONG: South Korea reiterated plans on Monday to stabilise its stock market if needed, as the KOSPI plummeted 5% and Finance Minister Lee Hyoung-il projected solid economic growth next year. The benchmark index extended declines as concerns over the AI trade and a broader technology selloff overwhelmed the government\u2019s assurances that stabilisation funds would be deployed immediately if conditions worsened. \u201cGiven the high impact of external uncertainties, volatility in our stock market has expanded significantly, which is why we addressed the issue. The message we delivered yesterday is that we will decide whether to activate measures depending on market conditions,\u201c Lee said at a press conference in Sejong. \u201cAccordingly, we are preparing so that necessary steps tailored to the situation will be implemented at an appropriate time.\u201d On Sunday, the authorities said they would deploy market stabilisation funds immediately if conditions deteriorated, after the South Korean benchmark index tumbled to a 10-month low last week. Lee said Asia\u2019s fourth-largest economy was maintaining strong momentum and could achieve growth in the upper-3% range if present trends continued. Despite the upbeat baseline outlook, Lee warned that external risks remained severe, citing regulatory uncertainty surrounding the artificial intelligence industry, geopolitical instability and rising global interest rates. He cautioned that volatility in the semiconductor sector could spill over and amplify broader macroeconomic swings. Asked whether South Korea could revise rules related to short-selling, Lee said the government\u2019s plan was to place greater emphasis on cracking down on illegal short-selling and strengthening surveillance against unfair trading rather than pursuing additional deregulation. South Korea imposed a blanket short-selling ban in late 2023 to curb market volatility and illegal trading, lifting the 17-month prohibition in March 2025 after launching a centralised detection system.",
     "url": "https://www.brecorder.com/news/40450324/south-korea-vows-to-stabilise-stock-market-after-kospi-drops-5",
     "published_at": "2026-11-23T11:23:07+05:00",
-    "minutes_offset": 496,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 776,
+    "time_ago": "12 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -637,8 +740,8 @@
     "summary": "Gold regained some ground on Monday after falling to a 14-month low last week, as investors weighed Federal Reserve commentary and looked to upcoming US inflation data for fresh clues on the trajectory of interest rates. Spot gold climbed 2% to $3,603.77 per ounce by 0332 GMT. Bullion declined about 9% last week, its steepest weekly decline since March. US gold futures for December delivery gained 2.5% to $3,603.20. \u201cThe sell-off in tech stocks and the expectations of weaker economic activity because of the weaker AI boom has led the markets to reprice the path forward for US interest rates which has provided gold with some fundamental support,\u201d said Kyle Rodda. US stock futures rose on Monday while authorities scrambled to shore up sliding stock markets in Asia, after a wipeout last week for the tech and chip stocks at the centre of the AI boom. Markets are currently pricing in a 93% chance of an interest rate hike at the central bank\u2019s policy meeting in December, down from about a 100% probability last week, according to CME\u2019s FedWatch tool. Lower odds of higher interest rates reduce the opportunity cost of holding bullion, enhancing the appeal of the non-yielding asset. \u201cDespite a modest rebound in early trading today, we still need to be cautious to call a bottom in gold. We also cannot rule out further forced liquidation if volatility in equity markets persists,\u201c said Dilin Wu, research strategist at Pepperstone. Meanwhile, Fed Governor Lisa Cook made a case on Friday for more interest rate hikes, saying the US central bank\u2019s current policy rate was not high enough to deal with inflation levels she viewed with \u201cgreat concern.\u201d Market participants now await the US Personal Consumption Expenditures data due on Wednesday, a key gauge closely watched by the central bank as it targets a 2% inflation rate. Among other metals, spot silver climbed 2.4% to $42.15 per ounce, platinum gained 0.8% to $1,309.86 and palladium rose 0.2% to $894.58.",
     "url": "https://www.brecorder.com/news/40450321/gold-rises-from-14-month-low-as-markets-await-us-inflation-data",
     "published_at": "2026-11-23T11:13:21+05:00",
-    "minutes_offset": 505,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 786,
+    "time_ago": "13 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -663,8 +766,8 @@
     "summary": "SHANGHAI: China\u2019s share benchmark hit 16-month lows on Monday , led by tech stocks, as moves to ease margin trading requirements failed to reassure investors rattled by a deepening selloff in global AI stocks, fresh US chip curbs and a stuttering domestic economy. Friday\u2019s Wall Street slump also dampened sentiment across Asia, while the prospect of additional US interest rate hikes threatened to tighten global liquidity. The yuan steadied, though China\u2019s corporate bond market remained under pressure after weeks of volatility. Measures unveiled over the weekend to support the market \u2014 including easing requirements for margin financing \u2014 are \u201cinadequate\u201d against the backdrop of a global stock selloff, said Wang Yapei, fund manager at Zijie Private Fund. \u201cThe bearish stock market is eroding people\u2019s wealth and curbing consumption.\u201d The benchmark Shanghai Composite Index fell 1% in morning trade, piercing the key 3,500-point level and hitting the lowest since early July 2025. The blue-chip CSI300 Index lost 0.6% while Hong Kong\u2019s Hang Seng Index declined as much as 1.8% to the lowest level in 19 months. China\u2019s semiconductor industry index slumped 5% following Friday\u2019s Wall Street tumble as a global selloff in chip and AI stocks deepened. Chip curbs Adding to the pressure, President Donald Trump said on Friday the US would penalise American companies that build data centers overseas, in Washington\u2019s latest move to restrict Chinese access to advanced US chips. Trump\u2019s threat \u201cfurther hit investor confidence in the global build-out of computing power at a time of closer scrutiny over AI expenditure,\u201d said Yuan Yuwei, hedge fund manager at Trinity Synergy Investments. Recent US moves to close loopholes allowing China access to high-powered US chips \u2014 including restrictions on advanced AI chip exports to several Southeast Asian countries \u2014 have also pounded shares of Chinese AI companies hungry for computing power. Hong Kong\u2019s Hang Seng Tech Index, which includes cloud service providers Alibaba and Tencent, as well as AI model developers and MiniMax , hit 26-month lows on Monday and is on track for a nine-day losing streak. Wu Qidi, director of Yuanda Information Securities Research Institute, said higher US Treasury yields had also knocked down China and Hong Kong tech stocks. \u201cThe recent slide in Hang Seng Tech was partly driven by money flowing back to the United States.\u201d Yuan steady, bonds under pressure Prospects of further US rate hikes have bolstered the greenback, with the dollar index hovering near a 20-month high on Monday. China\u2019s onshore yuan was steady on Monday, changing hands around 6.6743 per dollar at midday. The currency has gained nearly 5% this year against the dollar. Guotai Junan Futures said upward momentum in the yuan had been weakened by the stock market fall. \u201cThe continuous weakness in Chinese stocks has dimmed the appeal of yuan assets\u201d and triggered capital outflows. In the corporate bond market, signs of financial stress in state-owned developer Huafa Group, which triggered market volatility in late October, continued to keep investors on edge. China\u2019s bond exchange-traded funds (ETFs) remained under selling pressure on Monday, following weeks of turmoil.",
     "url": "https://www.brecorder.com/news/40450319/china-stocks-hit-16-month-low-as-us-chip-curbs-rout-in-ai-shares-sour-mood",
     "published_at": "2026-11-23T11:04:17+05:00",
-    "minutes_offset": 514,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 795,
+    "time_ago": "13 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -690,8 +793,8 @@
     "summary": "MUMBAI: Indian government bonds turned lower on Monday, unable to hold on to opening gains triggered by a US Treasury rally, as traders booked profits after last week\u2019s run, and as the rupee plunged sharply. The benchmark 6.94% 2036 bond yield was at 7.2185% as of 10:30 a.m. IST, after closing at 7.1868% on Friday. Earlier in the day, it had hit a low of 7.1678%. Indian debt markets will be closed on Tuesday for a local holiday. Last week, the 10-year bond yield had dropped 12 basis points, mainly tracking lower US yields and a rally in the rupee against the US dollar. \u201cBond bulls had already turned cautious as benchmark yield neared the 7.15% handle, but the reversal in rupee allowed profit booking to take over, pushing yield above 7.20%,\u201d a trader with a primary dealership said. The Indian rupee fell sharply and was on its way to touch the 93 per US dollar mark after briefly rising above 92.50 briefly and after closing at 92.67 on Friday. Bonds started the day with gains after US Treasury yields tumbled on Friday as investors sought safety from equities, with the benchmark 10-year yield posting its biggest weekly drop since early April 2025. The 10-year yield hovered around 4.90% in Asian trading, amid growth expectations of a more measured Fed stance in December also eased fears of an outsized rate hike. Brent crude held near $92 a barrel, supported by concerns over escalating US-Iran tensions and positioning ahead of Thursday\u2019s Thanksgiving holiday. Persistently high oil prices pose risks for major importer India, threatening to widen its current account deficit, weaken the rupee and fuel inflation. Investors will now focus on the Reserve Bank of India\u2019s policy decision due on December 4, where a majority of economists surveyed by Reuters expect the central bank to raise the repo rate by 25 basis points.",
     "url": "https://www.brecorder.com/news/40450318/india-bonds-give-up-marginal-opening-gains-as-profit-booking-takes-over",
     "published_at": "2026-11-23T10:54:47+05:00",
-    "minutes_offset": 524,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 805,
+    "time_ago": "13 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -709,33 +812,6 @@
     "is_live": true
   },
   {
-    "source": "Dawn",
-    "category": "Macro, SBP & Forex",
-    "market_domain": "Macro, SBP & Forex",
-    "relevance_score": 0.88,
-    "title": "Any talks with India on terrorism must be 'evidence-based', says Musadik Malik",
-    "summary": "Federal minister Musadik Malik said on Sunday that any dialogue between Pakistan and India on terrorism must be \u201cbased on evidence\u201d. Malik is in New Delhi on a three-day trip to attend the SCO Civilisational Dialogue Forum, making him the first Pakistani minister to visit the neighbour since former foreign minister Bilawal Bhutto-Zardari attended an SCO meeting in May 2023. Pakistan has repeatedly offered to hold talks with India to resolve outstanding disputes, including the water issue. In video clips shared by India\u2019s ANI news agency on Sunday, Malik responded to queries from Indian media and stressed that he had repeatedly presented Pakistan\u2019s stance before the reporters. \u201cI am giving you a stable response that whenever discussions take place, they will be based on evidence, and they will certainly happen,\u201d he affirmed, saying if New Delhi wanted a \u201clasting solution\u201d. \u201cYou must also have some issues, [though] our issues are much greater than yours, and we also need a lot of evidence [\u2026] Whenever dialogue takes place, it will be based on evidence,\u201d the climate change minister reiterated. Malik said Pakistan had repeatedly stated that evidence relating to terrorism could be presented through both bilateral and multilateral forums. \u201cYou may bring evidence; we also have evidence that we want to present,\u201d he added. India\u2019s foreign minister had said in June 2024 that his country wanted to \u201cfind a solution to the issue of years-old cross-border terrorism\u201d with Pakistan. However, a military conflict between the neighbours last year intensified tensions and escalatory rhetoric from India. In May 2025, a four-day confrontation between Pakistan and India was sparked by an attack on tourists in occupied Kashmir\u2019s Pahalgam, which New Delhi, without evidence, linked to Pakistan. Islamabad had strongly denied responsibility while calling for a neutral investigation . In another clip, Malik noted that India had invited a representative from Pakistan to attend the Shanghai Cooperation Organisation\u2019s (SCO) Civilisational Dialogue Forum , a multilateral event. \u201cI am your guest. You invited me to a specific forum; I am present before you. I answered all those questions you asked about this forum,\u201d the minister said, remarking that he had conveyed the \u201cvoice of my heart\u201d to the people across the region through the forum. Malik stated, \u201cYou are today asking me questions for which you did not invite me. When you invite me for that question, I will appear. However, you first ought to invite me and say \u2018we want to speak bilaterally with you\u2019.\u201d \u2018Will speak on IWT when invited to do so\u2019 The minister was also asked about his remarks on the Indus Waters Treaty (IWT), but said he would comment on the matter when invited to do so. \u201cYou have currently invited me to speak on topics about which I have already spoken, that when temperatures rise, climate is destroyed, Glofs happen. Glofs and glaciers are blind, they do not know whether to fall on the right or the left,\u201d he said, highlighting the shared threat climate change poses to both neighbours. He further said, \u201cYou have called me for culture and civilisation [discussions]. I am your guest, you are my host [\u2026] You have asked me the same question a 100 times and I have responded to it a 100 times.\u201d In his remarks at the SCO forum on Saturday, Malik had termed climate change an \u201cenemy\u201d of civilisations and pointed out its impact on South Asian countries that bore the brunt of climate destruction. Water and the IWT remain a contentious issue between Pakistan and India, following New Delhi\u2019s unilateral abeyance of the accord in April last year after the Pahalgam attack, which was followed by the four-day military conflict between the two sides. Following India\u2019s move, Pakistan termed any attempt to suspend its water share an \u201cact of war\u201d, noting the IWT had no provision for unilateral suspension. It later argued that New Delhi\u2019s action was a violation of the 1969 Vienna Convention on the Law of Treaties. Backing Islamabad\u2019s stance, the Permanent Court of Arbitration (PCA) on Aug 31 ordered New Delhi to uphold the IWT, declaring that the treaty remained fully in force, as India had no justification for ending or suspending the agreement. The IWT, brokered by the World Bank in 1960, allocates the three western rivers \u2014 Indus, Jhelum and Chenab \u2014 largely to Pakistan, and the three eastern rivers \u2014 Ravi, Beas and Sutlej \u2014 to India. The treaty has survived wars, crises, and political tensions for more than six decades and is considered a rare example of durable water-sharing cooperation between the two neighbours.",
-    "url": "https://www.dawn.com/news/2046343/any-talks-with-india-on-terrorism-must-be-evidence-based-says-musadik-malik",
-    "published_at": "2026-11-23T10:22:46+05:00",
-    "minutes_offset": 556,
-    "time_ago": "9 hrs ago",
-    "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
-    "sector_list": [
-      "Commercial Banks & Financials",
-      "Technology & Telecom",
-      "Automobile Assemblers",
-      "Geopolitics & Macro Economy"
-    ],
-    "stocks": [
-      "KSE100"
-    ],
-    "sentiment": "BEARISH",
-    "sentiment_score": -0.56,
-    "confidence": 95,
-    "content_hash": "3385fd445f2b3f12759fae42de070be6ea2b377bbe4958b0ba3fb58a2c257b80",
-    "is_live": true
-  },
-  {
     "source": "The Express Tribune",
     "category": "PSX Equities & Bourses",
     "market_domain": "PSX Equities & Bourses",
@@ -744,8 +820,8 @@
     "summary": "KSE-100 manages marginal 91-point advance as heavyweight sectors drag market lower in latter half",
     "url": "https://tribune.com.pk/story/2641843/psx-extends-gains-as-broad-based-buying-lifts-kse-100-towards-178300",
     "published_at": "2026-11-23T08:14:06+05:00",
-    "minutes_offset": 685,
-    "time_ago": "11 hrs ago",
+    "minutes_offset": 965,
+    "time_ago": "16 hrs ago",
     "sectors": "Technology & Telecom",
     "sector_list": [
       "Technology & Telecom"
@@ -764,37 +840,12 @@
     "category": "PSX Equities & Bourses",
     "market_domain": "PSX Equities & Bourses",
     "relevance_score": 0.95,
-    "title": "AI rout deepens, keeping Indian rupee rally alive on foreign equity buying",
-    "summary": "MUMBAI: The Indian rupee is poised to extend its advance on Monday as a deepening technology rout has strengthened expectations \u200bof sustained foreign buying in local equities. The currency is expected to \u200copen in the 92.60-92.64 range, per traders, having settled at 92.67 to the dollar on Friday. The rupee advanced in every trading session last week, with the rally accelerating on Friday as heavy \u200bdollar sales by foreign banks, on behalf of custodial clients, pushed \u200bthe currency well past the 93-per-dollar level. The Indian unit has come \u2060a long way over the last six weeks. The currency, which threatened to \u200bslide past 97 per dollar, has staged a significant recovery on the back of \u200bcentral bank intervention and measures to rein in dollar demand. Now, a rotation away from AI-heavy markets is providing fresh impetus. Foreign investors are expected to continue to channel money \u200binto Indian equities as the selloff in technology stocks gathered pace \u200bon Friday, with the Nasdaq Composite sliding more than 5%. Overseas investors poured more than $1 billion \u200cinto \u2060Indian equities on Friday, extending a buying spree that has already brought $12.9 billion into the market this month. \u201cThe strength of the flows we are seeing is pushing the rupee to levels that few would have \u200bthought possible just \u200ba few weeks \u2060back,\u201d a currency trader at a private sector bank said. \u201cThe rally looks extremely overstretched and the currency appears \u200boverbought. While these levels look unsustainable, you can\u2019t \u200bargue with the price \u2060action.\u201d The rupee could draw further support on Monday from a slight paring back of expectations for a Federal Reserve rate hike in December amid \u2060heightened risk \u200baversion. While a 25-basis-point increase remains the most \u200blikely outcome, it is no longer fully priced in, with markets assigning a small probability \u200bof no change in rates.",
-    "url": "https://www.brecorder.com/news/40450313/ai-rout-deepens-keeping-indian-rupee-rally-alive-on-foreign-equity-buying",
-    "published_at": "2026-11-23T08:12:29+05:00",
-    "minutes_offset": 686,
-    "time_ago": "11 hrs ago",
-    "sectors": "Commercial Banks & Financials, Technology & Telecom",
-    "sector_list": [
-      "Commercial Banks & Financials",
-      "Technology & Telecom"
-    ],
-    "stocks": [
-      "KSE100"
-    ],
-    "sentiment": "BEARISH",
-    "sentiment_score": -0.5,
-    "confidence": 86,
-    "content_hash": "367b238615e9119073d0a37bee23c958eac6ab302500345b4758d38de212f4f8",
-    "is_live": true
-  },
-  {
-    "source": "Business Recorder",
-    "category": "PSX Equities & Bourses",
-    "market_domain": "PSX Equities & Bourses",
-    "relevance_score": 0.95,
     "title": "Trump to welcome investors at gala for his plunging meme coin",
     "summary": "NEW YORK: US President Donald Trump will headline his third meme coin gala on \u200cSunday night at his country club outside Washington, DC, for top holders of the tokens, which were once worth about $75 each but are now valued at less than $1. Less than 20 months after the first $TRUMP token gala set off a frenzy among 220 wealthy crypto holders vying for spots at the dinner with \u200bthe president, interest has waned for the latest affair at the Trump National club in Sterling, Virginia. Organizers indicated that 185 \u200bcrypto wallets qualified for the dinner, although the leaderboard on the $TRUMP coin club website listed just \u2060130 wallets when the contest concluded on November 16. Together, those listed wallets only held $8.6 million \u2014 a shadow of the $148 million listed \u200bfor the first dinner in May 2025, when a time-weighted holding of $18.5 million grabbed the top seat. Bitcoin falls 5.10% to $55,830 According to the contest\u2019s website, the \u200btop 29 winners \u2014 which had the highest time-weighted holdings during the contest scoring period from September 30 to November 16 \u2014 will join a VIP reception with the president and receive a gift bag with Trump swag. The top four also get an 18-karat gold Trump-branded watch. Trump and his family have monetized \u200bhis brand through an array of equities and crypto ventures during his foray into politics. Oil prices fall amid equity selloff though Iran war attacks limit losses More than half of the digital wallets publicly \u200blisted on the contest leaderboard for Sunday\u2019s dinner are tied directly to crypto exchanges that bar US-based users, indicating they are linked to foreign nationals, \u200caccording to \u2060an analysis of blockchain data prepared for Reuters by the nonpartisan, nonprofit consumer advocacy group Public Citizen. Democratic leaders in the House and the Senate, where the party won a resounding victory in the midterm elections, have vowed to investigate what they say are unprecedented conflicts of interest posed by the Trump family\u2019s business dealings during Trump\u2019s presidency. They also say they plan to push for legislation that \u200bwould ban such activities. The Trump \u200bMeme Coin project and the \u2060White House did not respond to requests for comment, although the Trump administration has long said the president\u2019s business interests are clean. \u201cNeither the President nor his family has ever engaged \u2014 or will ever engage \u2014 \u200bin conflicts of interest,\u201d White House spokesperson Anna Kelly told Reuters earlier this year. \u201cPresident Trump proudly made \u200bthe United States \u2060the crypto capital of the world through executive actions.\u201d The Trump family\u2019s other crypto-connected equities and ventures have also fallen in value to record lows. Together, outside investors in their five main crypto and crypto-linked projects have lost more than $5 billion, according to a Reuters analysis. The Trump meme \u2060coin has \u200bearned the Trump family at least $635 million, according to the president\u2019s June financial \u200bdisclosure statement. In total, the Trumps had earned at least $2.3 billion through April from their four main crypto ventures, including the meme coin. The president\u2019s stake in a fifth \u200bcrypto-linked venture, Trump Media Technology Group, is worth about $430 million.",
     "url": "https://www.brecorder.com/news/40450311/trump-to-welcome-investors-at-gala-for-his-plunging-meme-coin",
     "published_at": "2026-11-23T08:06:44+05:00",
-    "minutes_offset": 692,
-    "time_ago": "11 hrs ago",
+    "minutes_offset": 973,
+    "time_ago": "16 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -820,8 +871,8 @@
     "summary": "\u2022 FBR task force flags weaknesses in existing review framework \u2022 Cabinet approves SECP Amendment Bill 2026 after consultation \u2022 Proposed legislation aims to strengthen independent audit oversight ISLAMABAD: The government has decided to overhaul the country\u2019s ent\u00adire audit system after the Prime Min\u00adister\u2019s Federal Board of Revenue (FBR) Task Force described the existing framework as weak, saying it discourages local and foreign investm\u00adent and limits access to capital markets. Documents seen by Dawn suggest the government plans to introduce legislative amendments in parliament to reform the existing audit system. The proposed amendments will be introduced in the light of recommendations made by the Prime Minister\u2019s FBR Task Force, which has already raised serious concerns over weaknesses in the existing audit framework, according to the document. In this regard, the government will introduce legislation, including the Securities and Exchange Commission of Pakistan (SECP) (Amendment) Bill, 2026. A similar bill was passed by the National Assembly in 2021 after scrutiny and recommendations by the NA Standing Committee on Finance. However, it was withdrawn from the Senate in 2022 for resubmission. The federal cabinet has now approved the proposed bill again after extensive consultations and reviews by three ministerial-level committees. The task force has also recommended amendments to the Audit Oversight Board (AOB) law to improve tax collection. The process of reforming the AOB was already underway, but market-related concerns continued to highlight weaknesses in audits. Pakistan\u2019s existing AOB law did not comply with international standards, an official briefing document said. \u201cInvestors and lenders rely on audited accounts, but weak audits discourage local and foreign investment and access to capital markets. \u201cThe International Organisation of Securities Commissions (IOSCO), the securities market standard-setter, declared Pakistan non-compliant with independent audit oversight. The European Union (EU) also withdrew Pakistan\u2019s equivalence status for independent audit oversight,\u201d it added. The report cited Unity Foods and SE Foods as examples of companies affected by weak audits and prospectus disclosures. It also highlighted concerns over Hascol\u2019s audited accounts. The report said developed and developing countries had amended their laws and shifted from self-regulatory oversight by accountancy bodies to independent audit oversight. Even smaller jurisdictions, including Sri Lanka, Mauritius and Botswana, are compliant members of the International Forum of Independent Audit Regulators (IFIAR), it added. It has been learnt that the proposed system will end the dominance of private auditors. The document said the federal cabinet had approved the draft legislation following a comprehensive review by the FBR Task Force, IFIAR, SECP and AOB, along with extensive consultations with stakeholders. The proposed legislation is expected to strengthen Pakistan\u2019s international recognition and establish an effective audit oversight system. The salient features of the SECP Amendment Bill, 2026, are as follows: The independence of the nominating committee responsible for appointing AOB board members will be strengthened by including the FBR chairman in place of the president of the Institute of Chartered Accountants of Pakistan (ICAP). AOB board members will not be permitted to have any association with audit firms. The AOB board will be responsible for policy matters, while management, operations and adjudication will be handled in line with governance principles and the board\u2019s regulatory functions. The AOB will conduct regular, risk-based inspections of auditors of Public Interest Companies (PICs) to assess compliance with professional auditing standards. Accountancy bodies will continue to conduct regular inspections and Quality Control Reviews (QCRs) of non-PIC audits under the oversight of the AOB. The AOB will directly investigate complaints and references from the SECP, State Bank of Pakistan (SBP) and FBR after approval by its board or a designated committee. Standard action will be taken against individuals who refuse to provide required information, while the AOB will also be empowered to file complaints concerning criminal offences involving falsification. Published in Dawn, November 23rd, 2026",
     "url": "https://www.dawn.com/news/2046399/govt-moves-to-overhaul-weak-audit-system",
     "published_at": "2026-11-23T07:32:55+05:00",
-    "minutes_offset": 726,
-    "time_ago": "12 hrs ago",
+    "minutes_offset": 1007,
+    "time_ago": "16 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -838,33 +889,6 @@
     "is_live": true
   },
   {
-    "source": "Dawn",
-    "category": "Global Oil & Macro",
-    "market_domain": "Global Oil & Macro",
-    "relevance_score": 0.75,
-    "title": "Rice exports up by 0.35m tonnes in four months",
-    "summary": "LAHORE: Pakistan\u2019s total rice exports surged by 353,000 tonnes to reach 1,351,000 tonnes during the first four months (July-October) of the current fiscal year 2026-27. The exports were propelled by a massive 62pc jump in Basmati shipments that defied severe maritime disruptions across the Red Sea, the Strait of Hormuz, and the broader Middle East. According to trade figures for the July-Oct 2026 period, Basmati exports climbed by 116,000 tonnes compared to the corresponding period last year to stand at 301,000 tonnes. Meanwhile, non-Basmati shipments expanded by 140,000 tonnes year-on-year to reach 1,049,000 tonnes. The remarkable expansion in Basmati export volume came despite heightened geopolitical tensions involving Iran, shipping route diversions, skyrocketing ocean freight charges, and elevated marine insurance premiums. Market analysts attribute the resilience of the premium grain segment to a combination of domestic policy support and strong agricultural fundamentals. Specifically, the extension of the Drawback of Local Taxes and Levies (DLTL) scheme through September, substantial carryover stocks, an expanded cultivation area, double-cropping in select regions, higher per-acre yields, and favourable weather conditions combined and culminated in a bumper Basmati harvest. In the coarse grain segment, Pakistani exporters managed to post a 16pc increase in non-Basmati shipments despite fierce price competition from heavily subsidised Indian rice as well as aggressive offers from Thailand, Vietnam, Cambodia, and Myanmar. The country-wise trade data for October 2026 shows that the Philippines emerged as the single largest buyer of Pakistani rice during the month with imports of 87,478 tonnes, followed by Tanzania at 43,747 tonnes and Kenya at 33,078 tonnes. Other major destinations during October included the United Arab Emirates with 25,305 tonnes, the European Union with 21,200 tonnes, Central Asia with 16,400 tonnes, China with 11,949 tonnes, and Saudi Arabia with 7,655 tonnes. Published in Dawn, November 23rd, 2026",
-    "url": "https://www.dawn.com/news/2046421/rice-exports-up-by-035m-tonnes-in-four-months",
-    "published_at": "2026-11-23T05:04:49+05:00",
-    "minutes_offset": 874,
-    "time_ago": "14 hrs ago",
-    "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
-    "sector_list": [
-      "Commercial Banks & Financials",
-      "Technology & Telecom",
-      "Automobile Assemblers",
-      "Geopolitics & Macro Economy"
-    ],
-    "stocks": [
-      "KSE100"
-    ],
-    "sentiment": "BEARISH",
-    "sentiment_score": -0.43,
-    "confidence": 95,
-    "content_hash": "ee8e003de5e367702951b03ffa6530393060b5c2738097cf3f903db67c4d8803",
-    "is_live": true
-  },
-  {
     "source": "Business Recorder",
     "category": "Global Oil & Macro",
     "market_domain": "Global Oil & Macro",
@@ -873,8 +897,8 @@
     "summary": "TEHRAN: Iran has unveiled a new missile launcher as senior military commanders touted the Islamic republic\u2019s capabilities in defiant messages to the United States. \u201cA launcher capable of firing two liquid-propellant missiles simultaneously was unveiled for the first time,\u201d Iranian state television reported on Saturday. State television broadcast footage of Revolutionary Guards chief Ahmad Vahidi and the head of the Guards\u2019 aerospace forces, Majid Mousavi, touring an underground missile base. The two commanders were shown riding atop a vehicle through long tunnels lined with missiles, launchers and other military equipment. \u201cThe damage suffered by our enemy is only the beginning. We shall witness their humiliation,\u201d said Vahidi, whose Revolutionary Guards form the ideological arm of Iran\u2019s military. \u201cOur capabilities have grown during the last two conflicts, and our high-performance weaponry can intimidate the enemy,\u201d said Mousavi. The unveiling comes months into the Middle East war, which broke out on February 28 when US-Israeli strikes killed Iran\u2019s supreme leader Ayatollah Ali Khamenei. Iran responded by launching missiles and drones at countries across the region, while militant groups it backs in Lebanon, Yemen and Iraq also entered the conflict. During the war\u2019s most intense phase, US-Israeli strikes targeted Iran\u2019s missile capabilities and again hit its nuclear sites, though the extent of the damage remains unclear. Earlier this month, Iran unveiled a new underground missile base housing ballistic and cruise missiles, as well as launchers.",
     "url": "https://www.brecorder.com/news/40450290/iran-unveils-missile-launcher-as-commanders-tout-capabilities",
     "published_at": "2026-11-23T04:48:34+05:00",
-    "minutes_offset": 890,
-    "time_ago": "14 hrs ago",
+    "minutes_offset": 1171,
+    "time_ago": "19 hrs ago",
     "sectors": "Commercial Banks & Financials, Cement & Construction, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -900,8 +924,8 @@
     "summary": "DHAKA: Bangladesh\u2019s garment industry, a key export sector, has lost an estimated USD428 million due to protests by workers demanding higher wages, the country\u2019s main manufacturers\u2019 association said Sunday. Large-scale protests since October have disrupted production, though they have eased after a government-appointed wage board pledged to announce a new minimum wage, expected next month. Workers say their pay has failed to keep pace with rising costs of food, housing, transport and healthcare, demanding a minimum monthly wage of 30,000 taka (USD240), up from the current 12,500 taka. Strikes have continued at several of the more than 4,000 factories in the South Asian nation, the world\u2019s second-biggest garment exporter behind China. The Bangladesh Garment Manufacturers and Exporters Association, citing a survey of members, said that \u201cin the\u2026 ongoing unrest, 317 garment factories have suffered losses of USD428 million, while orders worth USD254 million have been shifted to other countries.\u201d The garment industry, producing clothes for major international brands including Fruit of the Loom and Levi Strauss, earns around USD38 billion annually, accounting for four-fifths of Bangladesh\u2019s export earnings. Strikes, which in some cases have seen workers clash with police, have hit production, delayed shipments and undermined confidence among international buyers, the association said in a statement. \u201cActual losses could be much higher,\u201d it added, saying only 317 out of 600 factories impacted by unrest had been able to send data in time. The industry employs more than four million people, in a country of 170 million. The disruption comes during the run-up to the busy Christmas season. \u201cIt is imperative to overcome this critical situation as soon as possible, in the interest of the country\u2019s economy and the livelihoods of millions of workers,\u201d Md Shahedul Islam, secretary-general of the manufacturers\u2019 association, said in the statement. \u201cThe extent of the damage cannot be measured solely in terms of immediate financial losses,\u201d he added. \u201cThe unrest has also seriously affected the long-term image, reliability and future prospects of Bangladesh\u2019s garment industry in the global market.\u201d",
     "url": "https://www.brecorder.com/news/40450282/bd-wage-protests-cost-garment-sector-usd428m",
     "published_at": "2026-11-23T04:48:34+05:00",
-    "minutes_offset": 890,
-    "time_ago": "14 hrs ago",
+    "minutes_offset": 1171,
+    "time_ago": "19 hrs ago",
     "sectors": "Commercial Banks & Financials, Cement & Construction, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -927,8 +951,8 @@
     "summary": "Climate-proofing farms can rescue economy running $4b food trade deficit",
     "url": "https://tribune.com.pk/story/2641736/from-kitchen-inflation-to-exports",
     "published_at": "2026-11-22T21:21:39+05:00",
-    "minutes_offset": 1337,
-    "time_ago": "22 hrs ago",
+    "minutes_offset": 1618,
+    "time_ago": "Yesterday",
     "sectors": "Geopolitics & Macro Economy",
     "sector_list": [
       "Geopolitics & Macro Economy"
@@ -951,7 +975,7 @@
     "summary": "MANAMA: Bahrain on Sunday said two people were wounded in an Iranian attack the previous day against \u201ca civilian industrial site\u201d in the kingdom, which has repeatedly come under attack in recent days. Iran\u2019s Revolutionary Guards have repeatedly said they targeted US facilities in Bahrain, where Iranian strikes resumed on November 13 after a lull since early September. \u201cIn the wake of the criminal Iranian attacks suffered yesterday (Saturday) by the Kingdom of Bahrain\u2026 a Bahraini national with a disability was wounded,\u201d Bahrain\u2019s interior ministry said on X. \u201cHis condition is stable. A Pakistani resident was also wounded and is in critical condition. Both are being treated in hospital.\u201d Two residents told AFP they had seen smoke rising above Sitra Island, east of Manama, which hosts several industrial facilities, including a refinery operated by the state-owned oil company Bapco. In a statement carried by Iranian state media on Saturday evening, the Revolutionary Guards said they had attacked with missiles and drones US Patriot air defence systems at the Al-Riffa and Awali bases in Bahrain, in response to the \u201ccontinued violations of the airspace\u201d of the Islamic Republic. Tehran on Saturday said it had intercepted a US drone targeting Qeshm Island in the Strait of Hormuz, a strategic maritime corridor at the heart of the war in the Middle East. Bahrain\u2019s powerful neighbour Saudi Arabia on Sunday lambasted Tehran for its continued \u201cbrutal aggression\u201d against Gulf countries. In a statement published on X, the Saudi foreign ministry expressed \u201cthe strongest condemnation and denunciation by the Kingdom of Saudi Arabia of the criminal Iranian attacks against a civilian industrial facility in the brotherly Kingdom of Bahrain\u201d. Houthi attack Saudi Arabia also announced early Sunday that it had intercepted a ballistic missile fired by Yemen\u2019s Houthis in the west of the kingdom. The region is home to key energy infrastructure, including the oil terminal at the port of Yanbu, as well as the Jizan refinery, located in the far southwest of the country, near the border with Yemen. Saudi Arabia has been battling a surge in attacks since fighting reignited in neighbouring Yemen\u2019s civil war this summer, the latest front in the Middle East war. Later on Sunday, the Saudi-led coalition backing the internationally recognised government in Yemen said it had \u201cintercepted and destroyed a drone launched by the Houthis\u201d toward the greater Riyadh region, which is regularly shaken by explosions. Since the conflict in Yemen resumed in July, the Houthis have multiplied attacks against Saudi Arabia since October, targeting in particular its major oil installations and airports. They have also repeatedly struck the financial district of the capital Riyadh. These attacks have killed 26 people in Saudi Arabia since September, including 23 in strikes on airports, according to the kingdom\u2019s authorities. The coalition has also been striking Houthi positions in Yemen. Since July, hostilities have already left more than 1,600 dead and over 300,000 displaced in Yemen, the poorest country on the Arabian Peninsula, according to the latest UN toll.",
     "url": "https://www.brecorder.com/news/40450225/iran-strike-wounds-two-including-pakistani-in-bahrain-riyadh-denounces-criminal-attacks",
     "published_at": "2026-11-22T19:20:47+05:00",
-    "minutes_offset": 1458,
+    "minutes_offset": 1739,
     "time_ago": "Yesterday",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
@@ -980,8 +1004,8 @@
     "summary": "KSE-100 ends lower amid profit-taking, political uncertainty",
     "url": "https://tribune.com.pk/story/2641579/easing-oil-prices-fail-to-lift-psx",
     "published_at": "2026-11-21T21:04:40+05:00",
-    "minutes_offset": 2794,
-    "time_ago": "Yesterday",
+    "minutes_offset": 3075,
+    "time_ago": "2 days ago",
     "sectors": "Oil & Gas / Energy, Technology & Telecom",
     "sector_list": [
       "Oil & Gas / Energy",
@@ -1005,8 +1029,8 @@
     "summary": "Stock market rallies for second consecutive session",
     "url": "https://tribune.com.pk/story/2641497/psx-extends-recovery-gains-610-points",
     "published_at": "2026-11-20T22:54:18+05:00",
-    "minutes_offset": 4124,
-    "time_ago": "2 days ago",
+    "minutes_offset": 4405,
+    "time_ago": "3 days ago",
     "sectors": "Technology & Telecom",
     "sector_list": [
       "Technology & Telecom"
