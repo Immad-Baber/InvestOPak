@@ -1,0 +1,300 @@
+{
+  "financial_audit": {
+    "total_observations": 230414,
+    "populated_pit_filings_count": 84769,
+    "negative_equity_observations": 61199,
+    "loss_making_observations": 5276,
+    "missing_operating_cash_flow_count": 138603,
+    "coverage_by_year": {
+      "2000": {
+        "total_rows": 118,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2001": {
+        "total_rows": 338,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2002": {
+        "total_rows": 2064,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2003": {
+        "total_rows": 2328,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2004": {
+        "total_rows": 2995,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2005": {
+        "total_rows": 3578,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2006": {
+        "total_rows": 3822,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2007": {
+        "total_rows": 3950,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2008": {
+        "total_rows": 3580,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2009": {
+        "total_rows": 4394,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2010": {
+        "total_rows": 4499,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2011": {
+        "total_rows": 4449,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2012": {
+        "total_rows": 4455,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2013": {
+        "total_rows": 4443,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2014": {
+        "total_rows": 4648,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2015": {
+        "total_rows": 4422,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2016": {
+        "total_rows": 3471,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2017": {
+        "total_rows": 3476,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2018": {
+        "total_rows": 3433,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2019": {
+        "total_rows": 3455,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2020": {
+        "total_rows": 22548,
+        "populated_filings": 0,
+        "coverage_pct": 0.0
+      },
+      "2021": {
+        "total_rows": 23457,
+        "populated_filings": 3262,
+        "coverage_pct": 13.91
+      },
+      "2022": {
+        "total_rows": 24109,
+        "populated_filings": 17116,
+        "coverage_pct": 70.99
+      },
+      "2023": {
+        "total_rows": 24319,
+        "populated_filings": 18132,
+        "coverage_pct": 74.56
+      },
+      "2024": {
+        "total_rows": 24704,
+        "populated_filings": 15617,
+        "coverage_pct": 63.22
+      },
+      "2025": {
+        "total_rows": 24310,
+        "populated_filings": 18232,
+        "coverage_pct": 75.0
+      },
+      "2026": {
+        "total_rows": 19049,
+        "populated_filings": 12410,
+        "coverage_pct": 65.15
+      }
+    },
+    "point_in_time_guarantee": "Quarterly financial records are mapped strictly from their authentic publication timestamp (fund_available_from_timestamp), preventing lookahead bias. Prior to 2021, authentic publication timestamps do not exist.",
+    "missing_data_treatment": "Missing ratios are flagged with explicit binary indicators (e.g. fund_missing_ocf) and imputed with training-only medians. Negative equity and losses are explicitly captured rather than replaced with neutral medians."
+  },
+  "news_audit": {
+    "total_observations": 229876,
+    "observations_with_company_news_30d": 8934,
+    "observations_with_company_news_7d": 3223,
+    "coverage_by_year": {
+      "2002": {
+        "total_rows": 1982,
+        "with_company_news_30d": 66,
+        "coverage_pct": 3.33
+      },
+      "2003": {
+        "total_rows": 2328,
+        "with_company_news_30d": 0,
+        "coverage_pct": 0.0
+      },
+      "2004": {
+        "total_rows": 2995,
+        "with_company_news_30d": 138,
+        "coverage_pct": 4.61
+      },
+      "2005": {
+        "total_rows": 3578,
+        "with_company_news_30d": 0,
+        "coverage_pct": 0.0
+      },
+      "2006": {
+        "total_rows": 3822,
+        "with_company_news_30d": 126,
+        "coverage_pct": 3.3
+      },
+      "2007": {
+        "total_rows": 3950,
+        "with_company_news_30d": 0,
+        "coverage_pct": 0.0
+      },
+      "2008": {
+        "total_rows": 3580,
+        "with_company_news_30d": 0,
+        "coverage_pct": 0.0
+      },
+      "2009": {
+        "total_rows": 4394,
+        "with_company_news_30d": 0,
+        "coverage_pct": 0.0
+      },
+      "2010": {
+        "total_rows": 4499,
+        "with_company_news_30d": 17,
+        "coverage_pct": 0.38
+      },
+      "2011": {
+        "total_rows": 4449,
+        "with_company_news_30d": 169,
+        "coverage_pct": 3.8
+      },
+      "2012": {
+        "total_rows": 4455,
+        "with_company_news_30d": 214,
+        "coverage_pct": 4.8
+      },
+      "2013": {
+        "total_rows": 4443,
+        "with_company_news_30d": 110,
+        "coverage_pct": 2.48
+      },
+      "2014": {
+        "total_rows": 4648,
+        "with_company_news_30d": 105,
+        "coverage_pct": 2.26
+      },
+      "2015": {
+        "total_rows": 4422,
+        "with_company_news_30d": 86,
+        "coverage_pct": 1.94
+      },
+      "2016": {
+        "total_rows": 3471,
+        "with_company_news_30d": 132,
+        "coverage_pct": 3.8
+      },
+      "2017": {
+        "total_rows": 3476,
+        "with_company_news_30d": 281,
+        "coverage_pct": 8.08
+      },
+      "2018": {
+        "total_rows": 3433,
+        "with_company_news_30d": 160,
+        "coverage_pct": 4.66
+      },
+      "2019": {
+        "total_rows": 3455,
+        "with_company_news_30d": 256,
+        "coverage_pct": 7.41
+      },
+      "2020": {
+        "total_rows": 22548,
+        "with_company_news_30d": 435,
+        "coverage_pct": 1.93
+      },
+      "2021": {
+        "total_rows": 23457,
+        "with_company_news_30d": 72,
+        "coverage_pct": 0.31
+      },
+      "2022": {
+        "total_rows": 24109,
+        "with_company_news_30d": 131,
+        "coverage_pct": 0.54
+      },
+      "2023": {
+        "total_rows": 24319,
+        "with_company_news_30d": 133,
+        "coverage_pct": 0.55
+      },
+      "2024": {
+        "total_rows": 24704,
+        "with_company_news_30d": 195,
+        "coverage_pct": 0.79
+      },
+      "2025": {
+        "total_rows": 24310,
+        "with_company_news_30d": 1189,
+        "coverage_pct": 4.89
+      },
+      "2026": {
+        "total_rows": 19049,
+        "with_company_news_30d": 4919,
+        "coverage_pct": 25.82
+      }
+    },
+    "point_in_time_guarantee": "All articles are aggregated strictly prior to the daily prediction cutoff timestamp. Articles published after trading session close do not enter that day's feature calculations.",
+    "no_news_handling": "Absence of news is explicitly encoded with news_comp_has_coverage_7d=0.0 and news_comp_days_since_article, enabling tree models to distinguish between neutral sentiment and zero news flow."
+  },
+  "common_cohort_metadata": {
+    "evaluation_years": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "total_common_observations": 88183,
+    "distinct_tickers": 101,
+    "start_date": "2023-01-02",
+    "end_date": "2026-10-01",
+    "observations_by_year": {
+      "2023": 23815,
+      "2024": 24330,
+      "2025": 23896,
+      "2026": 16142
+    }
+  }
+}

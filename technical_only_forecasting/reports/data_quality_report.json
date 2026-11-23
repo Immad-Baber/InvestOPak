@@ -1,0 +1,85 @@
+{
+  "1_total_stocks_inspected": 102,
+  "2_total_historical_observations": 230414,
+  "3_available_date_range": [
+    "2000-08-15",
+    "2026-11-16"
+  ],
+  "4_missing_value_counts": {
+    "open": 0,
+    "high": 0,
+    "low": 0,
+    "close": 0,
+    "volume": 0
+  },
+  "5_duplicate_counts": {
+    "duplicate_ticker_date": 0,
+    "duplicate_ohlcv_rows": 0
+  },
+  "6_invalid_ohlcv_records": {
+    "high_less_than_low": 0,
+    "open_outside_high_low": 0,
+    "close_outside_high_low": 0,
+    "nonpositive_prices": 0,
+    "negative_volume": 0,
+    "zero_volume_sessions": 417,
+    "zero_volume_pct": 0.181
+  },
+  "7_outlier_counts_and_explanations": {
+    "single_day_jumps_gt_25pct": 205,
+    "matched_near_corporate_payout": 39,
+    "suspected_data_errors_quarantined": 11,
+    "long_trading_halts_gt_15d": 47
+  },
+  "8_corporate_action_findings": {
+    "finding": "kse100_corporate_payouts_2001_2026.csv contains 2,336 announcements (cash dividends, bonus shares, rights) with announcement_date only. Lacks ex-dates, book-closure dates, and precise adjustment factor tables.",
+    "decision": "Use authentic raw close uniformly for both historical indicators and forward-return targets to avoid mixing price bases. Flag discontinuity bars (|ret| > 25% or near payouts) so forward target windows crossing them are masked out.",
+    "exact_price_basis_used": "Raw unadjusted closing price (consistent for feature calculation and forward returns)"
+  },
+  "9_stocks_with_insufficient_historical_data": {
+    "threshold_sessions": 1000,
+    "count": 3,
+    "tickers": [
+      "GAL",
+      "HALEON",
+      "TPLRF1"
+    ],
+    "details": [
+      {
+        "effective_ticker": "GAL",
+        "observations": 854,
+        "start_date": "2023-05-18",
+        "end_date": "2026-11-11",
+        "zero_vol_count": 3,
+        "max_cal_gap": 8.0
+      },
+      {
+        "effective_ticker": "HALEON",
+        "observations": 925,
+        "start_date": "2023-01-31",
+        "end_date": "2026-11-11",
+        "zero_vol_count": 3,
+        "max_cal_gap": 8.0
+      },
+      {
+        "effective_ticker": "TPLRF1",
+        "observations": 303,
+        "start_date": "2024-05-20",
+        "end_date": "2026-11-11",
+        "zero_vol_count": 5,
+        "max_cal_gap": 436.0
+      }
+    ]
+  },
+  "10_final_cleaned_observation_count": 230414,
+  "11_records_flagged_or_masked": {
+    "total_discontinuity_bars_flagged": 205,
+    "reason_breakdown": {
+      "NORMAL": 230209,
+      "UNEXPLAINED_LARGE_PRICE_JUMP": 155,
+      "LIKELY_UNADJUSTED_CORPORATE_ACTION": 39,
+      "SUSPECTED_DATA_ERROR": 11
+    },
+    "handling": "Preserved in dataset for indicator continuity; masked from forward prediction target calculation to avoid spurious target jumps."
+  }
+}

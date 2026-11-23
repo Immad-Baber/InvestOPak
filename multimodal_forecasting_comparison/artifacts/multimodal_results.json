@@ -1,0 +1,1343 @@
+{
+  "metadata": {
+    "python_version": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "random_seed": 42,
+    "primary_horizon": 20,
+    "thresholds": [
+      -3.0,
+      3.0
+    ],
+    "common_eval_years": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "embargo_sessions": 5,
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "pyarrow": "25.0.1",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.0",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.7.0",
+      "joblib": "1.5.3"
+    },
+    "feature_counts": {
+      "tech": 50,
+      "fund": 33,
+      "news": 29,
+      "tech_fund": 83,
+      "tech_news": 79,
+      "all_three": 112
+    },
+    "config_sha256": "ad1c964a63cc740af59881f69ec425c3f99db557f3bf9677241c1060abafe438"
+  },
+  "audit_report": {
+    "financial_audit": {
+      "total_observations": 230414,
+      "populated_pit_filings_count": 84769,
+      "negative_equity_observations": 61199,
+      "loss_making_observations": 5276,
+      "missing_operating_cash_flow_count": 138603,
+      "coverage_by_year": {
+        "2000": {
+          "total_rows": 118,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2001": {
+          "total_rows": 338,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2002": {
+          "total_rows": 2064,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2003": {
+          "total_rows": 2328,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2004": {
+          "total_rows": 2995,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2005": {
+          "total_rows": 3578,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2006": {
+          "total_rows": 3822,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2007": {
+          "total_rows": 3950,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2008": {
+          "total_rows": 3580,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2009": {
+          "total_rows": 4394,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2010": {
+          "total_rows": 4499,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2011": {
+          "total_rows": 4449,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2012": {
+          "total_rows": 4455,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2013": {
+          "total_rows": 4443,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2014": {
+          "total_rows": 4648,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2015": {
+          "total_rows": 4422,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2016": {
+          "total_rows": 3471,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2017": {
+          "total_rows": 3476,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2018": {
+          "total_rows": 3433,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2019": {
+          "total_rows": 3455,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2020": {
+          "total_rows": 22548,
+          "populated_filings": 0,
+          "coverage_pct": 0.0
+        },
+        "2021": {
+          "total_rows": 23457,
+          "populated_filings": 3262,
+          "coverage_pct": 13.91
+        },
+        "2022": {
+          "total_rows": 24109,
+          "populated_filings": 17116,
+          "coverage_pct": 70.99
+        },
+        "2023": {
+          "total_rows": 24319,
+          "populated_filings": 18132,
+          "coverage_pct": 74.56
+        },
+        "2024": {
+          "total_rows": 24704,
+          "populated_filings": 15617,
+          "coverage_pct": 63.22
+        },
+        "2025": {
+          "total_rows": 24310,
+          "populated_filings": 18232,
+          "coverage_pct": 75.0
+        },
+        "2026": {
+          "total_rows": 19049,
+          "populated_filings": 12410,
+          "coverage_pct": 65.15
+        }
+      },
+      "point_in_time_guarantee": "Quarterly financial records are mapped strictly from their authentic publication timestamp (fund_available_from_timestamp), preventing lookahead bias. Prior to 2021, authentic publication timestamps do not exist.",
+      "missing_data_treatment": "Missing ratios are flagged with explicit binary indicators (e.g. fund_missing_ocf) and imputed with training-only medians. Negative equity and losses are explicitly captured rather than replaced with neutral medians."
+    },
+    "news_audit": {
+      "total_observations": 229876,
+      "observations_with_company_news_30d": 8934,
+      "observations_with_company_news_7d": 3223,
+      "coverage_by_year": {
+        "2002": {
+          "total_rows": 1982,
+          "with_company_news_30d": 66,
+          "coverage_pct": 3.33
+        },
+        "2003": {
+          "total_rows": 2328,
+          "with_company_news_30d": 0,
+          "coverage_pct": 0.0
+        },
+        "2004": {
+          "total_rows": 2995,
+          "with_company_news_30d": 138,
+          "coverage_pct": 4.61
+        },
+        "2005": {
+          "total_rows": 3578,
+          "with_company_news_30d": 0,
+          "coverage_pct": 0.0
+        },
+        "2006": {
+          "total_rows": 3822,
+          "with_company_news_30d": 126,
+          "coverage_pct": 3.3
+        },
+        "2007": {
+          "total_rows": 3950,
+          "with_company_news_30d": 0,
+          "coverage_pct": 0.0
+        },
+        "2008": {
+          "total_rows": 3580,
+          "with_company_news_30d": 0,
+          "coverage_pct": 0.0
+        },
+        "2009": {
+          "total_rows": 4394,
+          "with_company_news_30d": 0,
+          "coverage_pct": 0.0
+        },
+        "2010": {
+          "total_rows": 4499,
+          "with_company_news_30d": 17,
+          "coverage_pct": 0.38
+        },
+        "2011": {
+          "total_rows": 4449,
+          "with_company_news_30d": 169,
+          "coverage_pct": 3.8
+        },
+        "2012": {
+          "total_rows": 4455,
+          "with_company_news_30d": 214,
+          "coverage_pct": 4.8
+        },
+        "2013": {
+          "total_rows": 4443,
+          "with_company_news_30d": 110,
+          "coverage_pct": 2.48
+        },
+        "2014": {
+          "total_rows": 4648,
+          "with_company_news_30d": 105,
+          "coverage_pct": 2.26
+        },
+        "2015": {
+          "total_rows": 4422,
+          "with_company_news_30d": 86,
+          "coverage_pct": 1.94
+        },
+        "2016": {
+          "total_rows": 3471,
+          "with_company_news_30d": 132,
+          "coverage_pct": 3.8
+        },
+        "2017": {
+          "total_rows": 3476,
+          "with_company_news_30d": 281,
+          "coverage_pct": 8.08
+        },
+        "2018": {
+          "total_rows": 3433,
+          "with_company_news_30d": 160,
+          "coverage_pct": 4.66
+        },
+        "2019": {
+          "total_rows": 3455,
+          "with_company_news_30d": 256,
+          "coverage_pct": 7.41
+        },
+        "2020": {
+          "total_rows": 22548,
+          "with_company_news_30d": 435,
+          "coverage_pct": 1.93
+        },
+        "2021": {
+          "total_rows": 23457,
+          "with_company_news_30d": 72,
+          "coverage_pct": 0.31
+        },
+        "2022": {
+          "total_rows": 24109,
+          "with_company_news_30d": 131,
+          "coverage_pct": 0.54
+        },
+        "2023": {
+          "total_rows": 24319,
+          "with_company_news_30d": 133,
+          "coverage_pct": 0.55
+        },
+        "2024": {
+          "total_rows": 24704,
+          "with_company_news_30d": 195,
+          "coverage_pct": 0.79
+        },
+        "2025": {
+          "total_rows": 24310,
+          "with_company_news_30d": 1189,
+          "coverage_pct": 4.89
+        },
+        "2026": {
+          "total_rows": 19049,
+          "with_company_news_30d": 4919,
+          "coverage_pct": 25.82
+        }
+      },
+      "point_in_time_guarantee": "All articles are aggregated strictly prior to the daily prediction cutoff timestamp. Articles published after trading session close do not enter that day's feature calculations.",
+      "no_news_handling": "Absence of news is explicitly encoded with news_comp_has_coverage_7d=0.0 and news_comp_days_since_article, enabling tree models to distinguish between neutral sentiment and zero news flow."
+    },
+    "common_cohort_metadata": {
+      "evaluation_years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "total_common_observations": 88183,
+      "distinct_tickers": 101,
+      "start_date": "2023-01-02",
+      "end_date": "2026-10-01",
+      "observations_by_year": {
+        "2023": 23815,
+        "2024": 24330,
+        "2025": 23896,
+        "2026": 16142
+      }
+    }
+  },
+  "improvements": {
+    "financial_improvement_pct": -0.38,
+    "news_improvement_pct": 2.3,
+    "total_combined_improvement_pct": 0.78,
+    "all_three_vs_tech_fund_pct": 1.16,
+    "all_three_vs_tech_news_pct": -1.52
+  },
+  "model_summaries": {
+    "Exp_A_Technical_Only": {
+      "samples": 88183,
+      "accuracy": 0.4076,
+      "balanced_accuracy": 0.3935,
+      "macro_f1": 0.3903,
+      "log_loss": 1.0872,
+      "brier_score": 0.6589,
+      "confusion_matrix": [
+        [
+          12249,
+          4586,
+          10041
+        ],
+        [
+          9352,
+          6017,
+          8699
+        ],
+        [
+          13729,
+          5832,
+          17678
+        ]
+      ],
+      "ci_95": {
+        "accuracy_ci95": {
+          "ci_low": 0.3754,
+          "ci_high": 0.4346,
+          "mean": 0.4069
+        },
+        "macro_f1_ci95": {
+          "ci_low": 0.3616,
+          "ci_high": 0.4103,
+          "mean": 0.3885
+        },
+        "log_loss_ci95": {
+          "ci_low": 1.0712,
+          "ci_high": 1.1071,
+          "mean": 1.0879
+        }
+      }
+    },
+    "Exp_B_Financial_Only": {
+      "samples": 88183,
+      "accuracy": 0.3515,
+      "balanced_accuracy": 0.3252,
+      "macro_f1": 0.32,
+      "log_loss": 1.1097,
+      "brier_score": 0.6729,
+      "confusion_matrix": [
+        [
+          8068,
+          4005,
+          14803
+        ],
+        [
+          7989,
+          4054,
+          12025
+        ],
+        [
+          13083,
+          5280,
+          18876
+        ]
+      ],
+      "ci_95": {
+        "accuracy_ci95": {
+          "ci_low": 0.3117,
+          "ci_high": 0.3901,
+          "mean": 0.3536
+        },
+        "macro_f1_ci95": {
+          "ci_low": 0.2908,
+          "ci_high": 0.3498,
+          "mean": 0.321
+        },
+        "log_loss_ci95": {
+          "ci_low": 1.0919,
+          "ci_high": 1.1248,
+          "mean": 1.1086
+        }
+      }
+    },
+    "Exp_C_News_Only": {
+      "samples": 88183,
+      "accuracy": 0.3576,
+      "balanced_accuracy": 0.3551,
+      "macro_f1": 0.3453,
+      "log_loss": 1.0977,
+      "brier_score": 0.666,
+      "confusion_matrix": [
+        [
+          13351,
+          5158,
+          8367
+        ],
+        [
+          10837,
+          5460,
+          7771
+        ],
+        [
+          16202,
+          8314,
+          12723
+        ]
+      ],
+      "ci_95": {
+        "accuracy_ci95": {
+          "ci_low": 0.3305,
+          "ci_high": 0.3839,
+          "mean": 0.3569
+        },
+        "macro_f1_ci95": {
+          "ci_low": 0.3212,
+          "ci_high": 0.3671,
+          "mean": 0.344
+        },
+        "log_loss_ci95": {
+          "ci_low": 1.0936,
+          "ci_high": 1.1018,
+          "mean": 1.0976
+        }
+      }
+    },
+    "Exp_D_Tech_Plus_Fund": {
+      "samples": 88183,
+      "accuracy": 0.4038,
+      "balanced_accuracy": 0.3781,
+      "macro_f1": 0.3716,
+      "log_loss": 1.0853,
+      "brier_score": 0.657,
+      "confusion_matrix": [
+        [
+          10841,
+          3590,
+          12445
+        ],
+        [
+          8085,
+          4481,
+          11502
+        ],
+        [
+          12859,
+          4094,
+          20286
+        ]
+      ],
+      "ci_95": {
+        "accuracy_ci95": {
+          "ci_low": 0.369,
+          "ci_high": 0.4436,
+          "mean": 0.4058
+        },
+        "macro_f1_ci95": {
+          "ci_low": 0.3462,
+          "ci_high": 0.3986,
+          "mean": 0.3725
+        },
+        "log_loss_ci95": {
+          "ci_low": 1.0695,
+          "ci_high": 1.0985,
+          "mean": 1.0845
+        }
+      }
+    },
+    "Exp_E_Tech_Plus_News": {
+      "samples": 88183,
+      "accuracy": 0.4306,
+      "balanced_accuracy": 0.4174,
+      "macro_f1": 0.4125,
+      "log_loss": 1.0763,
+      "brier_score": 0.6514,
+      "confusion_matrix": [
+        [
+          13559,
+          5035,
+          8282
+        ],
+        [
+          9476,
+          6257,
+          8335
+        ],
+        [
+          13152,
+          5930,
+          18157
+        ]
+      ],
+      "ci_95": {
+        "accuracy_ci95": {
+          "ci_low": 0.3984,
+          "ci_high": 0.4575,
+          "mean": 0.4294
+        },
+        "macro_f1_ci95": {
+          "ci_low": 0.3832,
+          "ci_high": 0.4334,
+          "mean": 0.41
+        },
+        "log_loss_ci95": {
+          "ci_low": 1.0648,
+          "ci_high": 1.0906,
+          "mean": 1.077
+        }
+      }
+    },
+    "Exp_F_All_Three_Combined": {
+      "samples": 88183,
+      "accuracy": 0.4154,
+      "balanced_accuracy": 0.3921,
+      "macro_f1": 0.3844,
+      "log_loss": 1.0844,
+      "brier_score": 0.6566,
+      "confusion_matrix": [
+        [
+          12134,
+          4223,
+          10519
+        ],
+        [
+          8571,
+          4557,
+          10940
+        ],
+        [
+          13497,
+          3800,
+          19942
+        ]
+      ],
+      "ci_95": {
+        "accuracy_ci95": {
+          "ci_low": 0.3844,
+          "ci_high": 0.4539,
+          "mean": 0.4172
+        },
+        "macro_f1_ci95": {
+          "ci_low": 0.3574,
+          "ci_high": 0.413,
+          "mean": 0.3843
+        },
+        "log_loss_ci95": {
+          "ci_low": 1.0702,
+          "ci_high": 1.0982,
+          "mean": 1.0838
+        }
+      }
+    },
+    "Baseline_Majority": {
+      "samples": 88183,
+      "accuracy": 0.4223,
+      "balanced_accuracy": 0.3333,
+      "macro_f1": 0.1979,
+      "log_loss": 7.9813,
+      "brier_score": 1.1554,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          26876
+        ],
+        [
+          0,
+          0,
+          24068
+        ],
+        [
+          0,
+          0,
+          37239
+        ]
+      ]
+    },
+    "Baseline_Hist_Freq": {
+      "samples": 88183,
+      "accuracy": 0.4223,
+      "balanced_accuracy": 0.3333,
+      "macro_f1": 0.1979,
+      "log_loss": 1.0806,
+      "brier_score": 0.6543,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          26876
+        ],
+        [
+          0,
+          0,
+          24068
+        ],
+        [
+          0,
+          0,
+          37239
+        ]
+      ]
+    },
+    "Exp_G_Prob_Ensemble_70A_20B_10C": {
+      "samples": 88183,
+      "accuracy": 0.4069,
+      "balanced_accuracy": 0.3907,
+      "macro_f1": 0.3881,
+      "log_loss": 1.0854,
+      "brier_score": 0.6577,
+      "confusion_matrix": [
+        [
+          11762,
+          4328,
+          10786
+        ],
+        [
+          9055,
+          5911,
+          9102
+        ],
+        [
+          13248,
+          5785,
+          18206
+        ]
+      ],
+      "ci_95": {
+        "accuracy_ci95": {
+          "ci_low": 0.3751,
+          "ci_high": 0.437,
+          "mean": 0.4068
+        },
+        "macro_f1_ci95": {
+          "ci_low": 0.3589,
+          "ci_high": 0.4115,
+          "mean": 0.387
+        },
+        "log_loss_ci95": {
+          "ci_low": 1.0741,
+          "ci_high": 1.0992,
+          "mean": 1.0855
+        }
+      }
+    }
+  },
+  "yearly_breakdowns": {
+    "Exp_A_Technical_Only": {
+      "2023": {
+        "samples": 23815,
+        "accuracy": 0.3829,
+        "balanced_accuracy": 0.3795,
+        "macro_f1": 0.3711,
+        "log_loss": 1.1162,
+        "brier_score": 0.6783,
+        "confusion_matrix": [
+          [
+            3482,
+            1147,
+            2333
+          ],
+          [
+            2989,
+            1632,
+            1699
+          ],
+          [
+            4546,
+            1982,
+            4005
+          ]
+        ]
+      },
+      "2024": {
+        "samples": 24330,
+        "accuracy": 0.4165,
+        "balanced_accuracy": 0.4198,
+        "macro_f1": 0.374,
+        "log_loss": 1.0757,
+        "brier_score": 0.6517,
+        "confusion_matrix": [
+          [
+            4659,
+            402,
+            1358
+          ],
+          [
+            3799,
+            821,
+            1847
+          ],
+          [
+            5693,
+            1097,
+            4654
+          ]
+        ]
+      },
+      "2025": {
+        "samples": 23896,
+        "accuracy": 0.4515,
+        "balanced_accuracy": 0.4253,
+        "macro_f1": 0.4254,
+        "log_loss": 1.0654,
+        "brier_score": 0.6439,
+        "confusion_matrix": [
+          [
+            2326,
+            1271,
+            2816
+          ],
+          [
+            1485,
+            2226,
+            3306
+          ],
+          [
+            2072,
+            2157,
+            6237
+          ]
+        ]
+      },
+      "2026": {
+        "samples": 16142,
+        "accuracy": 0.3656,
+        "balanced_accuracy": 0.3818,
+        "macro_f1": 0.3597,
+        "log_loss": 1.0939,
+        "brier_score": 0.6633,
+        "confusion_matrix": [
+          [
+            1782,
+            1766,
+            3534
+          ],
+          [
+            1079,
+            1338,
+            1847
+          ],
+          [
+            1418,
+            596,
+            2782
+          ]
+        ]
+      }
+    },
+    "Exp_B_Financial_Only": {
+      "2023": {
+        "samples": 23815,
+        "accuracy": 0.3057,
+        "balanced_accuracy": 0.3422,
+        "macro_f1": 0.2788,
+        "log_loss": 1.146,
+        "brier_score": 0.6959,
+        "confusion_matrix": [
+          [
+            4646,
+            1458,
+            858
+          ],
+          [
+            3996,
+            1724,
+            600
+          ],
+          [
+            6954,
+            2668,
+            911
+          ]
+        ]
+      },
+      "2024": {
+        "samples": 24330,
+        "accuracy": 0.4566,
+        "balanced_accuracy": 0.3418,
+        "macro_f1": 0.2766,
+        "log_loss": 1.0658,
+        "brier_score": 0.6438,
+        "confusion_matrix": [
+          [
+            349,
+            279,
+            5791
+          ],
+          [
+            327,
+            460,
+            5680
+          ],
+          [
+            645,
+            499,
+            10300
+          ]
+        ]
+      },
+      "2025": {
+        "samples": 23896,
+        "accuracy": 0.2921,
+        "balanced_accuracy": 0.2724,
+        "macro_f1": 0.2675,
+        "log_loss": 1.1234,
+        "brier_score": 0.6826,
+        "confusion_matrix": [
+          [
+            1733,
+            1048,
+            3632
+          ],
+          [
+            2927,
+            970,
+            3120
+          ],
+          [
+            4769,
+            1419,
+            4278
+          ]
+        ]
+      },
+      "2026": {
+        "samples": 16142,
+        "accuracy": 0.3486,
+        "balanced_accuracy": 0.3688,
+        "macro_f1": 0.3225,
+        "log_loss": 1.102,
+        "brier_score": 0.6685,
+        "confusion_matrix": [
+          [
+            1340,
+            1220,
+            4522
+          ],
+          [
+            739,
+            900,
+            2625
+          ],
+          [
+            715,
+            694,
+            3387
+          ]
+        ]
+      }
+    },
+    "Exp_C_News_Only": {
+      "2023": {
+        "samples": 23815,
+        "accuracy": 0.3499,
+        "balanced_accuracy": 0.3388,
+        "macro_f1": 0.3326,
+        "log_loss": 1.0999,
+        "brier_score": 0.6675,
+        "confusion_matrix": [
+          [
+            1448,
+            2138,
+            3376
+          ],
+          [
+            1250,
+            2444,
+            2626
+          ],
+          [
+            2131,
+            3961,
+            4441
+          ]
+        ]
+      },
+      "2024": {
+        "samples": 24330,
+        "accuracy": 0.3423,
+        "balanced_accuracy": 0.346,
+        "macro_f1": 0.3195,
+        "log_loss": 1.0961,
+        "brier_score": 0.6649,
+        "confusion_matrix": [
+          [
+            3553,
+            984,
+            1882
+          ],
+          [
+            3442,
+            1000,
+            2025
+          ],
+          [
+            5869,
+            1800,
+            3775
+          ]
+        ]
+      },
+      "2025": {
+        "samples": 23896,
+        "accuracy": 0.341,
+        "balanced_accuracy": 0.3314,
+        "macro_f1": 0.3231,
+        "log_loss": 1.0998,
+        "brier_score": 0.6674,
+        "confusion_matrix": [
+          [
+            2548,
+            1022,
+            2843
+          ],
+          [
+            2698,
+            1315,
+            3004
+          ],
+          [
+            4153,
+            2028,
+            4285
+          ]
+        ]
+      },
+      "2026": {
+        "samples": 16142,
+        "accuracy": 0.4166,
+        "balanced_accuracy": 0.3433,
+        "macro_f1": 0.2891,
+        "log_loss": 1.0939,
+        "brier_score": 0.6635,
+        "confusion_matrix": [
+          [
+            5802,
+            1014,
+            266
+          ],
+          [
+            3447,
+            701,
+            116
+          ],
+          [
+            4049,
+            525,
+            222
+          ]
+        ]
+      }
+    },
+    "Exp_D_Tech_Plus_Fund": {
+      "2023": {
+        "samples": 23815,
+        "accuracy": 0.3385,
+        "balanced_accuracy": 0.3751,
+        "macro_f1": 0.2989,
+        "log_loss": 1.1144,
+        "brier_score": 0.6764,
+        "confusion_matrix": [
+          [
+            5570,
+            920,
+            472
+          ],
+          [
+            4520,
+            1399,
+            401
+          ],
+          [
+            7952,
+            1488,
+            1093
+          ]
+        ]
+      },
+      "2024": {
+        "samples": 24330,
+        "accuracy": 0.4805,
+        "balanced_accuracy": 0.4075,
+        "macro_f1": 0.381,
+        "log_loss": 1.0616,
+        "brier_score": 0.6412,
+        "confusion_matrix": [
+          [
+            2387,
+            400,
+            3632
+          ],
+          [
+            1700,
+            563,
+            4204
+          ],
+          [
+            2087,
+            617,
+            8740
+          ]
+        ]
+      },
+      "2025": {
+        "samples": 23896,
+        "accuracy": 0.4488,
+        "balanced_accuracy": 0.4115,
+        "macro_f1": 0.4035,
+        "log_loss": 1.0644,
+        "brier_score": 0.6429,
+        "confusion_matrix": [
+          [
+            2344,
+            857,
+            3212
+          ],
+          [
+            1513,
+            1455,
+            4049
+          ],
+          [
+            2215,
+            1326,
+            6925
+          ]
+        ]
+      },
+      "2026": {
+        "samples": 16142,
+        "accuracy": 0.3179,
+        "balanced_accuracy": 0.3538,
+        "macro_f1": 0.2821,
+        "log_loss": 1.1089,
+        "brier_score": 0.6732,
+        "confusion_matrix": [
+          [
+            540,
+            1413,
+            5129
+          ],
+          [
+            352,
+            1064,
+            2848
+          ],
+          [
+            605,
+            663,
+            3528
+          ]
+        ]
+      }
+    },
+    "Exp_E_Tech_Plus_News": {
+      "2023": {
+        "samples": 23815,
+        "accuracy": 0.4063,
+        "balanced_accuracy": 0.3968,
+        "macro_f1": 0.3927,
+        "log_loss": 1.0895,
+        "brier_score": 0.6602,
+        "confusion_matrix": [
+          [
+            3267,
+            1257,
+            2438
+          ],
+          [
+            2768,
+            1779,
+            1773
+          ],
+          [
+            3898,
+            2004,
+            4631
+          ]
+        ]
+      },
+      "2024": {
+        "samples": 24330,
+        "accuracy": 0.4132,
+        "balanced_accuracy": 0.4113,
+        "macro_f1": 0.3742,
+        "log_loss": 1.0797,
+        "brier_score": 0.6541,
+        "confusion_matrix": [
+          [
+            4314,
+            448,
+            1657
+          ],
+          [
+            3518,
+            899,
+            2050
+          ],
+          [
+            5484,
+            1121,
+            4839
+          ]
+        ]
+      },
+      "2025": {
+        "samples": 23896,
+        "accuracy": 0.4482,
+        "balanced_accuracy": 0.4107,
+        "macro_f1": 0.4085,
+        "log_loss": 1.0687,
+        "brier_score": 0.6463,
+        "confusion_matrix": [
+          [
+            1857,
+            1474,
+            3082
+          ],
+          [
+            1156,
+            2059,
+            3802
+          ],
+          [
+            1655,
+            2018,
+            6793
+          ]
+        ]
+      },
+      "2026": {
+        "samples": 16142,
+        "accuracy": 0.4668,
+        "balanced_accuracy": 0.4444,
+        "macro_f1": 0.4477,
+        "log_loss": 1.0629,
+        "brier_score": 0.642,
+        "confusion_matrix": [
+          [
+            4121,
+            1856,
+            1105
+          ],
+          [
+            2034,
+            1520,
+            710
+          ],
+          [
+            2115,
+            787,
+            1894
+          ]
+        ]
+      }
+    },
+    "Exp_F_All_Three_Combined": {
+      "2023": {
+        "samples": 23815,
+        "accuracy": 0.335,
+        "balanced_accuracy": 0.3704,
+        "macro_f1": 0.292,
+        "log_loss": 1.1177,
+        "brier_score": 0.6783,
+        "confusion_matrix": [
+          [
+            5642,
+            826,
+            494
+          ],
+          [
+            4647,
+            1247,
+            426
+          ],
+          [
+            8217,
+            1227,
+            1089
+          ]
+        ]
+      },
+      "2024": {
+        "samples": 24330,
+        "accuracy": 0.4804,
+        "balanced_accuracy": 0.3954,
+        "macro_f1": 0.3653,
+        "log_loss": 1.0641,
+        "brier_score": 0.6431,
+        "confusion_matrix": [
+          [
+            1911,
+            306,
+            4202
+          ],
+          [
+            1363,
+            508,
+            4596
+          ],
+          [
+            1610,
+            564,
+            9270
+          ]
+        ]
+      },
+      "2025": {
+        "samples": 23896,
+        "accuracy": 0.4303,
+        "balanced_accuracy": 0.3847,
+        "macro_f1": 0.3732,
+        "log_loss": 1.0731,
+        "brier_score": 0.6492,
+        "confusion_matrix": [
+          [
+            1843,
+            950,
+            3620
+          ],
+          [
+            1268,
+            1285,
+            4464
+          ],
+          [
+            2038,
+            1274,
+            7154
+          ]
+        ]
+      },
+      "2026": {
+        "samples": 16142,
+        "accuracy": 0.4141,
+        "balanced_accuracy": 0.4163,
+        "macro_f1": 0.4089,
+        "log_loss": 1.0826,
+        "brier_score": 0.6557,
+        "confusion_matrix": [
+          [
+            2738,
+            2141,
+            2203
+          ],
+          [
+            1293,
+            1517,
+            1454
+          ],
+          [
+            1632,
+            735,
+            2429
+          ]
+        ]
+      }
+    }
+  },
+  "significance_tests": {
+    "Exp_B_Financial_Only": {
+      "n_model_a_correct_only": 21967,
+      "n_model_b_correct_only": 17021,
+      "mcnemar_chi2": 627.1936,
+      "p_value": 0.0,
+      "statistically_significant_at_05": true
+    },
+    "Exp_C_News_Only": {
+      "n_model_a_correct_only": 22480,
+      "n_model_b_correct_only": 18070,
+      "mcnemar_chi2": 479.3904,
+      "p_value": 0.0,
+      "statistically_significant_at_05": true
+    },
+    "Exp_D_Tech_Plus_Fund": {
+      "n_model_a_correct_only": 12081,
+      "n_model_b_correct_only": 11745,
+      "mcnemar_chi2": 4.7102,
+      "p_value": 0.029984,
+      "statistically_significant_at_05": true
+    },
+    "Exp_E_Tech_Plus_News": {
+      "n_model_a_correct_only": 7029,
+      "n_model_b_correct_only": 9058,
+      "mcnemar_chi2": 255.6589,
+      "p_value": 0.0,
+      "statistically_significant_at_05": true
+    },
+    "Exp_F_All_Three_Combined": {
+      "n_model_a_correct_only": 13405,
+      "n_model_b_correct_only": 14094,
+      "mcnemar_chi2": 17.2131,
+      "p_value": 3.3e-05,
+      "statistically_significant_at_05": true
+    }
+  },
+  "total_runtime_seconds": 1928.3
+}
