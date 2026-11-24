@@ -24,8 +24,12 @@ import pandas as pd
 from .rag_agent import rag_agent
 from .critic_agent import critic_agent
 
-REPO_ROOT = Path("C:/Users/FastComputer/Downloads/psx prototype")
-DB_PATH = REPO_ROOT / "investopak_fusion_research" / "final_fyp2_reconciliation" / "shadow_evaluation.db"
+_THIS_FILE = Path(__file__).resolve()
+_REPO_ROOT = _THIS_FILE.parent.parent.parent.parent
+if not (_REPO_ROOT / "investopak_fusion_research").exists():
+    _REPO_ROOT = _THIS_FILE.parent.parent.parent
+
+DB_PATH = _REPO_ROOT / "investopak_fusion_research" / "final_fyp2_reconciliation" / "shadow_evaluation.db"
 
 
 class ScreenerOrchestratorAgent:

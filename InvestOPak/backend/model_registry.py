@@ -28,17 +28,41 @@ import pandas as pd
 from pydantic import BaseModel, Field
 from fastapi import APIRouter, Query, HTTPException, Response
 
-REPO_ROOT = Path("C:/Users/FastComputer/Downloads/psx prototype")
-MODELS_DIR = REPO_ROOT / "investopak_fusion_research" / "models"
-DATA_DIR = REPO_ROOT / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2"
-RESEARCH_DIR = REPO_ROOT / "investopak_fusion_research" / "continuous_holdout_verification"
-BACKEND_DIR = REPO_ROOT / "PSX-prototype-" / "InvestOPak" / "backend"
+# Portable dynamic directory discovery
+_THIS_FILE = Path(__file__).resolve()
+_BACKEND_DIR = _THIS_FILE.parent                      # .../InvestOPak/backend
+_INVESTOPAK_DIR = _BACKEND_DIR.parent                 # .../InvestOPak
+_REPO_DIR = _INVESTOPAK_DIR.parent                    # .../PSX-prototype- (or repo root)
+_PARENT_ROOT = _REPO_DIR.parent                       # .../psx prototype (workspace root if nested)
+
+def _resolve_dir(subpath: str) -> Path:
+    candidates = [
+        _REPO_DIR / subpath,
+        _PARENT_ROOT / subpath,
+        _REPO_DIR / "PSX-prototype-" / subpath,
+        _INVESTOPAK_DIR / subpath,
+    ]
+    for c in candidates:
+        if c.exists():
+            return c
+    return _REPO_DIR / subpath
+
+REPO_ROOT = _REPO_DIR if (_REPO_DIR / "investopak_fusion_research").exists() else _PARENT_ROOT
+MODELS_DIR = _resolve_dir("investopak_fusion_research/models")
+DATA_DIR = _resolve_dir("independent_forecasting_v2/data_v2")
+RESEARCH_DIR = _resolve_dir("investopak_fusion_research/continuous_holdout_verification")
+BACKEND_DIR = _BACKEND_DIR
 DB_PATH = BACKEND_DIR / "investopak.db"
 
-# Ensure preprocessor can be unpickled cleanly
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
+# Ensure all parent paths are in sys.path so preprocessors and modules unpickle cleanly on any computer
+for p in [_REPO_DIR, _PARENT_ROOT, _INVESTOPAK_DIR, _BACKEND_DIR]:
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
+try:
+    from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
+except Exception:
+    pass
 
 ENABLE_CANDIDATE_V2_MODELS = True
 
