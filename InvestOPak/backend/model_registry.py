@@ -636,6 +636,30 @@ def get_forecasting_lab_analysis(
     filing_age = int(raw_age) if raw_age is not None else None
     has_pit = bool(current_row["has_verified_pit_fundamental"].iloc[0]) if "has_verified_pit_fundamental" in current_row.columns else False
 
+    # Dynamic point-in-time fundamental ratio enhancement
+    if roe_val is None or debt_equity is None or pe_ratio is None:
+        try:
+            from backend.fundamental_engine import calculate_fundamental_ratios
+            fund_calc = calculate_fundamental_ratios(ticker_clean, actual_date_str, current_price=current_close)
+            f_ratios = fund_calc.get("ratios", {})
+            if f_ratios:
+                if pe_ratio is None and f_ratios.get("pe_ratio") is not None:
+                    pe_ratio = float(f_ratios["pe_ratio"])
+                if roe_val is None and f_ratios.get("roe_pct") is not None:
+                    roe_val = float(f_ratios["roe_pct"]) / 100.0
+                if debt_equity is None and f_ratios.get("debt_to_equity") is not None:
+                    debt_equity = float(f_ratios["debt_to_equity"])
+                if net_margin is None and f_ratios.get("net_margin_pct") is not None:
+                    net_margin = float(f_ratios["net_margin_pct"]) / 100.0
+                if yoy_growth is None and f_ratios.get("yoy_net_income_growth_pct") is not None:
+                    yoy_growth = float(f_ratios["yoy_net_income_growth_pct"]) / 100.0
+                if filing_age is None and fund_calc.get("days_since_filing") is not None:
+                    filing_age = int(fund_calc["days_since_filing"])
+                if fund_calc.get("available_statements_count", 0) > 0:
+                    has_pit = True
+        except Exception:
+            pass
+
     # Conflict detection
     conflicts = []
     # 1. Indicator vs Momentum

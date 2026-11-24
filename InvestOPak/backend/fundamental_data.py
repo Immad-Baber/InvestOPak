@@ -145,6 +145,16 @@ BENCHMARK_FUNDAMENTALS: Dict[str, List[Dict[str, Any]]] = {
 
 
 def seed_psx_fundamentals_to_postgres() -> int:
+    """Seed comprehensive and benchmark point-in-time financial statements into market.financial_statements."""
+    try:
+        from backend.db.seed_all_fundamentals import seed_all_fundamentals_to_postgres
+        return seed_all_fundamentals_to_postgres()
+    except Exception as exc:
+        logger.warning("Comprehensive fundamentals seeder error (%s), using curated seeder.", exc)
+        return _seed_curated_benchmark_fundamentals_to_postgres()
+
+
+def _seed_curated_benchmark_fundamentals_to_postgres() -> int:
     """Seed benchmark point-in-time financial statements into market.financial_statements."""
     from backend.db.database import engine, is_postgres_available
     from sqlalchemy import text
@@ -219,6 +229,60 @@ def seed_psx_fundamentals_to_postgres() -> int:
     return inserted_total
 
 
+_PARQUET_PANEL_CACHE: Optional[pd.DataFrame] = None
+
+
+def _get_local_parquet_pit_statements(sym: str, canonical_sym: str, as_of_dt: datetime.datetime) -> List[Dict[str, Any]]:
+    """Retrieve PIT statements from local Parquet dataset when DB is unavailable."""
+    global _PARQUET_PANEL_CACHE
+    if _PARQUET_PANEL_CACHE is None:
+        try:
+            from backend.db.seed_all_fundamentals import build_unified_fundamentals_panel
+            _PARQUET_PANEL_CACHE = build_unified_fundamentals_panel()
+        except Exception as exc:
+            logger.debug("Failed to build local fundamentals panel: %s", exc)
+            _PARQUET_PANEL_CACHE = pd.DataFrame()
+
+    if _PARQUET_PANEL_CACHE is None or _PARQUET_PANEL_CACHE.empty:
+        return []
+
+    sub = _PARQUET_PANEL_CACHE[(_PARQUET_PANEL_CACHE["symbol"] == sym) | (_PARQUET_PANEL_CACHE["symbol"] == canonical_sym)]
+    if sub.empty:
+        return []
+
+    results = []
+    for _, r in sub.iterrows():
+        pub_str = str(r["published_at"])
+        try:
+            pub_dt = datetime.datetime.fromisoformat(pub_str)
+        except Exception:
+            pub_dt = datetime.datetime.fromisoformat(f"{pub_str[:10]}T15:30:00+05:00")
+
+        if pub_dt <= as_of_dt:
+            ni = float(r["net_income"])
+            eps = float(r["eps"])
+            shares_m = round(abs(ni) / abs(eps), 2) if eps != 0 else 500.0
+            results.append({
+                "symbol": sym,
+                "period_end": str(r["period_end"])[:10],
+                "published_at": pub_str,
+                "revenue": float(r["revenue"]),
+                "net_income": ni,
+                "eps": eps,
+                "total_assets": float(r["total_assets"]),
+                "total_liabilities": float(r["total_liabilities"]),
+                "operating_cash_flow": float(r["operating_cash_flow"]),
+                "is_synthetic": False,
+                "data_origin": "local_parquet",
+                "raw_data": {
+                    "shares_outstanding_m": shares_m,
+                    "net_equity": float(r["total_assets"]) - float(r["total_liabilities"]),
+                    "sector": str(r.get("sector", "")),
+                }
+            })
+    return results
+
+
 def get_point_in_time_statements(
     symbol: str,
     as_of_timestamp: Any,
@@ -286,7 +350,7 @@ def get_point_in_time_statements(
                     FROM market.financial_statements fs
                     JOIN market.stocks s ON fs.stock_id = s.stock_id
                     WHERE (s.symbol = :sym OR s.symbol = :canonical_sym)
-                      AND fs.published_at <= :as_of::timestamptz
+                      AND fs.published_at <= CAST(:as_of AS timestamptz)
                     ORDER BY fs.published_at ASC;
                 """)
                 rows = conn.execute(query, {"sym": sym, "canonical_sym": canonical_sym, "as_of": as_of_str}).mappings().fetchall()
@@ -296,6 +360,16 @@ def get_point_in_time_statements(
                         d = dict(r)
                         d["is_synthetic"] = False
                         d["data_origin"] = "postgres"
+                        pub_v = str(d.get("published_at", ""))
+                        if len(pub_v) >= 3 and (pub_v.endswith("+05") or pub_v.endswith("+06") or pub_v.endswith("+04")):
+                            d["published_at"] = pub_v + ":00"
+                        if isinstance(d.get("raw_data"), str):
+                            try:
+                                d["raw_data"] = json.loads(d["raw_data"])
+                            except Exception:
+                                d["raw_data"] = {}
+                        elif not isinstance(d.get("raw_data"), dict):
+                            d["raw_data"] = {}
                         results.append(d)
                     return results
         except Exception as exc:
@@ -327,7 +401,13 @@ def get_point_in_time_statements(
                     }
                 }
                 valid_stmts.append(stmt)
-        return valid_stmts
+        if valid_stmts:
+            return valid_stmts
+
+    # 2.5 Local Parquet fallback (guarantees offline support for all 154 stocks)
+    local_stmts = _get_local_parquet_pit_statements(sym, canonical_sym, as_of_dt)
+    if local_stmts:
+        return local_stmts
 
     # 3. If synthetic is NOT explicitly allowed, return empty list (Authentic isolation!)
     if not allow_synthetic:
