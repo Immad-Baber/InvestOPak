@@ -1086,7 +1086,7 @@
                 },
                 timeScale: {
                     borderColor: colors.border,
-                    timeVisible: true,
+                    timeVisible: false,
                     secondsVisible: false
                 }
             });
@@ -1101,12 +1101,17 @@
                 wickDownColor: colors.down
             });
 
-            // Volume series
+            // Volume series (Isolated overlay scale restricted to bottom 18% of chart)
             volumeSeries = chart.addHistogramSeries({
                 color: '#94a3b8',
                 priceFormat: { type: 'volume' },
-                priceScaleId: '',
-                scaleMargins: { top: 0.82, bottom: 0 }
+                priceScaleId: 'volume_scale',
+            });
+            chart.priceScale('volume_scale').applyOptions({
+                scaleMargins: {
+                    top: 0.82,
+                    bottom: 0,
+                },
             });
 
             // SMA-50 line

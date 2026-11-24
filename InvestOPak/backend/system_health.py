@@ -75,9 +75,9 @@ def get_system_diagnostic_report(router_status: Optional[Dict[str, Any]] = None)
         "mode": "standalone",
     }
     try:
-        from backend.db.database import get_db
+        from backend.db.database import engine
         from sqlalchemy import text
-        with get_db() as conn:
+        with engine.connect() as conn:
             cnt = conn.execute(text("SELECT COUNT(*) FROM market.financial_statements")).scalar()
             stk_cnt = conn.execute(text("SELECT COUNT(DISTINCT stock_id) FROM market.financial_statements")).scalar()
             db_info["engine"] = "postgresql"

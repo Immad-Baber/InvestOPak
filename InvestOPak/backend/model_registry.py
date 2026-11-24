@@ -649,14 +649,14 @@ def get_forecasting_lab_analysis(
     reporting_period = None
     publication_date = None
     try:
-        from backend.fundamental_engine import calculate_fundamental_ratios
-        fund_calc = calculate_fundamental_ratios(ticker_clean, actual_date_str, current_price=current_close)
-        fund_score = fund_calc.get("fundamental_score")
-        fund_rating = fund_calc.get("health_rating")
+        from backend.fundamental_engine import compute_fundamental_score
+        fund_calc = compute_fundamental_score(ticker_clean, actual_date_str, current_price=current_close)
+        fund_score = fund_calc.get("total_score")
+        fund_rating = fund_calc.get("rating")
         fund_subscores = fund_calc.get("subscores", {})
-        reporting_period = fund_calc.get("period_end")
-        publication_date = fund_calc.get("published_at")
-        f_ratios = fund_calc.get("ratios", {})
+        reporting_period = fund_calc.get("latest_period_end")
+        publication_date = fund_calc.get("latest_published_at")
+        f_ratios = fund_calc.get("key_ratios", {})
         if f_ratios:
             if pe_ratio is None and f_ratios.get("pe_ratio") is not None:
                 pe_ratio = float(f_ratios["pe_ratio"])
@@ -670,7 +670,7 @@ def get_forecasting_lab_analysis(
                 yoy_growth = float(f_ratios["yoy_net_income_growth_pct"]) / 100.0
             if filing_age is None and fund_calc.get("days_since_filing") is not None:
                 filing_age = int(fund_calc["days_since_filing"])
-            if fund_calc.get("available_statements_count", 0) > 0:
+            if fund_calc.get("data_origin") != "missing":
                 has_pit = True
     except Exception:
         pass
