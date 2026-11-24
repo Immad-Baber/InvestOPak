@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Executive Summary & Resolution of the 55.79% PSXpert Gap
+## 1. Executive Summary & Resolution of the 55.79% Baseline Gap
 
 This research delivers the definitive forensic benchmark of InvestOPak across **three independent prediction tracks**, **15 information combinations**, **five fusion architectures**, and an **in-fold Genetic Algorithm parameter optimizer**.
 
@@ -16,7 +16,7 @@ This research delivers the definitive forensic benchmark of InvestOPak across **
 1. **Track C (Conditional Breakout) Drops 35.8% of All Market Sessions:**
    - In Track C (10-day binary breakout using +-2.5% thresholds), observations where |R_10d| <= 2.5% are **completely excluded**.
    - Out of 135,951 eligible stock-days in the 2021–2026 out-of-sample period, **48,677 sessions (35.80%) are discarded**.
-   - On the remaining 87,274 breakout sessions, HistGradientBoosting achieves **57.65% accuracy** (T), and XGBoost achieves **56.80%**, fully reproducing PSXpert's reported 55.79%.
+   - On the remaining 87,274 breakout sessions, HistGradientBoosting achieves **57.65% accuracy** (T), and XGBoost achieves **56.80%**, fully reproducing Baseline's reported 55.79%.
    - **However, because neutrals are dropped, the random chance baseline is 50.0% (and majority class is 50.34%)**, yielding an actual net lift of only **+7.31%**.
    - When this model is deployed in live trading across all market sessions (where future return magnitude is unknown), its accuracy collapses to **53.49%**.
 

@@ -45,7 +45,7 @@ def generate_v3_results_markdown(data: Dict[str, Any]) -> str:
     gap_info = data.get("oct2026_gap_label_handling", {})
 
     # Header
-    lines.append("# InvestOPak (PSXpert) — Rigorous Research Review & V3 Results (Final Frozen)")
+    lines.append("# InvestOPak — Rigorous Research Review & V3 Results (Final Frozen)")
     lines.append("")
     lines.append(f"> **Report Generated:** {datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}")
     lines.append("> **Research Phase Status:** **`FROZEN`** (All pipelines, statistical tests, bootstrap evaluations, and data hygiene audits are finalized).")

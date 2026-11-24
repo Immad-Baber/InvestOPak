@@ -1,4 +1,4 @@
-# InvestOPak (PSXpert) — Approach A: Confidence Thresholding & Selective Prediction Report
+# InvestOPak — Approach A: Confidence Thresholding & Selective Prediction Report
 
 > **Report Generated:** `2026-11-21 10:12:11 UTC`  
 > **Evaluation Scope:** 20-Year Full History (`2007–2026`) Out-of-Fold Cleaned Panel (`N = 195,893`)  

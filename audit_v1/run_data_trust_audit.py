@@ -1,4 +1,4 @@
-"""Phase 1: Data Trust Audit for InvestOPak (PSXpert).
+"""Phase 1: Data Trust Audit for InvestOPak.
 
 Runs 7 exhaustive quantitative data-integrity and leakage tests:
 1. Label shuffle test (proves zero outer leakage / spurious correlations).
@@ -678,7 +678,7 @@ def generate_audit_report(
 ) -> str:
     """Generate comprehensive Markdown AUDIT_REPORT.md."""
     lines = []
-    lines.append("# InvestOPak (PSXpert) — Phase 1: Data Trust & Integrity Audit Report")
+    lines.append("# InvestOPak — Phase 1: Data Trust & Integrity Audit Report")
     lines.append("")
     lines.append("> **Audit Mandate:** Verify whether our data and walk-forward forecasting pipeline are truly clean, "
                  "leakage-free, and methodologically sound. Strictly adhere to honest academic disclosures without chasing inflated metrics.")
@@ -865,7 +865,7 @@ def generate_audit_report(
 def main() -> None:
     t_start = time.time()
     logger.info("==================================================================")
-    logger.info("   INVESTOPAK (PSXPERT) — PHASE 1: DATA TRUST AUDIT SUITE        ")
+    logger.info("   InvestOPak — PHASE 1: DATA TRUST AUDIT SUITE        ")
     logger.info("==================================================================")
 
     # 1. Load data

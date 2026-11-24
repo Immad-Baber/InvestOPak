@@ -235,7 +235,7 @@ def generate_v3_results_report(
 ) -> str:
     """Generate comprehensive Markdown V3_RESULTS.md report."""
     lines = []
-    lines.append("# InvestOPak (PSXpert) — Independent Forecasting V3 Research Report")
+    lines.append("# InvestOPak — Independent Forecasting V3 Research Report")
     lines.append("")
     lines.append("> **Research Focus:** Target Redesign, Market/Cross-Sectional/HMM Feature Engineering, "
                  "and Investor-Style Evaluation (Information Coefficient & Long-Short Backtest).")
@@ -361,7 +361,7 @@ def generate_v3_results_report(
 def main() -> None:
     t_start = time.time()
     logger.info("==================================================================")
-    logger.info("   INVESTOPAK (PSXPERT) — INDEPENDENT FORECASTING V3 PIPELINE    ")
+    logger.info("   InvestOPak — INDEPENDENT FORECASTING V3 PIPELINE    ")
     logger.info("==================================================================")
 
     panel_path = DATA_V2_DIR / "track_a_technical_panel.parquet"

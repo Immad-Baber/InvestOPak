@@ -38,7 +38,7 @@ The active workspace is located at `C:\Users\FastComputer\Downloads\psx prototyp
 | Directory Path | Direct Subdirs | Total Files | Disk Size (Approx) | Operational Purpose & Discovered Contents |
 | :--- | :---: | :---: | :---: | :--- |
 | `investopak_fusion_research\` | 4 | 103 | ~150 MB | Multi-horizon (5d, 10d, 20d) research suite, 270-experiment matrix, serialized candidate models (`.joblib`), prospective shadow evaluation state machine (`shadow_evaluation.db`), deep integration test suite, and reconciliation deliverables. |
-| `investopak_v2_replication\` | 3 | 14 | ~25 MB | Replicated PSXpert baseline study scripts (Phase A & B), 2002–2026 data audit, release readiness reports. |
+| `investopak_v2_replication\` | 3 | 14 | ~25 MB | Replicated Baseline baseline study scripts (Phase A & B), 2002–2026 data audit, release readiness reports. |
 | `news data\` | 9 | 22 | ~45 MB | Scraped financial news datasets from Pakistani sources (Dawn, Business Recorder, Profit, Express Tribune), raw HTML, preprocessed text, and entity metadata. |
 | `psx all data\` | 32 | 2,168 | ~1.2 GB | Authoritative historical data archive (2002–2026) organized into 10 numbered lifecycle directories (`0_raw_data` to `9_models_and_evaluation`). Contains the frozen production model checkpoint. |
 | `PSX-prototype-\` | 371 | 5,670 | ~850 MB | Core full-stack Git repository containing the FastAPI backend, HTML5/JS frontend, 6 foundational research modules, `independent_forecasting_v2`, `independent_forecasting_v3`, and `InvestOPak_Fusion_v1`. |

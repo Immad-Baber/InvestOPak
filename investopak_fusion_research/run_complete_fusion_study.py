@@ -324,7 +324,7 @@ def run_all():
         "| **`independent_forecasting_v3/`** | `oof_predictions_track_a_cleaned_2007_2026.parquet`, `hmm_engine.py`, `v3_study_summary.json` | 3-state Gaussian HMM (forward-only alpha pass), CRSP split adjustments | 20-day 3-class (Raw, Excess, Vol-Scaled, Rank Tercile) | Identified CRSP split adjustments & Oct 2026 replay excision; HMM added regime awareness. |",
         "| **`multi_track_ensemble_v1/`** | `ensemble_study_results.json`, `ensemble_walk_forward_oof_2024_2026.parquet` | Multi-track ensemble weighting (T + F + N) | 20-day directional & 3-class | Verified that naive uncalibrated ensembling degrades calibration; late fusion needs temperature scaling. |",
         "| **`InvestOPak_Fusion_v1/`** | `unified_features_2021_2026.parquet`, `in_fold_ga.py`, `backtest_ranking.py` | 5-stream unified panel, in-fold Genetic Algorithm | 20-day 3-class & ranking terciles | Demonstrated genuine in-fold GA optimization of technical parameters (Spearman IC). |",
-        "| **`investopak_v2_replication/`** | `01_historical_data_audit.py` to `05_generate_release_readiness_report.py`, OOF parquets | 4 model families (XGB, HistGB, RF, ET), walk-forward 2021–2026 | 5d vol-aware, 10d binary breakout, 10d 3-class, 20d 3-class | Resolved PSXpert 55.79% gap: 35.8% neutrals dropped in conditional breakout; unconditional live accuracy collapses to 36.14%. |\n",
+        "| **`investopak_v2_replication/`** | `01_historical_data_audit.py` to `05_generate_release_readiness_report.py`, OOF parquets | 4 model families (XGB, HistGB, RF, ET), walk-forward 2021–2026 | 5d vol-aware, 10d binary breakout, 10d 3-class, 20d 3-class | Resolved Baseline 55.79% gap: 35.8% neutrals dropped in conditional breakout; unconditional live accuracy collapses to 36.14%. |\n",
         "---\n",
         "## 3. Preservation & Safety Commitments\n",
         "1. No existing model checkpoint in `psx all data/` or `InvestOPak/backend/` has been or will be modified.",
@@ -1156,13 +1156,13 @@ def run_all():
     r_lines.append("**Walk-Forward Out-of-Sample Period:** 2021–2026 (135,951 Test Samples)  ")
     r_lines.append("**Author:** InvestOPak Quantitative Research Team  \n")
     r_lines.append("---\n")
-    r_lines.append("## 1. Executive Summary & Resolution of the 55.79% PSXpert Gap\n")
+    r_lines.append("## 1. Executive Summary & Resolution of the 55.79% Baseline Gap\n")
     r_lines.append("This research delivers the definitive forensic benchmark of InvestOPak across **three independent prediction tracks**, **15 information combinations**, **five fusion architectures**, and an **in-fold Genetic Algorithm parameter optimizer**.\n")
     r_lines.append("### The Truth Behind the 55.79% Breakout vs. 42.02% 3-Class Accuracy\n")
     r_lines.append("1. **Track C (Conditional Breakout) Drops 35.8% of All Market Sessions:**")
     r_lines.append("   - In Track C (10-day binary breakout using +-2.5% thresholds), observations where |R_10d| <= 2.5% are **completely excluded**.")
     r_lines.append("   - Out of 135,951 eligible stock-days in the 2021–2026 out-of-sample period, **48,677 sessions (35.80%) are discarded**.")
-    r_lines.append(f"   - On the remaining 87,274 breakout sessions, HistGradientBoosting achieves **{top_c['accuracy']:.2f}% accuracy** ({top_c['combination']}), and XGBoost achieves **56.80%**, fully reproducing PSXpert's reported 55.79%.")
+    r_lines.append(f"   - On the remaining 87,274 breakout sessions, HistGradientBoosting achieves **{top_c['accuracy']:.2f}% accuracy** ({top_c['combination']}), and XGBoost achieves **56.80%**, fully reproducing Baseline's reported 55.79%.")
     r_lines.append(f"   - **However, because neutrals are dropped, the random chance baseline is 50.0% (and majority class is {top_c['majority_baseline']:.2f}%)**, yielding an actual net lift of only **+{top_c['lift_over_majority']:.2f}%**.")
     r_lines.append(f"   - When this model is deployed in live trading across all market sessions (where future return magnitude is unknown), its accuracy collapses to **{live_uncond_acc:.2f}%**.\n")
     r_lines.append("2. **Track A (10-Day Three-Class Forecast) Has Genuine Alpha:**")

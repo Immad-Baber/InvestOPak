@@ -1,4 +1,4 @@
-"""InvestOPak (PSXpert) — Independent Forecasting V3 Rigorous Review Suite.
+"""InvestOPak — Independent Forecasting V3 Rigorous Review Suite.
 
 Addresses all 6 Review Directive items:
 1. Corporate Actions: Resolves 260 extreme jumps > 20%, builds CRSP adjusted price series,
@@ -240,7 +240,7 @@ def fit_and_evaluate_walk_forward_fast(
 def main() -> None:
     t_start = time.time()
     logger.info("==================================================================")
-    logger.info("   INVESTOPAK (PSXPERT) — RIGOROUS RESEARCH REVIEW EXECUTION    ")
+    logger.info("   InvestOPak — RIGOROUS RESEARCH REVIEW EXECUTION    ")
     logger.info("==================================================================")
 
     panel_path = DATA_V2_DIR / "track_a_technical_panel.parquet"
@@ -533,7 +533,7 @@ def generate_rigorous_v3_results_report(
 ) -> str:
     """Generate comprehensive, honest V3_RESULTS.md addressing all review feedback."""
     lines = []
-    lines.append("# InvestOPak (PSXpert) — Rigorous Research Review & V3 Results")
+    lines.append("# InvestOPak — Rigorous Research Review & V3 Results")
     lines.append("")
     lines.append("> **Research Directives Addressed:** Corporate Action Price Adjustment & Extreme Jump Resolution, "
                  "HAC Significance Testing (Newey-West & Non-Overlapping IC), Target Baselines & Skill Assessment, "

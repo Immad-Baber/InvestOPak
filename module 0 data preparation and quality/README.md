@@ -1,4 +1,4 @@
-# InvestOPak (PSXpert) — Module 0: Complete Data Cleaning, Validation & Feature Preparation
+# InvestOPak — Module 0: Complete Data Cleaning, Validation & Feature Preparation
 
 A standalone, strictly isolated, non-destructive, versioned, and point-in-time-safe **Data Preparation & Quality Assurance Module** for the Pakistan Stock Exchange (PSX).
 

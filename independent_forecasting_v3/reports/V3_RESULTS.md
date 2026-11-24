@@ -1,4 +1,4 @@
-# InvestOPak (PSXpert) — Rigorous Research Review & V3 Results (Final Frozen)
+# InvestOPak — Rigorous Research Review & V3 Results (Final Frozen)
 
 > **Report Generated:** 2026-11-20 19:10:58 UTC
 > **Research Phase Status:** **`FROZEN`** (All pipelines, statistical tests, bootstrap evaluations, and data hygiene audits are finalized).

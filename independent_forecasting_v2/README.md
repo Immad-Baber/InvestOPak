@@ -1,4 +1,4 @@
-# InvestOPak / PSXpert — `independent_forecasting_v2`
+# InvestOPak — `independent_forecasting_v2`
 
 Isolated versioned research phase (`v2.0.0-independent`) for historical data remediation, multi-regime training, and independent forecasting model optimization across three strictly separated tracks:
 

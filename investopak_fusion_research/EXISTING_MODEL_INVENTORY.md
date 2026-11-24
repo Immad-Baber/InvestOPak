@@ -33,7 +33,7 @@
 | **`independent_forecasting_v3/`** | `oof_predictions_track_a_cleaned_2007_2026.parquet`, `hmm_engine.py`, `v3_study_summary.json` | 3-state Gaussian HMM (forward-only alpha pass), CRSP split adjustments | 20-day 3-class (Raw, Excess, Vol-Scaled, Rank Tercile) | Identified CRSP split adjustments & Oct 2026 replay excision; HMM added regime awareness. |
 | **`multi_track_ensemble_v1/`** | `ensemble_study_results.json`, `ensemble_walk_forward_oof_2024_2026.parquet` | Multi-track ensemble weighting (T + F + N) | 20-day directional & 3-class | Verified that naive uncalibrated ensembling degrades calibration; late fusion needs temperature scaling. |
 | **`InvestOPak_Fusion_v1/`** | `unified_features_2021_2026.parquet`, `in_fold_ga.py`, `backtest_ranking.py` | 5-stream unified panel, in-fold Genetic Algorithm | 20-day 3-class & ranking terciles | Demonstrated genuine in-fold GA optimization of technical parameters (Spearman IC). |
-| **`investopak_v2_replication/`** | `01_historical_data_audit.py` to `05_generate_release_readiness_report.py`, OOF parquets | 4 model families (XGB, HistGB, RF, ET), walk-forward 2021–2026 | 5d vol-aware, 10d binary breakout, 10d 3-class, 20d 3-class | Resolved PSXpert 55.79% gap: 35.8% neutrals dropped in conditional breakout; unconditional live accuracy collapses to 36.14%. |
+| **`investopak_v2_replication/`** | `01_historical_data_audit.py` to `05_generate_release_readiness_report.py`, OOF parquets | 4 model families (XGB, HistGB, RF, ET), walk-forward 2021–2026 | 5d vol-aware, 10d binary breakout, 10d 3-class, 20d 3-class | Resolved Baseline 55.79% gap: 35.8% neutrals dropped in conditional breakout; unconditional live accuracy collapses to 36.14%. |
 
 ---
 

@@ -33,7 +33,7 @@ def generate_confidence_threshold_report(
     lines: list[str] = []
 
     # Title & Metadata Header
-    lines.append("# InvestOPak (PSXpert) — Approach A: Confidence Thresholding & Selective Prediction Report")
+    lines.append("# InvestOPak — Approach A: Confidence Thresholding & Selective Prediction Report")
     lines.append("")
     lines.append(f"> **Report Generated:** `{meta['timestamp']}`  ")
     lines.append(f"> **Evaluation Scope:** 20-Year Full History (`2007–2026`) Out-of-Fold Cleaned Panel (`N = {phase_a['total_rows']:,}`)  ")

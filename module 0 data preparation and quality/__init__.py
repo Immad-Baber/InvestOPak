@@ -1,4 +1,4 @@
-"""InvestOPak (PSXpert) — Module 0: Complete Data Cleaning, Validation & Feature Preparation.
+"""InvestOPak — Module 0: Complete Data Cleaning, Validation & Feature Preparation.
 
 Strictly isolated, non-destructive, versioned, point-in-time-safe data foundation.
 """

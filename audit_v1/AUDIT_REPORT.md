@@ -1,4 +1,4 @@
-# InvestOPak (PSXpert) — Phase 1: Data Trust & Integrity Audit Report
+# InvestOPak — Phase 1: Data Trust & Integrity Audit Report
 
 > **Audit Mandate:** Verify whether our data and walk-forward forecasting pipeline are truly clean, leakage-free, and methodologically sound. Strictly adhere to honest academic disclosures without chasing inflated metrics.
 

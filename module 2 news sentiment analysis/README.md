@@ -1,4 +1,4 @@
-# InvestOPak (PSXpert) — Module 2: News Intelligence & Sentiment Analysis
+# InvestOPak — Module 2: News Intelligence & Sentiment Analysis
 
 An independently executable, read-only-source financial NLP & Sentiment Intelligence module built for the **Pakistan Stock Exchange (PSX)**.
 

@@ -1,4 +1,4 @@
-"""Master Final Runner for InvestOPak (PSXpert) V3 Rigorous Research Review.
+"""Master Final Runner for InvestOPak V3 Rigorous Research Review.
 
 Executes all 8 Items adhering to every instruction:
 1. Programmatically regenerate V3_RESULTS.md from JSON artifacts (zero hand-typed numbers).
@@ -80,7 +80,7 @@ from v3_src.train_prior_baseline_evaluator import (
 def main() -> None:
     t_start = time.time()
     logger.info("==================================================================")
-    logger.info("   INVESTOPAK (PSXPERT) — FINAL RESEARCH REVIEW EXECUTION         ")
+    logger.info("   InvestOPak — FINAL RESEARCH REVIEW EXECUTION         ")
     logger.info("==================================================================")
 
     panel_path = DATA_V2_DIR / "track_a_technical_panel.parquet"

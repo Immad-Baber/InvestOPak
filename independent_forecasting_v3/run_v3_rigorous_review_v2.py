@@ -77,7 +77,7 @@ from v3_src.train_prior_baseline_evaluator import (
 def main() -> None:
     t_start = time.time()
     logger.info("==================================================================")
-    logger.info("   INVESTOPAK (PSXPERT) — COMPREHENSIVE RESEARCH REVIEW V2       ")
+    logger.info("   InvestOPak — COMPREHENSIVE RESEARCH REVIEW V2       ")
     logger.info("==================================================================")
 
     panel_path = DATA_V2_DIR / "track_a_technical_panel.parquet"
@@ -331,7 +331,7 @@ def build_final_v3_results_report(
 ) -> str:
     """Construct full Markdown report adhering to all academic directives."""
     lines = []
-    lines.append("# InvestOPak (PSXpert) — Rigorous Research Review & V3 Results (Final)")
+    lines.append("# InvestOPak — Rigorous Research Review & V3 Results (Final)")
     lines.append("")
     lines.append("> **Research Directives Addressed:** Data Hygiene & October 2026 Ingestion Artifact Repair, "
                  "Correction of Significance Overclaims (Dropping Volatility-Scaled Target), Causal Training-Prior Baselines, "
