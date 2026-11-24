@@ -14,13 +14,20 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from scipy.optimize import minimize
 
-# Ensure local imports work
-sys.path.insert(0, str(Path("C:/Users/FastComputer/Downloads/psx prototype")))
+_THIS_FILE = Path(__file__).resolve()
+_RESEARCH_DIR = _THIS_FILE.parent
+_REPO_DIR = _RESEARCH_DIR.parent
+_PARENT_DIR = _REPO_DIR.parent
+
+for p in [_REPO_DIR, _PARENT_DIR, _RESEARCH_DIR]:
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
 from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
 
-REPO_ROOT = Path("C:/Users/FastComputer/Downloads/psx prototype")
-DATA_V2_DIR = REPO_ROOT / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2"
-MODELS_DIR = REPO_ROOT / "investopak_fusion_research" / "models"
+REPO_ROOT = _REPO_DIR if (_REPO_DIR / "investopak_fusion_research").exists() else _PARENT_DIR
+DATA_V2_DIR = (_REPO_DIR / "independent_forecasting_v2" / "data_v2") if (_REPO_DIR / "independent_forecasting_v2").exists() else (_PARENT_DIR / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2")
+MODELS_DIR = _RESEARCH_DIR / "models"
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 

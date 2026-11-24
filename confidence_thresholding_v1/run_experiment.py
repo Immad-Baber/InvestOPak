@@ -16,8 +16,8 @@ import numpy as np
 import pandas as pd
 
 # Setup paths
-PROJECT_ROOT = Path("c:/Users/FastComputer/Downloads/psx prototype/PSX-prototype-")
-EXP_DIR = PROJECT_ROOT / "confidence_thresholding_v1"
+EXP_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = EXP_DIR.parent
 SRC_DIR = EXP_DIR / "src"
 sys.path.insert(0, str(SRC_DIR))
 
@@ -72,7 +72,11 @@ def run_full_confidence_experiment() -> None:
 
     track_a_path = PROJECT_ROOT / "independent_forecasting_v3/artifacts/oof_predictions_track_a_cleaned_2007_2026.parquet"
     v2_dir = PROJECT_ROOT / "independent_forecasting_v2"
-    companies_csv = Path("c:/Users/FastComputer/Downloads/psx prototype/psx all data/8_companies_metadata/companies_clean.csv")
+    comp_candidates = [
+        PROJECT_ROOT.parent / "psx all data" / "8_companies_metadata" / "companies_clean.csv",
+        PROJECT_ROOT / "module 0 data preparation and quality" / "artifacts" / "cleaned" / "v1.0.1" / "company_registry_canonical.parquet"
+    ]
+    companies_csv = next((c for c in comp_candidates if c.exists()), comp_candidates[0])
 
     # -------------------------------------------------------------------------
     # PHASE A: Load and Verify OOF Predictions

@@ -4,11 +4,19 @@ import joblib
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path("C:/Users/FastComputer/Downloads/psx prototype")))
+_THIS_FILE = Path(__file__).resolve()
+_RESEARCH_DIR = _THIS_FILE.parent
+_REPO_DIR = _RESEARCH_DIR.parent
+_PARENT_DIR = _REPO_DIR.parent
+
+for p in [_REPO_DIR, _PARENT_DIR, _RESEARCH_DIR]:
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
 from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
 
-DATA_DIR = Path("PSX-prototype-/independent_forecasting_v2/data_v2")
-MODELS_DIR = Path("investopak_fusion_research/models")
+DATA_DIR = (_REPO_DIR / "independent_forecasting_v2" / "data_v2") if (_REPO_DIR / "independent_forecasting_v2" / "data_v2").exists() else (_PARENT_DIR / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2")
+MODELS_DIR = _RESEARCH_DIR / "models"
 
 df_a = pd.read_parquet(DATA_DIR / "track_a_technical_panel.parquet")
 

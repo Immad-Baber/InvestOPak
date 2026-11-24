@@ -55,6 +55,13 @@ independent_forecasting_v2/artifacts/checkpoints/
 .env.*
 !.env.example
 
-# Research large prediction parquets
+# Research large prediction parquets (whitelist essential cached parquets)
 *.parquet
-!PSX-prototype-/InvestOPak_Fusion_v1/artifacts/hmm_kse100_cache.parquet
+!InvestOPak_Fusion_v1/artifacts/*.parquet
+!InvestOPak/module 1 technical and fundamental/**/*.parquet
+!InvestOPak/news data/**/*.parquet
+!independent_forecasting_v2/data_v2/*.parquet
+!independent_forecasting_v2/artifacts/**/*.parquet
+!module 0 data preparation and quality/**/*.parquet
+!module 2 news sentiment analysis/**/*.parquet
+!multi_track_ensemble_v1/**/*.parquet

@@ -21,18 +21,22 @@ import numpy as np
 import pandas as pd
 import joblib
 
-REPO_ROOT = Path("C:/Users/FastComputer/Downloads/psx prototype")
-MODELS_DIR = REPO_ROOT / "investopak_fusion_research" / "models"
-DATA_DIR = REPO_ROOT / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2"
-DB_PATH = REPO_ROOT / "investopak_fusion_research" / "final_fyp2_reconciliation" / "shadow_evaluation.db"
-BT_DIR = REPO_ROOT / "investopak_fusion_research" / "final_multi_horizon_audit"
-TARGET_DIR = REPO_ROOT / "investopak_fusion_research" / "final_fyp2_reconciliation"
+_THIS_FILE = Path(__file__).resolve()
+_RESEARCH_DIR = _THIS_FILE.parent
+_REPO_DIR = _RESEARCH_DIR.parent
+_PARENT_DIR = _REPO_DIR.parent
+
+REPO_ROOT = _REPO_DIR if (_REPO_DIR / "investopak_fusion_research").exists() else _PARENT_DIR
+MODELS_DIR = _RESEARCH_DIR / "models"
+DATA_DIR = (_REPO_DIR / "independent_forecasting_v2" / "data_v2") if (_REPO_DIR / "independent_forecasting_v2").exists() else (_PARENT_DIR / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2")
+DB_PATH = _RESEARCH_DIR / "final_fyp2_reconciliation" / "shadow_evaluation.db"
+BT_DIR = _RESEARCH_DIR / "final_multi_horizon_audit"
+TARGET_DIR = _RESEARCH_DIR / "final_fyp2_reconciliation"
 
 import sys
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-if str(REPO_ROOT / "PSX-prototype-" / "InvestOPak") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "PSX-prototype-" / "InvestOPak"))
+for p in [REPO_ROOT, _REPO_DIR, _PARENT_DIR, _REPO_DIR / "InvestOPak"]:
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
 from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
 from backend.model_registry import get_real_candidate_prediction, run_multi_agent_analysis, export_ticker_pdf_report

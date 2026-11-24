@@ -298,7 +298,7 @@ def run_all():
     inv_lines = [
         "# InvestOPak — Existing Model & Codebase Inventory\n",
         f"**Audit Date:** {time.strftime('%Y-%m-%d %H:%M:%S')}  ",
-        "**Target Repository:** `c:\\Users\\FastComputer\\Downloads\\psx prototype`  ",
+        "**Target Repository:** `InvestOPak Cross-Platform Workspace`  ",
         "**Production Checkpoint Preservation:** CONFIRMED & VERIFIED  \n",
         "---\n",
         "## 1. Production Model Checkpoint (`investopak_production_models.pkl`)\n",

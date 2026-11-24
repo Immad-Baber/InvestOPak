@@ -412,6 +412,12 @@ def get_forecasting_lab_analysis(
         except (ValueError, TypeError):
             return None
 
+    # Support both FastAPI dependency injection and direct python function calls
+    if hasattr(as_of_date, "default"):
+        as_of_date = None
+    if hasattr(horizon, "default"):
+        horizon = "all"
+
     ticker_clean = ticker.upper().strip()
     df_panel = _get_merged_data_panel()
     if df_panel.empty:
@@ -563,12 +569,12 @@ def get_forecasting_lab_analysis(
                 "is_clean_corporate_action": is_clean
             }
         else:
-            # Estimate future target date
-            est_future_days = h * 1.45
-            est_target = current_row["trading_date"].iloc[0] + pd.Timedelta(days=est_future_days)
+            # Estimate future target date skipping weekend non-trading days
+            curr_dt = pd.to_datetime(current_row["trading_date"].iloc[0])
+            future_bdate = pd.bdate_range(start=curr_dt, periods=h + 1)[-1]
             realized_info = {
                 "outcome_status": "PENDING",
-                "resolution_date": str(est_target)[:10] + " (Estimated)",
+                "resolution_date": future_bdate.strftime("%Y-%m-%d") + " (Estimated)",
                 "exit_close": None,
                 "realized_return_pct": None,
                 "realized_class": "Pending Outcome",
@@ -637,28 +643,37 @@ def get_forecasting_lab_analysis(
     has_pit = bool(current_row["has_verified_pit_fundamental"].iloc[0]) if "has_verified_pit_fundamental" in current_row.columns else False
 
     # Dynamic point-in-time fundamental ratio enhancement
-    if roe_val is None or debt_equity is None or pe_ratio is None:
-        try:
-            from backend.fundamental_engine import calculate_fundamental_ratios
-            fund_calc = calculate_fundamental_ratios(ticker_clean, actual_date_str, current_price=current_close)
-            f_ratios = fund_calc.get("ratios", {})
-            if f_ratios:
-                if pe_ratio is None and f_ratios.get("pe_ratio") is not None:
-                    pe_ratio = float(f_ratios["pe_ratio"])
-                if roe_val is None and f_ratios.get("roe_pct") is not None:
-                    roe_val = float(f_ratios["roe_pct"]) / 100.0
-                if debt_equity is None and f_ratios.get("debt_to_equity") is not None:
-                    debt_equity = float(f_ratios["debt_to_equity"])
-                if net_margin is None and f_ratios.get("net_margin_pct") is not None:
-                    net_margin = float(f_ratios["net_margin_pct"]) / 100.0
-                if yoy_growth is None and f_ratios.get("yoy_net_income_growth_pct") is not None:
-                    yoy_growth = float(f_ratios["yoy_net_income_growth_pct"]) / 100.0
-                if filing_age is None and fund_calc.get("days_since_filing") is not None:
-                    filing_age = int(fund_calc["days_since_filing"])
-                if fund_calc.get("available_statements_count", 0) > 0:
-                    has_pit = True
-        except Exception:
-            pass
+    fund_score = None
+    fund_rating = None
+    fund_subscores = {}
+    reporting_period = None
+    publication_date = None
+    try:
+        from backend.fundamental_engine import calculate_fundamental_ratios
+        fund_calc = calculate_fundamental_ratios(ticker_clean, actual_date_str, current_price=current_close)
+        fund_score = fund_calc.get("fundamental_score")
+        fund_rating = fund_calc.get("health_rating")
+        fund_subscores = fund_calc.get("subscores", {})
+        reporting_period = fund_calc.get("period_end")
+        publication_date = fund_calc.get("published_at")
+        f_ratios = fund_calc.get("ratios", {})
+        if f_ratios:
+            if pe_ratio is None and f_ratios.get("pe_ratio") is not None:
+                pe_ratio = float(f_ratios["pe_ratio"])
+            if roe_val is None and f_ratios.get("roe_pct") is not None:
+                roe_val = float(f_ratios["roe_pct"]) / 100.0
+            if debt_equity is None and f_ratios.get("debt_to_equity") is not None:
+                debt_equity = float(f_ratios["debt_to_equity"])
+            if net_margin is None and f_ratios.get("net_margin_pct") is not None:
+                net_margin = float(f_ratios["net_margin_pct"]) / 100.0
+            if yoy_growth is None and f_ratios.get("yoy_net_income_growth_pct") is not None:
+                yoy_growth = float(f_ratios["yoy_net_income_growth_pct"]) / 100.0
+            if filing_age is None and fund_calc.get("days_since_filing") is not None:
+                filing_age = int(fund_calc["days_since_filing"])
+            if fund_calc.get("available_statements_count", 0) > 0:
+                has_pit = True
+    except Exception:
+        pass
 
     # Conflict detection
     conflicts = []
@@ -835,6 +850,11 @@ def get_forecasting_lab_analysis(
                 "sentiment_state": "Positive / Bullish News Flow" if news_comp_7d > 0.1 else ("Negative / Bearish Press" if news_comp_7d < -0.1 else "Neutral / Balanced Coverage")
             },
             "point_in_time_fundamentals": {
+                "fundamental_score": round(fund_score, 1) if fund_score is not None else "N/A",
+                "health_rating": fund_rating if fund_rating is not None else "N/A",
+                "subscores": fund_subscores or {},
+                "reporting_period": reporting_period if reporting_period is not None else "N/A",
+                "publication_date": publication_date if publication_date is not None else "N/A",
                 "pe_ratio": round(pe_ratio, 2) if pe_ratio is not None else "N/A",
                 "roe_pct": round(roe_val * 100.0, 2) if roe_val is not None else "N/A",
                 "debt_to_equity": round(debt_equity, 2) if debt_equity is not None else "N/A",

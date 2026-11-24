@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-TARGET_DIR = Path("C:/Users/FastComputer/Downloads/psx prototype/investopak_fusion_research/final_fyp2_reconciliation")
+TARGET_DIR = Path(__file__).resolve().parent / "final_fyp2_reconciliation"
 TARGET_DIR.mkdir(parents=True, exist_ok=True)
 
 ts_now = datetime.now().strftime("%Y-%m-%d %H:%M:%S PKT")
@@ -132,7 +132,7 @@ Agent 1 coordinates execution through five registered tools:
 
 ## 3. Agent 2: Genuine Document Retrieval & Temporal Filtering
 
-Agent 2 queries [`psx all data/7_news_and_sentiment/master_news_corpus.parquet`](file:///C:/Users/FastComputer/Downloads/psx%20prototype/psx%20all%20data/7_news_and_sentiment/master_news_corpus.parquet) (40,430 articles):
+Agent 2 queries `master_news_corpus.parquet` (40,430 articles):
 - **Temporal Constraint:** Evaluated in Test 12. For query as-of `2026-06-01`, all retrieved articles strictly have $\text{published\_at} \le \text{2026-06-01}$. Zero future leakage.
 - **Source Provenance:** Every citation includes publisher (`The Express Tribune`, `Profit by Pakistan Today`, `Dawn`), publication date, headline, URL, and FinBERT sentiment label.
 

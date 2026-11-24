@@ -21,15 +21,21 @@ import numpy as np
 import pandas as pd
 import joblib
 
-REPO_ROOT = Path("C:/Users/FastComputer/Downloads/psx prototype")
+_THIS_FILE = Path(__file__).resolve()
+_RESEARCH_DIR = _THIS_FILE.parent.parent
+_REPO_DIR = _RESEARCH_DIR.parent
+_PARENT_DIR = _REPO_DIR.parent
+
+REPO_ROOT = _REPO_DIR if (_REPO_DIR / "investopak_fusion_research").exists() else _PARENT_DIR
 DB_PATH = Path(__file__).resolve().parent / "shadow_evaluation.db"
-MODELS_DIR = REPO_ROOT / "investopak_fusion_research" / "models"
-DATA_DIR = REPO_ROOT / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2"
+MODELS_DIR = _RESEARCH_DIR / "models"
+DATA_DIR = (_REPO_DIR / "independent_forecasting_v2" / "data_v2") if (_REPO_DIR / "independent_forecasting_v2").exists() else (_PARENT_DIR / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2")
 
 # Ensure preprocessor can be unpickled
 import sys
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+for p in [REPO_ROOT, _REPO_DIR, _PARENT_DIR, _RESEARCH_DIR]:
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
 
 

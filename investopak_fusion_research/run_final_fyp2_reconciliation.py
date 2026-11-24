@@ -20,10 +20,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PROJECT_ROOT = Path("C:/Users/FastComputer/Downloads/psx prototype")
-SOURCE_AUDIT_DIR = PROJECT_ROOT / "investopak_fusion_research" / "final_multi_horizon_audit"
-TARGET_DIR = PROJECT_ROOT / "investopak_fusion_research" / "final_fyp2_reconciliation"
-PROD_MODEL_PATH = PROJECT_ROOT / "psx all data" / "9_models_and_evaluation" / "investopak_production_models.pkl"
+_THIS_FILE = Path(__file__).resolve()
+_RESEARCH_DIR = _THIS_FILE.parent
+_REPO_DIR = _RESEARCH_DIR.parent
+_PARENT_DIR = _REPO_DIR.parent
+
+PROJECT_ROOT = _REPO_DIR if (_REPO_DIR / "investopak_fusion_research").exists() else _PARENT_DIR
+SOURCE_AUDIT_DIR = _RESEARCH_DIR / "final_multi_horizon_audit"
+TARGET_DIR = _RESEARCH_DIR / "final_fyp2_reconciliation"
+PROD_MODEL_PATH = (_REPO_DIR / "InvestOPak" / "backend" / "models" / "investopak_production_models.pkl") if (_REPO_DIR / "InvestOPak" / "backend" / "models" / "investopak_production_models.pkl").exists() else (PROJECT_ROOT / "psx all data" / "9_models_and_evaluation" / "investopak_production_models.pkl")
 EXPECTED_PROD_HASH = "703a64b1b31f923a045e60f604be0e26c4080321b9f1ac3f609e5426609ddb7c"
 
 

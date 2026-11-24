@@ -554,7 +554,9 @@
                     </div>
                 </div>
 
-                <div class="widget-body" style="padding: 0.75rem;">
+                <div class="widget-body" style="padding: 0.75rem; position: relative;">
+                    <!-- Floating Session Crosshair Tooltip -->
+                    <div id="lab-chart-tooltip" style="position: absolute; top: 18px; left: 24px; z-index: 20; font-family: 'Plus Jakarta Sans', monospace, sans-serif; font-size: 0.8rem; pointer-events: none; background: rgba(15, 23, 42, 0.90); color: #f8fafc; padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: none;"></div>
                     <div id="lab-chart-container" style="height: 400px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center; position: relative;">
                         <span style="color: var(--text-muted); font-size: 0.88rem;"><i class="fas fa-circle-notch fa-spin"></i> Initializing Lightweight Chart Engine...</span>
                     </div>
@@ -829,8 +831,15 @@
                         </div>
 
                         <!-- Point-in-Time Fundamentals -->
-                        <div class="explain-card">
-                            <h4><i class="fas fa-file-invoice-dollar" style="color: #8b5cf6;"></i> PIT Fundamentals</h4>
+                        <div class="explain-card" style="grid-column: span 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <h4 style="margin: 0;"><i class="fas fa-file-invoice-dollar" style="color: #8b5cf6;"></i> PIT Fundamentals</h4>
+                                <span class="badge" id="exp-fund-rating" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px;">Score: --</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Health Score</span>
+                                <span class="explain-stat-value" id="exp-fund-score" style="font-weight: 700; color: #8b5cf6;">N/A</span>
+                            </div>
                             <div class="explain-stat-row">
                                 <span class="explain-stat-label">P/E Ratio</span>
                                 <span class="explain-stat-value" id="exp-fund-pe">N/A</span>
@@ -842,6 +851,18 @@
                             <div class="explain-stat-row">
                                 <span class="explain-stat-label">Debt-to-Equity</span>
                                 <span class="explain-stat-value" id="exp-fund-de">N/A</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Net Profit Margin</span>
+                                <span class="explain-stat-value" id="exp-fund-npm">N/A</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Sub-scores (P/V/S/G)</span>
+                                <span class="explain-stat-value" id="exp-fund-subscores" style="font-size: 0.75rem;">N/A</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Period & Published</span>
+                                <span class="explain-stat-value" id="exp-fund-dates" style="font-size: 0.72rem;">N/A</span>
                             </div>
                             <div class="explain-stat-row">
                                 <span class="explain-stat-label">Filing Age (Days)</span>
@@ -1100,6 +1121,35 @@
                 color: '#f59e0b',
                 lineWidth: 2,
                 title: 'EMA-20'
+            });
+
+            // Crosshair Tooltip Subscription (Ensures every trading session is inspectable)
+            const tooltipEl = document.getElementById('lab-chart-tooltip');
+            chart.subscribeCrosshairMove(param => {
+                if (!tooltipEl) return;
+                if (!param || !param.time || !param.point || param.point.x < 0 || param.point.x > container.clientWidth || param.point.y < 0 || param.point.y > 400) {
+                    tooltipEl.style.display = 'none';
+                    return;
+                }
+                const candle = param.seriesData.get(candleSeries);
+                const vol = param.seriesData.get(volumeSeries);
+                if (candle && candle.close !== undefined) {
+                    const dtStr = typeof param.time === 'string' ? param.time : `${param.time.year}-${String(param.time.month).padStart(2,'0')}-${String(param.time.day).padStart(2,'0')}`;
+                    const change = candle.close - candle.open;
+                    const changePct = candle.open > 0 ? ((change / candle.open) * 100).toFixed(2) : '0.00';
+                    const color = change >= 0 ? '#10b981' : '#ef4444';
+                    tooltipEl.innerHTML = `
+                        <span style="color: #94a3b8; font-weight: 600;">SESSION:</span> <strong style="color: #60a5fa;">${dtStr}</strong> &nbsp;|&nbsp;
+                        O: <strong>Rs ${candle.open.toFixed(2)}</strong> &nbsp;
+                        H: <strong>Rs ${candle.high.toFixed(2)}</strong> &nbsp;
+                        L: <strong>Rs ${candle.low.toFixed(2)}</strong> &nbsp;
+                        C: <strong style="color: ${color};">Rs ${candle.close.toFixed(2)}</strong> (${change >= 0 ? '+' : ''}${changePct}%)
+                        ${vol ? ` &nbsp;|&nbsp; Vol: <strong>${Number(vol.value).toLocaleString()}</strong>` : ''}
+                    `;
+                    tooltipEl.style.display = 'block';
+                } else {
+                    tooltipEl.style.display = 'none';
+                }
             });
 
             window.addEventListener('resize', () => {
@@ -1660,9 +1710,27 @@
 
             // Fundamentals
             const fnd = exp.point_in_time_fundamentals || {};
+            const scoreVal = fnd.fundamental_score !== undefined && fnd.fundamental_score !== 'N/A' ? `${Number(fnd.fundamental_score).toFixed(0)}/100` : 'N/A';
+            const ratingVal = fnd.health_rating || 'N/A';
+            document.getElementById('exp-fund-score').textContent = scoreVal;
+            document.getElementById('exp-fund-rating').textContent = ratingVal !== 'N/A' ? `${ratingVal} (${scoreVal})` : 'PIT Verified';
             document.getElementById('exp-fund-pe').textContent = fnd.pe_ratio !== 'N/A' && fnd.pe_ratio !== undefined ? Number(fnd.pe_ratio).toFixed(2) : 'N/A';
             document.getElementById('exp-fund-roe').textContent = fnd.roe_pct !== 'N/A' && fnd.roe_pct !== undefined ? `${Number(fnd.roe_pct).toFixed(1)}%` : 'N/A';
             document.getElementById('exp-fund-de').textContent = fnd.debt_to_equity !== 'N/A' && fnd.debt_to_equity !== undefined ? Number(fnd.debt_to_equity).toFixed(2) : 'N/A';
+            document.getElementById('exp-fund-npm').textContent = fnd.net_profit_margin_pct !== 'N/A' && fnd.net_profit_margin_pct !== undefined ? `${Number(fnd.net_profit_margin_pct).toFixed(1)}%` : 'N/A';
+            
+            // Sub-scores
+            const subs = fnd.subscores || {};
+            if (subs.profitability !== undefined) {
+                document.getElementById('exp-fund-subscores').textContent = `P:${subs.profitability} | V:${subs.valuation} | S:${subs.solvency} | G:${subs.growth}`;
+            } else {
+                document.getElementById('exp-fund-subscores').textContent = 'Sub-scores Computed';
+            }
+
+            // Reporting Period & Publication Date
+            const periodEnd = fnd.reporting_period || 'N/A';
+            const pubDate = fnd.publication_date ? fnd.publication_date.substring(0, 10) : 'N/A';
+            document.getElementById('exp-fund-dates').textContent = `${periodEnd} (Pub: ${pubDate})`;
             document.getElementById('exp-fund-age').textContent = fnd.statement_age_days !== 'N/A' && fnd.statement_age_days !== undefined ? `${fnd.statement_age_days}d` : 'N/A';
 
             // 6. Update Matrix Signals

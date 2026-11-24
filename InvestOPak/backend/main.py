@@ -9,12 +9,28 @@ then open http://localhost:8000/screener-demo.html
 
 from __future__ import annotations
 
+import logging
+import sys
+import threading
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
-import threading
-from typing import List, Optional
+logger = logging.getLogger("investopak")
+
+# Dynamically ensure REPO_ROOT and parent workspaces are in sys.path
+_THIS_MAIN = Path(__file__).resolve()
+_BACKEND_DIR = _THIS_MAIN.parent
+_INVESTOPAK_DIR = _BACKEND_DIR.parent
+_REPO_DIR = _INVESTOPAK_DIR.parent
+_PARENT_DIR = _REPO_DIR.parent
+
+for _p in [_REPO_DIR, _PARENT_DIR, _INVESTOPAK_DIR, _BACKEND_DIR]:
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -95,26 +111,65 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 # Full-history JSON is a few MB of repetitive text; gzip makes it roughly 6x smaller on the wire.
 app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
 
+# Global tracking of router startup status for health diagnostics and fail-safe routing
+ROUTER_STARTUP_STATUS: Dict[str, Any] = {
+    "production_router": {"mounted": False, "error": None},
+    "candidate_router": {"mounted": False, "error": None},
+}
+
 # Include Phase 6 Production Decision-Support Engine (Shadow Mode)
 try:
     from InvestOPak_Fusion_v1.production.api import router as production_decision_router
     app.include_router(production_decision_router)
+    ROUTER_STARTUP_STATUS["production_router"]["mounted"] = True
     print("InvestOPak: Production Decision Support Router mounted successfully (Shadow Mode).")
 except Exception as _e:
-    print(f"InvestOPak: Production Decision Support Router mount skipped: {_e}")
+    ROUTER_STARTUP_STATUS["production_router"]["error"] = str(_e)
+    logger.warning(f"InvestOPak: Production Decision Support Router mount skipped: {_e}")
 
 # Include FYP-2 Candidate Multi-Horizon Model Registry (Shadow Mode / Feature Flagged)
 try:
-    from model_registry import candidate_router
-    app.include_router(candidate_router)
-    print("InvestOPak: Candidate Model Registry Router mounted successfully.")
-except Exception as _e:
     try:
         from backend.model_registry import candidate_router
-        app.include_router(candidate_router)
-        print("InvestOPak: Candidate Model Registry Router mounted successfully.")
-    except Exception as _e2:
-        print(f"InvestOPak: Candidate Model Registry Router mount skipped: {_e2}")
+    except ImportError:
+        from model_registry import candidate_router
+    app.include_router(candidate_router)
+    ROUTER_STARTUP_STATUS["candidate_router"]["mounted"] = True
+    print("InvestOPak: Candidate Model Registry Router mounted successfully.")
+except Exception as _e2:
+    import traceback
+    tb_str = traceback.format_exc()
+    ROUTER_STARTUP_STATUS["candidate_router"]["mounted"] = False
+    ROUTER_STARTUP_STATUS["candidate_router"]["error"] = str(_e2)
+    ROUTER_STARTUP_STATUS["candidate_router"]["traceback"] = tb_str
+    logger.critical(f"FATAL: Candidate Model Registry Router failed to mount: {_e2}\n{tb_str}")
+    print(f"\n[ERROR] InvestOPak Candidate Model Registry Router mount failed!\nError: {_e2}\n")
+
+    # Mount fail-safe diagnostic router so required forecasting routes return clear diagnostic 503 instead of 404
+    diagnostic_router = APIRouter(prefix="/api/v2/forecasting-lab", tags=["Forecasting Lab (Diagnostic Mode)"])
+
+    @diagnostic_router.get("/analysis")
+    @diagnostic_router.get("/tickers")
+    @diagnostic_router.get("/{full_path:path}")
+    def forecasting_lab_diagnostic_fallback(full_path: str = ""):
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "error_code": "FORECASTING_SUBSYSTEM_STARTUP_ERROR",
+                "detail": f"Forecasting Lab router could not be mounted during server startup: {_e2}",
+                "resolution": "Please run `python verify_environment.py` or inspect server startup logs for missing modules or checkpoints.",
+                "traceback": tb_str.splitlines()[-6:] if tb_str else []
+            }
+        )
+    app.include_router(diagnostic_router)
+
+# Mount Comprehensive Portability & System Health Router
+try:
+    from backend.system_health import system_health_router
+    app.include_router(system_health_router)
+except Exception as _sh_err:
+    logger.warning(f"System health router mount skipped: {_sh_err}")
 
 # The static mount below serves the whole project folder. Keep secrets and source out of it:
 # .env (API keys), anything starting with ".", the backend/tests folders, databases, caches and source files.
