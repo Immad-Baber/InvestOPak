@@ -636,790 +636,201 @@
 
 
 
-    // --- Candlestick Pattern Recognition Engine (20 Formations) ---
-
+    // --- Candlestick Pattern Recognition Engine (20 Formations) --- v2
+    // What changed vs v1 (all 20 pattern names, signals, colours and output fields are unchanged):
+    //  1. No-trade / sub-tick candles (high == low, or range below ~0.3% of price / 2 ticks) are ignored.
+    //     v1 labelled every flat PSX bar "Doji" (illiquid stocks have 10-57% flat bars).
+    //  2. Reversal patterns need a real prior trend (bullish ones after a decline, bearish after a rise).
+    //     The trend is the 5-bar move before the pattern, judged against this stock's own typical daily range.
+    //     v1 had no trend test (and Hammer/Hanging Man looked at only ONE previous close).
+    //  3. "Long" and "small" bodies are measured against the stock's own recent average body (10 bars).
+    //  4. Engulfing / Harami / Piercing / Dark Cloud / Stars / Crows / Soldiers follow the textbook body rules.
     function detectPatterns(candles) {
-
         const patterns = [];
-
         if (!candles || candles.length < 3) return patterns;
 
+        const TREND_BARS = 5, AVG_BARS = 10;
+        const ok = (c) => c && isFinite(c.open) && isFinite(c.high) && isFinite(c.low) && isFinite(c.close) && c.close > 0;
+        // A bar that really traded: has a range of at least 2 ticks (0.02) and 0.3% of price.
+        const traded = (c) => ok(c) && (c.high - c.low) >= Math.max(0.02, c.close * 0.003);
+        const bodyOf = (c) => Math.abs(c.close - c.open);
 
-
-        for (let i = 2; i < candles.length; i++) {
-
-            const c0 = candles[i - 2], c1 = candles[i - 1], c2 = candles[i];
-
-            const range2 = Math.max(0.001, c2.high - c2.low);
-
-            const body2 = Math.abs(c2.close - c2.open);
-
-            const isGreen2 = c2.close >= c2.open;
-
-            const isRed2 = c2.close < c2.open;
-
-            const upperWick2 = Math.max(0, c2.high - Math.max(c2.open, c2.close));
-
-            const lowerWick2 = Math.max(0, Math.min(c2.open, c2.close) - c2.low);
-
-
-
-            const range1 = Math.max(0.001, c1.high - c1.low);
-
-            const body1 = Math.abs(c1.close - c1.open);
-
-            const isGreen1 = c1.close >= c1.open;
-
-            const isRed1 = c1.close < c1.open;
-
-            const upperWick1 = Math.max(0, c1.high - Math.max(c1.open, c1.close));
-
-            const lowerWick1 = Math.max(0, Math.min(c1.open, c1.close) - c1.low);
-
-
-
-            const isGreen0 = c0.close >= c0.open;
-
-            const isRed0 = c0.close < c0.open;
-
-
-
-            // 1. Three Black Crows
-
-            if (isRed0 && isRed1 && isRed2 &&
-
-                c2.close < c1.close && c1.close < c0.close &&
-
-                c2.open <= (c1.open * 1.002) && c2.open >= (c1.close * 0.99) &&
-
-                c1.open <= (c0.open * 1.002) && c1.open >= (c0.close * 0.99)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Three Black Crows',
-
-                    type: 'bearish',
-
-                    signal: 'STRONG SELL',
-
-                    badgeClass: 'badge-strong-sell',
-
-                    shape: 'arrowDown',
-
-                    position: 'aboveBar',
-
-                    color: '#ef4444',
-
-                    price: c2.close,
-
-                    desc: '3 consecutive declining red candles closing near daily lows: aggressive institutional selling.'
-
-                });
-
-                continue;
-
+        // Context for a pattern whose FIRST candle is index i0: prior trend, normal body, normal range.
+        function ctx(i0) {
+            let bodySum = 0, rangeSum = 0, cnt = 0;
+            for (let k = Math.max(0, i0 - AVG_BARS); k < i0; k++) {
+                if (!ok(candles[k])) continue;
+                bodySum += bodyOf(candles[k]);
+                rangeSum += (candles[k].high - candles[k].low) / candles[k].close;
+                cnt++;
             }
-
-
-
-            // 2. Three White Soldiers
-
-            if (isGreen0 && isGreen1 && isGreen2 &&
-
-                c2.close > c1.close && c1.close > c0.close &&
-
-                c2.open >= (c1.open * 0.998) && c2.open <= (c1.close * 1.01) &&
-
-                c1.open >= (c0.open * 0.998) && c1.open <= (c0.close * 1.01)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Three White Soldiers',
-
-                    type: 'bullish',
-
-                    signal: 'STRONG BUY',
-
-                    badgeClass: 'badge-strong-buy',
-
-                    shape: 'arrowUp',
-
-                    position: 'belowBar',
-
-                    color: '#10b981',
-
-                    price: c2.close,
-
-                    desc: '3 consecutive expanding green candles with high closes: strong institutional accumulation.'
-
-                });
-
-                continue;
-
+            const avgBody = cnt >= 5 ? bodySum / cnt : 0;
+            const avgRangePct = cnt >= 5 ? rangeSum / cnt : 0;
+            let trend = 0;                                  // 0 = unknown / flat
+            if (i0 - 1 - TREND_BARS >= 0 && ok(candles[i0 - 1]) && ok(candles[i0 - 1 - TREND_BARS]) && avgRangePct > 0) {
+                const move = candles[i0 - 1].close / candles[i0 - 1 - TREND_BARS].close - 1;
+                const thr = 0.5 * avgRangePct;              // half a normal daily range over 5 bars
+                trend = move >= thr ? 1 : (move <= -thr ? -1 : 0);
             }
-
-
-
-            // 3. Evening Star
-
-            if (isGreen0 && (c0.close - c0.open) > (c0.high - c0.low) * 0.35 &&
-
-                body1 < (c0.close - c0.open) * 0.4 &&
-
-                isRed2 && c2.close < ((c0.open + c0.close) / 2)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Evening Star',
-
-                    type: 'bearish',
-
-                    signal: 'STRONG SELL',
-
-                    badgeClass: 'badge-strong-sell',
-
-                    shape: 'arrowDown',
-
-                    position: 'aboveBar',
-
-                    color: '#ef4444',
-
-                    price: c2.close,
-
-                    desc: 'Bearish 3-session top reversal: bullish momentum halted, followed by dominant seller conviction.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 4. Morning Star
-
-            if (isRed0 && (c0.open - c0.close) > (c0.high - c0.low) * 0.35 &&
-
-                body1 < (c0.open - c0.close) * 0.4 &&
-
-                isGreen2 && c2.close > ((c0.open + c0.close) / 2)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Morning Star',
-
-                    type: 'bullish',
-
-                    signal: 'STRONG BUY',
-
-                    badgeClass: 'badge-strong-buy',
-
-                    shape: 'arrowUp',
-
-                    position: 'belowBar',
-
-                    color: '#10b981',
-
-                    price: c2.close,
-
-                    desc: 'Bullish 3-session reversal: selling exhaustion followed by decisive buyer surge above midpoint.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 5. Bearish Engulfing
-
-            if (isGreen1 && isRed2 && c2.open >= (c1.close * 0.995) && c2.close <= (c1.open * 1.005) && body2 > body1 && body2 >= (range2 * 0.2)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Bearish Engulfing',
-
-                    type: 'bearish',
-
-                    signal: 'SELL',
-
-                    badgeClass: 'badge-sell',
-
-                    shape: 'arrowDown',
-
-                    position: 'aboveBar',
-
-                    color: '#ef4444',
-
-                    price: c2.close,
-
-                    desc: "Bearish reversal: large red body completely envelops previous day's green body."
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 6. Bullish Engulfing
-
-            if (isRed1 && isGreen2 && c2.open <= (c1.close * 1.005) && c2.close >= (c1.open * 0.995) && body2 > body1 && body2 >= (range2 * 0.2)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Bullish Engulfing',
-
-                    type: 'bullish',
-
-                    signal: 'BUY',
-
-                    badgeClass: 'badge-buy',
-
-                    shape: 'arrowUp',
-
-                    position: 'belowBar',
-
-                    color: '#10b981',
-
-                    price: c2.close,
-
-                    desc: "Bullish reversal: large green body completely envelops previous day's red body."
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 7. Piercing Line
-
-            if (isRed1 && isGreen2 && c2.open <= (c1.close * 1.002) && c2.close > (c1.open + c1.close) / 2 && c2.close < c1.open) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Piercing Line',
-
-                    type: 'bullish',
-
-                    signal: 'BUY',
-
-                    badgeClass: 'badge-buy',
-
-                    shape: 'arrowUp',
-
-                    position: 'belowBar',
-
-                    color: '#10b981',
-
-                    price: c2.close,
-
-                    desc: 'Bullish 2-bar reversal: open pierces below yesterday low but closes well above midpoint.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 8. Dark Cloud Cover
-
-            if (isGreen1 && isRed2 && c2.open >= (c1.close * 0.998) && c2.close < (c1.open + c1.close) / 2 && c2.close > c1.open) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Dark Cloud Cover',
-
-                    type: 'bearish',
-
-                    signal: 'SELL',
-
-                    badgeClass: 'badge-sell',
-
-                    shape: 'arrowDown',
-
-                    position: 'aboveBar',
-
-                    color: '#ef4444',
-
-                    price: c2.close,
-
-                    desc: 'Bearish 2-bar reversal: open gaps higher but sellers push close below 50% of previous candle.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 9. Bullish Harami
-
-            if (isRed1 && isGreen2 && c2.open >= (c1.close * 0.998) && c2.close <= (c1.open * 1.002) && body2 < (body1 * 0.65)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Bullish Harami',
-
-                    type: 'bullish',
-
-                    signal: 'BUY',
-
-                    badgeClass: 'badge-buy',
-
-                    shape: 'arrowUp',
-
-                    position: 'belowBar',
-
-                    color: '#10b981',
-
-                    price: c2.close,
-
-                    desc: 'Small green body inside preceding large red candle: downward momentum exhausted.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 10. Bearish Harami
-
-            if (isGreen1 && isRed2 && c2.open <= (c1.close * 1.002) && c2.close >= (c1.open * 0.998) && body2 < (body1 * 0.65)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Bearish Harami',
-
-                    type: 'bearish',
-
-                    signal: 'SELL',
-
-                    badgeClass: 'badge-sell',
-
-                    shape: 'arrowDown',
-
-                    position: 'aboveBar',
-
-                    color: '#ef4444',
-
-                    price: c2.close,
-
-                    desc: 'Small red body inside preceding large green candle: upward buying thrust paused.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 11. Bullish Marubozu
-
-            if (isGreen2 && body2 >= (0.85 * range2) && range2 > 0) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Bullish Marubozu',
-
-                    type: 'bullish',
-
-                    signal: 'STRONG BUY',
-
-                    badgeClass: 'badge-strong-buy',
-
-                    shape: 'arrowUp',
-
-                    position: 'belowBar',
-
-                    color: '#10b981',
-
-                    price: c2.close,
-
-                    desc: 'Full-bodied expansion candle closing at highs without wicks: supreme institutional buying power.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 12. Bearish Marubozu
-
-            if (isRed2 && body2 >= (0.85 * range2) && range2 > 0) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Bearish Marubozu',
-
-                    type: 'bearish',
-
-                    signal: 'STRONG SELL',
-
-                    badgeClass: 'badge-strong-sell',
-
-                    shape: 'arrowDown',
-
-                    position: 'aboveBar',
-
-                    color: '#ef4444',
-
-                    price: c2.close,
-
-                    desc: 'Full-bodied red candle closing at lows without wicks: supreme institutional liquidation.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 13. Tweezer Bottom (Bullish Reversal)
-
-            if (isRed1 && isGreen2 && Math.abs(c1.low - c2.low) <= (range2 * 0.05) && lowerWick2 >= (0.25 * range2) && lowerWick1 >= (0.25 * range1)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Tweezer Bottom',
-
-                    type: 'bullish',
-
-                    signal: 'BUY',
-
-                    badgeClass: 'badge-buy',
-
-                    shape: 'arrowUp',
-
-                    position: 'belowBar',
-
-                    color: '#10b981',
-
-                    price: c2.close,
-
-                    desc: 'Matching consecutive lows with lower shadows: definitive double-test of key support floor.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 14. Tweezer Top (Bearish Reversal)
-
-            if (isGreen1 && isRed2 && Math.abs(c1.high - c2.high) <= (range2 * 0.05) && upperWick2 >= (0.25 * range2) && upperWick1 >= (0.25 * range1)) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Tweezer Top',
-
-                    type: 'bearish',
-
-                    signal: 'SELL',
-
-                    badgeClass: 'badge-sell',
-
-                    shape: 'arrowDown',
-
-                    position: 'aboveBar',
-
-                    color: '#ef4444',
-
-                    price: c2.close,
-
-                    desc: 'Matching consecutive highs with upper shadows: decisive rejection of overhead resistance ceiling.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 15. Hammer / Hanging Man
-
-            if (lowerWick2 >= (2.0 * body2) && upperWick2 <= (0.25 * range2) && body2 >= (0.08 * range2)) {
-
-                const isAfterUp = c1.close > c0.close;
-
-                const patName = isAfterUp ? 'Hanging Man' : 'Hammer';
-
-                const patType = isAfterUp ? 'bearish' : 'bullish';
-
-                const patSignal = isAfterUp ? 'SELL' : 'BUY';
-
-                const patBadge = isAfterUp ? 'badge-sell' : 'badge-buy';
-
-                const patColor = isAfterUp ? '#ef4444' : '#10b981';
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: patName,
-
-                    type: patType,
-
-                    signal: patSignal,
-
-                    badgeClass: patBadge,
-
-                    shape: isAfterUp ? 'arrowDown' : 'arrowUp',
-
-                    position: isAfterUp ? 'aboveBar' : 'belowBar',
-
-                    color: patColor,
-
-                    price: c2.close,
-
-                    desc: isAfterUp
-
-                        ? 'Hanging Man: long lower shadow after an uptrend signals exhaustion and buyer vulnerability.'
-
-                        : 'Hammer: rejection of lower prices after a downtrend; buyers fiercely defended support.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 16. Inverted Hammer / Shooting Star
-
-            if (upperWick2 >= (2.0 * body2) && lowerWick2 <= (0.25 * range2) && body2 >= (0.08 * range2)) {
-
-                const isAfterUp = c1.close > c0.close;
-
-                const patName = isAfterUp ? 'Shooting Star' : 'Inverted Hammer';
-
-                const patType = isAfterUp ? 'bearish' : 'bullish';
-
-                const patSignal = isAfterUp ? 'SELL' : 'BUY';
-
-                const patBadge = isAfterUp ? 'badge-sell' : 'badge-buy';
-
-                const patColor = isAfterUp ? '#ef4444' : '#10b981';
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: patName,
-
-                    type: patType,
-
-                    signal: patSignal,
-
-                    badgeClass: patBadge,
-
-                    shape: isAfterUp ? 'arrowDown' : 'arrowUp',
-
-                    position: isAfterUp ? 'aboveBar' : 'belowBar',
-
-                    color: patColor,
-
-                    price: c2.close,
-
-                    desc: isAfterUp
-
-                        ? 'Rejection of higher prices: long upper shadow shows sellers aggressively fading rally.'
-
-                        : 'Bullish reversal test: buyers probed higher levels, signaling bottoming accumulation.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 17. Dragonfly Doji
-
-            if (body2 <= (0.05 * range2) && lowerWick2 >= (0.7 * range2) && range2 > 0) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Dragonfly Doji',
-
-                    type: 'bullish',
-
-                    signal: 'BUY',
-
-                    badgeClass: 'badge-buy',
-
-                    shape: 'arrowUp',
-
-                    position: 'belowBar',
-
-                    color: '#10b981',
-
-                    price: c2.close,
-
-                    desc: 'Open and close near highs with long lower shadow: aggressive buyer rejection of discount.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 18. Gravestone Doji
-
-            if (body2 <= (0.05 * range2) && upperWick2 >= (0.7 * range2) && range2 > 0) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Gravestone Doji',
-
-                    type: 'bearish',
-
-                    signal: 'SELL',
-
-                    badgeClass: 'badge-sell',
-
-                    shape: 'arrowDown',
-
-                    position: 'aboveBar',
-
-                    color: '#ef4444',
-
-                    price: c2.close,
-
-                    desc: 'Open and close near lows with tall upper shadow: rally completely rejected by bears.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 19. Standard Doji
-
-            if (body2 <= (0.08 * range2) && range2 > 0) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Doji',
-
-                    type: 'neutral',
-
-                    signal: 'REVERSAL',
-
-                    badgeClass: 'badge-reversal',
-
-                    shape: 'circle',
-
-                    position: 'aboveBar',
-
-                    color: '#f59e0b',
-
-                    price: c2.close,
-
-                    desc: 'Extreme market equilibrium: buyers and sellers in stalemate; warns of imminent trend pivot.'
-
-                });
-
-                continue;
-
-            }
-
-
-
-            // 20. Spinning Top
-
-            if (body2 > (0.08 * range2) && body2 <= (0.35 * range2) && upperWick2 >= body2 && lowerWick2 >= body2) {
-
-                patterns.push({
-
-                    time: c2.time,
-
-                    name: 'Spinning Top',
-
-                    type: 'neutral',
-
-                    signal: 'REVERSAL',
-
-                    badgeClass: 'badge-reversal',
-
-                    shape: 'circle',
-
-                    position: 'aboveBar',
-
-                    color: '#f59e0b',
-
-                    price: c2.close,
-
-                    desc: 'Indecision candle with tight body and symmetric wicks: momentum slowing ahead of pivot.'
-
-                });
-
-            }
-
+            return { avgBody, trend };
         }
 
+        const BULL = { type: 'bullish', badgeClass: 'badge-buy', signal: 'BUY', shape: 'arrowUp', position: 'belowBar', color: '#10b981' };
+        const BEAR = { type: 'bearish', badgeClass: 'badge-sell', signal: 'SELL', shape: 'arrowDown', position: 'aboveBar', color: '#ef4444' };
+        const SBULL = Object.assign({}, BULL, { signal: 'STRONG BUY', badgeClass: 'badge-strong-buy' });
+        const SBEAR = Object.assign({}, BEAR, { signal: 'STRONG SELL', badgeClass: 'badge-strong-sell' });
+        const NEUT = { type: 'neutral', badgeClass: 'badge-reversal', signal: 'REVERSAL', shape: 'circle', position: 'aboveBar', color: '#f59e0b' };
+        const push = (c, name, style, desc) => patterns.push(Object.assign({ time: c.time, name: name, price: c.close, desc: desc }, style));
 
+        for (let i = 2; i < candles.length; i++) {
+            const c0 = candles[i - 2], c1 = candles[i - 1], c2 = candles[i];
+            if (!traded(c2)) continue;                       // (1) no-trade day: nothing to read
 
+            const range2 = c2.high - c2.low, body2 = bodyOf(c2);
+            const isGreen2 = c2.close > c2.open, isRed2 = c2.close < c2.open;
+            const upperWick2 = c2.high - Math.max(c2.open, c2.close);
+            const lowerWick2 = Math.min(c2.open, c2.close) - c2.low;
+
+            const has1 = traded(c1), has0 = has1 && traded(c0);
+            let range1 = 0, body1 = 0, isGreen1 = false, isRed1 = false, upperWick1 = 0, lowerWick1 = 0;
+            if (has1) {
+                range1 = c1.high - c1.low; body1 = bodyOf(c1);
+                isGreen1 = c1.close > c1.open; isRed1 = c1.close < c1.open;
+                upperWick1 = c1.high - Math.max(c1.open, c1.close);
+                lowerWick1 = Math.min(c1.open, c1.close) - c1.low;
+            }
+            const body0 = has0 ? bodyOf(c0) : 0, range0 = has0 ? c0.high - c0.low : 0;
+            const isGreen0 = has0 && c0.close > c0.open, isRed0 = has0 && c0.close < c0.open;
+
+            const x3 = has0 ? ctx(i - 2) : { avgBody: 0, trend: 0 };   // context before a 3-bar pattern
+            const x2 = has1 ? ctx(i - 1) : { avgBody: 0, trend: 0 };   // ... before a 2-bar pattern
+            const x1 = ctx(i);                                          // ... before a 1-bar pattern
+            const longBody = (b, avg) => avg > 0 ? b >= avg : false;
+
+            // 1. Three Black Crows: 3 long red bars, each opening inside the previous body, closing near its low
+            if (has0 && isRed0 && isRed1 && isRed2 && x3.trend >= 0 &&
+                c2.close < c1.close && c1.close < c0.close &&
+                c2.open < c1.open && c2.open > c1.close && c1.open < c0.open && c1.open > c0.close &&
+                (c2.close - c2.low) <= 0.35 * range2 && (c1.close - c1.low) <= 0.35 * range1 &&
+                body0 >= 0.5 * x3.avgBody && body1 >= 0.5 * x3.avgBody && body2 >= 0.5 * x3.avgBody) {
+                push(c2, 'Three Black Crows', SBEAR, '3 consecutive declining red candles closing near daily lows: aggressive institutional selling.');
+                continue;
+            }
+            // 2. Three White Soldiers
+            if (has0 && isGreen0 && isGreen1 && isGreen2 && x3.trend <= 0 &&
+                c2.close > c1.close && c1.close > c0.close &&
+                c2.open > c1.open && c2.open < c1.close && c1.open > c0.open && c1.open < c0.close &&
+                (c2.high - c2.close) <= 0.35 * range2 && (c1.high - c1.close) <= 0.35 * range1 &&
+                body0 >= 0.5 * x3.avgBody && body1 >= 0.5 * x3.avgBody && body2 >= 0.5 * x3.avgBody) {
+                push(c2, 'Three White Soldiers', SBULL, '3 consecutive expanding green candles with high closes: strong institutional accumulation.');
+                continue;
+            }
+            // 3. Evening Star: long green, small body, red close below the first bar's midpoint (after an uptrend)
+            if (has0 && x3.trend > 0 && isGreen0 && longBody(body0, x3.avgBody) &&
+                body1 <= 0.4 * body0 && Math.max(c1.open, c1.close) >= c0.close * 0.995 &&
+                isRed2 && c2.close < (c0.open + c0.close) / 2) {
+                push(c2, 'Evening Star', SBEAR, 'Bearish 3-session top reversal: bullish momentum halted, followed by dominant seller conviction.');
+                continue;
+            }
+            // 4. Morning Star
+            if (has0 && x3.trend < 0 && isRed0 && longBody(body0, x3.avgBody) &&
+                body1 <= 0.4 * body0 && Math.min(c1.open, c1.close) <= c0.close * 1.005 &&
+                isGreen2 && c2.close > (c0.open + c0.close) / 2) {
+                push(c2, 'Morning Star', SBULL, 'Bullish 3-session reversal: selling exhaustion followed by decisive buyer surge above midpoint.');
+                continue;
+            }
+            // 5. Bearish Engulfing: red body wraps the whole previous green body (after an uptrend)
+            if (has1 && x2.trend > 0 && isGreen1 && isRed2 && c2.open >= c1.close && c2.close <= c1.open &&
+                body2 > body1 && body1 >= 0.1 * range1 && body2 >= 0.4 * range2) {
+                push(c2, 'Bearish Engulfing', BEAR, "Bearish reversal: large red body completely envelops previous day's green body.");
+                continue;
+            }
+            // 6. Bullish Engulfing
+            if (has1 && x2.trend < 0 && isRed1 && isGreen2 && c2.open <= c1.close && c2.close >= c1.open &&
+                body2 > body1 && body1 >= 0.1 * range1 && body2 >= 0.4 * range2) {
+                push(c2, 'Bullish Engulfing', BULL, "Bullish reversal: large green body completely envelops previous day's red body.");
+                continue;
+            }
+            // 7. Piercing Line: long red, then green opening below its close, closing above its midpoint but below its open
+            if (has1 && x2.trend < 0 && isRed1 && longBody(body1, x2.avgBody) && isGreen2 &&
+                c2.open < c1.close && c2.close > (c1.open + c1.close) / 2 && c2.close < c1.open) {
+                push(c2, 'Piercing Line', BULL, 'Bullish 2-bar reversal: open pierces below yesterday low but closes well above midpoint.');
+                continue;
+            }
+            // 8. Dark Cloud Cover
+            if (has1 && x2.trend > 0 && isGreen1 && longBody(body1, x2.avgBody) && isRed2 &&
+                c2.open > c1.close && c2.close < (c1.open + c1.close) / 2 && c2.close > c1.open) {
+                push(c2, 'Dark Cloud Cover', BEAR, 'Bearish 2-bar reversal: open gaps higher but sellers push close below 50% of previous candle.');
+                continue;
+            }
+            // 9. Bullish Harami: small green body strictly inside a long red body
+            if (has1 && x2.trend < 0 && isRed1 && longBody(body1, x2.avgBody) && isGreen2 &&
+                c2.open > c1.close && c2.close < c1.open && body2 <= 0.65 * body1) {
+                push(c2, 'Bullish Harami', BULL, 'Small green body inside preceding large red candle: downward momentum exhausted.');
+                continue;
+            }
+            // 10. Bearish Harami
+            if (has1 && x2.trend > 0 && isGreen1 && longBody(body1, x2.avgBody) && isRed2 &&
+                c2.open < c1.close && c2.close > c1.open && body2 <= 0.65 * body1) {
+                push(c2, 'Bearish Harami', BEAR, 'Small red body inside preceding large green candle: upward buying thrust paused.');
+                continue;
+            }
+            // 11. Bullish Marubozu: body fills the range AND is bigger than this stock's normal body
+            if (isGreen2 && body2 >= 0.9 * range2 && longBody(body2, 1.3 * x1.avgBody)) {
+                push(c2, 'Bullish Marubozu', SBULL, 'Full-bodied expansion candle closing at highs without wicks: supreme institutional buying power.');
+                continue;
+            }
+            // 12. Bearish Marubozu
+            if (isRed2 && body2 >= 0.9 * range2 && longBody(body2, 1.3 * x1.avgBody)) {
+                push(c2, 'Bearish Marubozu', SBEAR, 'Full-bodied red candle closing at lows without wicks: supreme institutional liquidation.');
+                continue;
+            }
+            // 13. Tweezer Bottom: matching lows after a decline
+            if (has1 && x2.trend < 0 && isRed1 && isGreen2 && Math.abs(c1.low - c2.low) <= 0.05 * range2 &&
+                lowerWick2 >= 0.25 * range2 && lowerWick1 >= 0.25 * range1) {
+                push(c2, 'Tweezer Bottom', BULL, 'Matching consecutive lows with lower shadows: definitive double-test of key support floor.');
+                continue;
+            }
+            // 14. Tweezer Top
+            if (has1 && x2.trend > 0 && isGreen1 && isRed2 && Math.abs(c1.high - c2.high) <= 0.05 * range2 &&
+                upperWick2 >= 0.25 * range2 && upperWick1 >= 0.25 * range1) {
+                push(c2, 'Tweezer Top', BEAR, 'Matching consecutive highs with upper shadows: decisive rejection of overhead resistance ceiling.');
+                continue;
+            }
+            // 15. Hammer (after a decline) / Hanging Man (after a rise); with no clear trend it is not reported
+            if (lowerWick2 >= 2.0 * body2 && upperWick2 <= 0.25 * range2 && body2 >= 0.08 * range2 && x1.trend !== 0) {
+                if (x1.trend > 0) push(c2, 'Hanging Man', BEAR, 'Hanging Man: long lower shadow after an uptrend signals exhaustion and buyer vulnerability.');
+                else push(c2, 'Hammer', BULL, 'Hammer: rejection of lower prices after a downtrend; buyers fiercely defended support.');
+                continue;
+            }
+            // 16. Inverted Hammer (after a decline) / Shooting Star (after a rise)
+            if (upperWick2 >= 2.0 * body2 && lowerWick2 <= 0.25 * range2 && body2 >= 0.08 * range2 && x1.trend !== 0) {
+                if (x1.trend > 0) push(c2, 'Shooting Star', BEAR, 'Rejection of higher prices: long upper shadow shows sellers aggressively fading rally.');
+                else push(c2, 'Inverted Hammer', BULL, 'Bullish reversal test: buyers probed higher levels, signaling bottoming accumulation.');
+                continue;
+            }
+            // 17. Dragonfly Doji (needs a prior decline, otherwise it falls through to a plain Doji)
+            if (body2 <= 0.05 * range2 && lowerWick2 >= 0.7 * range2 && x1.trend < 0) {
+                push(c2, 'Dragonfly Doji', BULL, 'Open and close near highs with long lower shadow: aggressive buyer rejection of discount.');
+                continue;
+            }
+            // 18. Gravestone Doji (needs a prior rise)
+            if (body2 <= 0.05 * range2 && upperWick2 >= 0.7 * range2 && x1.trend > 0) {
+                push(c2, 'Gravestone Doji', BEAR, 'Open and close near lows with tall upper shadow: rally completely rejected by bears.');
+                continue;
+            }
+            // 19. Standard Doji
+            if (body2 <= 0.08 * range2) {
+                push(c2, 'Doji', NEUT, 'Extreme market equilibrium: buyers and sellers in stalemate; warns of imminent trend pivot.');
+                continue;
+            }
+            // 20. Spinning Top
+            if (body2 > 0.08 * range2 && body2 <= 0.35 * range2 && upperWick2 >= body2 && lowerWick2 >= body2) {
+                push(c2, 'Spinning Top', NEUT, 'Indecision candle with tight body and symmetric wicks: momentum slowing ahead of pivot.');
+            }
+        }
         return patterns;
-
     }
-
 
 
     // --- Responsive Chart Resizer (Unified for Fullscreen & Normal Mode) ---
@@ -3505,4 +2916,3 @@
 
 
 })();
-

@@ -598,10 +598,11 @@ def get_optimization_run(run_id: int):
 def get_live_news_endpoint(
     limit: int = Query(15, ge=1, le=100),
     source: Optional[str] = Query(None),
-    sector: Optional[str] = Query(None)
+    sector: Optional[str] = Query(None),
+    ticker: Optional[str] = Query(None)
 ):
-    """Return latest live Pakistan business, market and geopolitical news."""
-    return news.get_live_news(limit=limit, source=source, sector=sector)
+    """Return latest live Pakistan business, market and geopolitical news (optionally for one ticker)."""
+    return news.get_live_news(limit=limit, source=source, sector=sector, ticker=ticker)
 
 
 @app.get("/api/news/catalysts")

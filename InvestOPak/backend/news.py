@@ -738,8 +738,16 @@ def get_live_catalysts(ticker: Optional[str] = None) -> List[Dict[str, Any]]:
     return catalysts
 
 
-def get_live_news(limit: int = 15, source: Optional[str] = None, sector: Optional[str] = None) -> List[Dict[str, Any]]:
-    """Return live news items filtered by limit, source, and sector."""
+def _ticker_variants(ticker: str) -> set:
+    """Match ENGRO / ENGROH style suffix variants used by the stock page."""
+    t = (ticker or "").strip().upper()
+    if not t:
+        return set()
+    return {t, t.rstrip("H") if t.endswith("H") and len(t) > 2 else t, t + "H"}
+
+
+def get_live_news(limit: int = 15, source: Optional[str] = None, sector: Optional[str] = None, ticker: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Return live news items filtered by limit, source, sector and (optionally) a single stock ticker."""
     articles = load_live_cache()
     if not articles:
         articles = fetch_live_news_rss()
@@ -753,5 +761,14 @@ def get_live_news(limit: int = 15, source: Optional[str] = None, sector: Optiona
     if sector:
         sec_clean = sector.strip().lower()
         filtered = [a for a in filtered if sec_clean in a.get("sectors", "").lower()]
+
+    if ticker:
+        # Stock-specific view: keep ONLY articles that explicitly mention this ticker.
+        # The generic "KSE100" market tag is intentionally NOT a match here.
+        variants = _ticker_variants(ticker)
+        filtered = [
+            a for a in filtered
+            if variants.intersection({str(x).upper() for x in a.get("stocks", [])})
+        ]
 
     return filtered[:limit]

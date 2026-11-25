@@ -239,12 +239,31 @@
     let allNewsItems = [];
     let currentFilter = 'ALL';
 
-    async function fetchLiveNews(limit = 15) {
+    // Resolve the ticker for a widget: data-ticker="ENGRO" or data-ticker="auto" (reads ?ticker= from URL)
+    function resolveTicker(target) {
+        const attr = (target.getAttribute('data-ticker') || '').trim();
+        if (!attr) return null;
+        if (attr.toLowerCase() === 'auto') {
+            const t = new URLSearchParams(window.location.search).get('ticker');
+            return (t || 'ENGRO').toUpperCase();
+        }
+        return attr.toUpperCase();
+    }
+
+    function matchesTicker(item, ticker) {
+        const t = ticker.toUpperCase();
+        const variants = new Set([t, t.replace(/H$/, ''), t + 'H']);
+        return (item.stocks || []).some(s => variants.has(String(s).toUpperCase()));
+    }
+
+    async function fetchLiveNews(limit = 15, ticker = null) {
+        const tickerQs = ticker ? `&ticker=${encodeURIComponent(ticker)}` : '';
         try {
-            const res = await fetch(`${API_BASE}/api/news/live?limit=${limit}`);
+            const res = await fetch(`${API_BASE}/api/news/live?limit=${limit}${tickerQs}`);
             if (res.ok) {
                 const data = await res.json();
-                if (Array.isArray(data) && data.length > 0) {
+                if (Array.isArray(data) && (data.length > 0 || ticker)) {
+                    // For a stock page an empty list is a valid answer (no news for this stock)
                     return data;
                 }
             }
@@ -256,7 +275,8 @@
         try {
             const fallbackRes = await fetch('data/live_news_cache.json');
             if (fallbackRes.ok) {
-                return await fallbackRes.json();
+                const cached = await fallbackRes.json();
+                return ticker ? cached.filter(i => matchesTicker(i, ticker)).slice(0, limit) : cached;
             }
         } catch (err2) {
             console.error('InvestOPak: News cache load error:', err2);
@@ -265,12 +285,12 @@
         return [];
     }
 
-    function renderNewsCards(container, items) {
+    function renderNewsCards(container, items, ticker = null) {
         if (!items || items.length === 0) {
             container.innerHTML = `
                 <div style="text-align: center; padding: 2rem; color: var(--text-muted, #94a3b8); font-size: 0.85rem;">
                     <i class="fas fa-rss" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block; opacity: 0.5;"></i>
-                    No news articles found for this filter.
+                    ${ticker ? 'No recent news mentioning ' + ticker + ' yet.' : 'No news articles found for this filter.'}
                 </div>
             `;
             return;
@@ -329,7 +349,7 @@
         container.innerHTML = html;
     }
 
-    function applyFilter(gridContainer, filter) {
+    function applyFilter(gridContainer, filter, ticker = null) {
         currentFilter = filter;
         let filtered = allNewsItems;
 
@@ -347,7 +367,7 @@
             filtered = allNewsItems.filter(i => (i.sectors || '').toLowerCase().includes('bank') || (i.sectors || '').toLowerCase().includes('financial'));
         }
 
-        renderNewsCards(gridContainer, filtered);
+        renderNewsCards(gridContainer, filtered, ticker);
     }
 
     async function initNewsWidgets() {
@@ -359,6 +379,7 @@
         for (const target of targets) {
             const limit = parseInt(target.getAttribute('data-limit') || '15', 10);
             const showTabs = target.getAttribute('data-tabs') === '1';
+            const ticker = resolveTicker(target);
 
             target.innerHTML = `
                 <div style="text-align: center; padding: 2rem; color: var(--text-muted, #94a3b8); font-size: 0.85rem;">
@@ -366,7 +387,7 @@
                 </div>
             `;
 
-            allNewsItems = await fetchLiveNews(limit);
+            allNewsItems = await fetchLiveNews(limit, ticker);
 
             const wrapper = document.createElement('div');
             wrapper.className = 'news-widget-wrapper';
@@ -410,8 +431,8 @@
                     syncBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Syncing...';
                     try {
                         await fetch(`${API_BASE}/api/news/sync`, { method: 'POST' });
-                        allNewsItems = await fetchLiveNews(limit);
-                        applyFilter(gridContainer, currentFilter);
+                        allNewsItems = await fetchLiveNews(limit, ticker);
+                        applyFilter(gridContainer, currentFilter, ticker);
                     } catch (e) {
                         console.warn('Sync failed:', e);
                     } finally {
@@ -431,7 +452,7 @@
             target.innerHTML = '';
             target.appendChild(wrapper);
 
-            applyFilter(gridContainer, 'ALL');
+            applyFilter(gridContainer, 'ALL', ticker);
         }
     }
 
