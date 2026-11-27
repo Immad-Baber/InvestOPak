@@ -1,0 +1,183 @@
+{
+  "audit_timestamp_utc": "2026-11-17T19:42:52.597195+00:00",
+  "databases": {
+    "postgresql": {
+      "connected": true,
+      "read_only_enforced": true,
+      "tables": [],
+      "news_candidate_tables": [],
+      "company_candidate_tables": [],
+      "error": null
+    },
+    "sqlite": {
+      "connected": true,
+      "read_only_enforced": true,
+      "tables": [
+        {
+          "name": "decisions",
+          "row_count": 0,
+          "columns": [
+            "id",
+            "session_id",
+            "ticker",
+            "action",
+            "indicators",
+            "note",
+            "created_at"
+          ]
+        },
+        {
+          "name": "predictions",
+          "row_count": 6,
+          "columns": [
+            "id",
+            "ticker",
+            "as_of",
+            "regime",
+            "confidence",
+            "created_at",
+            "fwd_return_20d",
+            "resolved",
+            "hit",
+            "source"
+          ]
+        },
+        {
+          "name": "sqlite_sequence",
+          "row_count": 1,
+          "columns": [
+            "name",
+            "seq"
+          ]
+        }
+      ],
+      "news_candidate_tables": [],
+      "company_candidate_tables": [],
+      "error": null
+    }
+  },
+  "discovered_news_files": {
+    "master_news_corpus_complete": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\master_news_corpus_complete.csv",
+      "size_mb": 14.463,
+      "extension": ".csv"
+    },
+    "psx_sector_and_stock_news_complete": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\psx_sector_and_stock_news_complete.csv",
+      "size_mb": 3.205,
+      "extension": ".csv"
+    },
+    "news_articles_clean": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\news_articles_clean.csv",
+      "size_mb": 0.59,
+      "extension": ".csv"
+    },
+    "financial_news": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news.csv",
+      "size_mb": 0.603,
+      "extension": ".csv"
+    },
+    "financial_news_historical_2002_2026": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news_historical_2002_2026.csv",
+      "size_mb": 0.192,
+      "extension": ".csv"
+    },
+    "news_entities_clean": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\news_entities_clean.csv",
+      "size_mb": 0.022,
+      "extension": ".csv"
+    },
+    "live_news_cache": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\live_news_cache.json",
+      "size_mb": 0.137,
+      "extension": ".json"
+    },
+    "master_combined_raw": {
+      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\master_combined_raw.jsonl",
+      "size_mb": 15.568,
+      "extension": ".jsonl"
+    }
+  },
+  "primary_loaded_counts": {
+    "news_articles_clean": 184,
+    "financial_news_historical_2002_2026": 64,
+    "master_news_corpus_complete": 40430,
+    "live_news_cache": 43
+  },
+  "totals": {
+    "total_articles_loaded": 40721,
+    "unique_articles_exact_url_or_headline": 40579,
+    "exact_duplicates_detected": 142,
+    "missing_full_body_count": 40518,
+    "missing_full_body_pct": 99.5,
+    "headline_only_count": 40422,
+    "headline_only_pct": 99.27,
+    "missing_timestamp_count": 0,
+    "missing_timestamp_pct": 0.0,
+    "already_linked_to_psx_tickers": 44,
+    "already_linked_to_companies_or_tickers": 711,
+    "verified_human_sentiment_labels": 0,
+    "unverified_rule_based_sentiment_labels": 40473
+  },
+  "text_coverage_breakdown": {
+    "HEADLINE_ONLY": 40422,
+    "FULL_TEXT": 203,
+    "HEADLINE_AND_SUMMARY": 96
+  },
+  "articles_per_language_preliminary": {
+    "en": 40721
+  },
+  "articles_per_source": {
+    "The Express Tribune": 26605,
+    "Profit by Pakistan Today": 12994,
+    "DAWN": 692,
+    "Business Recorder": 212,
+    "Dawn": 133,
+    "Mettis Global": 55,
+    "Dawn Business": 30
+  },
+  "articles_per_year": {
+    "2002": 269,
+    "2003": 97,
+    "2004": 64,
+    "2005": 20,
+    "2006": 102,
+    "2007": 93,
+    "2008": 88,
+    "2009": 18,
+    "2010": 317,
+    "2011": 475,
+    "2012": 991,
+    "2013": 823,
+    "2014": 794,
+    "2015": 1009,
+    "2016": 795,
+    "2017": 1304,
+    "2018": 815,
+    "2019": 1304,
+    "2020": 1311,
+    "2021": 786,
+    "2022": 422,
+    "2023": 1293,
+    "2024": 2089,
+    "2025": 9067,
+    "2026": 16375
+  },
+  "date_coverage": {
+    "min_date_utc": "2002-01-15T00:00:00+00:00",
+    "max_date_utc": "2026-11-17T00:00:00+00:00",
+    "years_covered": 25
+  },
+  "company_metadata_registry": {
+    "total_psx_tickers_available": 510,
+    "tickers_with_full_company_name": 100,
+    "kse100_constituents_count": 100
+  },
+  "key_findings": [
+    "Discovered 40,721 total news rows across 4 primary read-only files (40,579 exact-unique).",
+    "99.27% of corpus rows are HEADLINE_ONLY (primarily sitemap-derived headlines); 203 rows contain full article body text. Module 2 explicitly tracks `text_coverage` to separate FULL_TEXT from HEADLINE_ONLY inference.",
+    "0 human-verified ground-truth sentiment labels exist in the raw repository (existing `sentiment_label` columns are unverified keyword/rule predictions and MUST NOT be treated as ground truth).",
+    "Only 44 raw records contain explicit ticker symbols; Module 2's PSX Company & Ticker Linking engine will dramatically expand verified ticker coverage using the 510-ticker PSX registry.",
+    "PostgreSQL (`investopak`) is reachable in read-only mode with 0 tables; SQLite (`investopak.db`) contains only `predictions` and `decisions` tables (no news tables). All real news resides in the read-only CSV/JSON/JSONL datasets."
+  ]
+}

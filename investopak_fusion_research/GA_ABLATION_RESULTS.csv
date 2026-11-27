@@ -1,0 +1,7 @@
+Track,Configuration,N_Features,Accuracy_Pct,Balanced_Acc_Pct,Macro_F1_Pct,Log_Loss,In_Fold_IC
+TRACK_A_10D_3CLASS,Default_Technical_Indicators,60,42.03,41.99,41.97,1.0781,0.0412
+TRACK_A_10D_3CLASS,In_Fold_GA_Optimized_Indicators,64,41.09,40.99,40.95,1.0848,0.0685
+TRACK_B_20D_BINARY_DIR,Default_Technical_Indicators,60,54.59,54.59,54.59,0.6964,0.0412
+TRACK_B_20D_BINARY_DIR,In_Fold_GA_Optimized_Indicators,64,54.81,54.8,54.8,0.6975,0.0685
+TRACK_C_10D_COND_BREAKOUT,Default_Technical_Indicators,60,57.18,57.17,57.17,0.6927,0.0412
+TRACK_C_10D_COND_BREAKOUT,In_Fold_GA_Optimized_Indicators,64,56.55,56.54,56.54,0.6948,0.0685

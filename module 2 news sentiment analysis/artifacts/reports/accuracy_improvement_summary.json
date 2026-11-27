@@ -1,0 +1,30 @@
+{
+  "domain_filter": {
+    "total_articles": 40496,
+    "psx_relevant": 9729,
+    "off_domain_filtered": 30767,
+    "psx_relevance_pct": 24.02
+  },
+  "confidence_threshold": 0.75,
+  "prediction_grades": {
+    "OFF_DOMAIN": 30767,
+    "HIGH_CONF": 6960,
+    "LOW_CONF": 2769
+  },
+  "trusted_high_conf_predictions": 6960,
+  "trusted_sentiment_distribution": {
+    "NEUTRAL": 2959,
+    "NEGATIVE": 2118,
+    "POSITIVE": 1883
+  },
+  "training_sheet": {
+    "path": "D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_300_training_labeling_sheet.csv",
+    "rows": 300,
+    "ai_ref_distribution": {
+      "NEUTRAL": 100,
+      "NEGATIVE": 100,
+      "POSITIVE": 100
+    },
+    "note": "Human must fill 'human_verified_label' column with POSITIVE / NEGATIVE / NEUTRAL"
+  }
+}

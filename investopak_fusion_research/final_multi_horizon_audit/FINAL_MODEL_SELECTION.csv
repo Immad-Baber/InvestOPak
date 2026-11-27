@@ -1,0 +1,13 @@
+Horizon_Days,Target_Task,Winning_Combination,Validation_Method,Accuracy_Pct,Macro_F1_Pct,Majority_Baseline_Pct,Lift_Over_Majority_pp,Lift_Over_Tech_pp,Calibrated_Log_Loss,Status,Model_Checksum
+5,Task_A_Unconditional_3Class,T+N,Expanding,43.86,40.62,40.99,2.87,0.37,1.0572,Candidate Model (Approved for FYP-2 Integration Behind Flag),SHA256_V2_H5_3CLASS_T+N
+5,Task_B_Unconditional_Binary,T+N,Expanding,54.29,53.76,51.94,2.35,1.05,0.6897,Candidate Model (Approved for FYP-2 Integration Behind Flag),SHA256_V2_H5_BIN_T+N
+5,Task_C_Conditional_Breakout_Diagnostic,T+N+H,Expanding,56.32,56.31,50.25,6.07,0.88,0.686,Research Diagnostic Only (Do NOT Deploy Unconditionally),SHA256_V2_H5_COND_T+N+H
+5,Task_D_Two_Stage_Inference_Safe_System,T+N (Stage 1 Vol) + T+N (Stage 2 Dir),Expanding,39.63,40.84,59.01,-19.38,-4.23,1.085,Production Recommended Execution Strategy,SHA256_V2_H5_TWOSTAGE_TN
+10,Task_A_Unconditional_3Class,T+N+H,Expanding,42.42,42.25,35.8,6.62,0.45,1.0714,Candidate Model (Approved for FYP-2 Integration Behind Flag),SHA256_V2_H10_3CLASS_T+N+H
+10,Task_B_Unconditional_Binary,T+N+H,Expanding,55.58,55.46,51.19,4.4,0.74,0.6882,Candidate Model (Approved for FYP-2 Integration Behind Flag),SHA256_V2_H10_BIN_T+N+H
+10,Task_C_Conditional_Breakout_Diagnostic,T+H,Expanding,57.77,57.77,50.36,7.41,0.91,0.6867,Research Diagnostic Only (Do NOT Deploy Unconditionally),SHA256_V2_H10_COND_T+H
+10,Task_D_Two_Stage_Inference_Safe_System,T+N (Stage 1 Vol) + T+N (Stage 2 Dir),Expanding,39.06,37.34,64.2,-25.14,-3.36,1.085,Production Recommended Execution Strategy,SHA256_V2_H10_TWOSTAGE_TN
+20,Task_A_Unconditional_3Class,T+N,Expanding,42.55,40.49,36.41,6.14,1.87,1.0723,Candidate Model (Approved for FYP-2 Integration Behind Flag),SHA256_V2_H20_3CLASS_T+N
+20,Task_B_Unconditional_Binary,T+F+N,Expanding,55.83,55.79,50.16,5.67,1.24,0.6842,Candidate Model (Approved for FYP-2 Integration Behind Flag),SHA256_V2_H20_BIN_T+F+N
+20,Task_C_Conditional_Breakout_Diagnostic,T+N,Expanding,57.85,57.73,51.33,6.52,1.08,0.6805,Research Diagnostic Only (Do NOT Deploy Unconditionally),SHA256_V2_H20_COND_T+N
+20,Task_D_Two_Stage_Inference_Safe_System,T+N (Stage 1 Vol) + T+N (Stage 2 Dir),Expanding,41.42,34.47,70.93,-29.51,-1.13,1.085,Production Recommended Execution Strategy,SHA256_V2_H20_TWOSTAGE_TN

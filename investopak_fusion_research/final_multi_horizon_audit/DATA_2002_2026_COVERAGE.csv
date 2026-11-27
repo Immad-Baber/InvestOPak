@@ -1,0 +1,28 @@
+Year,Raw_Stock_Days,Raw_Unique_Tickers,Clean_Stock_Days,Clean_Unique_Tickers,Feature_Ready_5d,Feature_Ready_10d,Feature_Ready_20d,PIT_Fundamentals_Count,PIT_Fundamentals_Coverage_Pct,News_Articles_Count,Company_News_7d_Covered_Rows,Company_News_Coverage_Pct,Protocol_Role,Survivorship_Universe_Notes
+2000,0,0,118,2,0,0,0,0,0.0,0,0,0.0,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2001,0,0,338,2,0,0,0,0,0.0,0,0,0.0,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2002,10783,67,2064,10,382,377,367,0,0.0,253,15,0.7,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2003,12376,68,2328,12,1926,1914,1884,0,0.0,81,0,0.0,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2004,13649,71,2995,14,2437,2437,2431,0,0.0,54,36,1.2,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2005,15122,75,3578,16,3238,3241,3243,0,0.0,14,0,0.0,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2006,15743,74,3822,16,3601,3622,3623,0,0.0,88,36,0.9,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2007,16620,77,3950,17,3876,3866,3846,0,0.0,89,0,0.0,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2008,13308,77,3580,18,3102,3036,2886,0,0.0,88,0,0.0,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2009,17372,80,4394,18,4334,4306,4262,0,0.0,18,0,0.0,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2010,19233,81,4499,18,4481,4466,4436,0,0.0,317,17,0.4,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2011,18702,82,4449,18,4423,4405,4365,0,0.0,467,48,1.1,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2012,18597,81,4455,18,4396,4347,4285,0,0.0,989,68,1.5,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2013,18034,82,4443,18,4437,4432,4422,0,0.0,823,32,0.7,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2014,19032,84,4648,19,4431,4416,4386,0,0.0,792,36,0.8,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2015,19657,86,4422,21,4161,4131,4071,0,0.0,1001,23,0.5,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2016,20034,86,3471,14,3471,3471,3471,98,2.8,795,40,1.2,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2017,20102,87,3476,14,3476,3476,3476,174,5.0,1292,87,2.5,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2018,19865,88,3433,14,3427,3422,3412,0,0.0,799,42,1.2,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2019,19836,89,3455,14,3455,3455,3455,0,0.0,1292,63,1.8,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2020,20765,89,22548,95,7731,7725,7705,0,0.0,1311,112,0.5,Historical Training Pool (2002-2020),Survivorship-biased: 14-20 large-caps digitized pre-2020; imputed fundamentals
+2021,20915,94,23457,98,22699,22725,22605,4036,17.2,786,29,0.1,Walk-Forward Evaluation Fold (2021),Full 100-102 KSE digitized universe; verified quarterly PIT filings
+2022,21490,94,24109,98,23741,23722,23655,19849,82.3,422,35,0.1,Walk-Forward Evaluation Fold (2022),Full 100-102 KSE digitized universe; verified quarterly PIT filings
+2023,23919,98,24319,100,23916,23881,23815,22148,91.1,1293,31,0.1,Walk-Forward Evaluation Fold (2023),Full 100-102 KSE digitized universe; verified quarterly PIT filings
+2024,34223,99,24704,101,24456,24417,24330,22714,91.9,2087,67,0.3,Walk-Forward Evaluation Fold (2024),Full 100-102 KSE digitized universe; verified quarterly PIT filings
+2025,26570,100,24310,100,24159,24069,23896,22638,93.1,9067,484,2.0,Walk-Forward Evaluation Fold (2025),Full 100-102 KSE digitized universe; verified quarterly PIT filings
+2026,19297,100,19049,100,17635,17137,16142,18296,96.0,16212,1922,10.1,Walk-Forward Evaluation Fold (2026),Full 100-102 KSE digitized universe; verified quarterly PIT filings
