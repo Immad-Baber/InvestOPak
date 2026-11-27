@@ -25,7 +25,10 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional, Tuple, Any
 import numpy as np
-from scipy.optimize import minimize
+try:
+    from scipy.optimize import minimize
+except Exception:
+    minimize = None
 import pandas as pd
 
 from . import config, storage
