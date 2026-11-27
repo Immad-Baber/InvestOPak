@@ -114,7 +114,6 @@ Expected result:
 
 ## 5. Key Documentation & Audit Artifacts
 
-- [`MODEL_DISCREPANCY_RECONCILIATION.md`](../MODEL_DISCREPANCY_RECONCILIATION.md): Complete forensic reconciliation of historical experiment attributions and feature schemas.
-- [`POST_CLEANUP_VERIFICATION.md`](../POST_CLEANUP_VERIFICATION.md): Verification report covering regression, portability, and isolated fresh-clone testing.
-- [`RESTORATION_INSTRUCTIONS.md`](../RESTORATION_INSTRUCTIONS.md): Step-by-step restoration instructions for all 29 archived research experiments.
-- [`BACKUP_INVENTORY.json`](../BACKUP_INVENTORY.json): Cryptographic SHA-256 checksum inventory of critical datasets and models.
+- [`docs/reports/MODEL_DISCREPANCY_RECONCILIATION.md`](../docs/reports/MODEL_DISCREPANCY_RECONCILIATION.md): Complete forensic reconciliation of historical experiment attributions and feature schemas.
+- [`docs/reports/POST_CLEANUP_VERIFICATION.md`](../docs/reports/POST_CLEANUP_VERIFICATION.md): Verification report covering regression, portability, and isolated fresh-clone testing.
+- [`docs/reports/BACKUP_INVENTORY.json`](../docs/reports/BACKUP_INVENTORY.json): Cryptographic SHA-256 checksum inventory of critical datasets and models.

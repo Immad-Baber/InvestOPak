@@ -9,10 +9,9 @@ InvestOPak is an AI-assisted investment decision-support and quantitative foreca
 - [`InvestOPak/`](InvestOPak/): Authoritative consolidated application (FastAPI backend, trained models, parquets, web frontend).
 - [`setup_environment.py`](setup_environment.py): Automated setup script for zero-dependency cross-machine initialization.
 - [`test_cross_machine_portability.py`](test_cross_machine_portability.py): Automated 14-point portability and deployment verification test suite.
-- [`MODEL_DISCREPANCY_RECONCILIATION.md`](MODEL_DISCREPANCY_RECONCILIATION.md): Complete forensic analysis of historical research discrepancies, 52 vs 60 feature schemas, and statistical methodology.
-- [`POST_CLEANUP_VERIFICATION.md`](POST_CLEANUP_VERIFICATION.md): Comprehensive pre vs post-cleanup regression audit and fresh-clone validation results.
-- [`RESTORATION_INSTRUCTIONS.md`](RESTORATION_INSTRUCTIONS.md): Recovery and restoration instructions for the 29 archived research implementations.
-- [`BACKUP_INVENTORY.json`](BACKUP_INVENTORY.json): Cryptographic SHA-256 checksum inventory for critical models and data panels.
+- [`docs/reports/MODEL_DISCREPANCY_RECONCILIATION.md`](docs/reports/MODEL_DISCREPANCY_RECONCILIATION.md): Complete forensic analysis of historical research discrepancies, 52 vs 60 feature schemas, and statistical methodology.
+- [`docs/reports/POST_CLEANUP_VERIFICATION.md`](docs/reports/POST_CLEANUP_VERIFICATION.md): Comprehensive pre vs post-cleanup regression audit and fresh-clone validation results.
+- [`docs/reports/BACKUP_INVENTORY.json`](docs/reports/BACKUP_INVENTORY.json): Cryptographic SHA-256 checksum inventory for critical models and data panels.
 
 ---
 
