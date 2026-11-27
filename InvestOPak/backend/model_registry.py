@@ -499,6 +499,25 @@ def get_forecasting_lab_analysis(
         "is_realtime_feed": False
     }
 
+    def _load_csv_future_sessions(ticker: str, as_of_date_str: str) -> pd.DataFrame:
+        """Load verified PSX OHLCV trading sessions strictly after as_of_date_str from stocks CSV."""
+        csv_path = DATA_DIR / "stocks" / f"{ticker}.csv"
+        if not csv_path.exists():
+            return pd.DataFrame()
+        try:
+            df_csv = pd.read_csv(csv_path)
+            df_csv.columns = [str(c).strip().lower() for c in df_csv.columns]
+            if "date" not in df_csv.columns or "close" not in df_csv.columns:
+                return pd.DataFrame()
+            df_csv["Date"] = pd.to_datetime(df_csv["date"], errors="coerce")
+            df_csv["Close"] = pd.to_numeric(df_csv["close"], errors="coerce")
+            df_csv = df_csv.dropna(subset=["Date", "Close"])
+            cutoff_dt = pd.to_datetime(as_of_date_str)
+            return df_csv[df_csv["Date"] > cutoff_dt].sort_values("Date").reset_index(drop=True)
+        except Exception:
+            return pd.DataFrame()
+
+
     # 3. Forecast Generation & Outcome Tracing for each horizon
     if horizon is None or hasattr(horizon, "default"):
         horizon_clean = "all"
@@ -506,6 +525,7 @@ def get_forecasting_lab_analysis(
         horizon_clean = str(horizon).lower()
     horizons_to_run = [5, 10, 20] if horizon_clean == "all" else [int(horizon_clean)]
     forecasts = {}
+    csv_future_df = _load_csv_future_sessions(ticker_clean, actual_date_str)
 
     for h in horizons_to_run:
         bundle = _get_candidate_bundle(h)
@@ -532,24 +552,29 @@ def get_forecasting_lab_analysis(
         confidence = float(cal_probs[pred_idx])
         prob_dict = {c: round(float(cal_probs[i]), 4) for i, c in enumerate(classes)}
 
-        # Outcome Resolution Check
+        # Outcome Resolution Check (prefer merged panel, fall back to live-synced stocks CSV)
         avail_future_sessions = len(sub_full) - 1 - asof_pos
-        outcome_status = "RESOLVED" if avail_future_sessions >= h else "PENDING"
+        use_csv_fallback = avail_future_sessions < h and len(csv_future_df) >= h
+        outcome_status = "RESOLVED" if (avail_future_sessions >= h or use_csv_fallback) else "PENDING"
 
         realized_info = None
         if outcome_status == "RESOLVED":
-            exit_pos = asof_pos + h
-            exit_row = sub_full.iloc[exit_pos]
-            exit_date = str(exit_row["trading_date"])[:10]
-            exit_close = _to_float(exit_row["close"], default=current_close)
-            exit_adj_close = _to_float(exit_row["adj_close"], default=current_adj_close)
+            if not use_csv_fallback:
+                exit_pos = asof_pos + h
+                exit_row = sub_full.iloc[exit_pos]
+                exit_date = str(exit_row["trading_date"])[:10]
+                exit_close = _to_float(exit_row["close"], default=current_close)
+                exit_adj_close = _to_float(exit_row["adj_close"], default=current_adj_close)
+                is_clean = bool(current_row[f"target_clean_{h}d"].iloc[0]) if f"target_clean_{h}d" in current_row.columns else True
+            else:
+                exit_row = csv_future_df.iloc[h - 1]
+                exit_date = exit_row["Date"].strftime("%Y-%m-%d")
+                exit_close = _to_float(exit_row["Close"], default=current_close)
+                exit_adj_close = exit_close
+                is_clean = True
 
             ret_raw = round(((exit_close / current_close) - 1.0) * 100.0, 2)
             ret_adj = round(((exit_adj_close / current_adj_close) - 1.0) * 100.0, 2)
-
-            # Clean flag check
-            clean_col = f"target_clean_{h}d"
-            is_clean = bool(current_row[clean_col].iloc[0]) if clean_col in current_row.columns else True
 
             # Native class thresholds:
             if h == 5:
@@ -576,6 +601,7 @@ def get_forecasting_lab_analysis(
             # Estimate future target date skipping weekend non-trading days
             curr_dt = pd.to_datetime(current_row["trading_date"].iloc[0])
             future_bdate = pd.bdate_range(start=curr_dt, periods=h + 1)[-1]
+            best_avail = max(avail_future_sessions, len(csv_future_df))
             realized_info = {
                 "outcome_status": "PENDING",
                 "resolution_date": future_bdate.strftime("%Y-%m-%d") + " (Estimated)",
@@ -583,7 +609,7 @@ def get_forecasting_lab_analysis(
                 "realized_return_pct": None,
                 "realized_class": "Pending Outcome",
                 "is_correct": None,
-                "sessions_remaining": int(max(0, h - avail_future_sessions))
+                "sessions_remaining": int(max(0, h - best_avail))
             }
 
         forecasts[f"{h}d"] = {
@@ -631,10 +657,43 @@ def get_forecasting_lab_analysis(
         regime_label = "Sideways / Range Consolidation"
         regime_conf = hmm_side
 
-    # News sentiment features
+    # News sentiment features (overlay live FinBERT cache when within its window)
     news_mkt_7d = _to_float(current_row["news_mkt_sent_7d"].iloc[0] if "news_mkt_sent_7d" in current_row.columns else None, default=0.0)
     news_comp_7d = _to_float(current_row["news_comp_sent_7d"].iloc[0] if "news_comp_sent_7d" in current_row.columns else None, default=0.0)
     news_count_7d = int(_to_float(current_row["news_comp_count_7d"].iloc[0] if "news_comp_count_7d" in current_row.columns else None, default=0.0))
+
+    live_cache_path = DATA_DIR / "live_news_cache.json"
+    if live_cache_path.exists():
+        try:
+            live_articles = json.loads(live_cache_path.read_text(encoding="utf-8"))
+            asof_dt = pd.to_datetime(actual_date_str)
+            win_start = (asof_dt - pd.Timedelta(days=7)).strftime("%Y-%m-%d")
+            win_articles = [
+                a for a in live_articles
+                if isinstance(a, dict) and win_start <= str(a.get("published_at", ""))[:10] <= actual_date_str
+            ]
+            if win_articles:
+                def _signed_score(a: Dict[str, Any]) -> float:
+                    s = float(a.get("sentiment_score") or 0.0)
+                    lbl = str(a.get("sentiment", "")).lower()
+                    if "neg" in lbl or "bear" in lbl:
+                        return -abs(s)
+                    if "pos" in lbl or "bull" in lbl:
+                        return abs(s)
+                    return 0.0
+
+                if actual_date_str > "2026-11-16":
+                    news_mkt_7d = float(np.mean([_signed_score(a) for a in win_articles]))
+                comp_matches = [
+                    a for a in win_articles
+                    if ticker_clean in [str(t).upper() for t in (a.get("stocks") or [])]
+                    or ticker_clean in str(a.get("title", "")).upper()
+                ]
+                if comp_matches and (news_count_7d == 0 or actual_date_str > "2026-11-16"):
+                    news_count_7d = len(comp_matches)
+                    news_comp_7d = float(np.mean([_signed_score(a) for a in comp_matches]))
+        except Exception:
+            pass
 
     # Fundamental features
     pe_ratio = _to_opt_float(current_row["fund_pe_ratio"].iloc[0] if "fund_pe_ratio" in current_row.columns else None)
