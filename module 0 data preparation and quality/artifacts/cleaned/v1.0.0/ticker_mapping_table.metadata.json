@@ -1,0 +1,25 @@
+{
+  "dataset_name": "ticker_mapping_table",
+  "dataset_version": "v1.0.0",
+  "transformation_version": "module0_pipeline_v1",
+  "processing_timestamp_utc": "2026-11-18T08:53:43.673862+00:00",
+  "source_file_paths": [
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\8_companies_metadata\\companies_clean.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\8_companies_metadata\\psx_companies_directory.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\stock_sectors.json"
+  ],
+  "source_file_hashes": {
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\8_companies_metadata\\companies_clean.csv": "3555b8e65c9eec401f73f5d2f60974b768ed603c925f4871f741068a29143c93",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\8_companies_metadata\\psx_companies_directory.csv": "4c4a87d36e96e3963b3943828a1683d18e7368163c0ec9152a9cb1b8d2261d96",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\stock_sectors.json": "c58d00dc73698fbd0e4153482e31b5afbb101c53379d978f063e429684ad0481"
+  },
+  "cleaning_config": {
+    "historical_effective_dates_tracked": true
+  },
+  "original_row_count": 519,
+  "cleaned_row_count": 519,
+  "quarantined_row_count": 0,
+  "duplicate_count": 0,
+  "output_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\cleaned\\v1.0.0\\ticker_mapping_table.parquet",
+  "known_limitations": []
+}

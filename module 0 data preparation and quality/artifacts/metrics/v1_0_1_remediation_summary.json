@@ -1,0 +1,290 @@
+{
+  "generated_at_utc": "2026-11-18T09:09:19.483706+00:00",
+  "dataset_version": "v1.0.1",
+  "previous_version_preserved": "v1.0.0",
+  "elapsed_seconds": 66.97,
+  "preservation_verification_sources_and_v100": {
+    "checked_files": 52,
+    "changed_files": [],
+    "missing_files": [],
+    "all_sources_preserved": true
+  },
+  "remediation_1_publication_dates": {
+    "total_newly_recovered_rows": 1108,
+    "recovered_from_unknown": 1006,
+    "recovered_from_unverified_estimate": 102,
+    "by_verification_tier": {
+      "REPORT_TRANSMISSION": 45,
+      "FINANCIAL_RESULTS_RELEASE": 1063
+    },
+    "by_source_dataset": {
+      "financial_statements_audited_timestamps": 102,
+      "kse100_fundamentals_annual": 452,
+      "kse100_fundamentals_quarterly": 321,
+      "kse100_fundamentals_historical_2005_2026": 166,
+      "sbp_fsa_financial_sector_2021_2025": 67
+    }
+  },
+  "remediation_2_sbp_bank_reconstruction": {
+    "source_file": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\sbp_fsa_financial_sector_2021_2025.xlsx",
+    "years_in_workbook": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "psx_banks_extracted": [
+      "ABL",
+      "AKBL",
+      "BAFL",
+      "BAHL",
+      "BIPL",
+      "BML",
+      "BOK",
+      "BOP",
+      "FABL",
+      "HBL",
+      "HMB",
+      "JSBL",
+      "MCB",
+      "MEBL",
+      "NBP",
+      "SBL",
+      "SCBPL",
+      "SILK",
+      "SNBL",
+      "UBL"
+    ],
+    "bank_count": 20,
+    "rows_extracted": 100,
+    "abl_bop_ubl_rows_extracted": 15,
+    "accounting_identity_verified_rows": "99/99"
+  },
+  "remediation_3_market_conflicts_and_corruption": {
+    "v100_same_ticker_date_conflicts": 13918,
+    "v101_same_ticker_date_conflicts": 0,
+    "pre_merger_entities_preserved": [
+      "FFBL (pre-merger before 2024-12-31)",
+      "NIB (pre-merger before 2017-07-07)"
+    ],
+    "corrupt_backend_csv_rows_quarantined": 19353,
+    "v100_cross_source_diffs_gt_2pct": 4785,
+    "v101_residual_cross_source_diffs_gt_2pct": 745,
+    "v100_suspected_error_price_jumps": 473,
+    "v101_suspected_error_price_jumps": 11,
+    "v101_market_anomalies_breakdown": {
+      "total_anomalies_flagged": 2767,
+      "by_classification": {
+        "VERIFIED_VALID": 2330,
+        "NEEDS_REVIEW": 426,
+        "SUSPECTED_ERROR": 11
+      },
+      "by_type": {
+        "extreme_volume_spike": 2276,
+        "extreme_daily_return|extreme_overnight_gap": 269,
+        "extreme_daily_return": 110,
+        "extreme_daily_return|extreme_volume_spike": 57,
+        "extreme_overnight_gap": 38,
+        "extreme_daily_return|extreme_overnight_gap|extreme_volume_spike": 12,
+        "extreme_overnight_gap|extreme_volume_spike": 5
+      }
+    }
+  },
+  "remediation_4_fundamental_integrity": {
+    "corrupt_identical_ale_placeholders_quarantined": 90,
+    "v100_balance_sheet_mismatches_gt_2pct": 90,
+    "v101_balance_sheet_mismatches_gt_2pct": 0,
+    "v100_pit_duplicate_keys": 96,
+    "v101_pit_duplicate_keys": 0,
+    "comparative_overlap_remediation": {
+      "overlap_rows_disambiguated": 96,
+      "comparative_quarters_matched_to_earlier_dps_release": 55,
+      "comparative_reprints_flagged_and_isolated": 41,
+      "remaining_duplicate_pit_keys": 0
+    }
+  },
+  "remediation_5_pit_and_alignment": {
+    "v100_pit_verified_statement_rows": 318,
+    "v101_pit_verified_statement_rows_all_sources": 1426,
+    "v101_canonical_unique_pit_feature_rows": 1037,
+    "v101_pit_verified_unique_tickers": 144,
+    "v101_remaining_unknown_pub_date_rows": 1172,
+    "v101_remaining_unverified_estimate_rows": 351,
+    "v100_aligned_rows_with_pit_fundamental": 6510,
+    "v101_aligned_rows_with_pit_fundamental": 109953,
+    "pit_leakage_audit": {
+      "passed": true,
+      "checked_rows": 230414,
+      "violations_by_column": {
+        "available_from_timestamp": 0,
+        "fund_available_from_timestamp": 0,
+        "news_available_from_timestamp": 0
+      }
+    },
+    "technical_perturbation_leakage_test": {
+      "passed": true,
+      "checked_rows_before_perturbation": 250,
+      "checked_feature_count": 27,
+      "leaked_columns": []
+    },
+    "market_validation": {
+      "passed": true,
+      "row_count": 230414,
+      "unique_tickers": 102,
+      "invalid_high_lt_low": 0,
+      "non_positive_close": 0,
+      "negative_volume": 0,
+      "open_outside_range": 0,
+      "close_outside_range": 0,
+      "duplicate_ticker_date_keys": 0,
+      "flat_ohlc_pct": 1.92,
+      "non_calendar_day_rows": 243,
+      "critical_failures": []
+    },
+    "fundamental_validation": {
+      "passed": true,
+      "row_count": 2949,
+      "unique_tickers": 192,
+      "balance_sheet_complete_rows": 1339,
+      "balance_sheet_identity_mismatches_gt_2pct": 0,
+      "negative_equity_rows_legitimate_distress": 66,
+      "non_financial_net_income_gt_revenue_rows": 31,
+      "pit_eligible_rows": 1426,
+      "pit_chronology_violations": 0,
+      "negative_assets_remaining": 0,
+      "critical_failures": []
+    },
+    "fundamental_feature_validation": {
+      "table_name": "pit_fundamental_features_v101",
+      "passed": true,
+      "row_count": 1037,
+      "feature_columns_validated": 14,
+      "duplicate_key_rows": 0,
+      "infinite_value_columns": {},
+      "missing_pct_by_column": {
+        "eps": 2.89,
+        "revenue_pkr_millions": 5.88,
+        "net_income_pkr_millions": 2.41,
+        "total_assets_pkr_millions": 26.52,
+        "total_liabilities_pkr_millions": 26.52,
+        "shareholders_equity_pkr_millions": 92.19,
+        "operating_cash_flow_pkr_millions": 26.52,
+        "net_profit_margin_calc": 9.06,
+        "roa_calc": 29.51,
+        "roe_calc": 71.26,
+        "debt_to_assets_calc": 29.32,
+        "ocf_to_net_income_calc": 26.71,
+        "revenue_growth_yoy": 21.02,
+        "earnings_growth_yoy": 15.43
+      },
+      "mean_missing_pct": 27.52,
+      "issues": []
+    },
+    "news_validation": {
+      "passed": true,
+      "row_count": 40662,
+      "canonical_unique_clusters": 40496,
+      "missing_headlines": 0,
+      "missing_timestamps": 0,
+      "duplicate_article_ids": 0,
+      "remaining_html_tags_in_headline": 0,
+      "synthetic_records_in_cleaned": 0,
+      "full_text_rows": 203,
+      "headline_only_rows": 40363,
+      "headline_only_pct": 99.26,
+      "pit_eligible_rows": 40662,
+      "critical_failures": []
+    }
+  },
+  "quality_scorecards": [
+    {
+      "dataset_name": "market_ohlcv_kse100_cleaned_v101",
+      "completeness": 1.0,
+      "validity": 1.0,
+      "uniqueness": 1.0,
+      "consistency": 0.9989,
+      "timeliness": 1.0,
+      "referential_integrity": 1.0,
+      "pit_eligibility": 1.0,
+      "composite_score_0_100": 99.98,
+      "gate_status": "WARN",
+      "critical_failures": [],
+      "warnings": [
+        "Residual 745 postgresql-vs-sarmaaya close diffs >2% logged (down from 4,785)."
+      ],
+      "score_formula": "Weighted sum: 0.15*completeness + 0.20*validity + 0.15*uniqueness + 0.15*consistency + 0.10*timeliness + 0.10*referential_integrity + 0.15*pit_eligibility",
+      "limitations": "Composite score summarizes structural hygiene only; critical integrity or PIT leakage failures always override the numeric score and force FAIL."
+    },
+    {
+      "dataset_name": "technical_features_cleaned_v101",
+      "completeness": 0.9848,
+      "validity": 1.0,
+      "uniqueness": 1.0,
+      "consistency": 1.0,
+      "timeliness": 1.0,
+      "referential_integrity": 1.0,
+      "pit_eligibility": 1.0,
+      "composite_score_0_100": 99.77,
+      "gate_status": "PASS",
+      "critical_failures": [],
+      "warnings": [],
+      "score_formula": "Weighted sum: 0.15*completeness + 0.20*validity + 0.15*uniqueness + 0.15*consistency + 0.10*timeliness + 0.10*referential_integrity + 0.15*pit_eligibility",
+      "limitations": "Composite score summarizes structural hygiene only; critical integrity or PIT leakage failures always override the numeric score and force FAIL."
+    },
+    {
+      "dataset_name": "fundamentals_statements_cleaned_v101",
+      "completeness": 0.824,
+      "validity": 1.0,
+      "uniqueness": 1.0,
+      "consistency": 1.0,
+      "timeliness": 0.98,
+      "referential_integrity": 1.0,
+      "pit_eligibility": 0.4836,
+      "composite_score_0_100": 89.41,
+      "gate_status": "WARN",
+      "critical_failures": [],
+      "warnings": [
+        "PIT-verified rows expanded from 318 to 1,426 (1,037 canonical unique); 1,172 pre-2015/unmatched statements remain UNKNOWN (excluded from strict PIT ML)."
+      ],
+      "score_formula": "Weighted sum: 0.15*completeness + 0.20*validity + 0.15*uniqueness + 0.15*consistency + 0.10*timeliness + 0.10*referential_integrity + 0.15*pit_eligibility",
+      "limitations": "Composite score summarizes structural hygiene only; critical integrity or PIT leakage failures always override the numeric score and force FAIL."
+    },
+    {
+      "dataset_name": "news_cleaned_v101",
+      "completeness": 1.0,
+      "validity": 1.0,
+      "uniqueness": 0.9959,
+      "consistency": 1.0,
+      "timeliness": 1.0,
+      "referential_integrity": 1.0,
+      "pit_eligibility": 1.0,
+      "composite_score_0_100": 99.94,
+      "gate_status": "WARN",
+      "critical_failures": [],
+      "warnings": [
+        "99.26% of articles remain HEADLINE_ONLY."
+      ],
+      "score_formula": "Weighted sum: 0.15*completeness + 0.20*validity + 0.15*uniqueness + 0.15*consistency + 0.10*timeliness + 0.10*referential_integrity + 0.15*pit_eligibility",
+      "limitations": "Composite score summarizes structural hygiene only; critical integrity or PIT leakage failures always override the numeric score and force FAIL."
+    },
+    {
+      "dataset_name": "aligned_pit_feature_view_v101",
+      "completeness": 0.9942,
+      "validity": 1.0,
+      "uniqueness": 1.0,
+      "consistency": 1.0,
+      "timeliness": 1.0,
+      "referential_integrity": 1.0,
+      "pit_eligibility": 1.0,
+      "composite_score_0_100": 99.91,
+      "gate_status": "WARN",
+      "critical_failures": [],
+      "warnings": [
+        "Market-day rows with verified PIT fundamentals expanded from 6,510 to 109,953."
+      ],
+      "score_formula": "Weighted sum: 0.15*completeness + 0.20*validity + 0.15*uniqueness + 0.15*consistency + 0.10*timeliness + 0.10*referential_integrity + 0.15*pit_eligibility",
+      "limitations": "Composite score summarizes structural hygiene only; critical integrity or PIT leakage failures always override the numeric score and force FAIL."
+    }
+  ]
+}

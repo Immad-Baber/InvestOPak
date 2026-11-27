@@ -1,0 +1,47 @@
+{
+  "dataset_name": "aligned_pit_feature_view",
+  "dataset_version": "v1.0.0",
+  "transformation_version": "module0_pipeline_v1",
+  "processing_timestamp_utc": "2026-11-18T08:54:36.819868+00:00",
+  "source_file_paths": [
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\1_market_and_prices\\stock_prices_clean.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\1_market_and_prices\\market_indices_clean.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\kse100_fundamentals_historical_2005_2026.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\financial_statements_audited_timestamps.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\financial_statements_master.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\kse100_fundamentals_annual.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\kse100_fundamentals_quarterly.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\master_news_corpus_complete.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\news_articles_clean.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news_historical_2002_2026.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\live_news_cache.json",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.parquet"
+  ],
+  "source_file_hashes": {
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\1_market_and_prices\\stock_prices_clean.csv": "021541b2a124d8a7e5e70ddb72a7fb21ccf242227656379f253fb9a4049ee182",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\1_market_and_prices\\market_indices_clean.csv": "c15d90be094df7c51adb7f28d93360781e5e6b0801248fba87fb53444a6c0d04",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\kse100_fundamentals_historical_2005_2026.csv": "5e898f1ac5b671d84bcadda060883f1b236010b708d80aaf8d6d9ddb93bb0cb7",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\financial_statements_audited_timestamps.csv": "c7e9324a008c4297133fac3b8d9b953847713ec81341c8cef98ff50f2af60f56",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\financial_statements_master.csv": "415a0a2a0aa9d6c5e7ecd9ab0b662357fd0b44829024f14d0fb28e7da1450cbe",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\kse100_fundamentals_annual.csv": "923d3cacec6d2a426274a91b26f516b4e4a107263809c3c2077d411aed75596f",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\3_fundamentals_and_financials\\kse100_fundamentals_quarterly.csv": "6f579c6a070e24ff37eff7a36bbaed0e01649d168da0965ee957db8522c762c5",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\master_news_corpus_complete.csv": "e9e8db4900a2f7ee81bcb6db69b9549acf03685a5538dc01b8e5343dcf355d3d",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\news_articles_clean.csv": "141fe24a0af89884ee8351e60acaa97884e5cfde4a77f0d5b05ccc8f3d1705fb",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news.csv": "9c252f8436a17ba84fa5a6e1446e1c1de4400c3f9d6cd6443abe59d02365b3fb",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news_historical_2002_2026.csv": "b923ac338c42fbce2292162ce0aec1754e6b3928809f4422f8d9a99e178b0b21",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\live_news_cache.json": "4f457ddc2550ed12c9927b8e01610273f4cd060f09da73ac25d9c4cdefb25d12",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.parquet": "2f396f8aa8c5a38bb9ec2160bd588addce87ce554d41cf57d94a76710f7d4e89"
+  },
+  "cleaning_config": {
+    "strict_pit_rule": "available_from_timestamp <= prediction_timestamp"
+  },
+  "original_row_count": 235849,
+  "cleaned_row_count": 235849,
+  "quarantined_row_count": 0,
+  "duplicate_count": 0,
+  "output_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\features\\v1.0.0\\aligned_pit_feature_view.parquet",
+  "known_limitations": [
+    "Only 6,510/235,849 market-day rows have verified-publication-date fundamentals attached (unverified SBP/historical reports excluded to prevent leakage)."
+  ]
+}

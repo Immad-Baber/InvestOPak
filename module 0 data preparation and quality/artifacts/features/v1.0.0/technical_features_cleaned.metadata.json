@@ -1,0 +1,26 @@
+{
+  "dataset_name": "technical_features_cleaned",
+  "dataset_version": "v1.0.0",
+  "transformation_version": "module0_pipeline_v1",
+  "processing_timestamp_utc": "2026-11-18T08:53:58.007914+00:00",
+  "source_file_paths": [
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\1_market_and_prices\\stock_prices_clean.csv",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\1_market_and_prices\\market_indices_clean.csv"
+  ],
+  "source_file_hashes": {
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\1_market_and_prices\\stock_prices_clean.csv": "021541b2a124d8a7e5e70ddb72a7fb21ccf242227656379f253fb9a4049ee182",
+    "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\1_market_and_prices\\market_indices_clean.csv": "c15d90be094df7c51adb7f28d93360781e5e6b0801248fba87fb53444a6c0d04"
+  },
+  "cleaning_config": {
+    "strictly_causal": true,
+    "warmup_nans_preserved": true
+  },
+  "original_row_count": 235849,
+  "cleaned_row_count": 235849,
+  "quarantined_row_count": 0,
+  "duplicate_count": 0,
+  "output_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\features\\v1.0.0\\technical_features_cleaned.parquet",
+  "known_limitations": [
+    "First 19/49/199 trading days per ticker preserve legitimate warm-up NaNs."
+  ]
+}
