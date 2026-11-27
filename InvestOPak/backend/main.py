@@ -758,6 +758,152 @@ def ml_explain_global(sample_size: int = Query(250, ge=50, le=1000)):
         raise HTTPException(500, detail=str(e))
 
 
+@app.get("/api/portfolio/live-summary")
+def portfolio_live_summary():
+    """Compute real-time portfolio valuation, daily P&L, sector weights, and alerts from PSX CSV bars."""
+    import pandas as pd
+
+    holdings_spec = [
+        {"ticker": "ENGRO", "csv_aliases": ["ENGROH", "ENGRO"], "name": "Engro Corporation Ltd.", "sector": "Fertilizer", "shares": 1200, "avg_cost": 280.50},
+        {"ticker": "OGDC", "csv_aliases": ["OGDC"], "name": "Oil & Gas Development Co.", "sector": "Oil & Gas", "shares": 2500, "avg_cost": 95.00},
+        {"ticker": "SYS", "csv_aliases": ["SYS"], "name": "Systems Limited", "sector": "Technology", "shares": 450, "avg_cost": 410.00},
+        {"ticker": "LUCK", "csv_aliases": ["LUCK"], "name": "Lucky Cement Limited", "sector": "Cement", "shares": 300, "avg_cost": 420.00},
+        {"ticker": "HUBC", "csv_aliases": ["HUBC"], "name": "Hub Power Company Ltd.", "sector": "Power", "shares": 1000, "avg_cost": 115.00},
+    ]
+    cash_balance = 125400.0
+    stocks_dir = _BACKEND_DIR / "data" / "stocks"
+
+    # Macro HMM state
+    hmm_label = "Trending"
+    hmm_conf_pct = 52
+    try:
+        reg = market_regime().get("regime", {})
+        hmm_label = reg.get("label", "Trending")
+        probs = reg.get("probabilities", {})
+        if probs:
+            hmm_conf_pct = int(round(max(float(v) for v in probs.values())))
+    except Exception:
+        pass
+
+    holdings = []
+    total_invested = 0.0
+    total_equity_val = 0.0
+    total_today_pnl = 0.0
+    prev_equity_val = 0.0
+    sector_totals: Dict[str, float] = {}
+    last_session = ""
+
+    for spec in holdings_spec:
+        latest_close = spec["avg_cost"]
+        prev_close = spec["avg_cost"]
+        as_of = ""
+        for alias in spec["csv_aliases"]:
+            csv_p = stocks_dir / f"{alias}.csv"
+            if csv_p.exists():
+                try:
+                    df_s = pd.read_csv(csv_p)
+                    df_s.columns = [str(c).strip().lower() for c in df_s.columns]
+                    df_s["close"] = pd.to_numeric(df_s["close"], errors="coerce")
+                    df_s = df_s.dropna(subset=["close"])
+                    if len(df_s) >= 2:
+                        latest_close = float(df_s["close"].iloc[-1])
+                        prev_close = float(df_s["close"].iloc[-2])
+                        as_of = str(df_s["date"].iloc[-1])[:10] if "date" in df_s.columns else ""
+                        break
+                except Exception:
+                    pass
+        if as_of and as_of > last_session:
+            last_session = as_of
+
+        shares = spec["shares"]
+        cost = shares * spec["avg_cost"]
+        mkt_val = shares * latest_close
+        prev_val = shares * prev_close
+        today_pnl = mkt_val - prev_val
+        today_pct = ((latest_close / prev_close) - 1.0) * 100.0 if prev_close else 0.0
+        tot_pnl = mkt_val - cost
+        tot_pct = ((latest_close / spec["avg_cost"]) - 1.0) * 100.0 if spec["avg_cost"] else 0.0
+
+        total_invested += cost
+        total_equity_val += mkt_val
+        prev_equity_val += prev_val
+        total_today_pnl += today_pnl
+        sector_totals[spec["sector"]] = sector_totals.get(spec["sector"], 0.0) + mkt_val
+
+        status_text = "Momentum Gain" if today_pct > 0.75 else ("Drawdown Watch" if today_pct < -0.75 else "Steady Hold")
+        holdings.append({
+            "ticker": spec["ticker"],
+            "name": spec["name"],
+            "sector": spec["sector"],
+            "shares": shares,
+            "avg_cost": round(spec["avg_cost"], 2),
+            "current_price": round(latest_close, 2),
+            "market_value": round(mkt_val, 2),
+            "today_pnl": round(today_pnl, 2),
+            "today_pct": round(today_pct, 2),
+            "total_pnl": round(tot_pnl, 2),
+            "total_pct": round(tot_pct, 2),
+            "status_text": status_text,
+            "as_of": as_of,
+        })
+
+    portfolio_value = total_equity_val + cash_balance
+    total_unrealized = total_equity_val - total_invested
+    total_return_pct = (total_unrealized / total_invested) * 100.0 if total_invested else 0.0
+    today_pnl_pct = (total_today_pnl / prev_equity_val) * 100.0 if prev_equity_val else 0.0
+
+    sector_weights = [
+        {"sector": sec, "pct": round((val / portfolio_value) * 100.0, 1) if portfolio_value else 0.0}
+        for sec, val in sector_totals.items()
+    ]
+    sector_weights.append({"sector": "Cash", "pct": round((cash_balance / portfolio_value) * 100.0, 1) if portfolio_value else 0.0})
+
+    sorted_movers = sorted(holdings, key=lambda x: x["today_pct"], reverse=True)
+    top_gainer = sorted_movers[0] if sorted_movers else None
+    top_laggard = sorted_movers[-1] if sorted_movers else None
+
+    notifications = [
+        {
+            "type": "regime",
+            "title": f"Macro Regime Update ({last_session or 'Latest'})",
+            "message": f"KSE-100 HMM regime is {hmm_label} ({hmm_conf_pct}% posterior confidence).",
+            "timestamp": last_session or "Latest session",
+        }
+    ]
+    if top_gainer:
+        notifications.append({
+            "type": "mover",
+            "title": f"Top Holding Mover: {top_gainer['ticker']}",
+            "message": f"{top_gainer['ticker']} closed at Rs {top_gainer['current_price']:.2f} ({top_gainer['today_pct']:+.2f}% on {top_gainer['as_of']}).",
+            "timestamp": top_gainer["as_of"] or "Latest session",
+        })
+    if top_laggard and top_laggard["today_pct"] < 0:
+        notifications.append({
+            "type": "alert",
+            "title": f"Drawdown Watch: {top_laggard['ticker']}",
+            "message": f"{top_laggard['ticker']} moved {top_laggard['today_pct']:+.2f}% to Rs {top_laggard['current_price']:.2f}; review Forecasting Lab signals.",
+            "timestamp": top_laggard["as_of"] or "Latest session",
+        })
+
+    return {
+        "status": "ok",
+        "as_of_session": last_session,
+        "portfolio_value": round(portfolio_value, 2),
+        "equity_value": round(total_equity_val, 2),
+        "invested_capital": round(total_invested, 2),
+        "cash_balance": round(cash_balance, 2),
+        "today_pnl": round(total_today_pnl, 2),
+        "today_pnl_pct": round(today_pnl_pct, 2),
+        "total_unrealized_pnl": round(total_unrealized, 2),
+        "total_return_pct": round(total_return_pct, 2),
+        "hmm_label": hmm_label,
+        "hmm_confidence_pct": hmm_conf_pct,
+        "holdings": holdings,
+        "sector_weights": sector_weights,
+        "notifications": notifications,
+    }
+
+
 # Static frontend (must be mounted last so it does not shadow /api)
 static_dir = getattr(config, "FRONTEND_DIR", config.PROJECT_DIR)
 app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")

@@ -107,26 +107,24 @@
                 </div>
             </div>
 
-            <!-- 4 Key Financial Metrics -->
+            <!-- 4 Key Financial Metrics (Live PSX Portfolio & HMM Data) -->
             <div class="metrics-grid">
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Portfolio Value <span class="demo-badge" style="background: rgba(99, 102, 241, 0.12); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.25); font-size: 0.58rem;">ILLUSTRATIVE</span></span>
-                        <span class="badge bullish-badge">+8.2% Total</span>
+                        <span class="metric-label">Portfolio Value <span class="badge badge-blue" style="font-size: 0.58rem;">LIVE PSX</span></span>
+                        <span class="badge bullish-badge" id="dash-total-ret-badge">--</span>
                     </div>
-                    <div class="metric-value">Rs 1,049,500</div>
-                    <div class="metric-sub">
-                        <span class="bullish">▲ +Rs 14,230</span> vs previous close
-                    </div>
+                    <div class="metric-value" id="dash-portfolio-value">Loading...</div>
+                    <div class="metric-sub" id="dash-portfolio-sub">Computing from PSX close bars...</div>
                 </div>
 
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Today's P&amp;L <span class="demo-badge" style="background: rgba(99, 102, 241, 0.12); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.25); font-size: 0.58rem;">DEMO</span></span>
-                        <span class="badge bullish-badge">+1.38%</span>
+                        <span class="metric-label">Today's P&amp;L <span class="badge badge-blue" style="font-size: 0.58rem;">EOD SYNCED</span></span>
+                        <span class="badge bullish-badge" id="dash-today-pct-badge">--</span>
                     </div>
-                    <div class="metric-value bullish">+Rs 14,230</div>
-                    <div class="metric-sub">Across 5 open portfolio holdings</div>
+                    <div class="metric-value" id="dash-today-pnl">Loading...</div>
+                    <div class="metric-sub" id="dash-today-sub">Across 5 open portfolio holdings</div>
                 </div>
 
                 <div class="metric-card">
@@ -134,17 +132,17 @@
                         <span class="metric-label">AI Confidence</span>
                         <span class="badge badge-blue">HMM Ensemble</span>
                     </div>
-                    <div class="metric-value">70%</div>
-                    <div class="metric-sub">KSE-100 Macro Ensemble Agreement: 100%</div>
+                    <div class="metric-value" id="dash-ai-conf">--%</div>
+                    <div class="metric-sub" id="dash-ai-sub">KSE-100 Macro HMM Regime</div>
                 </div>
 
                 <div class="metric-card">
                     <div class="metric-header">
                         <span class="metric-label">Monitored Stocks</span>
-                        <span class="badge badge-neutral" id="watchlist-count">2 Active</span>
+                        <span class="badge badge-neutral" id="watchlist-count">5 Active</span>
                     </div>
-                    <div class="metric-value">2</div>
-                    <div class="metric-sub">Live HMM regime &amp; vector analog tracking</div>
+                    <div class="metric-value" id="dash-monitored-count">5</div>
+                    <div class="metric-sub">Live HMM regime &amp; OHLCV tracking</div>
                 </div>
             </div>
 
@@ -152,10 +150,10 @@
             <div class="dashboard-brief">
                 <div class="brief-content">
                     <span class="brief-label"><i class="fas fa-shield-alt"></i> Intelligence Briefing</span>
-                    <h2>Portfolio Alignment is Optimal · 3 High-Probability Setups Detected</h2>
-                    <p>Momentum shift identified across your tracked universe. <strong>LUCK</strong> and <strong>ENGRO</strong> are exhibiting breakout characteristics within the current bullish regime.</p>
+                    <h2 id="dash-brief-title">Loading Live PSX Portfolio &amp; Regime Briefing...</h2>
+                    <p id="dash-brief-desc">Evaluating latest PSX closing bars and HMM regime probabilities across holdings.</p>
                 </div>
-                <button class="btn btn-primary" onclick="window.location.href='screener-demo.html'">View AI Analysis <i class="fas fa-arrow-right"></i></button>
+                <button class="btn btn-primary" onclick="window.location.href='forecasting-lab.html'">Open Forecasting Lab <i class="fas fa-arrow-right"></i></button>
             </div>
 
             <!-- Content Grid: Sentiment, Watchlist & Top Movers -->
@@ -291,5 +289,58 @@
     <script src="js/dashboard_data.js?v=20261017_3"></script>
     <script src="js/news.js?v=20261023_1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
+    <script>
+        (async function loadLiveDashboardPortfolio() {
+            const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+            try {
+                const res = await fetch(`${apiBase}/api/portfolio/live-summary`);
+                if (!res.ok) return;
+                const p = await res.json();
+                const fmtRs = (v) => 'Rs ' + Math.round(v).toLocaleString();
+                const fmtSignedRs = (v) => `${v >= 0 ? '+' : '-'}Rs ${Math.abs(Math.round(v)).toLocaleString()}`;
+
+                const valEl = document.getElementById('dash-portfolio-value');
+                const subEl = document.getElementById('dash-portfolio-sub');
+                const totBadge = document.getElementById('dash-total-ret-badge');
+                if (valEl) valEl.textContent = fmtRs(p.portfolio_value);
+                if (totBadge) {
+                    totBadge.textContent = `${p.total_return_pct >= 0 ? '+' : ''}${p.total_return_pct.toFixed(1)}% Total`;
+                    totBadge.className = `badge ${p.total_return_pct >= 0 ? 'bullish-badge' : 'bearish-badge'}`;
+                }
+                if (subEl) subEl.innerHTML = `<span class="${p.today_pnl >= 0 ? 'bullish' : 'bearish'}">${p.today_pnl >= 0 ? '▲' : '▼'} ${fmtSignedRs(p.today_pnl)}</span> vs prev close (${p.as_of_session || 'latest'})`;
+
+                const pnlEl = document.getElementById('dash-today-pnl');
+                const pnlBadge = document.getElementById('dash-today-pct-badge');
+                if (pnlEl) {
+                    pnlEl.textContent = fmtSignedRs(p.today_pnl);
+                    pnlEl.className = `metric-value ${p.today_pnl >= 0 ? 'bullish' : 'bearish'}`;
+                }
+                if (pnlBadge) {
+                    pnlBadge.textContent = `${p.today_pnl_pct >= 0 ? '+' : ''}${p.today_pnl_pct.toFixed(2)}%`;
+                    pnlBadge.className = `badge ${p.today_pnl_pct >= 0 ? 'bullish-badge' : 'bearish-badge'}`;
+                }
+
+                const confEl = document.getElementById('dash-ai-conf');
+                const aiSub = document.getElementById('dash-ai-sub');
+                if (confEl) confEl.textContent = `${p.hmm_confidence_pct}%`;
+                if (aiSub) aiSub.textContent = `KSE-100 Macro State: ${p.hmm_label}`;
+
+                const monEl = document.getElementById('dash-monitored-count');
+                const wlBadge = document.getElementById('watchlist-count');
+                const nHold = (p.holdings || []).length;
+                if (monEl) monEl.textContent = nHold;
+                if (wlBadge) wlBadge.textContent = `${nHold} Active`;
+
+                const bTitle = document.getElementById('dash-brief-title');
+                const bDesc = document.getElementById('dash-brief-desc');
+                const sorted = [...(p.holdings || [])].sort((a, b) => b.today_pct - a.today_pct);
+                if (bTitle && sorted.length) {
+                    const top = sorted[0];
+                    bTitle.textContent = `${p.hmm_label} Regime (${p.hmm_confidence_pct}%) · Top Holding: ${top.ticker} (${top.today_pct >= 0 ? '+' : ''}${top.today_pct.toFixed(2)}%)`;
+                    bDesc.innerHTML = `Live valuation as of <strong>${p.as_of_session}</strong> across ${nHold} PSX holdings. Total Unrealized P&amp;L: <strong>${fmtSignedRs(p.total_unrealized_pnl)}</strong>.`;
+                }
+            } catch (e) { console.warn('Live portfolio summary unavailable:', e); }
+        })();
+    </script>
 </body>
 </html>

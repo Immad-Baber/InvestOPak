@@ -13,14 +13,16 @@
 <aside class="sidebar">
 <div class="sidebar-header"><a class="logo" href="index.html">Invest<span>OPak</span></a></div>
 <ul class="sidebar-nav">
-<li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
-<li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
-<li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
-<li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
-<li><a href="all-stocks.html"><i class="fas fa-list"></i> All Stocks</a></li>
-<li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
-<li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
-</ul>
+            <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="forecasting-lab.html"><i class="fas fa-flask"></i> Forecasting Lab</a></li>
+            <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
+            <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
+            <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
+            <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+            <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
+            <li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
+            <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
+        </ul>
 <div class="sidebar-footer"><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></div>
 </aside>
 <div class="main-wrapper">
@@ -42,27 +44,41 @@
 <p class="market-status">Recent updates from the Multi-Agent System.</p>
 </div>
 <div class="widget-card" style="max-width: 800px;">
-<div class="widget-body" style="padding: 0;">
-<div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: flex-start; gap: 1rem;">
-<i class="fas fa-exclamation-circle" style="color: #ef4444; font-size: 1.5rem; margin-top: 0.2rem;"></i>
-<div>
-<h4 style="margin-bottom: 0.2rem;">Disconfirmation Agent Alert</h4>
-<p style="color: var(--text-secondary); font-size: 0.95rem;">New counter-evidence found for your holding: OGDC.</p>
-<span style="font-size: 0.8rem; color: var(--text-secondary);">2 hours ago</span>
-</div>
-</div>
-<div style="padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem;">
-<i class="fas fa-chart-line" style="color: #10b981; font-size: 1.5rem; margin-top: 0.2rem;"></i>
-<div>
-<h4 style="margin-bottom: 0.2rem;">Regime Shift Detected</h4>
-<p style="color: var(--text-secondary); font-size: 0.95rem;">HMM has confirmed a shift to a Trending <span class="has-tip">Bullish<span class="tip-box">A market state where prices are expected to rise.</span></span> regime for KSE100.</p>
-<span style="font-size: 0.8rem; color: var(--text-secondary);">Yesterday</span>
-</div>
-</div>
+<div class="widget-body" id="notifications-list" style="padding: 0;">
+<div style="padding: 1.5rem; color: var(--text-muted);">Loading live PSX &amp; HMM notifications...</div>
 </div>
 </div>
 </main>
 </div>
 <script src="js/main.js?v=20261017_2"></script>
+<script>
+(async function loadLiveNotifications() {
+    const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+    const box = document.getElementById('notifications-list');
+    try {
+        const res = await fetch(`${apiBase}/api/portfolio/live-summary`);
+        if (!res.ok) return;
+        const p = await res.json();
+        const items = p.notifications || [];
+        if (!items.length) {
+            box.innerHTML = '<div style="padding:1.5rem;">No new notifications.</div>';
+            return;
+        }
+        box.innerHTML = items.map((n, i) => {
+            const icon = n.type === 'alert' ? 'fa-exclamation-circle' : (n.type === 'mover' ? 'fa-bolt' : 'fa-chart-line');
+            const color = n.type === 'alert' ? '#ef4444' : (n.type === 'mover' ? '#3b82f6' : '#10b981');
+            const border = i < items.length - 1 ? 'border-bottom: 1px solid var(--border-color);' : '';
+            return `<div style="padding: 1.5rem; ${border} display: flex; align-items: flex-start; gap: 1rem;">
+                <i class="fas ${icon}" style="color: ${color}; font-size: 1.5rem; margin-top: 0.2rem;"></i>
+                <div>
+                    <h4 style="margin-bottom: 0.2rem;">${n.title}</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">${n.message}</p>
+                    <span style="font-size: 0.8rem; color: var(--text-secondary);">Session: ${n.timestamp}</span>
+                </div>
+            </div>`;
+        }).join('');
+    } catch (e) { console.warn('Live notifications failed:', e); }
+})();
+</script>
 </body>
 </html>
