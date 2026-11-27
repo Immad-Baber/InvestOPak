@@ -25,12 +25,13 @@ from .rag_agent import rag_agent
 from .critic_agent import critic_agent
 
 _THIS_FILE = Path(__file__).resolve()
+_BACKEND_DIR = _THIS_FILE.parent.parent
 _REPO_ROOT = _THIS_FILE.parent.parent.parent.parent
 if not (_REPO_ROOT / "investopak_fusion_research").exists():
     _REPO_ROOT = _THIS_FILE.parent.parent.parent
 REPO_ROOT = _REPO_ROOT
 
-DB_PATH = _REPO_ROOT / "investopak_fusion_research" / "final_fyp2_reconciliation" / "shadow_evaluation.db"
+DB_PATH = _BACKEND_DIR / "investopak.db"
 
 
 class ScreenerOrchestratorAgent:
@@ -114,7 +115,9 @@ class ScreenerOrchestratorAgent:
         except Exception:
             pass
 
-        p_fund = _REPO_ROOT / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2" / "track_b_fundamental_panel.parquet"
+        p_fund = _BACKEND_DIR / "data" / "track_b_fundamental_panel.parquet"
+        if not p_fund.exists():
+            p_fund = _REPO_ROOT / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2" / "track_b_fundamental_panel.parquet"
         if not p_fund.exists():
             p_fund = _REPO_ROOT / "independent_forecasting_v2" / "data_v2" / "track_b_fundamental_panel.parquet"
         if p_fund.exists():

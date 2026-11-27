@@ -1,0 +1,78 @@
+{
+  "backup_timestamp": "2026-11-27 07:25:19 UTC",
+  "source_directory": "c:\\Users\\FastComputer\\Downloads\\psx prototype",
+  "backup_directory": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Full_Workspace_Backup_20261127",
+  "critical_artifacts_count": 17,
+  "verified_matches_count": 17,
+  "mismatches_count": 0,
+  "checksums": {
+    "PSX-prototype-\\investopak_fusion_research\\models\\candidate_5d_tn.joblib": {
+      "size_bytes": 662777,
+      "sha256": "0487445383255291c0e6ac06ce5f3b2ff41c647d08ec5e561ea0775c94af5280"
+    },
+    "PSX-prototype-\\investopak_fusion_research\\models\\candidate_10d_tnh.joblib": {
+      "size_bytes": 663153,
+      "sha256": "bdceaa8788766515726564262a5804161b1b18221c3029170e9ebc1cc699e444"
+    },
+    "PSX-prototype-\\investopak_fusion_research\\models\\candidate_20d_tfn.joblib": {
+      "size_bytes": 311470,
+      "sha256": "613cae157380b33bb62b38e515eee193d1f4b44ff38ff98f3c18816a32ce413b"
+    },
+    "PSX-prototype-\\InvestOPak\\backend\\models\\investopak_production_models.pkl": {
+      "size_bytes": 1842538,
+      "sha256": "703a64b1b31f923a045e60f604be0e26c4080321b9f1ac3f609e5426609ddb7c"
+    },
+    "PSX-prototype-\\independent_forecasting_v2\\data_v2\\track_a_technical_panel.parquet": {
+      "size_bytes": 99431705,
+      "sha256": "9ec3f5eae8ad497dc17c941f472f546ed7e8cae5cf5d19506b0c5afd47e6a8b1"
+    },
+    "PSX-prototype-\\independent_forecasting_v2\\data_v2\\track_b_fundamental_panel.parquet": {
+      "size_bytes": 10333565,
+      "sha256": "25ef6b87b741028777cc4b5b0c6d89035b4298bb682ac5dfb3532a8609cb34b5"
+    },
+    "PSX-prototype-\\independent_forecasting_v2\\data_v2\\track_c_news_panel.parquet": {
+      "size_bytes": 9947594,
+      "sha256": "8064dd7b3999c7f74d28c858f86b6a1b353bb9e587179fac1f52881c1f3d9ccf"
+    },
+    "PSX-prototype-\\independent_forecasting_v2\\data_v2\\market_index_kse100_v2.parquet": {
+      "size_bytes": 297771,
+      "sha256": "4ea5d23be277a4045c97a461933ba89b1d1effd228999f9a34cb1a6f2e5193f4"
+    },
+    "PSX-prototype-\\module 0 data preparation and quality\\artifacts\\cleaned\\v1.0.1\\fundamentals_statements_cleaned.parquet": {
+      "size_bytes": 397722,
+      "sha256": "23325f8c6e0b120e295b09870c97b238396d3bb74089535e4286a46b07169c74"
+    },
+    "PSX-prototype-\\InvestOPak\\news data\\processed\\master_news_corpus.parquet": {
+      "size_bytes": 6881271,
+      "sha256": "819a0e9a6ec244b1d1979a49007e980cbb4676ca7a1c976b8fed78e9beea2e03"
+    },
+    "PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\eval_v101_annotator_1.csv": {
+      "size_bytes": 130076,
+      "sha256": "ad01e38858b403f4518dd6fa7019ff296f85ff960b1bc16c718825ec2d6e433f"
+    },
+    "PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\metrics\\human_evaluation_results.json": {
+      "size_bytes": 24309,
+      "sha256": "9d036fac0b1349ad717edd30662fa051c8244150a239d7fccf0c141ab81c5c9e"
+    },
+    "PSX-prototype-\\DELETION_MANIFEST.csv": {
+      "size_bytes": 7227,
+      "sha256": "6ec8b08bef5cb383384f5891aa3928cf4f73d19f0590c9353ba14e0fa2ef33a2"
+    },
+    "PSX-prototype-\\pre_cleanup_baseline.json": {
+      "size_bytes": 33224,
+      "sha256": "028e5e5c3987f16fff7830065c242ddd36caef3c933c201b2bc637b909cab9c4"
+    },
+    "investopak_fusion_research\\COMPLETE_45_EXPERIMENT_MATRIX.csv": {
+      "size_bytes": 9846,
+      "sha256": "4bf3f1b84a13e475a8f2403d4020d9f19872d3fe8a2a8551157476182eb23a66"
+    },
+    "investopak_fusion_research\\final_multi_horizon_audit\\EXPANDING_WALK_FORWARD_RESULTS.csv": {
+      "size_bytes": 34662,
+      "sha256": "d83ff4dfaed00c5ff475dbee4cac92d6a0f1810e6afa059ba5154554d0f4e8d2"
+    },
+    "investopak_fusion_research\\continuous_holdout_verification\\STATISTICAL_TESTS_AND_CIS.json": {
+      "size_bytes": 5368,
+      "sha256": "4043ad129579ce4c52fde9c62eec97ec0ee1fc2a4f6a7e1fc38c8cafa8c85ae7"
+    }
+  }
+}

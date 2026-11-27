@@ -37,6 +37,7 @@ _PARENT_ROOT = _REPO_DIR.parent                       # .../psx prototype (works
 
 def _resolve_dir(subpath: str) -> Path:
     candidates = [
+        _BACKEND_DIR / "models" if "models" in subpath else _BACKEND_DIR / "data",
         _REPO_DIR / subpath,
         _PARENT_ROOT / subpath,
         _REPO_DIR / "PSX-prototype-" / subpath,
@@ -48,21 +49,24 @@ def _resolve_dir(subpath: str) -> Path:
     return _REPO_DIR / subpath
 
 REPO_ROOT = _REPO_DIR if (_REPO_DIR / "investopak_fusion_research").exists() else _PARENT_ROOT
-MODELS_DIR = _resolve_dir("investopak_fusion_research/models")
-DATA_DIR = _resolve_dir("independent_forecasting_v2/data_v2")
-RESEARCH_DIR = _resolve_dir("investopak_fusion_research/continuous_holdout_verification")
+MODELS_DIR = (_BACKEND_DIR / "models") if (_BACKEND_DIR / "models" / "candidate_5d_tn.joblib").exists() else _resolve_dir("investopak_fusion_research/models")
+DATA_DIR = (_BACKEND_DIR / "data") if (_BACKEND_DIR / "data" / "track_a_technical_panel.parquet").exists() else _resolve_dir("independent_forecasting_v2/data_v2")
+RESEARCH_DIR = (_BACKEND_DIR / "data") if (_BACKEND_DIR / "data" / "STATISTICAL_TESTS_AND_CIS.json").exists() else _resolve_dir("investopak_fusion_research/continuous_holdout_verification")
 BACKEND_DIR = _BACKEND_DIR
 DB_PATH = BACKEND_DIR / "investopak.db"
 
-# Ensure all parent paths are in sys.path so preprocessors and modules unpickle cleanly on any computer
-for p in [_REPO_DIR, _PARENT_ROOT, _INVESTOPAK_DIR, _BACKEND_DIR]:
+# Ensure preprocessors and modules unpickle cleanly
+for p in [_BACKEND_DIR, _INVESTOPAK_DIR, _REPO_DIR, _PARENT_ROOT]:
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
 try:
-    from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
+    from .preprocessor import StrictTrainPreprocessor
 except Exception:
-    pass
+    try:
+        from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
+    except Exception:
+        pass
 
 ENABLE_CANDIDATE_V2_MODELS = True
 

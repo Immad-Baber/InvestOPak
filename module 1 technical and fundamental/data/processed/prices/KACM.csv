@@ -1,5 +1,0 @@
-symbol,date,open,high,low,close,volume,source,raw_close,raw_open,raw_high,raw_low,adj_factor,adj_open,adj_high,adj_low,adj_close
-KACM,2000-09-26,3.5,8.0,3.5,8.0,500,postgresql,8.0,3.5,8.0,3.5,1.0,3.5,8.0,3.5,8.0
-KACM,2000-09-27,8.0,12.0,7.95,12.0,6000,postgresql,12.0,8.0,12.0,7.95,1.0,8.0,12.0,7.95,12.0
-KACM,2000-09-28,12.0,12.0,11.5,12.0,2500,postgresql,12.0,12.0,12.0,11.5,1.0,12.0,12.0,11.5,12.0
-KACM,2000-09-29,12.0,12.0,11.1,11.1,500,postgresql,11.1,12.0,12.0,11.1,1.0,12.0,12.0,11.1,11.1

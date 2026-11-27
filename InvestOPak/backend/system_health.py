@@ -29,8 +29,8 @@ _REPO_DIR = _INVESTOPAK_DIR.parent
 _PARENT_ROOT = _REPO_DIR.parent
 
 REPO_ROOT = _REPO_DIR if (_REPO_DIR / "investopak_fusion_research").exists() else _PARENT_ROOT
-MODELS_DIR = _REPO_DIR / "investopak_fusion_research" / "models" if (_REPO_DIR / "investopak_fusion_research" / "models").exists() else (_PARENT_ROOT / "investopak_fusion_research" / "models")
-DATA_V2_DIR = _REPO_DIR / "independent_forecasting_v2" / "data_v2" if (_REPO_DIR / "independent_forecasting_v2" / "data_v2").exists() else (_PARENT_ROOT / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2")
+MODELS_DIR = (_BACKEND_DIR / "models") if (_BACKEND_DIR / "models" / "candidate_5d_tn.joblib").exists() else (_REPO_DIR / "investopak_fusion_research" / "models" if (_REPO_DIR / "investopak_fusion_research" / "models").exists() else (_PARENT_ROOT / "investopak_fusion_research" / "models"))
+DATA_V2_DIR = (_BACKEND_DIR / "data") if (_BACKEND_DIR / "data" / "track_a_technical_panel.parquet").exists() else (_REPO_DIR / "independent_forecasting_v2" / "data_v2" if (_REPO_DIR / "independent_forecasting_v2" / "data_v2").exists() else (_PARENT_ROOT / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2"))
 PROD_MODEL_PATH = _BACKEND_DIR / "models" / "investopak_production_models.pkl"
 
 
@@ -104,11 +104,15 @@ def get_system_diagnostic_report(router_status: Optional[Dict[str, Any]] = None)
     stocks_dir = _BACKEND_DIR / "data" / "stocks"
     stock_csv_count = len(list(stocks_dir.glob("*.csv"))) if stocks_dir.exists() else 0
     
-    clean_stmts_parquet = _REPO_DIR / "module 0 data preparation and quality" / "artifacts" / "cleaned" / "v1.0.1" / "fundamentals_statements_cleaned.parquet"
+    clean_stmts_parquet = _BACKEND_DIR / "data" / "fundamentals_statements_cleaned.parquet"
+    if not clean_stmts_parquet.exists():
+        clean_stmts_parquet = _REPO_DIR / "module 0 data preparation and quality" / "artifacts" / "cleaned" / "v1.0.1" / "fundamentals_statements_cleaned.parquet"
     if not clean_stmts_parquet.exists():
         clean_stmts_parquet = _PARENT_ROOT / "PSX-prototype-" / "module 0 data preparation and quality" / "artifacts" / "cleaned" / "v1.0.1" / "fundamentals_statements_cleaned.parquet"
 
-    news_corpus_parquet = _INVESTOPAK_DIR / "news data" / "processed" / "master_news_corpus.parquet"
+    news_corpus_parquet = _BACKEND_DIR / "data" / "master_news_corpus.parquet"
+    if not news_corpus_parquet.exists():
+        news_corpus_parquet = _INVESTOPAK_DIR / "news data" / "processed" / "master_news_corpus.parquet"
     if not news_corpus_parquet.exists():
         news_corpus_parquet = _PARENT_ROOT / "PSX-prototype-" / "InvestOPak" / "news data" / "processed" / "master_news_corpus.parquet"
 
@@ -156,12 +160,16 @@ def get_system_diagnostic_report(router_status: Optional[Dict[str, Any]] = None)
 
     # Verify StrictTrainPreprocessor import
     try:
-        from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
+        from .preprocessor import StrictTrainPreprocessor
         models_info["preprocessor_importable"] = True
-    except Exception as prep_exc:
-        models_info["preprocessor_importable"] = False
-        models_info["preprocessor_error"] = str(prep_exc)
-        errors.append(f"StrictTrainPreprocessor could not be imported: {prep_exc}")
+    except Exception:
+        try:
+            from investopak_fusion_research.preprocessor import StrictTrainPreprocessor
+            models_info["preprocessor_importable"] = True
+        except Exception as prep_exc:
+            models_info["preprocessor_importable"] = False
+            models_info["preprocessor_error"] = str(prep_exc)
+            errors.append(f"StrictTrainPreprocessor could not be imported: {prep_exc}")
 
     # 5. Forecasting Router Status
     api_info = {

@@ -59,17 +59,24 @@ def _find_repo_root() -> Path:
 
 def build_unified_fundamentals_panel() -> pd.DataFrame:
     """Build a unified, cleaned, deduplicated fundamentals DataFrame across all 140+ PSX stocks."""
+    backend_data = Path(__file__).resolve().parent.parent / "data"
     repo_root = _find_repo_root()
 
-    p_v2 = repo_root / "independent_forecasting_v2" / "data_v2" / "fundamentals_pit_v2.parquet"
+    p_v2 = backend_data / "fundamentals_pit_v2.parquet"
+    if not p_v2.exists():
+        p_v2 = repo_root / "independent_forecasting_v2" / "data_v2" / "fundamentals_pit_v2.parquet"
     if not p_v2.exists():
         p_v2 = repo_root / "PSX-prototype-" / "independent_forecasting_v2" / "data_v2" / "fundamentals_pit_v2.parquet"
 
-    p_m0 = repo_root / "module 0 data preparation and quality" / "artifacts" / "cleaned" / "v1.0.1" / "fundamentals_statements_cleaned.parquet"
+    p_m0 = backend_data / "fundamentals_statements_cleaned.parquet"
+    if not p_m0.exists():
+        p_m0 = repo_root / "module 0 data preparation and quality" / "artifacts" / "cleaned" / "v1.0.1" / "fundamentals_statements_cleaned.parquet"
     if not p_m0.exists():
         p_m0 = repo_root / "PSX-prototype-" / "module 0 data preparation and quality" / "artifacts" / "cleaned" / "v1.0.1" / "fundamentals_statements_cleaned.parquet"
 
-    p_cf = repo_root / "psx all data" / "3_fundamentals_and_financials" / "company_financials_clean.csv"
+    p_cf = backend_data / "company_financials_clean.csv"
+    if not p_cf.exists():
+        p_cf = repo_root / "psx all data" / "3_fundamentals_and_financials" / "company_financials_clean.csv"
     if not p_cf.exists():
         p_cf = repo_root.parent / "psx all data" / "3_fundamentals_and_financials" / "company_financials_clean.csv"
     if not p_cf.exists():
@@ -167,7 +174,7 @@ def build_unified_fundamentals_panel() -> pd.DataFrame:
     # 2. Process m0 records for supplementary periods
     if not df_m0.empty:
         for _, row in df_m0.iterrows():
-            sym = str(row.get("canonical_ticker", "")).strip().upper()
+            sym = str(row.get("canonical_ticker", "") or row.get("original_ticker", "")).strip().upper()
             if not sym or sym == "NAN" or sym == "NONE":
                 continue
 

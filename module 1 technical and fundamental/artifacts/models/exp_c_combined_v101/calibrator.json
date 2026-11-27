@@ -1,9 +1,0 @@
-{
-  "method": "temperature_scaling_validation_only",
-  "temperature": 1.2378,
-  "applied": true,
-  "val_log_loss_before": 1.0684,
-  "val_log_loss_after": 1.0666,
-  "val_ece_before": 0.0238,
-  "val_ece_after": 0.0347
-}

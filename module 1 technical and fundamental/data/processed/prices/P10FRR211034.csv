@@ -1,3 +1,0 @@
-symbol,date,open,high,low,close,volume,source,raw_close,raw_open,raw_high,raw_low,adj_factor,adj_open,adj_high,adj_low,adj_close
-P10FRR211034,2025-08-07,106.0,106.0,106.0,106.0,40000000.0,postgresql,106.0,106.0,106.0,106.0,1.0,106.0,106.0,106.0,106.0
-P10FRR211034,2025-08-12,107.29,107.29,107.29,107.29,62500000.0,postgresql,107.29,107.29,107.29,107.29,1.0,107.29,107.29,107.29,107.29

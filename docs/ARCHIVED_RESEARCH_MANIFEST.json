@@ -1,0 +1,147 @@
+[
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\independent_forecasting_v2",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\independent_forecasting_v2",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\independent_forecasting_v3",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\independent_forecasting_v3",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\investopak_fusion_research",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\investopak_fusion_research",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\InvestOPak_Fusion_v1",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\InvestOPak_Fusion_v1",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\module 0 data preparation and quality",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 1 technical and fundamental",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\module 1 technical and fundamental",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\module 2 news sentiment analysis",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\multi_track_ensemble_v1",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\multi_track_ensemble_v1",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\multimodal_forecasting_comparison",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\multimodal_forecasting_comparison",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\tree_benchmark_v1",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\tree_benchmark_v1",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\confidence_thresholding_v1",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\confidence_thresholding_v1",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\audit_v1",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\audit_v1",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\technical_only_forecasting",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\git_repo_research\\technical_only_forecasting",
+    "type": "Directory"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\investopak_fusion_research",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\investopak_fusion_research",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\investopak_v2_replication",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\investopak_v2_replication",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\news data",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\news data",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\psx all data",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\COMPLETE_WORKSPACE_AUDIT.md",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\COMPLETE_WORKSPACE_AUDIT.md",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\INVESTOPAK_5_STOCK_FORENSIC_RECHECK.md",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\INVESTOPAK_5_STOCK_FORENSIC_RECHECK.md",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\INVESTOPAK_5_STOCK_PREDICTION_CHALLENGE.md",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\INVESTOPAK_5_STOCK_PREDICTION_CHALLENGE.md",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\INVESTOPAK_COMPLETE_PROJECT_KNOWLEDGE_BASE.md",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\INVESTOPAK_COMPLETE_PROJECT_KNOWLEDGE_BASE.md",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\INVESTOPAK_COMPLETE_RESEARCH_EXPERIMENT_HISTORY.md",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\INVESTOPAK_COMPLETE_RESEARCH_EXPERIMENT_HISTORY.md",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\INVESTOPAK_KNOWLEDGE_BASE_FACT_CHECK.md",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\INVESTOPAK_KNOWLEDGE_BASE_FACT_CHECK.md",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\challenge_evaluated_results.json",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\challenge_evaluated_results.json",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\challenge_predictions.json",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\challenge_predictions.json",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\evaluate_challenge_results.py",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\evaluate_challenge_results.py",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\find_all_api_urls.py",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\find_all_api_urls.py",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\find_urls.py",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\find_urls.py",
+    "type": "File"
+  },
+  {
+    "source": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\run_challenge_inference.py",
+    "destination": "c:\\Users\\FastComputer\\Downloads\\InvestOPak_Research_Archive\\outer_workspace_research\\run_challenge_inference.py",
+    "type": "File"
+  }
+]

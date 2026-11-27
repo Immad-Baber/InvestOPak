@@ -1,0 +1,242 @@
+{
+  "5D": {
+    "horizon_days": 5,
+    "task": "Three-Class Movement",
+    "sample_size_clean": 4332,
+    "sample_size_total": 4350,
+    "failed_closed_dirty_rows": 18,
+    "trading_dates_count": 435,
+    "raw_accuracy_pct": 42.2,
+    "balanced_accuracy_pct": 38.82,
+    "macro_f1": 0.3715,
+    "log_loss": 1.1053,
+    "brier_score": 0.6681,
+    "roc_auc": null,
+    "date_clustered_se_pct": 1.09,
+    "clustered_95_ci_pct": [
+      40.06,
+      44.33
+    ],
+    "block_bootstrap_95_ci_pct": [
+      39.2,
+      44.83
+    ],
+    "class_labels": [
+      "Bearish",
+      "Neutral",
+      "Bullish"
+    ],
+    "precision_per_class": [
+      0.4022,
+      0.4554,
+      0.3506
+    ],
+    "recall_per_class": [
+      0.1741,
+      0.6928,
+      0.2978
+    ],
+    "f1_per_class": [
+      0.243,
+      0.5495,
+      0.3221
+    ],
+    "support_per_class": [
+      1275,
+      1761,
+      1296
+    ],
+    "confusion_matrix": [
+      [
+        222,
+        702,
+        351
+      ],
+      [
+        177,
+        1220,
+        364
+      ],
+      [
+        153,
+        757,
+        386
+      ]
+    ],
+    "baselines": {
+      "random_chance_pct": 33.33,
+      "majority_class_pct": 40.65,
+      "majority_class_label": "Neutral",
+      "kse100_market_pct": 59.44,
+      "simple_momentum_pct": 35.71,
+      "always_down_or_bear_pct": 29.43,
+      "always_up_or_bull_pct": 29.92,
+      "always_neutral_pct": 40.65
+    },
+    "excess_over_random_pp": 8.87,
+    "excess_over_majority_pp": 1.55,
+    "excess_over_kse100_pp": -17.24,
+    "excess_over_momentum_pp": 6.49,
+    "p_value_vs_majority": 0.068,
+    "p_value_vs_kse100": 1.0,
+    "p_value_vs_momentum": 0.0,
+    "statistically_significant_over_majority": false,
+    "statistically_significant_over_momentum": true
+  },
+  "10D": {
+    "horizon_days": 10,
+    "task": "Three-Class Movement",
+    "sample_size_clean": 4299,
+    "sample_size_total": 4350,
+    "failed_closed_dirty_rows": 51,
+    "trading_dates_count": 435,
+    "raw_accuracy_pct": 39.64,
+    "balanced_accuracy_pct": 38.95,
+    "macro_f1": 0.3714,
+    "log_loss": 1.1188,
+    "brier_score": 0.6772,
+    "roc_auc": null,
+    "date_clustered_se_pct": 1.11,
+    "clustered_95_ci_pct": [
+      37.46,
+      41.82
+    ],
+    "block_bootstrap_95_ci_pct": [
+      35.73,
+      42.53
+    ],
+    "class_labels": [
+      "Bearish",
+      "Neutral",
+      "Bullish"
+    ],
+    "precision_per_class": [
+      0.4622,
+      0.3985,
+      0.3805
+    ],
+    "recall_per_class": [
+      0.1664,
+      0.4232,
+      0.5788
+    ],
+    "f1_per_class": [
+      0.2447,
+      0.4105,
+      0.4591
+    ],
+    "support_per_class": [
+      1322,
+      1536,
+      1441
+    ],
+    "confusion_matrix": [
+      [
+        220,
+        469,
+        633
+      ],
+      [
+        161,
+        650,
+        725
+      ],
+      [
+        95,
+        512,
+        834
+      ]
+    ],
+    "baselines": {
+      "random_chance_pct": 33.33,
+      "majority_class_pct": 35.73,
+      "majority_class_label": "Neutral",
+      "kse100_market_pct": 57.55,
+      "simple_momentum_pct": 35.33,
+      "always_down_or_bear_pct": 30.75,
+      "always_up_or_bull_pct": 33.52,
+      "always_neutral_pct": 35.73
+    },
+    "excess_over_random_pp": 6.31,
+    "excess_over_majority_pp": 3.91,
+    "excess_over_kse100_pp": -17.91,
+    "excess_over_momentum_pp": 4.3,
+    "p_value_vs_majority": 0.025,
+    "p_value_vs_kse100": 1.0,
+    "p_value_vs_momentum": 0.067,
+    "statistically_significant_over_majority": true,
+    "statistically_significant_over_momentum": false
+  },
+  "20D": {
+    "horizon_days": 20,
+    "task": "Binary Directional",
+    "sample_size_clean": 4174,
+    "sample_size_total": 4350,
+    "failed_closed_dirty_rows": 176,
+    "trading_dates_count": 430,
+    "raw_accuracy_pct": 56.04,
+    "balanced_accuracy_pct": 53.79,
+    "macro_f1": 0.5114,
+    "log_loss": 0.7382,
+    "brier_score": 0.2659,
+    "roc_auc": 0.6005,
+    "date_clustered_se_pct": 1.53,
+    "clustered_95_ci_pct": [
+      53.03,
+      59.04
+    ],
+    "block_bootstrap_95_ci_pct": [
+      49.37,
+      63.02
+    ],
+    "class_labels": [
+      "Down",
+      "Up"
+    ],
+    "precision_per_class": [
+      0.5426,
+      0.5655
+    ],
+    "recall_per_class": [
+      0.2658,
+      0.8101
+    ],
+    "f1_per_class": [
+      0.3568,
+      0.6661
+    ],
+    "support_per_class": [
+      1915,
+      2259
+    ],
+    "confusion_matrix": [
+      [
+        509,
+        1406
+      ],
+      [
+        429,
+        1830
+      ]
+    ],
+    "baselines": {
+      "random_chance_pct": 50.0,
+      "majority_class_pct": 54.12,
+      "majority_class_label": "Up",
+      "kse100_market_pct": 78.17,
+      "simple_momentum_pct": 46.93,
+      "always_down_or_bear_pct": 45.88,
+      "always_up_or_bull_pct": 54.12,
+      "always_neutral_pct": null
+    },
+    "excess_over_random_pp": 6.04,
+    "excess_over_majority_pp": 1.92,
+    "excess_over_kse100_pp": -22.14,
+    "excess_over_momentum_pp": 9.1,
+    "p_value_vs_majority": 0.291,
+    "p_value_vs_kse100": 1.0,
+    "p_value_vs_momentum": 0.006,
+    "statistically_significant_over_majority": false,
+    "statistically_significant_over_momentum": true
+  }
+}

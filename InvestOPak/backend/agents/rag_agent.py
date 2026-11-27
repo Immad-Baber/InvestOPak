@@ -16,11 +16,16 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 _THIS_FILE = Path(__file__).resolve()
+_BACKEND_DIR = _THIS_FILE.parent.parent
 _REPO_ROOT = _THIS_FILE.parent.parent.parent.parent
 if not (_REPO_ROOT / "psx all data").exists():
     _REPO_ROOT = _THIS_FILE.parent.parent.parent
 
-CORPUS_PATH = _REPO_ROOT / "psx all data" / "7_news_and_sentiment" / "master_news_corpus.parquet"
+_LOCAL_CORPUS = _BACKEND_DIR / "data" / "master_news_corpus.parquet"
+if _LOCAL_CORPUS.exists():
+    CORPUS_PATH = _LOCAL_CORPUS
+else:
+    CORPUS_PATH = _REPO_ROOT / "psx all data" / "7_news_and_sentiment" / "master_news_corpus.parquet"
 
 _NEWS_CACHE: Optional[pd.DataFrame] = None
 

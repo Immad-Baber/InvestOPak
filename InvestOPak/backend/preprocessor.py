@@ -1,4 +1,6 @@
-"""Reusable preprocessor for serialized candidate models."""
+"""Reusable preprocessor for serialized candidate models and backward-compatibility unpickling bridge."""
+import sys
+import types
 import numpy as np
 import pandas as pd
 
@@ -25,3 +27,15 @@ class StrictTrainPreprocessor:
                 s = np.full(len(df), self.medians[c], dtype=np.float32)
             out[:, i] = s
         return out
+
+
+# Backward-compatibility alias bridge so joblib can unpickle 'investopak_fusion_research.preprocessor'
+if "investopak_fusion_research.preprocessor" not in sys.modules:
+    _bridge_mod = types.ModuleType("investopak_fusion_research.preprocessor")
+    _bridge_mod.StrictTrainPreprocessor = StrictTrainPreprocessor
+    sys.modules["investopak_fusion_research.preprocessor"] = _bridge_mod
+
+if "investopak_fusion_research" not in sys.modules:
+    _parent_mod = types.ModuleType("investopak_fusion_research")
+    _parent_mod.preprocessor = _bridge_mod
+    sys.modules["investopak_fusion_research"] = _parent_mod

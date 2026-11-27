@@ -57,6 +57,10 @@ independent_forecasting_v2/artifacts/checkpoints/
 
 # Research large prediction parquets (whitelist essential cached parquets)
 *.parquet
+!**/backend/data/*.parquet
+!InvestOPak/backend/data/*.parquet
+!InvestOPak/backend/models/*.joblib
+!InvestOPak/backend/models/*.json
 !InvestOPak_Fusion_v1/artifacts/*.parquet
 !InvestOPak/module 1 technical and fundamental/**/*.parquet
 !InvestOPak/news data/**/*.parquet

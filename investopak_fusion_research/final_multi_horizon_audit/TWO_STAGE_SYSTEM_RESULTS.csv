@@ -1,4 +1,0 @@
-Horizon_Days,Breakout_Threshold_Pct,Stage1_Volatility_Accuracy,Stage1_Majority_Baseline,Stage2_Oracle_Conditional_Accuracy,Unconditional_System_Accuracy,Unconditional_Balanced_Accuracy,Unconditional_Macro_F1,Active_Trade_Coverage_Pct,Total_Evaluation_Samples
-5,2.0,62.4,59.01,55.51,39.63,41.22,40.84,80.93,136606
-10,2.5,65.17,64.2,57.22,39.06,40.09,37.34,92.62,135951
-20,3.0,71.06,70.93,57.85,41.42,39.01,34.47,98.64,134443

@@ -119,7 +119,13 @@ ROUTER_STARTUP_STATUS: Dict[str, Any] = {
 
 # Include Phase 6 Production Decision-Support Engine (Shadow Mode)
 try:
-    from InvestOPak_Fusion_v1.production.api import router as production_decision_router
+    try:
+        from backend.production_decision.api import router as production_decision_router
+    except ImportError:
+        try:
+            from production_decision.api import router as production_decision_router
+        except ImportError:
+            from InvestOPak_Fusion_v1.production.api import router as production_decision_router
     app.include_router(production_decision_router)
     ROUTER_STARTUP_STATUS["production_router"]["mounted"] = True
     print("InvestOPak: Production Decision Support Router mounted successfully (Shadow Mode).")
