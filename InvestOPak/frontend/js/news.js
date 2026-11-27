@@ -456,9 +456,123 @@
         }
     }
 
+    // =========================================================================
+    // Module 2: FinBERT Sentiment Summary Widget
+    // Shows the REAL FinBERT ML-model sentiment (not the lexicon approximation)
+    // for a stock's historical news corpus from /api/module2/sentiment/{ticker}
+    // =========================================================================
+    async function loadFinBERTSentiment(ticker) {
+        const body = document.getElementById('finbert-sentiment-body');
+        const badge = document.getElementById('finbert-model-badge');
+        if (!body) return;
+
+        try {
+            const res = await fetch(`${API_BASE}/api/module2/sentiment/${ticker}`);
+            if (!res.ok) {
+                body.innerHTML = `<div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.82rem;">
+                    <i class="fas fa-info-circle" style="margin-right:0.4rem;"></i>
+                    No FinBERT sentiment data available for ${ticker}.
+                </div>`;
+                return;
+            }
+            const data = await res.json();
+            const agg = data.aggregation || {};
+
+            // Model version badge
+            if (badge && data.model_version) {
+                badge.textContent = `Model: ${data.model_version}`;
+            }
+
+            // Find the best window aggregation (prefer 30d, fallback to 7d, then any)
+            const windows = agg.windows || {};
+            const win = windows['30'] || windows['7'] || windows['90'] || Object.values(windows)[0];
+
+            if (!win || (win.total_articles || 0) === 0) {
+                body.innerHTML = `<div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.82rem;">
+                    <i class="fas fa-info-circle" style="margin-right:0.4rem;"></i>
+                    No recent articles linked to ${ticker} in the FinBERT corpus.
+                </div>`;
+                return;
+            }
+
+            const totalArticles = win.total_articles || 0;
+            const posRatio = win.positive_ratio || 0;
+            const negRatio = win.negative_ratio || 0;
+            const neutRatio = win.neutral_ratio || 0;
+            const meanConf = win.mean_confidence || 0;
+            const compositeScore = win.composite_score != null ? win.composite_score : ((posRatio - negRatio) * 100);
+
+            // Determine overall sentiment label and color
+            let sentLabel, sentColor, sentBg;
+            if (compositeScore > 15) {
+                sentLabel = 'BULLISH'; sentColor = '#10b981'; sentBg = 'rgba(16,185,129,0.12)';
+            } else if (compositeScore < -15) {
+                sentLabel = 'BEARISH'; sentColor = '#ef4444'; sentBg = 'rgba(239,68,68,0.12)';
+            } else {
+                sentLabel = 'NEUTRAL'; sentColor = '#f59e0b'; sentBg = 'rgba(245,158,11,0.12)';
+            }
+
+            const windowLabel = win.window_days ? `${win.window_days}d` : '30d';
+
+            body.innerHTML = `
+                <div style="display:grid; grid-template-columns:auto 1fr; gap:1rem; align-items:center;">
+                    <div style="text-align:center; padding:0.75rem 1.25rem; border-radius:var(--radius-sm,8px); background:${sentBg}; border:1px solid ${sentColor}30;">
+                        <div style="font-size:1.6rem; font-weight:800; color:${sentColor};">${compositeScore > 0 ? '+' : ''}${compositeScore.toFixed(1)}</div>
+                        <div style="font-size:0.72rem; font-weight:700; color:${sentColor}; letter-spacing:0.03em;">${sentLabel}</div>
+                        <div style="font-size:0.65rem; color:var(--text-muted); margin-top:2px;">${windowLabel} composite</div>
+                    </div>
+                    <div>
+                        <div style="display:flex; gap:0.5rem; margin-bottom:0.5rem; flex-wrap:wrap;">
+                            <span style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; background:rgba(16,185,129,0.1); color:#10b981; font-weight:600;">
+                                ↑ Positive ${(posRatio*100).toFixed(0)}%
+                            </span>
+                            <span style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; background:rgba(245,158,11,0.1); color:#f59e0b; font-weight:600;">
+                                → Neutral ${(neutRatio*100).toFixed(0)}%
+                            </span>
+                            <span style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; background:rgba(239,68,68,0.1); color:#ef4444; font-weight:600;">
+                                ↓ Negative ${(negRatio*100).toFixed(0)}%
+                            </span>
+                        </div>
+                        <div style="display:flex; gap:1rem; font-size:0.72rem; color:var(--text-secondary);">
+                            <span><strong>${totalArticles}</strong> articles</span>
+                            <span>Confidence: <strong>${(meanConf*100).toFixed(0)}%</strong></span>
+                            ${data.company_name ? `<span>Sector: <strong>${data.sector || '—'}</strong></span>` : ''}
+                        </div>
+                        <!-- Sentiment bar -->
+                        <div style="display:flex; height:6px; border-radius:3px; overflow:hidden; margin-top:0.5rem; background:var(--bg-secondary,#f1f5f9);">
+                            <div style="width:${(posRatio*100).toFixed(1)}%; background:#10b981;"></div>
+                            <div style="width:${(neutRatio*100).toFixed(1)}%; background:#f59e0b;"></div>
+                            <div style="width:${(negRatio*100).toFixed(1)}%; background:#ef4444;"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } catch (err) {
+            console.warn('InvestOPak: Module 2 FinBERT sentiment fetch failed:', err);
+            body.innerHTML = `<div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.82rem;">
+                <i class="fas fa-exclamation-triangle" style="margin-right:0.4rem;"></i>
+                FinBERT sentiment service unavailable.
+            </div>`;
+        }
+    }
+
+    async function initAllWidgets() {
+        injectStyles();
+
+        // Init standard live news widgets
+        await initNewsWidgets();
+
+        // If on a stock page, also load the Module 2 FinBERT sentiment
+        const sentWidget = document.getElementById('finbert-sentiment-body');
+        if (sentWidget) {
+            const ticker = new URLSearchParams(window.location.search).get('ticker') || 'ENGRO';
+            loadFinBERTSentiment(ticker.toUpperCase());
+        }
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initNewsWidgets);
+        document.addEventListener('DOMContentLoaded', initAllWidgets);
     } else {
-        initNewsWidgets();
+        initAllWidgets();
     }
 })();

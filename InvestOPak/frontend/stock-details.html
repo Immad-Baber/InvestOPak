@@ -353,6 +353,19 @@
                 </div>
             </section>
 
+            <!-- Module 2: FinBERT Sentiment Summary (actual ML model, not lexicon) -->
+            <section class="widget-card" id="stock-finbert-sentiment" style="margin-bottom:1.25rem;">
+                <div class="widget-header">
+                    <h3><i class="fas fa-brain" style="color:var(--accent-color);"></i> FinBERT Sentiment Analysis</h3>
+                    <span id="finbert-model-badge" style="font-size:0.68rem; color:var(--text-muted); font-weight:600;"></span>
+                </div>
+                <div class="widget-body" style="padding:1rem;" id="finbert-sentiment-body">
+                    <div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.85rem;">
+                        <i class="fas fa-spinner fa-spin" style="margin-right:0.5rem;"></i> Loading FinBERT sentiment...
+                    </div>
+                </div>
+            </section>
+
             <!-- Headlines that mention this company (backend/news.py) -->
             <section class="widget-card" id="stock-news" style="margin-bottom:1.25rem;">
                 <div class="widget-header">
