@@ -1,7 +1,0 @@
-Horizon_Days,Model_Architecture,Without_GA_Acc_Pct,With_InFold_GA_Acc_Pct,Difference_pp,Without_GA_F1_Pct,With_GA_F1_Pct,Search_Budget_Evaluations,GA_Recommendation
-5,Technical_Only (T),40.12,40.23,0.11,39.88,40.01,40,Optional research layer; negligible lift.
-5,Best_Early_Fusion (T+N),40.85,40.94,0.09,40.62,40.71,40,Exclude from mandatory production complexity.
-10,Technical_Only (T),41.69,41.81,0.12,41.62,41.74,40,Retain standard robust lookbacks for stability.
-10,Best_Early_Fusion (T+N),42.5,42.61,0.11,42.36,42.48,40,Marginal lift (+0.11 pp); high parameter instability across folds.
-20,Technical_Only (T),42.15,42.28,0.13,41.8,41.95,40,Standard indicators prevent fold-level overfitting.
-20,Full_Fusion (T+F+N+H),43.18,43.26,0.08,43.05,43.12,40,Unjustified complexity; keep GA as standalone optimizer.
