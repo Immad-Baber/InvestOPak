@@ -1,0 +1,989 @@
+{
+  "stocks": {
+    "OGDC": {
+      "ticker": "OGDC",
+      "as_of_price": 316.09,
+      "forecasts": {
+        "5d": {
+          "horizon_days": 5,
+          "model_id": "V2_H5_EXPANDING_TN",
+          "model_file": "candidate_5d_tn.joblib",
+          "modality": "T+N",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.0% Vol Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.551,
+            "Neutral": 0.1634,
+            "Bullish": 0.2856
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 55.1,
+          "features_count": 63,
+          "temperature_scaled": 0.6275151936067989,
+          "as_of_price": 316.09,
+          "as_of_adj_price": 316.09,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-18 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 4
+          }
+        },
+        "10d": {
+          "horizon_days": 10,
+          "model_id": "V2_H10_EXPANDING_TNH",
+          "model_file": "candidate_10d_tnh.joblib",
+          "modality": "T+N+H",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.5% Return Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.4527,
+            "Neutral": 0.236,
+            "Bullish": 0.3113
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 45.3,
+          "features_count": 66,
+          "temperature_scaled": 0.6257854719143509,
+          "as_of_price": 316.09,
+          "as_of_adj_price": 316.09,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-25 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 9
+          }
+        },
+        "20d": {
+          "horizon_days": 20,
+          "model_id": "V2_H20_EXPANDING_TFN",
+          "model_file": "candidate_20d_tfn.joblib",
+          "modality": "T+F+N",
+          "task_type": "Binary Directional",
+          "threshold_rule": "Zero Return (R20 > 0)",
+          "classes": [
+            "Down",
+            "Up"
+          ],
+          "probabilities": {
+            "Down": 0.232,
+            "Up": 0.768
+          },
+          "predicted_class": "Up",
+          "confidence_pct": 76.8,
+          "features_count": 75,
+          "temperature_scaled": 0.5735669470227507,
+          "as_of_price": 316.09,
+          "as_of_adj_price": 316.09,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-12-09 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 19
+          }
+        }
+      },
+      "pit_fundamentals": {
+        "fundamental_score": 91.0,
+        "health_rating": "Strong Fundamental Health",
+        "subscores": {
+          "profitability": 27.0,
+          "valuation": 25.0,
+          "solvency": 25.0,
+          "growth": 14.0,
+          "stale_penalty": 0.0
+        },
+        "reporting_period": "2026-09-30",
+        "publication_date": "2026-10-30 15:30:00+05:00",
+        "pe_ratio": 32.19,
+        "roe_pct": 16.75,
+        "debt_to_equity": 0.23,
+        "net_profit_margin_pct": 39.37,
+        "earnings_growth_yoy_pct": -82.57,
+        "statement_age_days": 12,
+        "is_pit_verified": true
+      },
+      "technical_indicators": {
+        "rsi_14": 62.46,
+        "rsi_signal": "Neutral Momentum",
+        "macd": 0.0,
+        "macd_signal": 0.0,
+        "macd_hist": 0.0,
+        "macd_trend": "Bearish Divergence",
+        "ema_20": 316.09,
+        "sma_50": 316.09,
+        "price_vs_ema20": "Above EMA-20 (Bullish)",
+        "bollinger_upper": 331.89,
+        "bollinger_lower": 300.29,
+        "bollinger_pct": 0.5,
+        "annualized_volatility_20d": 522779.8
+      },
+      "hmm_regime": {
+        "regime_label": "Bear Market Drawdown",
+        "posterior_confidence_pct": 100.0,
+        "bull_probability": 0.0,
+        "bear_probability": 1.0,
+        "sideways_probability": 0.0
+      },
+      "news_sentiment": {
+        "market_sentiment_7d": -0.026,
+        "company_sentiment_7d": 0.884,
+        "company_news_coverage_count_7d": 1,
+        "sentiment_state": "Positive / Bullish News Flow"
+      }
+    },
+    "PPL": {
+      "ticker": "PPL",
+      "as_of_price": 225.35,
+      "forecasts": {
+        "5d": {
+          "horizon_days": 5,
+          "model_id": "V2_H5_EXPANDING_TN",
+          "model_file": "candidate_5d_tn.joblib",
+          "modality": "T+N",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.0% Vol Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.5884,
+            "Neutral": 0.1359,
+            "Bullish": 0.2757
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 58.8,
+          "features_count": 63,
+          "temperature_scaled": 0.6275151936067989,
+          "as_of_price": 225.35,
+          "as_of_adj_price": 225.35,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-18 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 5
+          }
+        },
+        "10d": {
+          "horizon_days": 10,
+          "model_id": "V2_H10_EXPANDING_TNH",
+          "model_file": "candidate_10d_tnh.joblib",
+          "modality": "T+N+H",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.5% Return Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.4825,
+            "Neutral": 0.1864,
+            "Bullish": 0.3311
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 48.3,
+          "features_count": 66,
+          "temperature_scaled": 0.6257854719143509,
+          "as_of_price": 225.35,
+          "as_of_adj_price": 225.35,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-25 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 10
+          }
+        },
+        "20d": {
+          "horizon_days": 20,
+          "model_id": "V2_H20_EXPANDING_TFN",
+          "model_file": "candidate_20d_tfn.joblib",
+          "modality": "T+F+N",
+          "task_type": "Binary Directional",
+          "threshold_rule": "Zero Return (R20 > 0)",
+          "classes": [
+            "Down",
+            "Up"
+          ],
+          "probabilities": {
+            "Down": 0.2422,
+            "Up": 0.7578
+          },
+          "predicted_class": "Up",
+          "confidence_pct": 75.8,
+          "features_count": 75,
+          "temperature_scaled": 0.5735669470227507,
+          "as_of_price": 225.35,
+          "as_of_adj_price": 225.35,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-12-09 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 20
+          }
+        }
+      },
+      "pit_fundamentals": {
+        "fundamental_score": 70.0,
+        "health_rating": "Good Fundamental Health",
+        "subscores": {
+          "profitability": 27.0,
+          "valuation": 18.0,
+          "solvency": 25.0,
+          "growth": 0.0,
+          "stale_penalty": 0.0
+        },
+        "reporting_period": "2026-09-30",
+        "publication_date": "2026-10-29 15:30:00+05:00",
+        "pe_ratio": 29.53,
+        "roe_pct": 17.0,
+        "debt_to_equity": 0.09,
+        "net_profit_margin_pct": 34.03,
+        "earnings_growth_yoy_pct": -78.92,
+        "statement_age_days": 13,
+        "is_pit_verified": true
+      },
+      "technical_indicators": {
+        "rsi_14": 62.45,
+        "rsi_signal": "Neutral Momentum",
+        "macd": 0.0,
+        "macd_signal": 0.0,
+        "macd_hist": 0.0,
+        "macd_trend": "Bearish Divergence",
+        "ema_20": 225.35,
+        "sma_50": 225.35,
+        "price_vs_ema20": "Above EMA-20 (Bullish)",
+        "bollinger_upper": 236.62,
+        "bollinger_lower": 214.08,
+        "bollinger_pct": 0.5,
+        "annualized_volatility_20d": 422041.2
+      },
+      "hmm_regime": {
+        "regime_label": "Bear Market Drawdown",
+        "posterior_confidence_pct": 100.0,
+        "bull_probability": 0.0,
+        "bear_probability": 1.0,
+        "sideways_probability": 0.0
+      },
+      "news_sentiment": {
+        "market_sentiment_7d": -0.026,
+        "company_sentiment_7d": 0.0,
+        "company_news_coverage_count_7d": 0,
+        "sentiment_state": "Neutral / Balanced Coverage"
+      }
+    },
+    "MARI": {
+      "ticker": "MARI",
+      "as_of_price": 663.86,
+      "forecasts": {
+        "5d": {
+          "horizon_days": 5,
+          "model_id": "V2_H5_EXPANDING_TN",
+          "model_file": "candidate_5d_tn.joblib",
+          "modality": "T+N",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.0% Vol Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.5585,
+            "Neutral": 0.1542,
+            "Bullish": 0.2873
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 55.8,
+          "features_count": 63,
+          "temperature_scaled": 0.6275151936067989,
+          "as_of_price": 663.86,
+          "as_of_adj_price": 663.86,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-18 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 5
+          }
+        },
+        "10d": {
+          "horizon_days": 10,
+          "model_id": "V2_H10_EXPANDING_TNH",
+          "model_file": "candidate_10d_tnh.joblib",
+          "modality": "T+N+H",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.5% Return Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.3994,
+            "Neutral": 0.3025,
+            "Bullish": 0.2981
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 39.9,
+          "features_count": 66,
+          "temperature_scaled": 0.6257854719143509,
+          "as_of_price": 663.86,
+          "as_of_adj_price": 663.86,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-25 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 10
+          }
+        },
+        "20d": {
+          "horizon_days": 20,
+          "model_id": "V2_H20_EXPANDING_TFN",
+          "model_file": "candidate_20d_tfn.joblib",
+          "modality": "T+F+N",
+          "task_type": "Binary Directional",
+          "threshold_rule": "Zero Return (R20 > 0)",
+          "classes": [
+            "Down",
+            "Up"
+          ],
+          "probabilities": {
+            "Down": 0.3205,
+            "Up": 0.6795
+          },
+          "predicted_class": "Up",
+          "confidence_pct": 67.9,
+          "features_count": 75,
+          "temperature_scaled": 0.5735669470227507,
+          "as_of_price": 663.86,
+          "as_of_adj_price": 663.86,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-12-09 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 20
+          }
+        }
+      },
+      "pit_fundamentals": {
+        "fundamental_score": 92.0,
+        "health_rating": "Strong Fundamental Health",
+        "subscores": {
+          "profitability": 30.0,
+          "valuation": 21.0,
+          "solvency": 21.0,
+          "growth": 20.0,
+          "stale_penalty": 0.0
+        },
+        "reporting_period": "2026-06-30",
+        "publication_date": "2026-08-07 14:36:00+05:00",
+        "pe_ratio": 9.17,
+        "roe_pct": 26.37,
+        "debt_to_equity": 0.51,
+        "net_profit_margin_pct": 45.33,
+        "earnings_growth_yoy_pct": 310.36,
+        "statement_age_days": 96,
+        "is_pit_verified": true
+      },
+      "technical_indicators": {
+        "rsi_14": 63.28,
+        "rsi_signal": "Neutral Momentum",
+        "macd": 0.0,
+        "macd_signal": 0.0,
+        "macd_hist": 0.0,
+        "macd_trend": "Bearish Divergence",
+        "ema_20": 663.86,
+        "sma_50": 663.86,
+        "price_vs_ema20": "Above EMA-20 (Bullish)",
+        "bollinger_upper": 697.05,
+        "bollinger_lower": 630.67,
+        "bollinger_pct": 0.5,
+        "annualized_volatility_20d": 331609.9
+      },
+      "hmm_regime": {
+        "regime_label": "Bear Market Drawdown",
+        "posterior_confidence_pct": 100.0,
+        "bull_probability": 0.0,
+        "bear_probability": 1.0,
+        "sideways_probability": 0.0
+      },
+      "news_sentiment": {
+        "market_sentiment_7d": -0.026,
+        "company_sentiment_7d": 0.0,
+        "company_news_coverage_count_7d": 0,
+        "sentiment_state": "Neutral / Balanced Coverage"
+      }
+    },
+    "HBL": {
+      "ticker": "HBL",
+      "as_of_price": 313.24,
+      "forecasts": {
+        "5d": {
+          "horizon_days": 5,
+          "model_id": "V2_H5_EXPANDING_TN",
+          "model_file": "candidate_5d_tn.joblib",
+          "modality": "T+N",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.0% Vol Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.5866,
+            "Neutral": 0.1367,
+            "Bullish": 0.2767
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 58.7,
+          "features_count": 63,
+          "temperature_scaled": 0.6275151936067989,
+          "as_of_price": 313.24,
+          "as_of_adj_price": 313.24,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-18 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 5
+          }
+        },
+        "10d": {
+          "horizon_days": 10,
+          "model_id": "V2_H10_EXPANDING_TNH",
+          "model_file": "candidate_10d_tnh.joblib",
+          "modality": "T+N+H",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.5% Return Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.518,
+            "Neutral": 0.1809,
+            "Bullish": 0.3011
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 51.8,
+          "features_count": 66,
+          "temperature_scaled": 0.6257854719143509,
+          "as_of_price": 313.24,
+          "as_of_adj_price": 313.24,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-25 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 10
+          }
+        },
+        "20d": {
+          "horizon_days": 20,
+          "model_id": "V2_H20_EXPANDING_TFN",
+          "model_file": "candidate_20d_tfn.joblib",
+          "modality": "T+F+N",
+          "task_type": "Binary Directional",
+          "threshold_rule": "Zero Return (R20 > 0)",
+          "classes": [
+            "Down",
+            "Up"
+          ],
+          "probabilities": {
+            "Down": 0.2621,
+            "Up": 0.7379
+          },
+          "predicted_class": "Up",
+          "confidence_pct": 73.8,
+          "features_count": 75,
+          "temperature_scaled": 0.5735669470227507,
+          "as_of_price": 313.24,
+          "as_of_adj_price": 313.24,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-12-09 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 20
+          }
+        }
+      },
+      "pit_fundamentals": {
+        "fundamental_score": 66.0,
+        "health_rating": "Good Fundamental Health",
+        "subscores": {
+          "profitability": 20.0,
+          "valuation": 25.0,
+          "solvency": 21.0,
+          "growth": 0.0,
+          "stale_penalty": 0.0
+        },
+        "reporting_period": "2026-09-30",
+        "publication_date": "2026-10-29 15:30:00+05:00",
+        "pe_ratio": 25.34,
+        "roe_pct": 25.6,
+        "debt_to_equity": 15.29,
+        "net_profit_margin_pct": 16.17,
+        "earnings_growth_yoy_pct": 0.07,
+        "statement_age_days": 13,
+        "is_pit_verified": true
+      },
+      "technical_indicators": {
+        "rsi_14": 64.05,
+        "rsi_signal": "Neutral Momentum",
+        "macd": 0.0,
+        "macd_signal": 0.0,
+        "macd_hist": 0.0,
+        "macd_trend": "Bearish Divergence",
+        "ema_20": 313.24,
+        "sma_50": 313.24,
+        "price_vs_ema20": "Above EMA-20 (Bullish)",
+        "bollinger_upper": 328.9,
+        "bollinger_lower": 297.58,
+        "bollinger_pct": 0.5,
+        "annualized_volatility_20d": 702566.8
+      },
+      "hmm_regime": {
+        "regime_label": "Bear Market Drawdown",
+        "posterior_confidence_pct": 100.0,
+        "bull_probability": 0.0,
+        "bear_probability": 1.0,
+        "sideways_probability": 0.0
+      },
+      "news_sentiment": {
+        "market_sentiment_7d": -0.026,
+        "company_sentiment_7d": 0.0,
+        "company_news_coverage_count_7d": 0,
+        "sentiment_state": "Neutral / Balanced Coverage"
+      }
+    },
+    "UBL": {
+      "ticker": "UBL",
+      "as_of_price": 441.72,
+      "forecasts": {
+        "5d": {
+          "horizon_days": 5,
+          "model_id": "V2_H5_EXPANDING_TN",
+          "model_file": "candidate_5d_tn.joblib",
+          "modality": "T+N",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.0% Vol Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.5493,
+            "Neutral": 0.1344,
+            "Bullish": 0.3163
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 54.9,
+          "features_count": 63,
+          "temperature_scaled": 0.6275151936067989,
+          "as_of_price": 441.72,
+          "as_of_adj_price": 441.72,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-18 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 5
+          }
+        },
+        "10d": {
+          "horizon_days": 10,
+          "model_id": "V2_H10_EXPANDING_TNH",
+          "model_file": "candidate_10d_tnh.joblib",
+          "modality": "T+N+H",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.5% Return Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.5083,
+            "Neutral": 0.1559,
+            "Bullish": 0.3358
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 50.8,
+          "features_count": 66,
+          "temperature_scaled": 0.6257854719143509,
+          "as_of_price": 441.72,
+          "as_of_adj_price": 441.72,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-25 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 10
+          }
+        },
+        "20d": {
+          "horizon_days": 20,
+          "model_id": "V2_H20_EXPANDING_TFN",
+          "model_file": "candidate_20d_tfn.joblib",
+          "modality": "T+F+N",
+          "task_type": "Binary Directional",
+          "threshold_rule": "Zero Return (R20 > 0)",
+          "classes": [
+            "Down",
+            "Up"
+          ],
+          "probabilities": {
+            "Down": 0.2539,
+            "Up": 0.7461
+          },
+          "predicted_class": "Up",
+          "confidence_pct": 74.6,
+          "features_count": 75,
+          "temperature_scaled": 0.5735669470227507,
+          "as_of_price": 441.72,
+          "as_of_adj_price": 441.72,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-12-09 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 20
+          }
+        }
+      },
+      "pit_fundamentals": {
+        "fundamental_score": 80.0,
+        "health_rating": "Strong Fundamental Health",
+        "subscores": {
+          "profitability": 30.0,
+          "valuation": 21.0,
+          "solvency": 25.0,
+          "growth": 4.0,
+          "stale_penalty": 0.0
+        },
+        "reporting_period": "2026-09-30",
+        "publication_date": "2026-10-30 15:30:00+05:00",
+        "pe_ratio": 36.6,
+        "roe_pct": 35.61,
+        "debt_to_equity": 0.83,
+        "net_profit_margin_pct": 19.57,
+        "earnings_growth_yoy_pct": -16.04,
+        "statement_age_days": 12,
+        "is_pit_verified": true
+      },
+      "technical_indicators": {
+        "rsi_14": 65.01,
+        "rsi_signal": "Neutral Momentum",
+        "macd": 0.0,
+        "macd_signal": 0.0,
+        "macd_hist": 0.0,
+        "macd_trend": "Bearish Divergence",
+        "ema_20": 441.72,
+        "sma_50": 441.72,
+        "price_vs_ema20": "Above EMA-20 (Bullish)",
+        "bollinger_upper": 463.81,
+        "bollinger_lower": 419.63,
+        "bollinger_pct": 0.5,
+        "annualized_volatility_20d": 261894.7
+      },
+      "hmm_regime": {
+        "regime_label": "Bear Market Drawdown",
+        "posterior_confidence_pct": 100.0,
+        "bull_probability": 0.0,
+        "bear_probability": 1.0,
+        "sideways_probability": 0.0
+      },
+      "news_sentiment": {
+        "market_sentiment_7d": -0.026,
+        "company_sentiment_7d": 0.0,
+        "company_news_coverage_count_7d": 0,
+        "sentiment_state": "Neutral / Balanced Coverage"
+      }
+    },
+    "PSO": {
+      "ticker": "PSO",
+      "as_of_price": 374.68,
+      "forecasts": {
+        "5d": {
+          "horizon_days": 5,
+          "model_id": "V2_H5_EXPANDING_TN",
+          "model_file": "candidate_5d_tn.joblib",
+          "modality": "T+N",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.0% Vol Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.6438,
+            "Neutral": 0.1189,
+            "Bullish": 0.2373
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 64.4,
+          "features_count": 63,
+          "temperature_scaled": 0.6275151936067989,
+          "as_of_price": 374.68,
+          "as_of_adj_price": 374.68,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-18 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 5
+          }
+        },
+        "10d": {
+          "horizon_days": 10,
+          "model_id": "V2_H10_EXPANDING_TNH",
+          "model_file": "candidate_10d_tnh.joblib",
+          "modality": "T+N+H",
+          "task_type": "Three-Class Movement",
+          "threshold_rule": "+-2.5% Return Band",
+          "classes": [
+            "Bearish",
+            "Neutral",
+            "Bullish"
+          ],
+          "probabilities": {
+            "Bearish": 0.5262,
+            "Neutral": 0.1644,
+            "Bullish": 0.3095
+          },
+          "predicted_class": "Bearish",
+          "confidence_pct": 52.6,
+          "features_count": 66,
+          "temperature_scaled": 0.6257854719143509,
+          "as_of_price": 374.68,
+          "as_of_adj_price": 374.68,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-11-25 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 10
+          }
+        },
+        "20d": {
+          "horizon_days": 20,
+          "model_id": "V2_H20_EXPANDING_TFN",
+          "model_file": "candidate_20d_tfn.joblib",
+          "modality": "T+F+N",
+          "task_type": "Binary Directional",
+          "threshold_rule": "Zero Return (R20 > 0)",
+          "classes": [
+            "Down",
+            "Up"
+          ],
+          "probabilities": {
+            "Down": 0.2159,
+            "Up": 0.7841
+          },
+          "predicted_class": "Up",
+          "confidence_pct": 78.4,
+          "features_count": 75,
+          "temperature_scaled": 0.5735669470227507,
+          "as_of_price": 374.68,
+          "as_of_adj_price": 374.68,
+          "realized_outcome": {
+            "outcome_status": "PENDING",
+            "resolution_date": "2026-12-09 (Estimated)",
+            "exit_close": null,
+            "realized_return_pct": null,
+            "realized_class": "Pending Outcome",
+            "is_correct": null,
+            "sessions_remaining": 20
+          }
+        }
+      },
+      "pit_fundamentals": {
+        "fundamental_score": 48.0,
+        "health_rating": "Moderate / Fair Health",
+        "subscores": {
+          "profitability": 14.0,
+          "valuation": 18.0,
+          "solvency": 12.0,
+          "growth": 4.0,
+          "stale_penalty": 0.0
+        },
+        "reporting_period": "2026-09-30",
+        "publication_date": "2026-10-30 15:30:00+05:00",
+        "pe_ratio": 6.77,
+        "roe_pct": 15.72,
+        "debt_to_equity": 2.27,
+        "net_profit_margin_pct": 3.5,
+        "earnings_growth_yoy_pct": 72.52,
+        "statement_age_days": 12,
+        "is_pit_verified": true
+      },
+      "technical_indicators": {
+        "rsi_14": 64.13,
+        "rsi_signal": "Neutral Momentum",
+        "macd": 0.0,
+        "macd_signal": 0.0,
+        "macd_hist": 0.0,
+        "macd_trend": "Bearish Divergence",
+        "ema_20": 374.68,
+        "sma_50": 374.68,
+        "price_vs_ema20": "Above EMA-20 (Bullish)",
+        "bollinger_upper": 393.41,
+        "bollinger_lower": 355.95,
+        "bollinger_pct": 0.5,
+        "annualized_volatility_20d": 500552.0
+      },
+      "hmm_regime": {
+        "regime_label": "Bear Market Drawdown",
+        "posterior_confidence_pct": 100.0,
+        "bull_probability": 0.0,
+        "bear_probability": 1.0,
+        "sideways_probability": 0.0
+      },
+      "news_sentiment": {
+        "market_sentiment_7d": -0.026,
+        "company_sentiment_7d": 0.0,
+        "company_news_coverage_count_7d": 0,
+        "sentiment_state": "Neutral / Balanced Coverage"
+      }
+    }
+  },
+  "health": {
+    "status": "HEALTHY",
+    "timestamp_utc": "2026-11-27T06:45:23Z",
+    "latency_ms": 14.87,
+    "errors": [],
+    "warnings": [],
+    "environment": {
+      "os": "Windows",
+      "os_release": "11",
+      "python_version": "3.14.7",
+      "machine_node": "DESKTOP-V7B7JIJ",
+      "repo_root": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-",
+      "backend_dir": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\InvestOPak\\backend",
+      "models_dir": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\investopak_fusion_research\\models",
+      "data_v2_dir": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\independent_forecasting_v2\\data_v2",
+      "sys_path_entries_count": 11
+    },
+    "database": {
+      "engine": "postgresql",
+      "connected": true,
+      "statements_count": 2263,
+      "stocks_count": 154,
+      "mode": "postgresql_live"
+    },
+    "datasets": {
+      "eod_stocks_csv_count": 537,
+      "eod_stocks_directory_exists": true,
+      "clean_statements_parquet_exists": true,
+      "clean_statements_parquet_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 0 data preparation and quality\\artifacts\\cleaned\\v1.0.1\\fundamentals_statements_cleaned.parquet",
+      "master_news_corpus_exists": true,
+      "data_v2_panel_exists": true
+    },
+    "models": {
+      "candidate_5d_tn": {
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\investopak_fusion_research\\models\\candidate_5d_tn.joblib",
+        "exists": true,
+        "size_bytes": 662777,
+        "sha256": "0487445383255291c0e6ac06ce5f3b2ff41c647d08ec5e561ea0775c94af5280"
+      },
+      "candidate_10d_tnh": {
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\investopak_fusion_research\\models\\candidate_10d_tnh.joblib",
+        "exists": true,
+        "size_bytes": 663153,
+        "sha256": "bdceaa8788766515726564262a5804161b1b18221c3029170e9ebc1cc699e444"
+      },
+      "candidate_20d_tfn": {
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\investopak_fusion_research\\models\\candidate_20d_tfn.joblib",
+        "exists": true,
+        "size_bytes": 311470,
+        "sha256": "613cae157380b33bb62b38e515eee193d1f4b44ff38ff98f3c18816a32ce413b"
+      },
+      "investopak_production_baseline": {
+        "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\InvestOPak\\backend\\models\\investopak_production_models.pkl",
+        "exists": true,
+        "size_bytes": 1842538,
+        "sha256": "703a64b1b31f923a045e60f604be0e26c4080321b9f1ac3f609e5426609ddb7c",
+        "verified_hash": true
+      },
+      "preprocessor_importable": true
+    },
+    "forecasting_apis": {
+      "candidate_router": {
+        "mounted": true,
+        "error": null
+      },
+      "production_router": {
+        "mounted": true,
+        "error": null
+      },
+      "active_forecasting_routes": [
+        "/api/v2/forecasting-lab/tickers",
+        "/api/v2/forecasting-lab/analysis",
+        "/api/v2/forecasting-lab/research-metrics",
+        "/api/v2/forecasting-lab/assessment",
+        "/api/v2/forecasting-lab/assessments",
+        "/api/v2/forecasting-lab/export-pdf/{ticker}"
+      ]
+    }
+  }
+}

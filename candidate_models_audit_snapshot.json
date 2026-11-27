@@ -1,0 +1,64 @@
+{
+  "5d": {
+    "file": "candidate_5d_tn.joblib",
+    "path": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\investopak_fusion_research\\models\\candidate_5d_tn.joblib",
+    "size": 662777,
+    "sha256": "0487445383255291c0e6ac06ce5f3b2ff41c647d08ec5e561ea0775c94af5280",
+    "model_id": "V2_H5_EXPANDING_TN",
+    "horizon": null,
+    "features_count": 0,
+    "features": [],
+    "classes": [
+      "Bearish",
+      "Neutral",
+      "Bullish"
+    ],
+    "temperature": 0.6275151936067989,
+    "threshold_pct": null,
+    "model_type": "<class 'sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingClassifier'>"
+  },
+  "10d": {
+    "file": "candidate_10d_tnh.joblib",
+    "path": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\investopak_fusion_research\\models\\candidate_10d_tnh.joblib",
+    "size": 663153,
+    "sha256": "bdceaa8788766515726564262a5804161b1b18221c3029170e9ebc1cc699e444",
+    "model_id": "V2_H10_EXPANDING_TNH",
+    "horizon": null,
+    "features_count": 0,
+    "features": [],
+    "classes": [
+      "Bearish",
+      "Neutral",
+      "Bullish"
+    ],
+    "temperature": 0.6257854719143509,
+    "threshold_pct": null,
+    "model_type": "<class 'sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingClassifier'>"
+  },
+  "20d": {
+    "file": "candidate_20d_tfn.joblib",
+    "path": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\investopak_fusion_research\\models\\candidate_20d_tfn.joblib",
+    "size": 311470,
+    "sha256": "613cae157380b33bb62b38e515eee193d1f4b44ff38ff98f3c18816a32ce413b",
+    "model_id": "V2_H20_EXPANDING_TFN",
+    "horizon": null,
+    "features_count": 0,
+    "features": [],
+    "classes": [
+      "Down",
+      "Up"
+    ],
+    "temperature": 0.5735669470227507,
+    "threshold_pct": null,
+    "model_type": "<class 'sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingClassifier'>"
+  },
+  "baseline": {
+    "file": "investopak_production_models.pkl",
+    "path": "c:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\InvestOPak\\backend\\models\\investopak_production_models.pkl",
+    "size": 1842538,
+    "sha256": "703a64b1b31f923a045e60f604be0e26c4080321b9f1ac3f609e5426609ddb7c",
+    "feature_cols_count": 65,
+    "classifier": "<class 'sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingClassifier'>",
+    "regressor": "<class 'sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingRegressor'>"
+  }
+}

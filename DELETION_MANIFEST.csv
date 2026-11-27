@@ -1,0 +1,47 @@
+Path,Type,Size_MB,Action,Git_Tracked,Dependencies,Description_and_Rationale
+../PSX-prototype-,Directory,2639.272,KEEP,Yes (Git Root),"Git root, uvicorn, frontend",Core Git Repository containing entire active application and active research.
+../investopak_fusion_research,Directory,164.683,ARCHIVE,No (Outside Repo),Superseded by repo copy,External duplicate research directory. Contains identical code to repo copy plus 150MB duplicate parquets.
+../investopak_v2_replication,Directory,15.963,ARCHIVE,No (Outside Repo),Superseded by consolidated research,External replication experiment scripts and logs (16MB).
+../news data,Directory,57.495,ARCHIVE,No (Outside Repo),Master news corpus in InvestOPak,Raw scraped news articles and interim scrapes (57MB). Master corpus is preserved in InvestOPak.
+../news data.zip,File,15.107,ARCHIVE,No (Outside Repo),Archived backup,Compressed archive of raw news data (15MB).
+../psx all data,Directory,1657.623,ARCHIVE,No (Outside Repo),Raw scraper archives,"Historical 1.65 GB raw scraped PDFs, raw CSV dumps, and legacy files. Master cleaned data exists in parquet/SQL."
+../scratch,Directory,0.01,DELETE,No (Outside Repo),Temporary artifacts,Temporary scratch files and test snippets (10KB).
+../COMPLETE_WORKSPACE_AUDIT.md,File,0.056,CONSOLIDATE,No (Outside Repo),Superseded,Interim workspace audit document. Consolidate into final audit.
+../INVESTOPAK_5_STOCK_FORENSIC_RECHECK.md,File,0.024,ARCHIVE,No (Outside Repo),Historical research audit,Interim 5-stock forensic audit notes.
+../INVESTOPAK_5_STOCK_PREDICTION_CHALLENGE.md,File,0.023,ARCHIVE,No (Outside Repo),Historical research audit,Interim prediction challenge report.
+../INVESTOPAK_COMPLETE_PROJECT_KNOWLEDGE_BASE.md,File,0.072,CONSOLIDATE,No (Outside Repo),Documentation,Project knowledge base. Consolidate into docs.
+../INVESTOPAK_COMPLETE_RESEARCH_EXPERIMENT_HISTORY.md,File,0.024,CONSOLIDATE,No (Outside Repo),Documentation,Research history markdown. Consolidate into research summary.
+../INVESTOPAK_KNOWLEDGE_BASE_FACT_CHECK.md,File,0.032,ARCHIVE,No (Outside Repo),Historical audit,Fact check notes on project claims.
+../challenge_evaluated_results.json,File,0.014,ARCHIVE,No (Outside Repo),Historical artifact,Prediction challenge results snapshot.
+../challenge_predictions.json,File,0.009,ARCHIVE,No (Outside Repo),Historical artifact,Prediction challenge inferences snapshot.
+../evaluate_challenge_results.py,File,0.006,ARCHIVE,No (Outside Repo),One-off utility,One-off script for challenge evaluation.
+../find_all_api_urls.py,File,0.001,ARCHIVE,No (Outside Repo),One-off utility,One-off URL discovery utility.
+../find_urls.py,File,0.0,ARCHIVE,No (Outside Repo),One-off utility,One-off URL discovery utility.
+../run_challenge_inference.py,File,0.006,ARCHIVE,No (Outside Repo),One-off utility,One-off challenge inference script.
+PSX-prototype-/.git,Directory,667.344,KEEP,No / Git Internal,All version history,Git version control database.
+PSX-prototype-/.github,Directory,0.005,KEEP,Yes,CI/CD,GitHub workflows and repository settings.
+PSX-prototype-/.gitignore,File,0.001,KEEP,Yes,Build hygiene,Git ignore configuration.
+PSX-prototype-/InvestOPak,Directory,494.064,KEEP,Yes,Core Application,"Active production application (FastAPI backend, React frontend, SQLite/PostgreSQL schemas, models, datasets)."
+PSX-prototype-/InvestOPak_Fusion_v1,Directory,63.419,CONSOLIDATE,Yes,Production router /api/rankings,Decision-support API router and unified feature artifact. Consolidate production router and unified parquet into InvestOPak/.
+PSX-prototype-/investopak_fusion_research,Directory,4.537,CONSOLIDATE,Yes,Candidate models for Forecasting Lab,"Candidate models (5D, 10D, 20D joblibs), preprocessor, and 45-experiment matrix. Consolidate models and preprocessor into InvestOPak/backend/models/ and InvestOPak/backend/data/."
+PSX-prototype-/module 0 data preparation and quality,Directory,260.11,ARCHIVE,Yes,Data preparation research,Raw data pipeline artifacts (260 MB). Cleaned statements parquet consolidated into InvestOPak/backend/data/.
+PSX-prototype-/module 1 technical and fundamental,Directory,254.137,ARCHIVE,Yes,Superseded ML research,Original GA indicator search and module 1 benchmark models (254 MB). Active GA algorithms are already preserved inside InvestOPak/backend/ga.py.
+PSX-prototype-/module 2 news sentiment analysis,Directory,126.651,ARCHIVE,Yes,News sentiment research,"FinBERT training, human gold holdout (250 articles), and sentiment pipelines (126 MB). Human evaluation metrics preserved in research summary."
+PSX-prototype-/independent_forecasting_v2,Directory,595.18,CONSOLIDATE,Yes,Feature panels for candidate inference,"Technical, fundamental, and news panels (track_a, track_b, track_c, market_index parquets: 114 MB) and 461 MB old checkpoints. Consolidate the 4 parquets into InvestOPak/backend/data/ and archive checkpoints."
+PSX-prototype-/independent_forecasting_v3,Directory,117.151,ARCHIVE,Yes,Superseded research,Superseded v3 technical-only forecasting experiments (117 MB).
+PSX-prototype-/audit_v1,Directory,0.238,ARCHIVE,Yes,Historical audit,Phase 1 code audit logs and scripts (0.24 MB).
+PSX-prototype-/confidence_thresholding_v1,Directory,0.997,ARCHIVE,Yes,Research experiment,Selective classification / confidence rejection experiments (1.0 MB).
+PSX-prototype-/multi_track_ensemble_v1,Directory,7.508,ARCHIVE,Yes,Superseded research,Early ensemble stacking experiments (7.5 MB).
+PSX-prototype-/multimodal_forecasting_comparison,Directory,2.458,ARCHIVE,Yes,Superseded research,Early multi-modal benchmark checkpoints (2.46 MB).
+PSX-prototype-/technical_only_forecasting,Directory,0.156,ARCHIVE,Yes,Superseded research,Legacy baseline technical forecasting scripts (0.16 MB).
+PSX-prototype-/tree_benchmark_v1,Directory,14.349,ARCHIVE,Yes,Benchmark research,Tree algorithm benchmarking (LightGBM vs XGBoost vs HistGradientBoosting) (14.35 MB).
+PSX-prototype-/docs,Directory,30.674,KEEP,Yes,Documentation,"FYP documentation, architectural diagrams, API references, user guides."
+PSX-prototype-/tests,Directory,0.066,KEEP,Yes,Testing infrastructure,"Automated test suites (unit tests, integration tests, portability tests)."
+PSX-prototype-/CONTRIBUTING.md,File,0.003,KEEP,Yes,Repo hygiene,Team contribution guidelines.
+PSX-prototype-/SETUP_GUIDE.md,File,0.005,KEEP,Yes,Portability,Step-by-step cross-machine onboarding and setup guide.
+PSX-prototype-/setup_environment.py,File,0.007,KEEP,Yes,Portability / Onboarding,Automated dependency verification and data seeder script.
+PSX-prototype-/test_cross_machine_portability.py,File,0.014,KEEP,Yes,CI verification,16-point automated verification suite.
+PSX-prototype-/candidate_models_audit_snapshot.json,File,0.002,ARCHIVE,No / Git Internal,Audit trail,Cryptographic hash and parameter lock snapshot of candidate models.
+PSX-prototype-/pre_cleanup_baseline.json,File,0.032,KEEP,No / Git Internal,Regression testing,Live pre-cleanup endpoint baseline for regression testing.
+PSX-prototype-/audit_backend_refs.py,File,0.001,DELETE,No / Git Internal,Temporary,Temporary audit script.
+PSX-prototype-/inspect_joblib.py,File,0.001,DELETE,No / Git Internal,Temporary,Temporary inspection script.
