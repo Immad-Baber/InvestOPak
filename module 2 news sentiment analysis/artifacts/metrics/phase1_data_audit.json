@@ -1,13 +1,13 @@
 {
-  "audit_timestamp_utc": "2026-11-17T19:42:52.597195+00:00",
+  "audit_timestamp_utc": "2026-11-27T16:44:29.777193+00:00",
   "databases": {
     "postgresql": {
-      "connected": true,
+      "connected": false,
       "read_only_enforced": true,
       "tables": [],
       "news_candidate_tables": [],
       "company_candidate_tables": [],
-      "error": null
+      "error": "OperationalError: connection to server at \"localhost\" (::1), port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\nconnection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n"
     },
     "sqlite": {
       "connected": true,
@@ -15,7 +15,7 @@
       "tables": [
         {
           "name": "decisions",
-          "row_count": 0,
+          "row_count": 1,
           "columns": [
             "id",
             "session_id",
@@ -27,8 +27,22 @@
           ]
         },
         {
+          "name": "forecasting_lab_assessments",
+          "row_count": 0,
+          "columns": [
+            "id",
+            "ticker",
+            "as_of_date",
+            "created_at",
+            "supervisor_name",
+            "analyst_verdict",
+            "notes",
+            "payload_json"
+          ]
+        },
+        {
           "name": "predictions",
-          "row_count": 6,
+          "row_count": 50,
           "columns": [
             "id",
             "ticker",
@@ -44,7 +58,7 @@
         },
         {
           "name": "sqlite_sequence",
-          "row_count": 1,
+          "row_count": 2,
           "columns": [
             "name",
             "seq"
@@ -58,42 +72,42 @@
   },
   "discovered_news_files": {
     "master_news_corpus_complete": {
-      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\master_news_corpus_complete.csv",
+      "path": "D:\\psx prototype\\psx all data\\7_news_and_sentiment\\master_news_corpus_complete.csv",
       "size_mb": 14.463,
       "extension": ".csv"
     },
     "psx_sector_and_stock_news_complete": {
-      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\psx_sector_and_stock_news_complete.csv",
+      "path": "D:\\psx prototype\\psx all data\\7_news_and_sentiment\\psx_sector_and_stock_news_complete.csv",
       "size_mb": 3.205,
       "extension": ".csv"
     },
     "news_articles_clean": {
-      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\news_articles_clean.csv",
+      "path": "D:\\psx prototype\\psx all data\\7_news_and_sentiment\\news_articles_clean.csv",
       "size_mb": 0.59,
       "extension": ".csv"
     },
     "financial_news": {
-      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news.csv",
+      "path": "D:\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news.csv",
       "size_mb": 0.603,
       "extension": ".csv"
     },
     "financial_news_historical_2002_2026": {
-      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news_historical_2002_2026.csv",
+      "path": "D:\\psx prototype\\psx all data\\7_news_and_sentiment\\financial_news_historical_2002_2026.csv",
       "size_mb": 0.192,
       "extension": ".csv"
     },
     "news_entities_clean": {
-      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\news_entities_clean.csv",
+      "path": "D:\\psx prototype\\psx all data\\7_news_and_sentiment\\news_entities_clean.csv",
       "size_mb": 0.022,
       "extension": ".csv"
     },
     "live_news_cache": {
-      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\live_news_cache.json",
+      "path": "D:\\psx prototype\\psx all data\\7_news_and_sentiment\\live_news_cache.json",
       "size_mb": 0.137,
       "extension": ".json"
     },
     "master_combined_raw": {
-      "path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\psx all data\\7_news_and_sentiment\\master_combined_raw.jsonl",
+      "path": "D:\\psx prototype\\psx all data\\7_news_and_sentiment\\master_combined_raw.jsonl",
       "size_mb": 15.568,
       "extension": ".jsonl"
     }

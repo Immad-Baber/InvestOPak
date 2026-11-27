@@ -384,7 +384,15 @@ class PSXTickerMapper:
                 # Without trailing "limited" / "ltd"
                 no_ltd = re.sub(r"\b(?:limited|ltd\.?)\b", "", full_low, flags=re.IGNORECASE)
                 no_ltd = re.sub(r"\s+", " ", no_ltd).strip(" .,-()")
-                if len(no_ltd) >= 6 and no_ltd.upper() not in AMBIGUOUS_SYMBOLS:
+                # A single word left after removing "Limited" is usually an ordinary English
+                # word ("Systems Limited" -> "systems", "Packages Limited" -> "packages").
+                # Auto-adding it linked 126 of 131 SYS articles to weather/policy news, so a
+                # single-word alias is only allowed if it was curated by hand above.
+                if (
+                    len(no_ltd) >= 6
+                    and no_ltd.upper() not in AMBIGUOUS_SYMBOLS
+                    and (" " in no_ltd or no_ltd in derived)
+                ):
                     derived.add(no_ltd)
                 # Core name only if multi-word and unambiguous
                 core = re.sub(r"\s+", " ", LEGAL_SUFFIX_RE.sub(" ", full_low)).strip(" .,-()")

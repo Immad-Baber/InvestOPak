@@ -1717,7 +1717,7 @@
 
             if (!loaded) {
                 try {
-                    const res = await fetch('data/market_data.json?t=' + Date.now());
+                    const res = await fetch('data/market_data.json', { cache: 'no-cache' });
                     if (res.ok) {
                         currentMarketData = await res.json();
                         if (currentMarketData?.market_overview?.index_chart?.length > 0) {
@@ -1919,7 +1919,7 @@
 
             if (!currentMarketData) {
                 try {
-                    const mRes = await fetch('data/market_data.json?t=' + Date.now());
+                    const mRes = await fetch('data/market_data.json', { cache: 'no-cache' });
                     if (mRes.ok) currentMarketData = await mRes.json();
                 } catch (e) {}
             }

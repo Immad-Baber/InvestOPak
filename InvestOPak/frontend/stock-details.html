@@ -387,7 +387,7 @@
             let stockData = null;
             
             try {
-                const response = await fetch('data/market_data.json?v=' + new Date().getTime());
+                const response = await fetch('data/market_data.json', { cache: 'no-cache' });
                 const data = await response.json();
                 
                 const tickerVariants = [ticker, ticker.replace(/H$/, ''), ticker + 'H'];
@@ -499,7 +499,7 @@
                     console.warn('Live analysis data fetch issue, checking cache:', apiError);
                     // Check fallback stockData or market_data.json
                     try {
-                        const mRes = await fetch('data/market_data.json?v=' + Date.now());
+                        const mRes = await fetch('data/market_data.json', { cache: 'no-cache' });
                         const mJson = await mRes.json();
                         if (mJson.stocks && mJson.stocks[cleanTicker]?.chart_data) {
                             mockData = mJson.stocks[cleanTicker].chart_data;
@@ -941,7 +941,7 @@
     </script>
     <script src="js/main.js?v=20261017_2"></script>
     <script src="js/adaptive-analysis.js"></script>
-    <script src="js/news.js?v=1"></script>
+    <script src="js/news.js?v=4"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
 </body>
 </html>

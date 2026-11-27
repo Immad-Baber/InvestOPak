@@ -190,7 +190,7 @@
             let watchlistSet = new Set(['ENGRO', 'LUCK', 'SYS']);
 
             try {
-                const response = await fetch('data/market_data.json?v=' + new Date().getTime());
+                const response = await fetch('data/market_data.json', { cache: 'no-cache' });
                 const data = await response.json();
                 
                 if (data.all_stocks && data.all_stocks.length > 0) {

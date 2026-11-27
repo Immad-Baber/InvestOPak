@@ -8,7 +8,7 @@ window.onerror = function(msg, url, line) {
 document.addEventListener('DOMContentLoaded', async () => {
     try {
         // Cache bust the JSON fetch to ensure fresh data
-        const response = await fetch('data/market_data.json?t=' + new Date().getTime());
+        const response = await fetch('data/market_data.json', { cache: 'no-cache' });
         const data = await response.json();
         
         // --- 0. Dashboard: Market Sentiment Card (Matches Sample Design with Live Current Market State) ---

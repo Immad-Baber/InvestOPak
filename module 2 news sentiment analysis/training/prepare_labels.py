@@ -26,15 +26,39 @@ class LabelAuditReport:
     language_distribution: Dict[str, int] = field(default_factory=dict)
     is_sufficient_for_finetuning: bool = False
     blocker_reason: Optional[str] = None
+    removed_holdout_overlap_rows: int = 0
+    agreement_with_model_label: Optional[float] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
+
+
+# If "human" labels agree with a model's own labels this often, they were almost certainly copied
+# (the original 300-row sheet agreed 100% with FinBERT). Two genuine human annotators typically
+# agree with FinBERT only ~60% of the time on PSX news.
+MODEL_COPY_AGREEMENT_LIMIT = 0.98
+MODEL_LABEL_COLUMNS = ("ai_reference_label", "finbert_label", "model_label", "pred_label")
+
+
+def _holdout_ids(holdout_path: Optional[Path]) -> set:
+    if holdout_path is None:
+        from config.settings import get_settings
+
+        holdout_path = get_settings().labels_dir / "eval_v101_holdout_article_ids.json"
+    if not Path(holdout_path).exists():
+        return set()
+    import json
+
+    data = json.loads(Path(holdout_path).read_text(encoding="utf-8"))
+    # The lock file is a dict; iterating it directly would only give its 4 keys.
+    return set(data["article_ids"] if isinstance(data, dict) else data)
 
 
 def load_and_validate_verified_labels(
     path: Path,
     min_total: int = 300,
     min_per_class: int = 50,
+    holdout_path: Optional[Path] = None,
 ) -> Tuple[pd.DataFrame, LabelAuditReport]:
     """Load an annotation CSV/JSON and keep ONLY human-verified rows with valid 3-class labels."""
     if not path.exists():
@@ -80,10 +104,9 @@ def load_and_validate_verified_labels(
     verified_df = df[verified_mask].copy()
     rejected_unverified = int(total - len(verified_df))
 
-    label_col = (
-        "adjudicated_article_sentiment"
-        if "adjudicated_article_sentiment" in verified_df.columns
-        else "gold_label"
+    label_col = next(
+        (c for c in ("adjudicated_article_sentiment", "human_verified_label", "gold_label") if c in verified_df.columns),
+        "gold_label",
     )
     if label_col not in verified_df.columns:
         report = LabelAuditReport(
@@ -102,6 +125,20 @@ def load_and_validate_verified_labels(
     rejected_invalid = int((~valid_label_mask).sum())
     clean_df = verified_df[valid_label_mask].copy()
 
+    # 1. Never train on the locked evaluation holdout.
+    removed_holdout = 0
+    if "article_id" in clean_df.columns:
+        in_holdout = clean_df["article_id"].astype(str).isin(_holdout_ids(holdout_path))
+        removed_holdout = int(in_holdout.sum())
+        clean_df = clean_df[~in_holdout].copy()
+
+    # 2. Detect "human" labels that are really a copy of a model's labels.
+    agreement = None
+    model_col = next((c for c in MODEL_LABEL_COLUMNS if c in clean_df.columns), None)
+    if model_col is not None and len(clean_df) >= 30:
+        model_lbl = clean_df[model_col].astype(str).str.strip().str.upper()
+        agreement = round(float((model_lbl == clean_df["gold_label"]).mean()), 4)
+
     cls_dist = dict(Counter(clean_df["gold_label"]))
     lang_dist = (
         dict(Counter(clean_df["language"].fillna("UNKNOWN")))
@@ -111,7 +148,14 @@ def load_and_validate_verified_labels(
 
     sufficient = len(clean_df) >= min_total and all(cls_dist.get(c, 0) >= min_per_class for c in VALID_SENTIMENTS)
     blocker = None
-    if not sufficient:
+    if agreement is not None and agreement >= MODEL_COPY_AGREEMENT_LIMIT:
+        sufficient = False
+        blocker = (
+            f"Labels agree with `{model_col}` on {agreement:.0%} of rows: they look copied from the model, "
+            "not independently labelled by a person. Fine-tuning on them would only teach the model "
+            "to repeat its own predictions."
+        )
+    elif not sufficient:
         blocker = (
             f"Insufficient human-verified labels for fine-tuning: found {len(clean_df)} verified rows "
             f"(class counts={cls_dist}); required >= {min_total} total and >= {min_per_class} per class."
@@ -127,6 +171,8 @@ def load_and_validate_verified_labels(
         language_distribution=lang_dist,
         is_sufficient_for_finetuning=sufficient,
         blocker_reason=blocker,
+        removed_holdout_overlap_rows=removed_holdout,
+        agreement_with_model_label=agreement,
     )
     return clean_df, report
 

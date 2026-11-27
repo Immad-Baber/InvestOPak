@@ -14,6 +14,13 @@ from data_sources.database_reader import ReadOnlyDatabaseReader
 from data_sources.dataset_loader import CompanyMetadataLoader, NewsDatasetLoader
 from data_sources.schema_mapper import SchemaMapper
 
+# These tests read the real, read-only datasets in `psx all data/`, which live outside the repo.
+requires_psx_all_data = pytest.mark.skipif(
+    not get_settings().psx_all_data_dir.exists(),
+    reason="`psx all data/` folder not found next to the repository",
+)
+
+
 
 def test_sqlite_readonly_enforces_no_writes(tmp_path: Path):
     db = tmp_path / "ro_test.db"
@@ -74,6 +81,7 @@ def test_schema_mapper_heterogeneous_formats():
     assert "Habib Bank Limited" in art2.body
 
 
+@requires_psx_all_data
 def test_dataset_loader_chunks_and_company_metadata(tmp_path: Path):
     csv_file = tmp_path / "synthetic_news.csv"
     pd.DataFrame(
@@ -94,6 +102,7 @@ def test_dataset_loader_chunks_and_company_metadata(tmp_path: Path):
     assert "HBL" in companies
 
 
+@requires_psx_all_data
 def test_original_readonly_datasets_preserved():
     """Verify read-only source files exist and are readable without modification."""
     settings = get_settings()

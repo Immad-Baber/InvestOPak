@@ -11,6 +11,14 @@ from .company_sentiment import CompanySentimentAnalyzer, CompanySentimentResult
 from .finbert_model import FinBERTModel
 from .lexicon_baseline import LexiconSentimentModel, SentimentPrediction
 from .multilingual_model import MultilingualSentimentModel
+from .stacked_calibrator import StackedSentimentCalibrator, build_features
+
+# Trained by `python -m training.train_stacked_calibrator`. If the file is absent,
+# the engine behaves exactly as before (raw FinBERT + optional temperature scaling).
+STACKED_CALIBRATOR_FILENAME = "stacked_calibrator_v1.joblib"
+# Written by training/finetune_finbert_psx.py --activate, only if the fine-tuned model beat both
+# raw FinBERT and the calibrator on the human test set. Delete the ACTIVE file to switch back.
+FINETUNED_DIRNAME = "finbert_psx_ft_v1"
 
 
 class SentimentInferenceEngine:
@@ -22,17 +30,36 @@ class SentimentInferenceEngine:
         settings: Optional[Module2Settings] = None,
         enable_multilingual_routing: bool = False,
         calibrator: Optional[TemperatureScaler] = None,
+        use_stacked_calibrator: bool = True,
     ) -> None:
         self.settings = settings or get_settings()
         self.backend = backend
         self.enable_multilingual_routing = enable_multilingual_routing
         self.calibrator = calibrator
-
-        self.finbert = FinBERTModel(
-            model_id=self.settings.finbert_model_id,
-            model_version=self.settings.finbert_model_version,
-            max_length=self.settings.max_seq_length,
-        )
+        ft_dir = self.settings.models_dir / FINETUNED_DIRNAME
+        self.using_finetuned = (ft_dir / "ACTIVE").exists()
+        if self.using_finetuned:
+            self.finbert = FinBERTModel(
+                model_id=str(ft_dir),
+                model_version=(ft_dir / "ACTIVE").read_text(encoding="utf-8").strip() or FINETUNED_DIRNAME,
+                max_length=self.settings.max_seq_length,
+                local_files_only=True,
+            )
+        else:
+            self.finbert = FinBERTModel(
+                model_id=self.settings.finbert_model_id,
+                model_version=self.settings.finbert_model_version,
+                max_length=self.settings.max_seq_length,
+            )
+        # The stacked calibrator corrects FinBERT's PSX-specific bias using human labels
+        # (60.4% -> ~68% cross-validated accuracy). Loaded only if it has been trained.
+        self.stacker: Optional[StackedSentimentCalibrator] = None
+        # The calibrator learned to correct RAW FinBERT's errors; it must not be applied on top of
+        # the fine-tuned model, whose errors are different.
+        if use_stacked_calibrator and backend == "finbert" and not self.using_finetuned:
+            self.stacker = StackedSentimentCalibrator.load(
+                self.settings.models_dir / STACKED_CALIBRATOR_FILENAME
+            )
         self.lexicon = LexiconSentimentModel(model_version=self.settings.lexicon_model_version)
         self.multilingual = MultilingualSentimentModel(
             model_id=self.settings.multilingual_model_id,
@@ -43,12 +70,43 @@ class SentimentInferenceEngine:
     @property
     def active_model_version(self) -> str:
         if self.backend == "finbert":
+            # A new version name makes the resumable batch processor re-score old articles.
+            if self.stacker is not None:
+                return f"{self.finbert.model_version}+stacked_v1"
             return self.finbert.model_version
         if self.backend == "multilingual":
             return self.multilingual.model_version
         return self.lexicon.model_version
 
+    def _apply_stacker(
+        self, texts: List[str], langs: List[str], covs: List[str], preds: List[SentimentPrediction]
+    ) -> List[SentimentPrediction]:
+        """Re-score English FinBERT predictions with the stacked calibrator.
+
+        Non-English rows are left untouched because the calibrator was trained on
+        English FinBERT outputs only.
+        """
+        en_idx = [i for i, p in enumerate(preds) if langs[i] in ("en", "UNKNOWN") and p.model_name.startswith("finbert")]
+        if not en_idx:
+            return preds
+        lex = self.lexicon.predict_batch([texts[i] for i in en_idx], [langs[i] for i in en_idx], [covs[i] for i in en_idx])
+        X = build_features([preds[i].probabilities for i in en_idx], [p.probabilities for p in lex])
+        for i, new_probs in zip(en_idx, self.stacker.predict_proba(X)):
+            p = preds[i]
+            p.probabilities = new_probs
+            p.sentiment = max(new_probs, key=new_probs.get)
+            p.confidence = round(new_probs[p.sentiment], 6)
+            p.is_calibrated = True
+            p.model_version = f"{p.model_version}+stacked_v1"
+            p.reliability_limitations.append(
+                "Re-scored by stacked FinBERT+lexicon calibrator trained on human-verified PSX labels."
+            )
+        return preds
+
     def _apply_calibration(self, preds: List[SentimentPrediction]) -> List[SentimentPrediction]:
+        # Logistic-regression outputs are already calibrated; never temperature-scale them twice.
+        if self.stacker is not None:
+            return preds
         if not self.calibrator or not self.calibrator.is_fitted:
             return preds
         for p in preds:
@@ -84,6 +142,8 @@ class SentimentInferenceEngine:
         # Default: FinBERT with optional routing of Urdu/Roman-Urdu/Mixed to multilingual model
         if not self.enable_multilingual_routing or all(l == "en" for l in langs):
             preds = self.finbert.predict_batch(texts, langs, covs, batch_size=bs)
+            if self.stacker is not None:
+                preds = self._apply_stacker(texts, langs, covs, preds)
             return self._apply_calibration(preds)
 
         en_idx = [i for i, l in enumerate(langs) if l in ("en", "UNKNOWN")]
@@ -124,6 +184,8 @@ class SentimentInferenceEngine:
                 out[i] = p
 
         final = [p for p in out if p is not None]
+        if self.stacker is not None:
+            final = self._apply_stacker(texts, langs, covs, final)
         return self._apply_calibration(final)
 
     def predict_company_sentiments(

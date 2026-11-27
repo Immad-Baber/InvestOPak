@@ -1,0 +1,9 @@
+{
+  "model_version": "finbert_prosusai_v1+stacked_v1",
+  "updated_at_utc": "2026-11-27T19:12:39.806206+00:00",
+  "target_new_articles": 3,
+  "newly_processed": 3,
+  "failed_count": 0,
+  "skipped_already_processed": 0,
+  "elapsed_seconds": 49.25
+}

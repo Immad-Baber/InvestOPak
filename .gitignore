@@ -69,3 +69,14 @@ independent_forecasting_v2/artifacts/checkpoints/
 !module 0 data preparation and quality/**/*.parquet
 !module 2 news sentiment analysis/**/*.parquet
 !multi_track_ensemble_v1/**/*.parquet
+
+module 2 news sentiment analysis/artifacts/_archive/
+module 2 news sentiment analysis/artifacts/labels_backup.zip
+diffs/
+sample_reports/
+InvestOPak/env
+InvestOPak/.env
+
+module 2 news sentiment analysis/artifacts/processed_data/*.pre_stacked_backup.jsonl
+module 2 news sentiment analysis/artifacts/labels/*__*.csv
+*.bak

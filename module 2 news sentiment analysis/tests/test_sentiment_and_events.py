@@ -10,6 +10,25 @@ from sentiment.inference import SentimentInferenceEngine
 from sentiment.lexicon_baseline import LexiconSentimentModel
 
 
+def _finbert_weights_cached() -> bool:
+    """True if ProsusAI/finbert is already downloaded (tests must not need internet)."""
+    try:
+        from transformers import AutoConfig
+
+        AutoConfig.from_pretrained("ProsusAI/finbert", local_files_only=True)
+        return True
+    except Exception:
+        return False
+
+
+requires_finbert = pytest.mark.skipif(
+    not _finbert_weights_cached(),
+    reason="ProsusAI/finbert weights not downloaded yet: run the pipeline once with internet",
+)
+
+
+
+@requires_finbert
 def test_lexicon_and_finbert_labels_and_probability_sums():
     lex = LexiconSentimentModel()
     p_pos = lex.predict_one("OGDC net profit surges 30% to record high, declares cash dividend")
@@ -23,8 +42,9 @@ def test_lexicon_and_finbert_labels_and_probability_sums():
         assert set(p.probabilities.keys()) == {"POSITIVE", "NEGATIVE", "NEUTRAL"}
         assert abs(sum(p.probabilities.values()) - 1.0) < 1e-4
 
-    # Real FinBERT check
-    engine = SentimentInferenceEngine(backend="finbert")
+    # Real FinBERT check. This tests the RAW model, so the stacked calibrator is switched off;
+    # otherwise the result would depend on whether a trained calibrator file exists.
+    engine = SentimentInferenceEngine(backend="finbert", use_stacked_calibrator=False)
     fb_preds = engine.predict_batch([
         "Habib Bank Limited net profit rises 28% YoY to Rs 57 billion",
         "Maple Leaf Cement earnings plunge 45% due to sharp decline in local demand and soaring costs",
@@ -37,13 +57,14 @@ def test_lexicon_and_finbert_labels_and_probability_sums():
         assert abs(sum(p.probabilities.values()) - 1.0) < 1e-4
 
 
+@requires_finbert
 def test_company_specific_opposing_sentiment_in_same_article():
     text = (
         "Higher international crude oil prices boosted OGDC quarterly earnings by 25%, "
         "while soaring fuel and energy costs caused Lucky Cement net profit to fall sharply."
     )
     rel = RelevanceClassifier().link_and_classify(headline=text)
-    engine = SentimentInferenceEngine(backend="finbert")
+    engine = SentimentInferenceEngine(backend="finbert", use_stacked_calibrator=False)
     art_pred = engine.predict_batch([text])[0]
     comp_sents = engine.predict_company_sentiments(text, art_pred, rel.companies)
 

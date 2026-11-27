@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-17T19:56:08.113819+00:00",
-  "total_runtime_seconds": 826.03,
+  "generated_at_utc": "2026-11-27T17:46:16.804341+00:00",
+  "total_runtime_seconds": 3735.25,
   "primary_sources_loaded": {
     "news_articles_clean": 184,
     "financial_news_historical_2002_2026": 64,
@@ -9,19 +9,19 @@
   },
   "preprocessing": {
     "total_loaded": 40721,
-    "valid_articles": 40671,
-    "invalid_articles": 50,
-    "exact_duplicates": 79,
-    "near_duplicates_syndicated": 87,
-    "unique_canonical_clusters": 40505,
+    "valid_articles": 40670,
+    "invalid_articles": 51,
+    "exact_duplicates": 82,
+    "near_duplicates_syndicated": 96,
+    "unique_canonical_clusters": 40492,
     "languages_detected": {
-      "en": 40652,
+      "en": 40651,
       "UNKNOWN": 19
     },
     "text_coverage_canonical": {
-      "HEADLINE_ONLY": 40270,
+      "HEADLINE_ONLY": 40269,
       "FULL_TEXT": 139,
-      "HEADLINE_AND_SUMMARY": 96
+      "HEADLINE_AND_SUMMARY": 84
     }
   },
   "full_corpus_entity_and_events": {
@@ -29,7 +29,6 @@
     "top_25_tickers": {
       "OGDC": 146,
       "PIAA": 138,
-      "SYS": 131,
       "KEL": 94,
       "SNGP": 49,
       "PTC": 40,
@@ -40,7 +39,7 @@
       "LUCK": 19,
       "ATRL": 17,
       "PPL": 17,
-      "PSX": 17,
+      "PSX": 16,
       "FFC": 15,
       "ACPL": 15,
       "PIOC": 15,
@@ -51,23 +50,24 @@
       "BAHL": 13,
       "LOTCHEM": 13,
       "EFERT": 13,
-      "PKGS": 13
+      "MCB": 12,
+      "FCCL": 12
     },
     "scope_distribution": {
-      "MARKET_WIDE": 6670,
-      "OTHER": 30775,
-      "SECTOR_WIDE": 1840,
-      "COMPANY_SPECIFIC": 1220
+      "MARKET_WIDE": 6676,
+      "OTHER": 30888,
+      "SECTOR_WIDE": 1842,
+      "COMPANY_SPECIFIC": 1086
     },
     "event_distribution_full_corpus": {
-      "OTHER_UNKNOWN": 35405,
+      "OTHER_UNKNOWN": 35394,
       "GOVERNMENT_POLICY": 1254,
       "SECTOR_WIDE_DEVELOPMENT": 898,
       "REGULATORY_DEVELOPMENT": 871,
       "EARNINGS_ANNOUNCEMENT": 463,
-      "GENERAL_MARKET_NEWS": 455,
+      "GENERAL_MARKET_NEWS": 454,
       "MERGER_ACQUISITION": 423,
-      "DEBT_FINANCING": 375,
+      "DEBT_FINANCING": 374,
       "LITIGATION_LEGAL_RISK": 323,
       "INTEREST_RATE_MONETARY_POLICY": 146,
       "CONTRACT_PROJECT": 118,
@@ -79,40 +79,40 @@
   },
   "batch_finbert_processing": {
     "model_version": "finbert_prosusai_v1",
-    "total_input_articles": 40505,
+    "total_input_articles": 40492,
     "skipped_already_processed": 0,
     "skipped_invalid": 0,
-    "newly_processed": 3000,
+    "newly_processed": 40492,
     "failed_count": 0,
-    "total_persisted_records": 3000,
-    "elapsed_seconds": 329.51,
-    "output_jsonl_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.jsonl",
-    "output_parquet_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.parquet",
-    "failed_log_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\failed_articles.jsonl"
+    "total_persisted_records": 40492,
+    "elapsed_seconds": 1196.87,
+    "output_jsonl_path": "D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.jsonl",
+    "output_parquet_path": "D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\processed_articles.parquet",
+    "failed_log_path": "D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\processed_data\\failed_articles.jsonl"
   },
   "processed_finbert_distributions": {
-    "processed_count": 3000,
+    "processed_count": 40492,
     "sentiment_distribution": {
-      "NEGATIVE": 778,
-      "POSITIVE": 785,
-      "NEUTRAL": 1437
+      "NEGATIVE": 12417,
+      "POSITIVE": 9034,
+      "NEUTRAL": 19041
     },
     "event_distribution": {
-      "OTHER_UNKNOWN": 2330,
-      "MERGER_ACQUISITION": 149,
-      "SECTOR_WIDE_DEVELOPMENT": 111,
-      "REGULATORY_DEVELOPMENT": 93,
-      "GOVERNMENT_POLICY": 91,
-      "DEBT_FINANCING": 85,
-      "EARNINGS_ANNOUNCEMENT": 68,
-      "GENERAL_MARKET_NEWS": 58,
-      "CONTRACT_PROJECT": 44,
-      "LITIGATION_LEGAL_RISK": 29,
-      "INTEREST_RATE_MONETARY_POLICY": 24,
-      "PROFIT_INCREASE": 19,
-      "DIVIDEND_ANNOUNCEMENT": 10,
-      "MANAGEMENT_CHANGE": 6,
-      "PROFIT_DECLINE": 5
+      "OTHER_UNKNOWN": 35394,
+      "GOVERNMENT_POLICY": 1254,
+      "SECTOR_WIDE_DEVELOPMENT": 898,
+      "REGULATORY_DEVELOPMENT": 871,
+      "EARNINGS_ANNOUNCEMENT": 463,
+      "GENERAL_MARKET_NEWS": 454,
+      "MERGER_ACQUISITION": 423,
+      "DEBT_FINANCING": 374,
+      "LITIGATION_LEGAL_RISK": 323,
+      "INTEREST_RATE_MONETARY_POLICY": 146,
+      "CONTRACT_PROJECT": 118,
+      "PROFIT_INCREASE": 75,
+      "DIVIDEND_ANNOUNCEMENT": 48,
+      "PROFIT_DECLINE": 27,
+      "MANAGEMENT_CHANGE": 16
     },
     "by_text_coverage": {
       "FULL_TEXT": {
@@ -125,22 +125,22 @@
         "mean_confidence": 0.789
       },
       "HEADLINE_AND_SUMMARY": {
-        "count": 93,
+        "count": 84,
         "sentiment_dist": {
-          "NEUTRAL": 26,
-          "POSITIVE": 31,
-          "NEGATIVE": 36
+          "NEUTRAL": 16,
+          "POSITIVE": 30,
+          "NEGATIVE": 38
         },
-        "mean_confidence": 0.8606
+        "mean_confidence": 0.862
       },
       "HEADLINE_ONLY": {
-        "count": 2768,
+        "count": 40269,
         "sentiment_dist": {
-          "NEGATIVE": 683,
-          "POSITIVE": 715,
-          "NEUTRAL": 1370
+          "NEGATIVE": 12320,
+          "POSITIVE": 8965,
+          "NEUTRAL": 18984
         },
-        "mean_confidence": 0.8035
+        "mean_confidence": 0.7954
       }
     },
     "companies_aggregated": 132,
@@ -176,21 +176,6 @@
         "latest_timestamp": "2026-11-05T00:00:00+05:00"
       },
       {
-        "ticker": "SYS",
-        "as_of": "2026-11-17T00:04:30+05:00",
-        "total_unique_articles": 131,
-        "articles_7d": 1,
-        "net_sentiment_7d": 0.599986,
-        "articles_30d": 7,
-        "net_sentiment_30d": -0.089177,
-        "positive_ratio_30d": 0.2857,
-        "negative_ratio_30d": 0.2857,
-        "sentiment_trend_7d_vs_30d": 0.689163,
-        "opposing_evidence_count": 10,
-        "latest_sentiment": "POSITIVE",
-        "latest_timestamp": "2026-11-17T00:04:30+05:00"
-      },
-      {
         "ticker": "KEL",
         "as_of": "2026-11-17T00:04:30+05:00",
         "total_unique_articles": 94,
@@ -210,9 +195,9 @@
         "as_of": "2026-11-17T00:04:30+05:00",
         "total_unique_articles": 49,
         "articles_7d": 1,
-        "net_sentiment_7d": 0.665512,
+        "net_sentiment_7d": 0.665513,
         "articles_30d": 2,
-        "net_sentiment_30d": -0.178263,
+        "net_sentiment_30d": -0.178262,
         "positive_ratio_30d": 0.5,
         "negative_ratio_30d": 0.5,
         "sentiment_trend_7d_vs_30d": 0.843775,
@@ -285,12 +270,12 @@
         "as_of": "2026-11-17T00:04:30+05:00",
         "total_unique_articles": 20,
         "articles_7d": 3,
-        "net_sentiment_7d": 0.227481,
+        "net_sentiment_7d": 0.260602,
         "articles_30d": 4,
-        "net_sentiment_30d": 0.231878,
+        "net_sentiment_30d": 0.262265,
         "positive_ratio_30d": 0.25,
         "negative_ratio_30d": 0.0,
-        "sentiment_trend_7d_vs_30d": -0.004397,
+        "sentiment_trend_7d_vs_30d": -0.001663,
         "opposing_evidence_count": 1,
         "latest_sentiment": "POSITIVE",
         "latest_timestamp": "2026-11-17T00:00:00+05:00"
@@ -343,13 +328,13 @@
       {
         "ticker": "PSX",
         "as_of": "2026-11-17T00:04:30+05:00",
-        "total_unique_articles": 17,
-        "articles_7d": 13,
-        "net_sentiment_7d": 0.371789,
-        "articles_30d": 13,
-        "net_sentiment_30d": 0.371789,
-        "positive_ratio_30d": 0.5385,
-        "negative_ratio_30d": 0.0769,
+        "total_unique_articles": 16,
+        "articles_7d": 12,
+        "net_sentiment_7d": 0.416862,
+        "articles_30d": 12,
+        "net_sentiment_30d": 0.416862,
+        "positive_ratio_30d": 0.5833,
+        "negative_ratio_30d": 0.0833,
         "sentiment_trend_7d_vs_30d": 0.0,
         "opposing_evidence_count": 4,
         "latest_sentiment": "NEUTRAL",
@@ -369,294 +354,317 @@
         "opposing_evidence_count": 4,
         "latest_sentiment": "NEUTRAL",
         "latest_timestamp": "2026-11-16T10:08:16+05:00"
+      },
+      {
+        "ticker": "ACPL",
+        "as_of": "2026-11-17T00:04:30+05:00",
+        "total_unique_articles": 15,
+        "articles_7d": 1,
+        "net_sentiment_7d": 0.794516,
+        "articles_30d": 2,
+        "net_sentiment_30d": 0.736795,
+        "positive_ratio_30d": 0.5,
+        "negative_ratio_30d": 0.0,
+        "sentiment_trend_7d_vs_30d": 0.057721,
+        "opposing_evidence_count": 1,
+        "latest_sentiment": "POSITIVE",
+        "latest_timestamp": "2026-11-17T00:00:00+05:00"
       }
     ]
   },
   "temporal_validation": {
     "point_in_time_check_2025_06_30": {
       "as_of": "2025-06-30T23:59:59+05:00",
-      "checked_count": 451,
+      "checked_count": 19880,
       "future_leakage_violations": 0,
       "missing_timestamp_count": 0,
       "passed": true,
       "violations_sample": []
     },
     "yearly_sentiment_distribution": {
-      "years_covered": 24,
+      "years_covered": 25,
       "missing_year_count": 0,
       "by_year": {
         "2002": {
-          "total": 13,
-          "POSITIVE": 1,
-          "NEGATIVE": 4,
-          "NEUTRAL": 8,
-          "positive_pct": 7.69,
-          "negative_pct": 30.77,
-          "neutral_pct": 61.54,
-          "net_tone": -0.2308
+          "total": 261,
+          "POSITIVE": 15,
+          "NEGATIVE": 70,
+          "NEUTRAL": 176,
+          "positive_pct": 5.75,
+          "negative_pct": 26.82,
+          "neutral_pct": 67.43,
+          "net_tone": -0.2107
         },
         "2003": {
-          "total": 8,
-          "POSITIVE": 2,
-          "NEGATIVE": 4,
-          "NEUTRAL": 2,
-          "positive_pct": 25.0,
-          "negative_pct": 50.0,
-          "neutral_pct": 25.0,
-          "net_tone": -0.25
+          "total": 89,
+          "POSITIVE": 9,
+          "NEGATIVE": 31,
+          "NEUTRAL": 49,
+          "positive_pct": 10.11,
+          "negative_pct": 34.83,
+          "neutral_pct": 55.06,
+          "net_tone": -0.2472
         },
         "2004": {
-          "total": 6,
-          "POSITIVE": 0,
-          "NEGATIVE": 5,
-          "NEUTRAL": 1,
-          "positive_pct": 0.0,
-          "negative_pct": 83.33,
-          "neutral_pct": 16.67,
-          "net_tone": -0.8333
+          "total": 59,
+          "POSITIVE": 6,
+          "NEGATIVE": 22,
+          "NEUTRAL": 31,
+          "positive_pct": 10.17,
+          "negative_pct": 37.29,
+          "neutral_pct": 52.54,
+          "net_tone": -0.2712
         },
         "2005": {
-          "total": 3,
-          "POSITIVE": 0,
-          "NEGATIVE": 3,
-          "NEUTRAL": 0,
-          "positive_pct": 0.0,
-          "negative_pct": 100.0,
-          "neutral_pct": 0.0,
-          "net_tone": -1.0
-        },
-        "2006": {
-          "total": 7,
-          "POSITIVE": 1,
-          "NEGATIVE": 2,
-          "NEUTRAL": 4,
-          "positive_pct": 14.29,
-          "negative_pct": 28.57,
-          "neutral_pct": 57.14,
-          "net_tone": -0.1429
-        },
-        "2007": {
-          "total": 3,
-          "POSITIVE": 1,
-          "NEGATIVE": 1,
-          "NEUTRAL": 1,
-          "positive_pct": 33.33,
-          "negative_pct": 33.33,
-          "neutral_pct": 33.33,
-          "net_tone": 0.0
-        },
-        "2008": {
-          "total": 1,
-          "POSITIVE": 1,
-          "NEGATIVE": 0,
-          "NEUTRAL": 0,
-          "positive_pct": 100.0,
-          "negative_pct": 0.0,
-          "neutral_pct": 0.0,
-          "net_tone": 1.0
-        },
-        "2010": {
-          "total": 13,
-          "POSITIVE": 3,
-          "NEGATIVE": 1,
-          "NEUTRAL": 9,
-          "positive_pct": 23.08,
-          "negative_pct": 7.69,
-          "neutral_pct": 69.23,
-          "net_tone": 0.1538
-        },
-        "2011": {
-          "total": 22,
-          "POSITIVE": 3,
-          "NEGATIVE": 5,
-          "NEUTRAL": 14,
-          "positive_pct": 13.64,
-          "negative_pct": 22.73,
-          "neutral_pct": 63.64,
-          "net_tone": -0.0909
-        },
-        "2012": {
-          "total": 33,
-          "POSITIVE": 9,
-          "NEGATIVE": 10,
-          "NEUTRAL": 14,
-          "positive_pct": 27.27,
-          "negative_pct": 30.3,
-          "neutral_pct": 42.42,
-          "net_tone": -0.0303
-        },
-        "2013": {
-          "total": 18,
-          "POSITIVE": 1,
-          "NEGATIVE": 5,
-          "NEUTRAL": 12,
-          "positive_pct": 5.56,
-          "negative_pct": 27.78,
-          "neutral_pct": 66.67,
-          "net_tone": -0.2222
-        },
-        "2014": {
-          "total": 21,
-          "POSITIVE": 7,
-          "NEGATIVE": 0,
-          "NEUTRAL": 14,
-          "positive_pct": 33.33,
-          "negative_pct": 0.0,
-          "neutral_pct": 66.67,
-          "net_tone": 0.3333
-        },
-        "2015": {
-          "total": 21,
-          "POSITIVE": 2,
-          "NEGATIVE": 3,
-          "NEUTRAL": 16,
-          "positive_pct": 9.52,
-          "negative_pct": 14.29,
-          "neutral_pct": 76.19,
-          "net_tone": -0.0476
-        },
-        "2016": {
-          "total": 27,
-          "POSITIVE": 2,
-          "NEGATIVE": 2,
-          "NEUTRAL": 23,
-          "positive_pct": 7.41,
-          "negative_pct": 7.41,
-          "neutral_pct": 85.19,
-          "net_tone": 0.0
-        },
-        "2017": {
-          "total": 46,
-          "POSITIVE": 13,
-          "NEGATIVE": 7,
-          "NEUTRAL": 26,
-          "positive_pct": 28.26,
-          "negative_pct": 15.22,
-          "neutral_pct": 56.52,
-          "net_tone": 0.1304
-        },
-        "2018": {
-          "total": 23,
+          "total": 17,
           "POSITIVE": 4,
           "NEGATIVE": 9,
-          "NEUTRAL": 10,
-          "positive_pct": 17.39,
-          "negative_pct": 39.13,
-          "neutral_pct": 43.48,
-          "net_tone": -0.2174
+          "NEUTRAL": 4,
+          "positive_pct": 23.53,
+          "negative_pct": 52.94,
+          "neutral_pct": 23.53,
+          "net_tone": -0.2941
+        },
+        "2006": {
+          "total": 95,
+          "POSITIVE": 3,
+          "NEGATIVE": 35,
+          "NEUTRAL": 57,
+          "positive_pct": 3.16,
+          "negative_pct": 36.84,
+          "neutral_pct": 60.0,
+          "net_tone": -0.3368
+        },
+        "2007": {
+          "total": 91,
+          "POSITIVE": 3,
+          "NEGATIVE": 38,
+          "NEUTRAL": 50,
+          "positive_pct": 3.3,
+          "negative_pct": 41.76,
+          "neutral_pct": 54.95,
+          "net_tone": -0.3846
+        },
+        "2008": {
+          "total": 88,
+          "POSITIVE": 5,
+          "NEGATIVE": 28,
+          "NEUTRAL": 55,
+          "positive_pct": 5.68,
+          "negative_pct": 31.82,
+          "neutral_pct": 62.5,
+          "net_tone": -0.2614
+        },
+        "2009": {
+          "total": 18,
+          "POSITIVE": 3,
+          "NEGATIVE": 4,
+          "NEUTRAL": 11,
+          "positive_pct": 16.67,
+          "negative_pct": 22.22,
+          "neutral_pct": 61.11,
+          "net_tone": -0.0556
+        },
+        "2010": {
+          "total": 317,
+          "POSITIVE": 54,
+          "NEGATIVE": 71,
+          "NEUTRAL": 192,
+          "positive_pct": 17.03,
+          "negative_pct": 22.4,
+          "neutral_pct": 60.57,
+          "net_tone": -0.0536
+        },
+        "2011": {
+          "total": 471,
+          "POSITIVE": 64,
+          "NEGATIVE": 136,
+          "NEUTRAL": 271,
+          "positive_pct": 13.59,
+          "negative_pct": 28.87,
+          "neutral_pct": 57.54,
+          "net_tone": -0.1529
+        },
+        "2012": {
+          "total": 989,
+          "POSITIVE": 147,
+          "NEGATIVE": 287,
+          "NEUTRAL": 555,
+          "positive_pct": 14.86,
+          "negative_pct": 29.02,
+          "neutral_pct": 56.12,
+          "net_tone": -0.1416
+        },
+        "2013": {
+          "total": 823,
+          "POSITIVE": 140,
+          "NEGATIVE": 250,
+          "NEUTRAL": 433,
+          "positive_pct": 17.01,
+          "negative_pct": 30.38,
+          "neutral_pct": 52.61,
+          "net_tone": -0.1337
+        },
+        "2014": {
+          "total": 791,
+          "POSITIVE": 125,
+          "NEGATIVE": 272,
+          "NEUTRAL": 394,
+          "positive_pct": 15.8,
+          "negative_pct": 34.39,
+          "neutral_pct": 49.81,
+          "net_tone": -0.1858
+        },
+        "2015": {
+          "total": 1004,
+          "POSITIVE": 162,
+          "NEGATIVE": 326,
+          "NEUTRAL": 516,
+          "positive_pct": 16.14,
+          "negative_pct": 32.47,
+          "neutral_pct": 51.39,
+          "net_tone": -0.1633
+        },
+        "2016": {
+          "total": 795,
+          "POSITIVE": 104,
+          "NEGATIVE": 224,
+          "NEUTRAL": 467,
+          "positive_pct": 13.08,
+          "negative_pct": 28.18,
+          "neutral_pct": 58.74,
+          "net_tone": -0.1509
+        },
+        "2017": {
+          "total": 1295,
+          "POSITIVE": 263,
+          "NEGATIVE": 313,
+          "NEUTRAL": 719,
+          "positive_pct": 20.31,
+          "negative_pct": 24.17,
+          "neutral_pct": 55.52,
+          "net_tone": -0.0386
+        },
+        "2018": {
+          "total": 805,
+          "POSITIVE": 105,
+          "NEGATIVE": 235,
+          "NEUTRAL": 465,
+          "positive_pct": 13.04,
+          "negative_pct": 29.19,
+          "neutral_pct": 57.76,
+          "net_tone": -0.1615
         },
         "2019": {
-          "total": 30,
-          "POSITIVE": 5,
-          "NEGATIVE": 7,
-          "NEUTRAL": 18,
-          "positive_pct": 16.67,
-          "negative_pct": 23.33,
-          "neutral_pct": 60.0,
-          "net_tone": -0.0667
+          "total": 1295,
+          "POSITIVE": 256,
+          "NEGATIVE": 363,
+          "NEUTRAL": 676,
+          "positive_pct": 19.77,
+          "negative_pct": 28.03,
+          "neutral_pct": 52.2,
+          "net_tone": -0.0826
         },
         "2020": {
-          "total": 36,
-          "POSITIVE": 8,
-          "NEGATIVE": 4,
-          "NEUTRAL": 24,
-          "positive_pct": 22.22,
-          "negative_pct": 11.11,
-          "neutral_pct": 66.67,
-          "net_tone": 0.1111
+          "total": 1303,
+          "POSITIVE": 277,
+          "NEGATIVE": 457,
+          "NEUTRAL": 569,
+          "positive_pct": 21.26,
+          "negative_pct": 35.07,
+          "neutral_pct": 43.67,
+          "net_tone": -0.1381
         },
         "2021": {
-          "total": 8,
-          "POSITIVE": 0,
-          "NEGATIVE": 1,
-          "NEUTRAL": 7,
-          "positive_pct": 0.0,
-          "negative_pct": 12.5,
-          "neutral_pct": 87.5,
-          "net_tone": -0.125
+          "total": 779,
+          "POSITIVE": 184,
+          "NEGATIVE": 236,
+          "NEUTRAL": 359,
+          "positive_pct": 23.62,
+          "negative_pct": 30.3,
+          "neutral_pct": 46.08,
+          "net_tone": -0.0668
         },
         "2022": {
-          "total": 7,
-          "POSITIVE": 5,
-          "NEGATIVE": 2,
-          "NEUTRAL": 0,
-          "positive_pct": 71.43,
-          "negative_pct": 28.57,
-          "neutral_pct": 0.0,
-          "net_tone": 0.4286
+          "total": 421,
+          "POSITIVE": 95,
+          "NEGATIVE": 126,
+          "NEUTRAL": 200,
+          "positive_pct": 22.57,
+          "negative_pct": 29.93,
+          "neutral_pct": 47.51,
+          "net_tone": -0.0736
         },
         "2023": {
-          "total": 19,
-          "POSITIVE": 7,
-          "NEGATIVE": 6,
-          "NEUTRAL": 6,
-          "positive_pct": 36.84,
-          "negative_pct": 31.58,
-          "neutral_pct": 31.58,
-          "net_tone": 0.0526
+          "total": 1277,
+          "POSITIVE": 259,
+          "NEGATIVE": 390,
+          "NEUTRAL": 628,
+          "positive_pct": 20.28,
+          "negative_pct": 30.54,
+          "neutral_pct": 49.18,
+          "net_tone": -0.1026
         },
         "2024": {
-          "total": 19,
-          "POSITIVE": 8,
-          "NEGATIVE": 1,
-          "NEUTRAL": 10,
-          "positive_pct": 42.11,
-          "negative_pct": 5.26,
-          "neutral_pct": 52.63,
-          "net_tone": 0.3684
+          "total": 2072,
+          "POSITIVE": 450,
+          "NEGATIVE": 720,
+          "NEUTRAL": 902,
+          "positive_pct": 21.72,
+          "negative_pct": 34.75,
+          "neutral_pct": 43.53,
+          "net_tone": -0.1303
         },
         "2025": {
-          "total": 177,
-          "POSITIVE": 51,
-          "NEGATIVE": 33,
-          "NEUTRAL": 93,
-          "positive_pct": 28.81,
-          "negative_pct": 18.64,
-          "neutral_pct": 52.54,
-          "net_tone": 0.1017
+          "total": 9026,
+          "POSITIVE": 2020,
+          "NEGATIVE": 2789,
+          "NEUTRAL": 4217,
+          "positive_pct": 22.38,
+          "negative_pct": 30.9,
+          "neutral_pct": 46.72,
+          "net_tone": -0.0852
         },
         "2026": {
-          "total": 2439,
-          "POSITIVE": 651,
-          "NEGATIVE": 663,
-          "NEUTRAL": 1125,
-          "positive_pct": 26.69,
-          "negative_pct": 27.18,
-          "neutral_pct": 46.13,
-          "net_tone": -0.0049
+          "total": 16311,
+          "POSITIVE": 4281,
+          "NEGATIVE": 4985,
+          "NEUTRAL": 7045,
+          "positive_pct": 26.25,
+          "negative_pct": 30.56,
+          "neutral_pct": 43.19,
+          "net_tone": -0.0432
         }
       }
     }
   },
   "annotation_and_finetuning": {
-    "guidelines_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\ANNOTATION_GUIDELINES.md",
+    "guidelines_path": "D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\ANNOTATION_GUIDELINES.md",
     "blind_evaluation_template": {
       "sample_size": 250,
       "split_purpose": "evaluation_holdout",
-      "csv_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_evaluation_holdout_annotation_template.csv",
-      "json_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_evaluation_holdout_annotation_template.json",
+      "csv_path": "D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_evaluation_holdout_annotation_template.csv",
+      "json_path": "D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_evaluation_holdout_annotation_template.json",
       "text_coverage_mix": {
-        "HEADLINE_ONLY": 174,
-        "FULL_TEXT": 75,
-        "HEADLINE_AND_SUMMARY": 1
+        "HEADLINE_ONLY": 175,
+        "FULL_TEXT": 75
       },
       "source_mix": {
-        "The Express Tribune": 109,
-        "Profit by Pakistan Today": 55,
-        "Business Recorder": 32,
+        "The Express Tribune": 114,
+        "Profit by Pakistan Today": 51,
         "Dawn": 30,
+        "Business Recorder": 30,
         "Dawn Business": 15,
-        "DAWN": 8,
-        "Mettis Global": 1
+        "DAWN": 10
       }
     },
     "finetuning_status": {
       "executed": false,
       "status": "BLOCKED_INSUFFICIENT_VERIFIED_LABELS",
-      "reason": "Verified label file not found: C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv",
-      "timestamp_utc": "2026-11-17T19:56:07.920359+00:00",
+      "reason": "Verified label file not found: D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv",
+      "timestamp_utc": "2026-11-27T17:46:12.152506+00:00",
       "label_audit": {
-        "source_path": "C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv",
+        "source_path": "D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv",
         "total_rows": 0,
         "verified_rows": 0,
         "rejected_unverified_rows": 0,
@@ -664,7 +672,9 @@
         "class_distribution": {},
         "language_distribution": {},
         "is_sufficient_for_finetuning": false,
-        "blocker_reason": "Verified label file not found: C:\\Users\\FastComputer\\Downloads\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv"
+        "blocker_reason": "Verified label file not found: D:\\psx prototype\\PSX-prototype-\\module 2 news sentiment analysis\\artifacts\\labels\\psx_training_verified_labels.csv",
+        "removed_holdout_overlap_rows": 0,
+        "agreement_with_model_label": null
       },
       "selected_model": "finbert_prosusai_v1 (pretrained baseline retained)",
       "held_out_baseline_metrics": null,
@@ -679,18 +689,18 @@
       "dataset_name": "psx_real_corpus_unlabelled_diagnostic",
       "model_a": "finbert_prosusai_v1",
       "model_b": "psx_financial_lexicon_v1",
-      "sample_size": 3000,
-      "agreement_rate": 0.5173,
-      "cohen_kappa": 0.1034,
+      "sample_size": 40492,
+      "agreement_rate": 0.5126,
+      "cohen_kappa": 0.104,
       "model_a_distribution": {
-        "NEGATIVE": 778,
-        "POSITIVE": 785,
-        "NEUTRAL": 1437
+        "NEGATIVE": 12417,
+        "POSITIVE": 9034,
+        "NEUTRAL": 19041
       },
       "model_b_distribution": {
-        "NEUTRAL": 2762,
-        "POSITIVE": 149,
-        "NEGATIVE": 89
+        "NEUTRAL": 37748,
+        "POSITIVE": 1504,
+        "NEGATIVE": 1240
       },
       "cross_tab_matrix": {
         "labels": [
@@ -700,43 +710,43 @@
         ],
         "rows_model_a_cols_model_b": [
           [
-            107,
-            22,
-            656
+            1165,
+            166,
+            7703
           ],
           [
-            17,
-            50,
-            711
+            206,
+            879,
+            11332
           ],
           [
-            25,
-            17,
-            1395
+            133,
+            195,
+            18713
           ]
         ]
       }
     },
     "disagreement_mode_analysis": {
-      "total_inspected": 3000,
-      "mismatch_count": 1448,
-      "mismatch_rate": 0.4827,
+      "total_inspected": 40492,
+      "mismatch_count": 19735,
+      "mismatch_rate": 0.4874,
       "error_category_counts": {
-        "ambiguous_impact": 1120,
-        "financial_terminology": 213,
-        "neutral_reporting": 44,
-        "negation": 42,
-        "mixed_sentiment": 38,
-        "multiple_company": 30,
-        "figurative_or_sarcasm": 20
+        "ambiguous_impact": 15712,
+        "financial_terminology": 3077,
+        "negation": 611,
+        "mixed_sentiment": 476,
+        "neutral_reporting": 349,
+        "figurative_or_sarcasm": 194,
+        "multiple_company": 29
       },
       "confusion_transitions": {
-        "NEGATIVE->NEUTRAL": 711,
-        "POSITIVE->NEUTRAL": 656,
-        "NEUTRAL->POSITIVE": 25,
-        "POSITIVE->NEGATIVE": 22,
-        "NEGATIVE->POSITIVE": 17,
-        "NEUTRAL->NEGATIVE": 17
+        "NEGATIVE->NEUTRAL": 11332,
+        "POSITIVE->NEUTRAL": 7703,
+        "NEGATIVE->POSITIVE": 206,
+        "NEUTRAL->NEGATIVE": 195,
+        "POSITIVE->NEGATIVE": 166,
+        "NEUTRAL->POSITIVE": 133
       },
       "sample_cases": [
         {

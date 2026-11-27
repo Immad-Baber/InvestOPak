@@ -283,6 +283,12 @@ class NewsBatchProcessor:
                             "prob_positive": r["sentiment_probabilities"]["POSITIVE"],
                             "prob_negative": r["sentiment_probabilities"]["NEGATIVE"],
                             "prob_neutral": r["sentiment_probabilities"]["NEUTRAL"],
+                            # Keep FinBERT's raw scores (written by run_stacked_rescore.py) so the
+                            # calibrator is never retrained or evaluated on its own output.
+                            "finbert_raw_sentiment": r.get("finbert_raw_sentiment"),
+                            "finbert_raw_prob_positive": (r.get("finbert_raw_probabilities") or {}).get("POSITIVE"),
+                            "finbert_raw_prob_negative": (r.get("finbert_raw_probabilities") or {}).get("NEGATIVE"),
+                            "finbert_raw_prob_neutral": (r.get("finbert_raw_probabilities") or {}).get("NEUTRAL"),
                             "sentiment_confidence": r["sentiment_confidence"],
                             "event_types_pipe": "|".join(r.get("event_types") or []),
                             "model_version": r["model_version"],

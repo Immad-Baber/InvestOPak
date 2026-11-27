@@ -1,0 +1,33 @@
+{
+  "generated_at_utc": "2026-11-27T18:38:45.772834+00:00",
+  "model_path": "artifacts\\models\\stacked_calibrator_v1.joblib",
+  "features": "log FinBERT P(POS,NEG,NEU) + lexicon P(POS,NEG,NEU)",
+  "development_set": {
+    "file": "eval_v101_adjudication_master.csv",
+    "n": 250
+  },
+  "cross_validation_on_development_set": {
+    "protocol": "RepeatedStratifiedKFold(n_splits=5, n_repeats=10, seed=42)",
+    "finbert_raw": {
+      "accuracy": {
+        "mean": 0.608,
+        "std": 0.0592
+      },
+      "macro_f1": {
+        "mean": 0.6049,
+        "std": 0.0633
+      }
+    },
+    "stacked_calibrator": {
+      "accuracy": {
+        "mean": 0.672,
+        "std": 0.0585
+      },
+      "macro_f1": {
+        "mean": 0.6667,
+        "std": 0.062
+      }
+    }
+  },
+  "final_test": "NOT RUN: pass --test-labels <fresh human-labelled CSV> to report the final number"
+}

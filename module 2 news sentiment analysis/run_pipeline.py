@@ -176,7 +176,10 @@ def run_full_pipeline(
         f"\n=== [Phase 4 & 7] Running Resumable FinBERT Batch Inference "
         f"(limit={'ALL' if max_finbert is None else max_finbert}, batch_size={batch_size}) ==="
     )
-    finbert_engine = SentimentInferenceEngine(backend="finbert", settings=settings)
+    # Store RAW FinBERT probabilities. The stacked calibrator is applied afterwards by
+    # run_stacked_rescore.py, which keeps the raw values so the calibrator is never retrained on
+    # its own output.
+    finbert_engine = SentimentInferenceEngine(backend="finbert", settings=settings, use_stacked_calibrator=False)
     processor = NewsBatchProcessor(
         sentiment_engine=finbert_engine,
         relevance_classifier=rel_clf,

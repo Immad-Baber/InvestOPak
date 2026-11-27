@@ -102,6 +102,9 @@ class TickerNewsResponse(BaseModel):
     model_version: Optional[str]
     data_freshness_latest_timestamp: Optional[str]
     items: List[Dict[str, Any]]
+    # "company" = articles naming this company; "sector" / "market" = fallback used because the
+    # company itself has no linked articles (most small PSX companies are rarely in the news).
+    news_scope: str = "company"
 
 
 class TickerSentimentResponse(BaseModel):

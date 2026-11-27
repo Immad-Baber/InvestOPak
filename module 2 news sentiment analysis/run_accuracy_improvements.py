@@ -110,48 +110,47 @@ def main():
     holdout_ids = set()
     if HOLDOUT_IDS_JSON.exists():
         with HOLDOUT_IDS_JSON.open() as f:
-            holdout_ids = set(json.load(f))
+            # The lock file is a dict {"purpose", "module0_version", "sample_size", "article_ids"}.
+            # set(dict) returned only those 4 KEYS, so no test article was excluded and 10
+            # holdout articles leaked into the old training sheet.
+            holdout_ids = set(json.load(f)["article_ids"])
+    if len(holdout_ids) != 250:
+        raise SystemExit(f"Expected 250 holdout IDs, got {len(holdout_ids)}; refusing to build a leaky sheet")
     print(f"\n  Holdout IDs locked out of training: {len(holdout_ids)}")
 
-    # Pool: HIGH_CONF, PSX-domain-relevant, not in holdout
+    # Pool: PSX-domain-relevant, not in holdout. NOT filtered on model confidence:
+    # a test set of only confident predictions would hide exactly the hard cases.
     pool = df[
-        (df["prediction_grade"] == "HIGH_CONF") &
         (df["is_psx_domain_relevant"]) &
         (~df["article_id"].isin(holdout_ids))
     ].copy()
     print(f"  Eligible pool for training labeling: {len(pool):,}")
 
-    # Stratify: 100 POSITIVE, 100 NEGATIVE, 100 NEUTRAL (by FinBERT — to be human-corrected)
-    strata = []
-    for lbl in ["POSITIVE", "NEGATIVE", "NEUTRAL"]:
-        sub = pool[pool["sentiment"] == lbl].sort_values("sentiment_confidence", ascending=False)
-        strata.append(sub.head(100))
-    training_sample = pd.concat(strata, ignore_index=True).sample(frac=1, random_state=42)
-    training_sample = training_sample.head(300)
+    # FIX: the old sheet took FinBERT's 100 MOST CONFIDENT predictions per class. Those are
+    # the easiest articles, so a model scored on them looks far better than it is, and
+    # copying the AI label into the human column made it useless as ground truth.
+    # Now: a plain random sample, no model label shown (blind), human column left empty.
+    pool = pool.drop_duplicates("syndication_cluster_id")  # one article per syndication cluster
+    training_sample = pool.sample(n=min(300, len(pool)), random_state=42)
 
-    # Build labeling sheet (AI suggestion shown as reference — human must verify)
     training_sheet = training_sample[[
         "article_id", "publication_timestamp", "source", "text_coverage",
         "clean_headline", "tickers_pipe", "sectors_pipe",
-        "sentiment_confidence", "event_types_pipe",
     ]].copy()
     training_sheet.rename(columns={
         "clean_headline": "headline",
         "tickers_pipe": "detected_tickers",
         "sectors_pipe": "detected_sectors",
-        "event_types_pipe": "detected_events",
     }, inplace=True)
-
-    # Add AI reference label (shown transparently — NOT to be used as ground truth without verification)
-    training_sheet["ai_reference_label"] = training_sample["sentiment"].values
-    training_sheet["human_verified_label"] = ""   # Human fills this
-    training_sheet["is_human_verified"] = False
+    training_sheet["human_verified_label"] = ""   # POSITIVE / NEGATIVE / NEUTRAL, filled by a person
+    training_sheet["is_human_verified"] = False   # set TRUE only after a person has labelled the row
     training_sheet["annotator_notes"] = ""
 
-    out_training = LABELS / "psx_300_training_labeling_sheet.csv"
+    out_training = LABELS / "psx_fresh_test_300_labeling_sheet.csv"
+    if out_training.exists() and pd.read_csv(out_training)["human_verified_label"].notna().any():
+        raise SystemExit(f"{out_training.name} already contains human labels; refusing to overwrite it")
     training_sheet.to_csv(out_training, index=False, encoding="utf-8")
-    print(f"  Exported 300-article training sheet: {out_training}")
-    print(f"  AI reference distribution: {dict(training_sheet['ai_reference_label'].value_counts())}")
+    print(f"  Exported blind 300-article labelling sheet: {out_training}")
 
     # --- 6. SUMMARY REPORT ---
     summary = {
@@ -168,8 +167,8 @@ def main():
         "training_sheet": {
             "path": str(out_training),
             "rows": len(training_sheet),
-            "ai_ref_distribution": dict(training_sheet["ai_reference_label"].value_counts()),
-            "note": "Human must fill 'human_verified_label' column with POSITIVE / NEGATIVE / NEUTRAL"
+            "sampling": "random (seed 42), one article per syndication cluster, holdout excluded, no model label shown",
+            "note": "Human must fill 'human_verified_label' with POSITIVE / NEGATIVE / NEUTRAL and set is_human_verified=TRUE"
         }
     }
     def _to_native(obj):

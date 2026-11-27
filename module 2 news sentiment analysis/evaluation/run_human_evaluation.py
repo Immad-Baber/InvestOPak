@@ -91,6 +91,38 @@ Fill column `human_company_sentiment` (only when `target_ticker` is non-empty) w
 """
 
 
+def _existing_labelled_package(out_dir: Path) -> Optional[Dict[str, Any]]:
+    """Return a summary of the existing package if any sheet already contains human labels."""
+    label_cols = {
+        "eval_v101_annotator_1.csv": "human_article_sentiment",
+        "eval_v101_annotator_2.csv": "human_article_sentiment",
+        "eval_v101_adjudication_master.csv": "adjudicated_article_sentiment",
+    }
+    has_labels = False
+    for name, col in label_cols.items():
+        path = out_dir / name
+        if path.exists():
+            df = pd.read_csv(path, dtype=str)
+            if col in df.columns and df[col].fillna("").str.strip().str.upper().isin(VALID_LABELS).any():
+                has_labels = True
+    if not has_labels:
+        return None
+    adj = pd.read_csv(out_dir / "eval_v101_adjudication_master.csv", dtype=str).fillna("")
+    return {
+        "status": "SKIPPED_EXISTING_HUMAN_LABELS_PRESERVED",
+        "sample_size": len(adj),
+        "instructions_path": str(out_dir / "ANNOTATION_INSTRUCTIONS_TWO_ANNOTATORS.md"),
+        "annotator_1_csv": str(out_dir / "eval_v101_annotator_1.csv"),
+        "annotator_2_csv": str(out_dir / "eval_v101_annotator_2.csv"),
+        "adjudication_master_csv": str(out_dir / "eval_v101_adjudication_master.csv"),
+        "holdout_id_lockfile": str(out_dir / "eval_v101_holdout_article_ids.json"),
+        "text_coverage_mix": dict(Counter(adj.get("text_coverage", pd.Series(dtype=str)))),
+        "source_mix": dict(Counter(adj.get("source", pd.Series(dtype=str)))),
+        "company_linked_count": int((adj.get("target_ticker", pd.Series(dtype=str)) != "").sum()),
+        "predictions_hidden_from_annotators": True,
+    }
+
+
 def export_v101_blind_evaluation_package(
     processed_jsonl_path: Optional[Path] = None,
     sample_size: int = 250,
@@ -102,6 +134,15 @@ def export_v101_blind_evaluation_package(
     settings = settings or get_settings()
     out_dir = output_dir or settings.labels_dir
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    # SAFETY: this function writes BLANK templates. Re-running run_v101_postprocess.py used to
+    # overwrite the completed human labels (the most expensive data in Module 2) with empty
+    # sheets. If any of the sheets already holds a label, keep everything and report it instead.
+    existing = _existing_labelled_package(out_dir)
+    if existing is not None:
+        print("  Human labels already present in artifacts/labels -> evaluation package NOT re-exported.")
+        return existing
+
     src_jsonl = processed_jsonl_path or (settings.processed_data_dir / "processed_articles.jsonl")
 
     records: List[Dict[str, Any]] = []

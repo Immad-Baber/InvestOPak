@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from batch.reconcile_and_process import reconcile_existing_predictions_to_module0
 from data_sources.module0_connector import Module0ReadOnlyConnector
@@ -14,9 +15,15 @@ from evaluation.run_human_evaluation import (
     export_v101_blind_evaluation_package,
 )
 from preprocessing.cleaning import CleanedArticle
+from config.settings import get_settings
 from sentiment.pit_features import build_pit_company_sentiment_features
 
 
+@pytest.mark.skipif(
+    not (get_settings().repo_root / "module 0 data preparation and quality" / "artifacts" / "cleaned" / "v1.0.1"
+         / "news_cleaned.parquet").exists(),
+    reason="Module 0 v1.0.1 outputs not generated on this machine (artifacts/cleaned/v1.0.1 missing)",
+)
 def test_module0_v101_readonly_schema_verification():
     conn = Module0ReadOnlyConnector(module0_version="v1.0.1")
     check = conn.verify_paths_and_schemas()

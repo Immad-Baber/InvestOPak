@@ -32,7 +32,7 @@ for _p in [_REPO_DIR, _PARENT_DIR, _INVESTOPAK_DIR, _BACKEND_DIR]:
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
@@ -122,10 +122,9 @@ try:
     try:
         from backend.production_decision.api import router as production_decision_router
     except ImportError:
-        try:
-            from production_decision.api import router as production_decision_router
-        except ImportError:
-            from InvestOPak_Fusion_v1.production.api import router as production_decision_router
+        # (An older fallback to InvestOPak_Fusion_v1.production.api was removed: that folder held
+        # only compiled .pyc files of this same production_decision package.)
+        from production_decision.api import router as production_decision_router
     app.include_router(production_decision_router)
     ROUTER_STARTUP_STATUS["production_router"]["mounted"] = True
     print("InvestOPak: Production Decision Support Router mounted successfully (Shadow Mode).")
@@ -147,6 +146,9 @@ except Exception as _e2:
     tb_str = traceback.format_exc()
     ROUTER_STARTUP_STATUS["candidate_router"]["mounted"] = False
     ROUTER_STARTUP_STATUS["candidate_router"]["error"] = str(_e2)
+    # Python deletes `_e2` when this except block ends, but the endpoint below runs later,
+    # so keep the message in an ordinary variable.
+    _candidate_router_error = str(_e2)
     ROUTER_STARTUP_STATUS["candidate_router"]["traceback"] = tb_str
     logger.critical(f"FATAL: Candidate Model Registry Router failed to mount: {_e2}\n{tb_str}")
     print(f"\n[ERROR] InvestOPak Candidate Model Registry Router mount failed!\nError: {_e2}\n")
@@ -163,7 +165,7 @@ except Exception as _e2:
             content={
                 "status": "error",
                 "error_code": "FORECASTING_SUBSYSTEM_STARTUP_ERROR",
-                "detail": f"Forecasting Lab router could not be mounted during server startup: {_e2}",
+                "detail": f"Forecasting Lab router could not be mounted during server startup: {_candidate_router_error}",
                 "resolution": "Please run `python verify_environment.py` or inspect server startup logs for missing modules or checkpoints.",
                 "traceback": tb_str.splitlines()[-6:] if tb_str else []
             }
@@ -726,7 +728,9 @@ def _get_module1_service():
         module1_path = config.PROJECT_DIR / "module 1 technical and fundamental"
         if str(module1_path) not in sys.path:
             sys.path.insert(0, str(module1_path))
-        from api.integration_adapter import Module1IntegrationService
+        # Resolved at runtime from "module 1 technical and fundamental/api" (added to sys.path above).
+        # VS Code/Pylance cannot see it statically; .vscode/settings.json adds that folder to extraPaths.
+        from api.integration_adapter import Module1IntegrationService  # type: ignore[import-not-found]
         is_staging = getattr(config, "MODULE1_STAGING_TECH", False)
         _MODULE1_SERVICE = Module1IntegrationService(staging_v3_technical_only=is_staging)
     return _MODULE1_SERVICE

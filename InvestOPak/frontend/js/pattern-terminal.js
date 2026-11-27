@@ -2781,7 +2781,7 @@
 
         try {
 
-            const res = await fetch('data/market_data.json?t=' + Date.now());
+            const res = await fetch('data/market_data.json', { cache: 'no-cache' });
 
             if (res.ok) {
 

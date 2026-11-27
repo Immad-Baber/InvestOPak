@@ -18,6 +18,7 @@ import math
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from typing import Any, Dict, List, Optional, Sequence
 
 import pandas as pd
@@ -33,9 +34,26 @@ DEFAULT_RELEVANCE_WEIGHTS: Dict[str, float] = {
 }
 
 
+@lru_cache(maxsize=262144)
+def _parse_iso_utc(text: str) -> Optional[datetime]:
+    """Fast path for ISO-8601 strings (all stored timestamps are ISO). Cached: each distinct
+    timestamp string is parsed once per process instead of once per article per request."""
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)  # same rule as pd.to_datetime(..., utc=True)
+    return dt.astimezone(timezone.utc)
+
+
 def _to_utc_dt(ts_val: Any) -> Optional[datetime]:
     if not ts_val:
         return None
+    if isinstance(ts_val, str):
+        fast = _parse_iso_utc(ts_val.strip())
+        if fast is not None:
+            return fast
     try:
         t = pd.to_datetime(ts_val, errors="coerce", utc=True)
         if pd.isna(t):
@@ -153,11 +171,12 @@ class SentimentAggregator:
         # 1. Filter strictly by ticker + publication_timestamp <= as_of (NEVER allow missing or future timestamps)
         eligible: List[Dict[str, Any]] = []
         for rec in records:
-            pub_dt = _to_utc_dt(rec.get("publication_timestamp"))
-            if pub_dt is None or pub_dt > as_of_dt:
-                continue
+            # Cheap ticker check first; only parse dates of the few articles about this company.
             tview = self._extract_ticker_view(rec, ticker_u)
             if tview is None:
+                continue
+            pub_dt = _to_utc_dt(rec.get("publication_timestamp"))
+            if pub_dt is None or pub_dt > as_of_dt:
                 continue
             eligible.append({"rec": rec, "pub_dt": pub_dt, "view": tview})
 

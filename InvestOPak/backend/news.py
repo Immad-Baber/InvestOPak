@@ -268,8 +268,66 @@ def detect_tickers(text_content: str) -> List[str]:
     return sorted(list(symbols_found))
 
 
+# --------------------------------------------------------------------------------------
+# Sentiment for live news.
+# The real FinBERT model lives in Module 2 (run it with:
+#   python -m uvicorn api.app:app --app-dir "module 2 news sentiment analysis" --port 8002).
+# compute_finbert_sentiment() asks Module 2 first. Only if Module 2 is not running does it fall
+# back to a keyword count, and that result is labelled method="keyword_lexicon" so the UI and the
+# report never call a keyword count "FinBERT".
+# --------------------------------------------------------------------------------------
+MODULE2_API_BASE = os.getenv("MODULE2_API_BASE", "http://127.0.0.1:8002")  # not "localhost": avoids the ~2 s IPv6 attempt on Windows
+_MODULE2_CACHE: Dict[str, Dict[str, Any]] = {}
+_MODULE2_RETRY_AFTER = 0.0  # epoch seconds; avoids waiting on a stopped service for every headline
+_LABEL_TO_MARKET = {"POSITIVE": "BULLISH", "NEGATIVE": "BEARISH", "NEUTRAL": "NEUTRAL"}
+
+
+def _module2_finbert(text_content: str) -> Optional[Dict[str, Any]]:
+    """Score text with Module 2's FinBERT (+ calibrator). Returns None if Module 2 is unavailable."""
+    global _MODULE2_RETRY_AFTER
+    import json as _json
+    import time as _time
+    from urllib.request import Request as _Request, urlopen as _urlopen
+
+    if _time.time() < _MODULE2_RETRY_AFTER:
+        return None
+    key = hashlib.sha1(text_content.encode("utf-8", errors="ignore")).hexdigest()
+    if key in _MODULE2_CACHE:
+        return _MODULE2_CACHE[key]
+    try:
+        req = _Request(
+            f"{MODULE2_API_BASE}/api/module2/sentiment/analyze",
+            data=_json.dumps({"headline": text_content[:1000], "use_model": "finbert"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        with _urlopen(req, timeout=8) as resp:
+            data = _json.loads(resp.read())
+    except Exception as exc:
+        logger.info("Module 2 FinBERT unavailable (%s); using keyword fallback for 5 minutes", exc)
+        _MODULE2_RETRY_AFTER = _time.time() + 300
+        return None
+    probs = data["sentiment_probabilities"]
+    label = _LABEL_TO_MARKET.get(data["sentiment"], "NEUTRAL")
+    conf = int(round(100 * float(data["sentiment_confidence"])))
+    result = {
+        "label": label,
+        "score": round(float(probs["POSITIVE"]) - float(probs["NEGATIVE"]), 2),
+        "confidence": conf,
+        "display": f"{label} {conf}%",
+        "method": "finbert",
+        "model_version": data.get("model_version", ""),
+    }
+    _MODULE2_CACHE[key] = result
+    return result
+
+
 def compute_finbert_sentiment(text_content: str) -> Dict[str, Any]:
-    """Compute financial NLP sentiment score, label, and confidence."""
+    """Sentiment for a live headline: Module 2 FinBERT if running, otherwise keyword fallback."""
+    return _module2_finbert(text_content) or _keyword_sentiment(text_content)
+
+
+def _keyword_sentiment(text_content: str) -> Dict[str, Any]:
+    """Keyword-count fallback. NOT FinBERT: labelled method="keyword_lexicon"."""
     lower = text_content.lower()
 
     bull_hits = sum(1 for kw in BULLISH_KEYWORDS if kw in lower)
@@ -288,7 +346,8 @@ def compute_finbert_sentiment(text_content: str) -> Dict[str, Any]:
             "label": "NEUTRAL",
             "score": 0.05,
             "confidence": 62,
-            "display": "NEUTRAL 62%",
+            "display": "NEUTRAL (keyword)",
+            "method": "keyword_lexicon",
         }
 
     net = bull_hits - bear_hits
@@ -308,7 +367,8 @@ def compute_finbert_sentiment(text_content: str) -> Dict[str, Any]:
         "label": label,
         "score": score,
         "confidence": conf,
-        "display": f"{label} {conf}%",
+        "display": f"{label} (keyword)",
+        "method": "keyword_lexicon",
     }
 
 
@@ -340,6 +400,9 @@ def fetch_live_news_rss() -> List[Dict[str, Any]]:
     """Fetch live news from configured Business Recorder, Tribune, and Dawn RSS feeds."""
     articles = []
     seen_urls = set()
+    # Reuse FinBERT scores already saved in the cache file, so a restart does not send every
+    # headline to Module 2 again (only genuinely new headlines are scored).
+    previous = {a.get("content_hash"): a for a in load_live_cache() if a.get("sentiment_method") == "finbert"}
 
     for feed_info in LIVE_RSS_FEEDS:
         feed_url = feed_info["url"]
@@ -377,9 +440,13 @@ def fetch_live_news_rss() -> List[Dict[str, Any]]:
 
                 sectors = detect_sectors(full_text)
                 tickers = detect_tickers(full_text)
-                sentiment_info = compute_finbert_sentiment(full_text)
-
                 content_hash = hashlib.sha256(f"{title}_{link}".encode("utf-8")).hexdigest()
+                old = previous.get(content_hash)
+                if old is not None:
+                    sentiment_info = {"label": old["sentiment"], "score": old["sentiment_score"],
+                                      "confidence": old["confidence"], "method": "finbert"}
+                else:
+                    sentiment_info = compute_finbert_sentiment(full_text)
 
                 now_utc = datetime.now(timezone.utc)
                 minutes_offset = max(0, int((now_utc - pub_dt).total_seconds() / 60.0))
@@ -401,6 +468,7 @@ def fetch_live_news_rss() -> List[Dict[str, Any]]:
                     "sentiment": sentiment_info["label"],
                     "sentiment_score": sentiment_info["score"],
                     "confidence": sentiment_info["confidence"],
+                    "sentiment_method": sentiment_info.get("method", "keyword_lexicon"),
                     "content_hash": content_hash,
                     "is_live": True,
                 }

@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 import pandas as pd
@@ -25,9 +25,30 @@ SMASHED_YEAR_TIME_RE = re.compile(r"(\b\d{4})(\d{2}:\d{2}\s*(?:am|pm)?)", flags=
 
 # Boilerplate headlines that are not genuine news headlines
 BOILERPLATE_HEADLINE_RE = re.compile(
-    r"^(?:e-?paper\s*\||404\s+not\s+found|page\s+not\s+found|access\s+denied|subscribe\s+now|home\s*-\s*)",
+    # Last two alternatives: Mettis site navigation links that the scraper stored as "news".
+    r"^(?:e-?paper\s*\||404\s+not\s+found|page\s+not\s+found|access\s+denied|subscribe\s+now|home\s*-\s*"
+    r"|reach\s+your\s+target\s+audience|contact\s+our\s+editorial\s+board)",
     flags=re.IGNORECASE,
 )
+
+
+# Mettis Global pages were scraped with the title and first paragraph joined without a space:
+# "Tasdeeq IPO: Real Moat, Rosy MathTasdeeq Information Services Limited, ...". The join shows
+# up as a lowercase letter / ")" / digit directly followed by a capitalised word.
+_GLUED_JOIN_RE = re.compile(r"(?<=[a-z0-9)?!])(?=[A-Z][a-z])")
+
+
+def split_glued_headline(headline: str, min_head: int = 15, min_tail: int = 40) -> Tuple[str, str]:
+    """Split a Mettis "TitleFirst paragraph..." string into (title, paragraph).
+
+    Only splits when the title part is >= min_head chars and the remainder is >= min_tail
+    chars, so normal words such as "YouTube" or "iPhone" inside a short title are untouched.
+    """
+    for m in _GLUED_JOIN_RE.finditer(headline or ""):
+        head, tail = headline[: m.start()].strip(), headline[m.start():].strip()
+        if len(head) >= min_head and len(tail) >= min_tail:
+            return head, tail
+    return headline, ""
 
 
 def normalize_url(url: str) -> str:
@@ -146,6 +167,12 @@ class ArticleCleaner:
         clean_hl = normalize_financial_text(article.headline)
         clean_sum = normalize_financial_text(article.summary)
         clean_body = normalize_financial_text(article.body)
+
+        if "mettis" in (article.source or "").lower():
+            clean_hl, glued_tail = split_glued_headline(clean_hl)
+            if glued_tail and glued_tail.lower() not in (clean_sum or "").lower():
+                # The cut-off paragraph is real article text: keep it as (the start of) the summary.
+                clean_sum = f"{glued_tail} {clean_sum}".strip()
 
         # Handle boilerplate headlines like "E-Paper| October 14, 2026" when body/summary has actual story
         if BOILERPLATE_HEADLINE_RE.match(clean_hl) and (clean_summary_or_body := (clean_sum or clean_body)):

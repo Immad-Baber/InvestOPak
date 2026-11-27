@@ -10,6 +10,8 @@ Endpoints:
 
 from __future__ import annotations
 
+import re
+
 import json
 from collections import Counter
 from datetime import datetime, timezone
@@ -17,6 +19,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import pandas as pd
+from sentiment.aggregation import _to_utc_dt  # fast, cached ISO timestamp parser
 from fastapi import APIRouter, HTTPException, Query
 
 from config.settings import Module2Settings, get_settings
@@ -233,6 +236,37 @@ def analyze_article(payload: AnalyzeArticleRequest) -> AnalyzeArticleResponse:
     )
 
 
+@router.post("/sentiment/refresh")
+def refresh_live_news(dry_run: bool = Query(False, description="Fetch and count only; write nothing")) -> Dict[str, Any]:
+    """Fetch today's PSX news from RSS, score it with FinBERT, and refresh point-in-time features.
+
+    Used for the live demo (and by schedulers). Reuses the already-loaded FinBERT engine so the
+    model is not reloaded on every call. The JSONL cache reloads automatically afterwards because
+    load_processed_records() watches the file's modification time.
+    """
+    from dataclasses import asdict
+
+    from ingestion.fetch_daily_news import run_ingestion
+
+    svc = get_service()
+    report = run_ingestion(dry_run=dry_run, settings=svc.settings, sentiment_engine=svc.get_engine("finbert"))
+    return asdict(report)
+
+
+_SECTOR_STOPWORDS = {"companies", "company", "and", "the", "of", "sector"}
+
+
+def _sector_tokens(name: str) -> frozenset:
+    """'OIL & GAS EXPLORATION COMPANIES' -> {'oil', 'gas', 'exploration'} (case/wording-insensitive)."""
+    return frozenset(w for w in re.split(r"[^a-z0-9]+", (name or "").lower()) if w and w not in _SECTOR_STOPWORDS)
+
+
+def _sector_matches(target: frozenset, article_sector: str) -> bool:
+    """Same sector if one name's words contain the other's (registry and articles name sectors differently)."""
+    other = _sector_tokens(article_sector)
+    return bool(target) and len(other) >= 2 and (target <= other or other <= target) or (bool(target) and other == target)
+
+
 @router.get("/news/{ticker}", response_model=TickerNewsResponse)
 def get_company_news(
     ticker: str,
@@ -240,9 +274,18 @@ def get_company_news(
     include_duplicates: bool = Query(default=False, description="Include syndicated duplicate copies"),
     page: int = Query(default=1, ge=1),
     limit: int = Query(default=20, ge=1, le=100),
+    fallback: str = Query(default="none", pattern="^(none|sector|market)$",
+                          description="If the company has no linked articles: 'sector' -> its sector's news "
+                                      "(then market-wide), 'market' -> market-wide news, 'none' -> empty list"),
 ) -> TickerNewsResponse:
     svc = get_service()
-    resolved, entry = _validate_ticker_or_404(svc, ticker)
+    try:
+        resolved, entry = _validate_ticker_or_404(svc, ticker)
+    except HTTPException as exc:
+        # Stocks outside the news registry still get market-wide news when a fallback is requested.
+        if fallback == "none" or exc.status_code != 404:
+            raise
+        resolved, entry = ticker.strip().upper(), None
     as_of_iso = _parse_as_of_or_400(as_of)
     as_of_dt = pd.to_datetime(as_of_iso, utc=True)
 
@@ -256,10 +299,27 @@ def get_company_news(
             continue
         if not include_duplicates and not r.get("is_canonical_in_cluster", True):
             continue
-        pub_dt = pd.to_datetime(r.get("publication_timestamp"), errors="coerce", utc=True)
+        pub_dt = _to_utc_dt(r.get("publication_timestamp"))
         if pd.isna(pub_dt) or pub_dt > as_of_dt:
             continue
         matched.append(r)
+
+    news_scope = "company"
+    if not matched and fallback != "none":
+        def visible(r: Dict[str, Any]) -> bool:
+            if not include_duplicates and not r.get("is_canonical_in_cluster", True):
+                return False
+            pub = _to_utc_dt(r.get("publication_timestamp"))
+            return not pd.isna(pub) and pub <= as_of_dt
+
+        target = _sector_tokens(entry.sector if entry else "")
+        if fallback == "sector" and target:
+            matched = [r for r in records if r.get("scope") != "OTHER" and visible(r)
+                       and any(_sector_matches(target, s) for s in (r.get("sectors") or []))]
+            news_scope = "sector"
+        if not matched:
+            matched = [r for r in records if r.get("scope") == "MARKET_WIDE" and visible(r)]
+            news_scope = "market"
 
     matched.sort(key=lambda x: str(x.get("publication_timestamp") or ""), reverse=True)
     start = (page - 1) * limit
@@ -276,6 +336,7 @@ def get_company_news(
         model_version=model_ver,
         data_freshness_latest_timestamp=latest_ts,
         items=page_items,
+        news_scope=news_scope,
     )
 
 
@@ -325,7 +386,7 @@ def get_company_events(
             continue
         if not r.get("is_canonical_in_cluster", True):
             continue
-        pub_dt = pd.to_datetime(r.get("publication_timestamp"), errors="coerce", utc=True)
+        pub_dt = _to_utc_dt(r.get("publication_timestamp"))
         if pd.isna(pub_dt) or pub_dt > as_of_dt:
             continue
         evs = r.get("event_types") or []

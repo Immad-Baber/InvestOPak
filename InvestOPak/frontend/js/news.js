@@ -256,15 +256,59 @@
         return (item.stocks || []).some(s => variants.has(String(s).toUpperCase()));
     }
 
+    // Which news is shown in a stock-page News box: 'live' | 'company' | 'sector' | 'market'
+    let newsScopeNote = null;
+
+    // Module 2 article -> the card format used by renderNewsCards (all text escaped: RSS content).
+    function module2ToCard(a, sector) {
+        const label = { POSITIVE: 'BULLISH', NEGATIVE: 'BEARISH' }[a.sentiment] || 'NEUTRAL';
+        const pub = new Date(a.publication_timestamp || Date.now());
+        const days = Math.max(0, Math.floor((Date.now() - pub.getTime()) / 86400000));
+        const esc2 = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        return {
+            source: esc2(a.source),
+            sentiment: label,
+            confidence: Math.round(100 * (a.sentiment_confidence || 0)),
+            title: esc2(a.clean_headline),
+            summary: `Published ${isNaN(pub) ? 'recently' : pub.toISOString().slice(0, 10)}`,
+            url: /^https?:\/\//i.test(a.original_url || '') ? esc2(a.original_url) : '#',
+            sectors: esc2((a.sectors || []).join(', ') || sector || 'PSX Macro'),
+            stocks: (a.tickers && a.tickers.length) ? a.tickers.map(esc2) : ['KSE100'],
+            time_ago: days === 0 ? 'Today' : days === 1 ? 'Yesterday' : `${days} days ago`,
+        };
+    }
+
+    // Stock pages: when no live headline names the stock, use Module 2's stored news
+    // (company -> sector -> market-wide, labelled). Returns null if Module 2 is not running.
+    async function fetchModule2News(limit, ticker) {
+        const host = (location.hostname && location.hostname !== 'localhost') ? location.hostname : '127.0.0.1';
+        const base = window.MODULE2_API_BASE || `http://${host}:8002`;
+        try {
+            const res = await fetch(`${base}/api/module2/news/${encodeURIComponent(ticker)}?limit=${limit}&fallback=sector`);
+            if (!res.ok) return null;
+            const data = await res.json();
+            newsScopeNote = { scope: data.news_scope || 'company', sector: data.sector || '' };
+            return (data.items || []).map(a => module2ToCard(a, data.sector));
+        } catch (err) {
+            return null;
+        }
+    }
+
     async function fetchLiveNews(limit = 15, ticker = null) {
         const tickerQs = ticker ? `&ticker=${encodeURIComponent(ticker)}` : '';
+        newsScopeNote = null;
         try {
             const res = await fetch(`${API_BASE}/api/news/live?limit=${limit}${tickerQs}`);
             if (res.ok) {
                 const data = await res.json();
-                if (Array.isArray(data) && (data.length > 0 || ticker)) {
-                    // For a stock page an empty list is a valid answer (no news for this stock)
+                if (Array.isArray(data) && data.length > 0) {
+                    if (ticker) newsScopeNote = { scope: 'live' };
                     return data;
+                }
+                if (Array.isArray(data) && ticker) {
+                    // No live headline names this stock: fall back to Module 2's stored news.
+                    const m2 = await fetchModule2News(limit, ticker);
+                    return m2 !== null ? m2 : data;
                 }
             }
         } catch (err) {
@@ -296,7 +340,17 @@
             return;
         }
 
-        let html = '<div class="news-grid">';
+        let html = '';
+        if (ticker && newsScopeNote && newsScopeNote.scope !== 'live') {
+            const msg = newsScopeNote.scope === 'company'
+                ? `Recent articles about ${ticker} from the news archive (no live headline today).`
+                : newsScopeNote.scope === 'sector'
+                    ? `No article mentions ${ticker} directly &middot; showing ${newsScopeNote.sector} sector news.`
+                    : `No article mentions ${ticker} directly &middot; showing market-wide news.`;
+            html += `<div style="font-size:0.78rem; color:var(--text-muted, #94a3b8); margin:0 0 0.6rem;">
+                        <i class="fas fa-info-circle" style="margin-right:0.35rem;"></i>${msg}</div>`;
+        }
+        html += '<div class="news-grid">';
         items.forEach(item => {
             const sentClass = item.sentiment === 'BULLISH' ? 'sent-bullish' : (item.sentiment === 'BEARISH' ? 'sent-bearish' : 'sent-neutral');
             const stocksHtml = (item.stocks || ['KSE100']).map(s => `
@@ -457,101 +511,140 @@
     }
 
     // =========================================================================
-    // Module 2: FinBERT Sentiment Summary Widget
-    // Shows the REAL FinBERT ML-model sentiment (not the lexicon approximation)
-    // for a stock's historical news corpus from /api/module2/sentiment/{ticker}
+    // Module 2: FinBERT Sentiment Widget (stock detail page)
+    // Module 2 runs as its own service on port 8002 (its `config` package would
+    // clash with backend/config.py if mounted inside the main backend).
+    // Start it with:
+    //   python -m uvicorn api.app:app --app-dir "module 2 news sentiment analysis" --port 8002
+    // Field names match api/schemas.py: windows['7d'|'30d'] with article_count,
+    // net_sentiment_score (-1..+1), average_confidence (0..1).
     // =========================================================================
+    // Same machine the page came from; "localhost" is mapped to 127.0.0.1 because on Windows it is
+    // tried as IPv6 first and each refused attempt costs ~2 seconds.
+    const MODULE2_BASE = window.MODULE2_API_BASE ||
+        `http://${(location.hostname && location.hostname !== 'localhost') ? location.hostname : '127.0.0.1'}:8002`;
+    const HIGH_CONF = 0.75;  // per-article confidence below this is shown as low confidence
+    const SENT_COLORS = {
+        POSITIVE: ['#10b981', 'rgba(16,185,129,0.12)'],
+        NEGATIVE: ['#ef4444', 'rgba(239,68,68,0.12)'],
+        NEUTRAL:  ['#f59e0b', 'rgba(245,158,11,0.12)'],
+    };
+
+    // Headlines come from external RSS feeds: always escape before inserting into the page.
+    function esc(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => (
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+        ));
+    }
+    function safeUrl(url) {
+        return /^https?:\/\//i.test(url || '') ? url : '#';
+    }
+    function labelFromScore(score) {
+        if (score >= 0.15) return 'POSITIVE';
+        if (score <= -0.15) return 'NEGATIVE';
+        return 'NEUTRAL';
+    }
+    function sentimentChip(label, extra) {
+        const [color, bg] = SENT_COLORS[label] || SENT_COLORS.NEUTRAL;
+        return `<span style="font-size:0.68rem; font-weight:700; padding:0.1rem 0.45rem; border-radius:4px; color:${color}; background:${bg};">${esc(label)}${extra ? ' ' + esc(extra) : ''}</span>`;
+    }
+    function windowBox(name, w) {
+        if (!w || !w.article_count) {
+            return `<div style="padding:0.6rem 0.9rem; border-radius:8px; border:1px dashed var(--border-color,#cbd5e1); text-align:center;">
+                        <div style="font-size:0.7rem; color:var(--text-muted);">${name}</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted);">no linked news</div></div>`;
+        }
+        const score = w.net_sentiment_score || 0;
+        const label = labelFromScore(score);
+        const [color, bg] = SENT_COLORS[label];
+        return `<div style="padding:0.6rem 0.9rem; border-radius:8px; background:${bg}; border:1px solid ${color}30; text-align:center;">
+                    <div style="font-size:0.7rem; color:var(--text-muted);">${name}</div>
+                    <div style="font-size:1.35rem; font-weight:800; color:${color};">${score > 0 ? '+' : ''}${score.toFixed(2)}</div>
+                    <div style="font-size:0.68rem; font-weight:700; color:${color};">${label}</div>
+                    <div style="font-size:0.65rem; color:var(--text-muted);">${w.article_count} articles · conf ${(100 * (w.average_confidence || 0)).toFixed(0)}%</div>
+                </div>`;
+    }
+
     async function loadFinBERTSentiment(ticker) {
         const body = document.getElementById('finbert-sentiment-body');
         const badge = document.getElementById('finbert-model-badge');
         if (!body) return;
-
+        let sRes, nRes;
         try {
-            const res = await fetch(`${API_BASE}/api/module2/sentiment/${ticker}`);
-            if (!res.ok) {
-                body.innerHTML = `<div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.82rem;">
-                    <i class="fas fa-info-circle" style="margin-right:0.4rem;"></i>
-                    No FinBERT sentiment data available for ${ticker}.
-                </div>`;
-                return;
-            }
-            const data = await res.json();
-            const agg = data.aggregation || {};
-
-            // Model version badge
-            if (badge && data.model_version) {
-                badge.textContent = `Model: ${data.model_version}`;
-            }
-
-            // Find the best window aggregation (prefer 30d, fallback to 7d, then any)
-            const windows = agg.windows || {};
-            const win = windows['30'] || windows['7'] || windows['90'] || Object.values(windows)[0];
-
-            if (!win || (win.total_articles || 0) === 0) {
-                body.innerHTML = `<div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.82rem;">
-                    <i class="fas fa-info-circle" style="margin-right:0.4rem;"></i>
-                    No recent articles linked to ${ticker} in the FinBERT corpus.
-                </div>`;
-                return;
-            }
-
-            const totalArticles = win.total_articles || 0;
-            const posRatio = win.positive_ratio || 0;
-            const negRatio = win.negative_ratio || 0;
-            const neutRatio = win.neutral_ratio || 0;
-            const meanConf = win.mean_confidence || 0;
-            const compositeScore = win.composite_score != null ? win.composite_score : ((posRatio - negRatio) * 100);
-
-            // Determine overall sentiment label and color
-            let sentLabel, sentColor, sentBg;
-            if (compositeScore > 15) {
-                sentLabel = 'BULLISH'; sentColor = '#10b981'; sentBg = 'rgba(16,185,129,0.12)';
-            } else if (compositeScore < -15) {
-                sentLabel = 'BEARISH'; sentColor = '#ef4444'; sentBg = 'rgba(239,68,68,0.12)';
-            } else {
-                sentLabel = 'NEUTRAL'; sentColor = '#f59e0b'; sentBg = 'rgba(245,158,11,0.12)';
-            }
-
-            const windowLabel = win.window_days ? `${win.window_days}d` : '30d';
-
-            body.innerHTML = `
-                <div style="display:grid; grid-template-columns:auto 1fr; gap:1rem; align-items:center;">
-                    <div style="text-align:center; padding:0.75rem 1.25rem; border-radius:var(--radius-sm,8px); background:${sentBg}; border:1px solid ${sentColor}30;">
-                        <div style="font-size:1.6rem; font-weight:800; color:${sentColor};">${compositeScore > 0 ? '+' : ''}${compositeScore.toFixed(1)}</div>
-                        <div style="font-size:0.72rem; font-weight:700; color:${sentColor}; letter-spacing:0.03em;">${sentLabel}</div>
-                        <div style="font-size:0.65rem; color:var(--text-muted); margin-top:2px;">${windowLabel} composite</div>
-                    </div>
-                    <div>
-                        <div style="display:flex; gap:0.5rem; margin-bottom:0.5rem; flex-wrap:wrap;">
-                            <span style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; background:rgba(16,185,129,0.1); color:#10b981; font-weight:600;">
-                                ↑ Positive ${(posRatio*100).toFixed(0)}%
-                            </span>
-                            <span style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; background:rgba(245,158,11,0.1); color:#f59e0b; font-weight:600;">
-                                → Neutral ${(neutRatio*100).toFixed(0)}%
-                            </span>
-                            <span style="font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; background:rgba(239,68,68,0.1); color:#ef4444; font-weight:600;">
-                                ↓ Negative ${(negRatio*100).toFixed(0)}%
-                            </span>
-                        </div>
-                        <div style="display:flex; gap:1rem; font-size:0.72rem; color:var(--text-secondary);">
-                            <span><strong>${totalArticles}</strong> articles</span>
-                            <span>Confidence: <strong>${(meanConf*100).toFixed(0)}%</strong></span>
-                            ${data.company_name ? `<span>Sector: <strong>${data.sector || '—'}</strong></span>` : ''}
-                        </div>
-                        <!-- Sentiment bar -->
-                        <div style="display:flex; height:6px; border-radius:3px; overflow:hidden; margin-top:0.5rem; background:var(--bg-secondary,#f1f5f9);">
-                            <div style="width:${(posRatio*100).toFixed(1)}%; background:#10b981;"></div>
-                            <div style="width:${(neutRatio*100).toFixed(1)}%; background:#f59e0b;"></div>
-                            <div style="width:${(negRatio*100).toFixed(1)}%; background:#ef4444;"></div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        } catch (err) {
-            console.warn('InvestOPak: Module 2 FinBERT sentiment fetch failed:', err);
+            [sRes, nRes] = await Promise.all([
+                fetch(`${MODULE2_BASE}/api/module2/sentiment/${encodeURIComponent(ticker)}`),
+                fetch(`${MODULE2_BASE}/api/module2/news/${encodeURIComponent(ticker)}?limit=5&fallback=sector`),
+            ]);
+        } catch (netErr) {
+            // fetch() itself failed: nothing is listening on that address (server not started).
+            console.warn('InvestOPak: Module 2 not reachable:', netErr);
             body.innerHTML = `<div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.82rem;">
                 <i class="fas fa-exclamation-triangle" style="margin-right:0.4rem;"></i>
-                FinBERT sentiment service unavailable.
+                Module 2 sentiment service is not running on ${esc(MODULE2_BASE)}.<br>
+                <span style="font-size:0.72rem;">Start it with <code>start_investopak.bat</code>, or in the Module 2 folder:
+                <code>py -m uvicorn api.app:app --port 8002</code></span>
+            </div>`;
+            return;
+        }
+        try {
+            // 404 = stock is outside the news registry: no company scores, but still show market news.
+            const inRegistry = sRes.status !== 404;
+            if (inRegistry && !sRes.ok) throw new Error(`HTTP ${sRes.status}`);
+            const data = inRegistry ? await sRes.json() : { aggregation: { windows: {} } };
+            const news = nRes.ok ? await nRes.json() : { items: [], news_scope: 'company' };
+            const scope = news.news_scope || 'company';
+            const listTitle = scope === 'sector'
+                ? `No news mentions ${esc(ticker)} directly &middot; latest ${esc(news.sector)} sector news`
+                : scope === 'market'
+                    ? `No news mentions ${esc(ticker)} directly &middot; latest market-wide news`
+                    : 'Latest linked headlines';
+            const windows = (data.aggregation || {}).windows || {};
+            if (badge && data.model_version) badge.textContent = `Model: ${data.model_version}`;
+
+            const items = (news.items || []).map(a => {
+                const conf = a.sentiment_confidence || 0;
+                const low = conf < HIGH_CONF;
+                const date = (a.publication_timestamp || '').slice(0, 10);
+                return `<li style="display:flex; gap:0.5rem; align-items:flex-start; padding:0.4rem 0; border-top:1px solid var(--border-color,#e2e8f0); ${low ? 'opacity:0.65;' : ''}">
+                            ${sentimentChip(a.sentiment, low ? '(low conf)' : `${(100 * conf).toFixed(0)}%`)}
+                            <div style="flex:1; font-size:0.78rem;">
+                                <a href="${esc(safeUrl(a.original_url))}" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary); text-decoration:none;">${esc(a.clean_headline)}</a>
+                                <div style="font-size:0.66rem; color:var(--text-muted);">${esc(a.source)} · ${esc(date)}</div>
+                            </div></li>`;
+            }).join('');
+
+            body.innerHTML = `
+                <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.6rem; margin-bottom:0.6rem;">
+                    ${windowBox('Last 7 days', windows['7d'])}
+                    ${windowBox('Last 30 days', windows['30d'])}
+                </div>
+                <div style="font-size:0.72rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.2rem;">${listTitle}</div>
+                <ul style="list-style:none; margin:0; padding:0;">${items || '<li style="font-size:0.78rem; color:var(--text-muted);">No headlines linked to this company yet.</li>'}</ul>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.6rem;">
+                    <span style="font-size:0.65rem; color:var(--text-muted);">Data up to ${esc((data.data_freshness_latest_timestamp || '').slice(0, 16).replace('T', ' '))} PKT</span>
+                    <button type="button" id="module2-refresh-btn" style="font-size:0.72rem; padding:0.25rem 0.6rem; border-radius:6px; border:1px solid var(--border-color,#cbd5e1); background:transparent; color:var(--text-primary); cursor:pointer;">↻ Fetch today's news</button>
+                </div>`;
+
+            document.getElementById('module2-refresh-btn').addEventListener('click', async (ev) => {
+                const btn = ev.currentTarget;
+                btn.disabled = true;
+                btn.textContent = 'Fetching… (FinBERT scoring)';
+                try {
+                    const r = await fetch(`${MODULE2_BASE}/api/module2/sentiment/refresh`, { method: 'POST' });
+                    const rep = await r.json();
+                    btn.textContent = `+${rep.new_articles_scored || 0} new articles`;
+                    setTimeout(() => loadFinBERTSentiment(ticker), 800);
+                } catch (e) {
+                    btn.textContent = 'Refresh failed';
+                    btn.disabled = false;
+                }
+            });
+        } catch (err) {
+            // The server answered, but the response could not be shown: report the real reason.
+            console.warn('InvestOPak: Module 2 sentiment widget error:', err);
+            body.innerHTML = `<div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.82rem;">
+                <i class="fas fa-exclamation-triangle" style="margin-right:0.4rem;"></i>
+                Module 2 answered but the sentiment could not be displayed: ${esc(err && err.message ? err.message : err)}
             </div>`;
         }
     }
