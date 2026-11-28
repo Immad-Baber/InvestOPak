@@ -11,17 +11,17 @@ from __future__ import annotations
 
 import json
 import logging
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-try:
-    from ..config import settings
-    from .classifier import XGBoostDirectionClassifier
-    from .regressor import XGBoostReturnRegressor
-except (ImportError, ValueError):
-    from config import settings
-    from models.classifier import XGBoostDirectionClassifier
-    from models.regressor import XGBoostReturnRegressor
+_MODULE_DIR = Path(__file__).resolve().parent.parent
+if str(_MODULE_DIR) not in sys.path:
+    sys.path.insert(0, str(_MODULE_DIR))
+
+from config import settings
+from models.classifier import XGBoostDirectionClassifier
+from models.regressor import XGBoostReturnRegressor
 
 logger = logging.getLogger("investopak.module1.registry")
 
@@ -31,7 +31,7 @@ class ModelBundle:
 
     def __init__(
         self,
-        classifier: XGBoostDirectionClassifier,
+        classifier: Any,
         regressor: XGBoostReturnRegressor,
         feature_names: List[str],
         metadata: Dict[str, Any],
@@ -69,11 +69,15 @@ class ModelRegistry:
         bundle_dir = self.artifacts_dir / bundle_name
         bundle_dir.mkdir(parents=True, exist_ok=True)
 
-        clf_path = bundle_dir / "classifier.json"
+        clf_filename = getattr(bundle.classifier, "artifact_filename", "classifier.json")
+        clf_path = bundle_dir / clf_filename
         reg_path = bundle_dir / "regressor.json"
         meta_path = bundle_dir / "metadata.json"
 
         bundle.classifier.save(str(clf_path))
+        alt_clf = bundle_dir / ("classifier.json" if clf_filename != "classifier.json" else "classifier.joblib")
+        if alt_clf.exists():
+            alt_clf.unlink()
         bundle.regressor.save(str(reg_path))
 
         meta = bundle.metadata.copy()
@@ -120,16 +124,22 @@ class ModelRegistry:
             raise FileNotFoundError(f"Model bundle '{bundle_name}' not found at {bundle_dir}")
 
         meta_path = bundle_dir / "metadata.json"
-        clf_path = bundle_dir / "classifier.json"
-        reg_path = bundle_dir / "regressor.json"
-
         with open(meta_path, "r", encoding="utf-8") as f:
             meta = json.load(f)
 
+        clf_filename = meta.get("classifier_path", "classifier.json")
+        clf_path = bundle_dir / clf_filename
+        reg_path = bundle_dir / "regressor.json"
+
         features = meta["feature_names"]
 
-        clf = XGBoostDirectionClassifier()
-        clf.load(str(clf_path), features)
+        if clf_filename.endswith(".joblib"):
+            import joblib
+
+            clf = joblib.load(clf_path)
+        else:
+            clf = XGBoostDirectionClassifier()
+            clf.load(str(clf_path), features)
 
         reg = XGBoostReturnRegressor()
         reg.load(str(reg_path), features)
@@ -137,20 +147,14 @@ class ModelRegistry:
         preprocessor = None
         prep_path = bundle_dir / "preprocessor.json"
         if prep_path.exists():
-            try:
-                from ..features.dataset_builder_v101 import TrainOnlyPreprocessor
-            except (ImportError, ValueError):
-                from features.dataset_builder_v101 import TrainOnlyPreprocessor
+            from features.dataset_builder_v101 import TrainOnlyPreprocessor
             with open(prep_path, "r", encoding="utf-8") as f:
                 preprocessor = TrainOnlyPreprocessor.from_dict(json.load(f))
 
         calibrator = None
         cal_path = bundle_dir / "calibrator.json"
         if cal_path.exists():
-            try:
-                from ..evaluation.metrics import TemperatureScalingCalibrator
-            except (ImportError, ValueError):
-                from evaluation.metrics import TemperatureScalingCalibrator
+            from evaluation.metrics import TemperatureScalingCalibrator
             with open(cal_path, "r", encoding="utf-8") as f:
                 calibrator = TemperatureScalingCalibrator.from_dict(json.load(f))
 

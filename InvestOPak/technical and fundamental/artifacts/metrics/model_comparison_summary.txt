@@ -2,30 +2,30 @@
                   INVESTOPAK MODULE 1 - MODEL BENCHMARK COMPARISON                      
 ========================================================================================
 
-1. CLASSIFICATION METRICS (20-DAY DIRECTION: BULLISH / SIDEWAYS / BEARISH)
+1. CLASSIFICATION METRICS (3-CLASS DIRECTION: BULLISH / SIDEWAYS / BEARISH; FUND=60D)
 Metric                    | Technical Only   | Fundamental Only | Combined Model  
 --------------------------------------------------------------------------------
-Accuracy                  | 0.3841           | 0.3838           | 0.3760          
-Balanced Accuracy         | 0.3455           | 0.3565           | 0.3389          
-Macro F1                  | 0.3364           | 0.3085           | 0.3307          
-Macro Precision           | 0.3468           | 0.3027           | 0.3394          
-Macro Recall              | 0.3455           | 0.3565           | 0.3389          
+Accuracy                  | 0.3841           | 0.4097           | 0.3760          
+Balanced Accuracy         | 0.3455           | 0.3635           | 0.3389          
+Macro F1                  | 0.3364           | 0.3120           | 0.3307          
+Macro Precision           | 0.3468           | 0.3262           | 0.3394          
+Macro Recall              | 0.3455           | 0.3635           | 0.3389          
 
-2. REGRESSION METRICS (20-DAY CONTINUOUS RETURN PREDICTION)
+2. REGRESSION METRICS (CONTINUOUS RETURN PREDICTION; FUND=60D)
 Metric                    | Technical Only   | Fundamental Only | Combined Model  
 --------------------------------------------------------------------------------
-MAE (%)                   | 7.9808           | 9.4498           | 7.9473          
-RMSE (%)                  | 12.0745          | 12.4061          | 11.9894         
-R2 Score                  | -0.1916          | -0.9487          | -0.1748         
-Directional Hit Rate (%)  | 53.8200          | 54.1800          | 53.6700         
+MAE (%)                   | 7.9808           | 21.2550          | 7.9473          
+RMSE (%)                  | 12.0745          | 31.8607          | 11.9894         
+R2 Score                  | -0.1916          | -2.1086          | -0.1748         
+Directional Hit Rate (%)  | 53.8200          | 40.6200          | 53.6700         
 
 3. FINANCIAL BACKTESTING METRICS (1-DAY LAG, 25 BPS COSTS, 10 BPS SLIPPAGE)
 Metric                    | Technical Only   | Fundamental Only | Combined Model  
 --------------------------------------------------------------------------------
-Total Return (%)          | 36.5400          | -6.7400          | 21.8900         
-Sharpe Ratio              | 0.6200           | -0.5200          | 0.4100          
-Max Drawdown (%)          | -27.9400         | -11.1700         | -28.9900        
-Win Rate (%)              | 49.8000          | 46.9000          | 50.1000         
-Trades Count              | 554.0000         | 55.0000          | 578.0000        
+Total Return (%)          | 36.5400          | -1.5800          | 21.8900         
+Sharpe Ratio              | 0.6200           | -0.0700          | 0.4100          
+Max Drawdown (%)          | -27.9400         | -15.4400         | -28.9900        
+Win Rate (%)              | 49.8000          | 52.4000          | 50.1000         
+Trades Count              | 554.0000         | 69.0000          | 578.0000        
 
 ========================================================================================
