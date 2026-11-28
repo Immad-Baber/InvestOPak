@@ -84,8 +84,8 @@ class ModelRegistry:
         meta["bundle_name"] = bundle_name
         meta["feature_names"] = bundle.feature_names
         meta["feature_count"] = len(bundle.feature_names)
-        meta["classifier_path"] = str(clf_path.name)
-        meta["regressor_path"] = str(reg_path.name)
+        meta["classifier_path"] = clf_path.name
+        meta["regressor_path"] = reg_path.name
 
         if bundle.preprocessor is not None and hasattr(bundle.preprocessor, "to_dict"):
             prep_path = bundle_dir / "preprocessor.json"
