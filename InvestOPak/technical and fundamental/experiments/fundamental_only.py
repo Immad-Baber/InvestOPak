@@ -65,7 +65,7 @@ class RandomForestDirectionClassifier:
     def fit(
         self,
         X: pd.DataFrame,
-        y: pd.Series,
+        y: Any,
         eval_set: Optional[List[tuple]] = None,
         balance_classes: bool = True,
     ) -> RandomForestDirectionClassifier:
@@ -79,7 +79,8 @@ class RandomForestDirectionClassifier:
             ("imputer", SimpleImputer(strategy="median")),
             ("rf", RandomForestClassifier(**rf_params)),
         ])
-        self.model.fit(X[self.feature_names], y.astype(int))
+        y_series = pd.Series(y).astype(int)
+        self.model.fit(X[self.feature_names], y_series)
         self.is_fitted = True
         return self
 
@@ -87,13 +88,15 @@ class RandomForestDirectionClassifier:
         """Predict 3-class integer direction labels (0=BEARISH, 1=SIDEWAYS, 2=BULLISH)."""
         if not self.is_fitted or self.model is None:
             raise RuntimeError("Classifier has not been fitted yet.")
-        return np.asarray(self.model.predict(X[self.feature_names]), dtype=int)
+        raw_preds: Any = self.model.predict(X[self.feature_names])
+        return np.asarray(raw_preds, dtype=int)
 
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
         """Predict normalized 3-class probabilities [P(Bear), P(Side), P(Bull)]."""
         if not self.is_fitted or self.model is None:
             raise RuntimeError("Classifier has not been fitted yet.")
-        probs = np.asarray(self.model.predict_proba(X[self.feature_names]), dtype=float)
+        raw_probs: Any = self.model.predict_proba(X[self.feature_names])
+        probs = np.asarray(raw_probs, dtype=float)
         sums = probs.sum(axis=1, keepdims=True)
         sums[sums == 0] = 1.0
         return probs / sums
@@ -159,18 +162,19 @@ def _load_all_psx_fundamental_panel(
         & df_b[clean_col].fillna(False).astype(bool)
         & (df_b["_dt"] >= pd.Timestamp(min_date))
     )
-    sub: pd.DataFrame = df_b[mask].copy()
-    if len(sub) < 1000:
+    filtered = df_b[mask]
+    if len(filtered) < 1000:
         return None
 
+    sub = pd.DataFrame(filtered.copy())
     sub["date"] = sub["_dt"]
-    sub["ticker"] = pd.Series(sub["effective_ticker"], index=sub.index).astype(str).str.strip().str.upper()
-    sub["future_direction"] = pd.Series(sub[cls_col], index=sub.index).astype(int)
-    sub["future_return_pct"] = np.asarray(pd.to_numeric(sub[ret_col], errors="coerce"), dtype=float)
+    sub["ticker"] = pd.Series(sub["effective_ticker"]).astype(str).str.strip().str.upper()
+    sub["future_direction"] = pd.Series(sub[cls_col]).astype(int)
+    sub["future_return_pct"] = pd.Series(pd.to_numeric(sub[ret_col], errors="coerce")).astype(float)
 
     feats = [c for c in ALL_PSX_FUNDAMENTAL_FEATURES if c in sub.columns]
     for c in feats:
-        sub[c] = np.asarray(pd.to_numeric(sub[c], errors="coerce"), dtype=np.float32)
+        sub[c] = pd.Series(pd.to_numeric(sub[c], errors="coerce")).astype(np.float32)
 
     sub = (
         sub.dropna(subset=["future_direction", "future_return_pct", "close"])
@@ -216,24 +220,20 @@ def run_fundamental_only_experiment(
 
     splitter = WalkForwardSplitter(prediction_horizon_days=horizon_days)
     train_df, val_df, test_df, split_meta = splitter.split(work_df)
-    ticker_count: Optional[int] = (
-        len(pd.unique(pd.Series(work_df["ticker"]).dropna()))
-        if "ticker" in work_df.columns
-        else None
-    )
+    ticker_count: Optional[int] = len(set(work_df["ticker"])) if "ticker" in work_df.columns else None
     split_meta["ticker_count"] = ticker_count
 
     X_train = pd.DataFrame(train_df[active_features])
-    y_train_cls = pd.Series(train_df["future_direction"], index=train_df.index)
-    y_train_reg = pd.Series(train_df["future_return_pct"], index=train_df.index)
+    y_train_cls = pd.Series(train_df["future_direction"])
+    y_train_reg = pd.Series(train_df["future_return_pct"])
 
     X_val = pd.DataFrame(val_df[active_features])
-    y_val_cls = pd.Series(val_df["future_direction"], index=val_df.index)
-    y_val_reg = pd.Series(val_df["future_return_pct"], index=val_df.index)
+    y_val_cls = pd.Series(val_df["future_direction"])
+    y_val_reg = pd.Series(val_df["future_return_pct"])
 
     X_test = pd.DataFrame(test_df[active_features])
-    y_test_cls = pd.Series(test_df["future_direction"], index=test_df.index)
-    y_test_reg = pd.Series(test_df["future_return_pct"], index=test_df.index)
+    y_test_cls = pd.Series(test_df["future_direction"])
+    y_test_reg = pd.Series(test_df["future_return_pct"])
 
     # 1. Train balanced Random Forest 3-Class Classifier on imputed PIT fundamentals
     clf = RandomForestDirectionClassifier(params=FUNDAMENTAL_RF_PARAMS.copy())
