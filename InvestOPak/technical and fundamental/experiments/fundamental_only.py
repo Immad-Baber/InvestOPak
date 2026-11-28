@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import logging
 from typing import Any, Dict, List, Tuple
+import numpy as np
 import pandas as pd
 
 try:
@@ -34,10 +35,20 @@ def run_fundamental_only_experiment(
     fundamental_features: List[str],
     save_bundle: bool = True
 ) -> Dict[str, Any]:
-    """Execute Experiment B: Fundamental-only baseline."""
+    """Execute Experiment B: Fundamental-only baseline on active fundamental rows with balanced weights."""
     logger.info("Starting Experiment B (Fundamental Only)...")
+    work_df = df.copy()
+    if "fund_has_data" in work_df.columns:
+        active_df = work_df[work_df["fund_has_data"] == 1].copy()
+        if len(active_df) >= 200:
+            logger.info(
+                "Restricting Experiment B to rows with published fundamentals (fund_has_data==1): %d -> %d rows",
+                len(work_df), len(active_df)
+            )
+            work_df = active_df
+
     splitter = WalkForwardSplitter()
-    train_df, val_df, test_df, split_meta = splitter.split(df)
+    train_df, val_df, test_df, split_meta = splitter.split(work_df)
 
     X_train = train_df[fundamental_features]
     y_train_cls = train_df["future_direction"]
@@ -51,9 +62,9 @@ def run_fundamental_only_experiment(
     y_test_cls = test_df["future_direction"]
     y_test_reg = test_df["future_20_day_return_pct"]
 
-    # 1. Train Classifier
+    # 1. Train Classifier with balanced class weights to prevent single-class collapse
     clf = XGBoostDirectionClassifier()
-    clf.fit(X_train, y_train_cls, eval_set=[(X_val, y_val_cls)])
+    clf.fit(X_train, y_train_cls, eval_set=[(X_val, y_val_cls)], balance_classes=True)
 
     # 2. Train Regressor
     reg = XGBoostReturnRegressor()
@@ -63,6 +74,8 @@ def run_fundamental_only_experiment(
     test_cls_preds = clf.predict(X_test)
     test_cls_proba = clf.predict_proba(X_test)
     cls_metrics = evaluate_classification(y_test_cls.values, test_cls_preds, test_cls_proba)
+    unique_pred_classes = int(len(np.unique(test_cls_preds)))
+    class_collapse = unique_pred_classes <= 1 or cls_metrics.get("balanced_accuracy", 0.0) <= 0.334
 
     test_reg_preds = reg.predict(X_test)
     reg_metrics = evaluate_regression(y_test_reg.values, test_reg_preds)
@@ -76,6 +89,9 @@ def run_fundamental_only_experiment(
         "experiment": "Experiment B: Fundamental Only",
         "feature_group": "fundamental_ratios",
         "feature_count": len(fundamental_features),
+        "active_fundamental_rows_only": True,
+        "unique_predicted_classes": unique_pred_classes,
+        "class_collapse_detected": bool(class_collapse),
         "split_metadata": split_meta,
         "classification_metrics": cls_metrics,
         "regression_metrics": reg_metrics,
@@ -89,7 +105,9 @@ def run_fundamental_only_experiment(
             feature_names=fundamental_features,
             metadata={
                 "experiment": "Experiment B (Fundamental Only)",
-                "version": "fund_only_v1.0",
+                "version": "fund_only_v1.1_balanced",
+                "active_fundamental_rows_only": True,
+                "class_collapse_detected": bool(class_collapse),
                 "split_metadata": split_meta,
                 "metrics": results
             }

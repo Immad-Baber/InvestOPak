@@ -326,8 +326,8 @@ def build_track_a_technical_dataset(
 
     # Also attach forward KSE-100 20d return for exploratory market-relative target
     idx_map = dict(zip(mkt["trading_date"], mkt["kse100_close"]))
-    full["kse100_fwd_ret_20d_pct"] = ((full["target_end_date_20d"].map(idx_map) / full["trading_date"].map(idx_map)) - 1.0) * 100.0
-    full["target_excess_20d_pct"] = full["target_ret_20d_pct"] - full["kse100_fwd_ret_20d_pct"]
+    full["target_kse100_fwd_ret_20d_pct"] = ((full["target_end_date_20d"].map(idx_map) / full["trading_date"].map(idx_map)) - 1.0) * 100.0
+    full["target_excess_20d_pct"] = full["target_ret_20d_pct"] - full["target_kse100_fwd_ret_20d_pct"]
 
     # Sort chronologically
     full = full.sort_values(["trading_date", "effective_ticker"]).reset_index(drop=True)

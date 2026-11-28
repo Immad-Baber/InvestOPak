@@ -9,16 +9,16 @@
     "HUBC",
     "FFC"
   ],
-  "total_samples": 37418,
+  "total_samples": 20993,
   "class_distribution": {
-    "2": 14693,
-    "1": 11584,
-    "0": 11141
+    "2": 8535,
+    "0": 6290,
+    "1": 6168
   },
-  "mean_20d_return": 1.4986217328687936,
-  "std_20d_return": 11.0310218717843,
+  "mean_20d_return": 1.6029796060479022,
+  "std_20d_return": 10.731021787074049,
   "start_date": "2000-08-15 00:00:00",
-  "end_date": "2026-10-02 00:00:00",
+  "end_date": "2026-10-29 00:00:00",
   "technical_features": [
     "tech_dist_ema20_pct",
     "tech_dist_ema50_pct",

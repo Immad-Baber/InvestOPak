@@ -437,7 +437,7 @@ def run_all():
         'target_end_date_10d', 'target_ret_10d_pct', 'target_cls_10d', 'target_clean_10d',
         'target_end_date_20d', 'target_ret_20d_pct', 'target_cls_20d', 'target_clean_20d',
         'target_end_date_60d', 'target_ret_60d_pct', 'target_cls_60d', 'target_clean_60d',
-        'kse100_fwd_ret_20d_pct', 'target_excess_20d_pct', 'open', 'high', 'low', 'close', 'volume',
+        'target_kse100_fwd_ret_20d_pct', 'target_excess_20d_pct', 'open', 'high', 'low', 'close', 'volume',
         'raw_close', 'verified_adj_close', 'adj_factor', 'adj_close', 'kse100_close', 'yr'
     }
     tech_feature_cols = [c for c in df_a.columns if c not in meta_cols]

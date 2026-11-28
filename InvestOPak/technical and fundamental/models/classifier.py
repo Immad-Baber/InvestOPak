@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
 import xgboost as xgb
+from sklearn.utils.class_weight import compute_sample_weight
 
 try:
     from ..config import settings
@@ -36,7 +37,9 @@ class XGBoostDirectionClassifier:
         X: pd.DataFrame,
         y: pd.Series,
         eval_set: Optional[List[tuple]] = None,
-        verbose: bool = False
+        verbose: bool = False,
+        sample_weight: Optional[np.ndarray] = None,
+        balance_classes: bool = False,
     ) -> XGBoostDirectionClassifier:
         """Fit classifier on training feature matrix and direction targets."""
         self.feature_names = list(X.columns)
@@ -44,10 +47,13 @@ class XGBoostDirectionClassifier:
 
         # Ensure y is 0, 1, 2 integer type
         y_int = y.astype(int)
+        if sample_weight is None and balance_classes:
+            sample_weight = compute_sample_weight(class_weight="balanced", y=y_int)
 
         self.model.fit(
             X,
             y_int,
+            sample_weight=sample_weight,
             eval_set=eval_set,
             verbose=verbose
         )

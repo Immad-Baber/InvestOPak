@@ -1,161 +1,237 @@
 {
-  "protocol": "yearly walk-forward 2018-2026, 31-day purge, HistGradientBoosting balanced",
-  "macro_f1_by_year": {
-    "2018": {
-      "majority_class": 0.154,
-      "technical": 0.364,
-      "technical+fundamental": 0.361,
-      "technical+news": 0.369,
-      "technical+fundamental+news": 0.364,
-      "news_only": 0.34
-    },
-    "2019": {
-      "majority_class": 0.179,
-      "technical": 0.365,
-      "technical+fundamental": 0.37,
-      "technical+news": 0.352,
-      "technical+fundamental+news": 0.333,
-      "news_only": 0.276
-    },
-    "2020": {
-      "majority_class": 0.202,
-      "technical": 0.386,
-      "technical+fundamental": 0.382,
-      "technical+news": 0.399,
-      "technical+fundamental+news": 0.397,
-      "news_only": 0.289
-    },
-    "2021": {
-      "majority_class": 0.1471,
-      "technical": 0.4207,
-      "technical+fundamental": 0.4191,
-      "technical+news": 0.3959,
-      "technical+fundamental+news": 0.397,
-      "news_only": 0.3421
-    },
-    "2022": {
-      "majority_class": 0.1225,
-      "technical": 0.4088,
-      "technical+fundamental": 0.4049,
-      "technical+news": 0.4114,
-      "technical+fundamental+news": 0.405,
-      "news_only": 0.3652
-    },
-    "2023": {
-      "majority_class": 0.1509,
-      "technical": 0.3721,
-      "technical+fundamental": 0.2627,
-      "technical+news": 0.369,
-      "technical+fundamental+news": 0.2715,
-      "news_only": 0.3404
-    },
-    "2024": {
-      "majority_class": 0.1397,
-      "technical": 0.3634,
-      "technical+fundamental": 0.3696,
-      "technical+news": 0.3475,
-      "technical+fundamental+news": 0.3583,
-      "news_only": 0.3111
-    },
-    "2025": {
-      "majority_class": 0.2028,
-      "technical": 0.3999,
-      "technical+fundamental": 0.3785,
-      "technical+news": 0.3857,
-      "technical+fundamental+news": 0.3759,
-      "news_only": 0.3168
-    },
-    "2026": {
-      "majority_class": 0.1527,
-      "technical": 0.397,
-      "technical+fundamental": 0.2982,
-      "technical+news": 0.4427,
-      "technical+fundamental+news": 0.4086,
-      "news_only": 0.2871
-    }
+  "rows": 112738,
+  "n_features": {
+    "technical": 54,
+    "technical+fundamental": 90,
+    "technical+news": 84,
+    "technical+fundamental+news": 120,
+    "news_only": 30
   },
-  "balanced_accuracy_2021_2026": {
-    "2021": {
-      "majority_class": 0.3333,
-      "technical": 0.421,
-      "technical+fundamental": 0.4207,
-      "technical+news": 0.3961,
-      "technical+fundamental+news": 0.3976,
-      "news_only": 0.3487
-    },
-    "2022": {
-      "majority_class": 0.3333,
-      "technical": 0.4115,
-      "technical+fundamental": 0.4104,
-      "technical+news": 0.4147,
-      "technical+fundamental+news": 0.4094,
-      "news_only": 0.3701
-    },
-    "2023": {
-      "majority_class": 0.3333,
-      "technical": 0.3837,
-      "technical+fundamental": 0.3619,
-      "technical+news": 0.3752,
-      "technical+fundamental+news": 0.3664,
-      "news_only": 0.3711
-    },
-    "2024": {
-      "majority_class": 0.3333,
-      "technical": 0.3993,
-      "technical+fundamental": 0.3965,
-      "technical+news": 0.3944,
-      "technical+fundamental+news": 0.3754,
-      "news_only": 0.3366
-    },
-    "2025": {
-      "majority_class": 0.3333,
-      "technical": 0.3997,
-      "technical+fundamental": 0.3816,
-      "technical+news": 0.3857,
-      "technical+fundamental+news": 0.3795,
-      "news_only": 0.3232
-    },
-    "2026": {
-      "majority_class": 0.3333,
-      "technical": 0.4244,
-      "technical+fundamental": 0.3762,
-      "technical+news": 0.4451,
-      "technical+fundamental+news": 0.4354,
-      "news_only": 0.3234
-    }
+  "class_share": {
+    "0": 0.337,
+    "1": 0.2826,
+    "2": 0.3804
   },
+  "folds": [
+    {
+      "test_year": 2023,
+      "n_train": 21816,
+      "n_test": 24167,
+      "majority_class": {
+        "accuracy": 0.2925,
+        "macro_f1": 0.1509,
+        "balanced_accuracy": 0.3333
+      },
+      "technical": {
+        "n_features_used": 54,
+        "accuracy": 0.3308,
+        "macro_f1": 0.2755,
+        "balanced_accuracy": 0.3702,
+        "fit_seconds": 58.7
+      },
+      "technical+fundamental": {
+        "n_features_used": 90,
+        "accuracy": 0.3254,
+        "macro_f1": 0.2578,
+        "balanced_accuracy": 0.3641,
+        "fit_seconds": 59.5
+      },
+      "technical+news": {
+        "n_features_used": 83,
+        "accuracy": 0.3312,
+        "macro_f1": 0.2907,
+        "balanced_accuracy": 0.3698,
+        "fit_seconds": 62.6
+      },
+      "technical+fundamental+news": {
+        "n_features_used": 119,
+        "accuracy": 0.328,
+        "macro_f1": 0.2757,
+        "balanced_accuracy": 0.3678,
+        "fit_seconds": 43.1
+      },
+      "news_only": {
+        "n_features_used": 29,
+        "accuracy": 0.3524,
+        "macro_f1": 0.3347,
+        "balanced_accuracy": 0.3349,
+        "fit_seconds": 17.4
+      }
+    },
+    {
+      "test_year": 2024,
+      "n_train": 46127,
+      "n_test": 24525,
+      "majority_class": {
+        "accuracy": 0.2652,
+        "macro_f1": 0.1397,
+        "balanced_accuracy": 0.3333
+      },
+      "technical": {
+        "n_features_used": 54,
+        "accuracy": 0.4716,
+        "macro_f1": 0.2655,
+        "balanced_accuracy": 0.348,
+        "fit_seconds": 35.5
+      },
+      "technical+fundamental": {
+        "n_features_used": 90,
+        "accuracy": 0.4688,
+        "macro_f1": 0.2793,
+        "balanced_accuracy": 0.3505,
+        "fit_seconds": 37.2
+      },
+      "technical+news": {
+        "n_features_used": 83,
+        "accuracy": 0.4609,
+        "macro_f1": 0.2578,
+        "balanced_accuracy": 0.3394,
+        "fit_seconds": 25.8
+      },
+      "technical+fundamental+news": {
+        "n_features_used": 119,
+        "accuracy": 0.4537,
+        "macro_f1": 0.26,
+        "balanced_accuracy": 0.3357,
+        "fit_seconds": 33.6
+      },
+      "news_only": {
+        "n_features_used": 29,
+        "accuracy": 0.3609,
+        "macro_f1": 0.3173,
+        "balanced_accuracy": 0.3197,
+        "fit_seconds": 7.6
+      }
+    },
+    {
+      "test_year": 2025,
+      "n_train": 70558,
+      "n_test": 23946,
+      "majority_class": {
+        "accuracy": 0.4371,
+        "macro_f1": 0.2028,
+        "balanced_accuracy": 0.3333
+      },
+      "technical": {
+        "n_features_used": 54,
+        "accuracy": 0.4499,
+        "macro_f1": 0.4181,
+        "balanced_accuracy": 0.4188,
+        "fit_seconds": 28.9
+      },
+      "technical+fundamental": {
+        "n_features_used": 90,
+        "accuracy": 0.4508,
+        "macro_f1": 0.4118,
+        "balanced_accuracy": 0.4149,
+        "fit_seconds": 36.9
+      },
+      "technical+news": {
+        "n_features_used": 83,
+        "accuracy": 0.4198,
+        "macro_f1": 0.3788,
+        "balanced_accuracy": 0.3825,
+        "fit_seconds": 37.1
+      },
+      "technical+fundamental+news": {
+        "n_features_used": 119,
+        "accuracy": 0.4346,
+        "macro_f1": 0.3811,
+        "balanced_accuracy": 0.3888,
+        "fit_seconds": 44.2
+      },
+      "news_only": {
+        "n_features_used": 29,
+        "accuracy": 0.3676,
+        "macro_f1": 0.3316,
+        "balanced_accuracy": 0.3546,
+        "fit_seconds": 8.2
+      }
+    },
+    {
+      "test_year": 2026,
+      "n_train": 94550,
+      "n_test": 16142,
+      "majority_class": {
+        "accuracy": 0.2971,
+        "macro_f1": 0.1527,
+        "balanced_accuracy": 0.3333
+      },
+      "technical": {
+        "n_features_used": 54,
+        "accuracy": 0.3498,
+        "macro_f1": 0.3318,
+        "balanced_accuracy": 0.372,
+        "fit_seconds": 37.0
+      },
+      "technical+fundamental": {
+        "n_features_used": 90,
+        "accuracy": 0.3397,
+        "macro_f1": 0.3151,
+        "balanced_accuracy": 0.3684,
+        "fit_seconds": 47.2
+      },
+      "technical+news": {
+        "n_features_used": 83,
+        "accuracy": 0.3801,
+        "macro_f1": 0.3762,
+        "balanced_accuracy": 0.3931,
+        "fit_seconds": 47.0
+      },
+      "technical+fundamental+news": {
+        "n_features_used": 119,
+        "accuracy": 0.3835,
+        "macro_f1": 0.3759,
+        "balanced_accuracy": 0.3974,
+        "fit_seconds": 61.7
+      },
+      "news_only": {
+        "n_features_used": 29,
+        "accuracy": 0.397,
+        "macro_f1": 0.3012,
+        "balanced_accuracy": 0.3362,
+        "fit_seconds": 11.4
+      }
+    }
+  ],
   "summary": {
     "majority_class": {
-      "mean_macro_f1": 0.1612,
-      "std": 0.026
+      "mean_macro_f1": 0.1615,
+      "std_macro_f1": 0.0243,
+      "mean_balanced_accuracy": 0.3333
     },
     "technical": {
-      "mean_macro_f1": 0.3863,
-      "std": 0.0202
+      "mean_macro_f1": 0.3227,
+      "std_macro_f1": 0.0606,
+      "mean_balanced_accuracy": 0.3772
     },
     "technical+fundamental": {
-      "mean_macro_f1": 0.3607,
-      "std": 0.0469,
-      "mean_diff_vs_technical": -0.0257,
-      "years_better": "2/9"
+      "mean_macro_f1": 0.316,
+      "std_macro_f1": 0.059,
+      "mean_balanced_accuracy": 0.3745,
+      "vs_technical_mean_diff": -0.0067,
+      "years_better_than_technical": "1/4"
     },
     "technical+news": {
-      "mean_macro_f1": 0.3858,
-      "std": 0.0286,
-      "mean_diff_vs_technical": -0.0005,
-      "years_better": "4/9"
+      "mean_macro_f1": 0.3259,
+      "std_macro_f1": 0.0529,
+      "mean_balanced_accuracy": 0.3712,
+      "vs_technical_mean_diff": 0.0031,
+      "years_better_than_technical": "2/4"
     },
     "technical+fundamental+news": {
-      "mean_macro_f1": 0.3678,
-      "std": 0.0414,
-      "mean_diff_vs_technical": -0.0185,
-      "years_better": "2/9"
+      "mean_macro_f1": 0.3232,
+      "std_macro_f1": 0.0556,
+      "mean_balanced_accuracy": 0.3724,
+      "vs_technical_mean_diff": 0.0004,
+      "years_better_than_technical": "2/4"
     },
     "news_only": {
-      "mean_macro_f1": 0.3186,
-      "std": 0.0287,
-      "mean_diff_vs_technical": -0.0677,
-      "years_better": "0/9"
+      "mean_macro_f1": 0.3212,
+      "std_macro_f1": 0.0133,
+      "mean_balanced_accuracy": 0.3363,
+      "vs_technical_mean_diff": -0.0015,
+      "years_better_than_technical": "2/4"
     }
   }
 }
