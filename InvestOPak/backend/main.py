@@ -908,6 +908,60 @@ def portfolio_live_summary():
     }
 
 
+@app.get("/api/stocks/{ticker}/risk")
+def get_stock_risk(ticker: str, as_of_date: str | None = None):
+    """Return dedicated investment risk metrics, score, and classification (FYP1 Final)."""
+    from backend import risk_engine
+    return risk_engine.compute_risk_metrics(ticker, as_of_date=as_of_date)
+
+
+@app.get("/api/stocks/{ticker}/sector-context")
+def get_stock_sector_context(ticker: str, as_of_date: str | None = None):
+    """Return KSE-100 and custom sector relative strength, correlation, beta, and breadth (FYP1 Final)."""
+    from backend import sector_context
+    return sector_context.compute_sector_context(ticker, as_of_date=as_of_date)
+
+
+@app.get("/api/stocks/{ticker}/conflicts")
+def get_stock_conflicts(ticker: str, as_of_date: str | None = None, horizon: str = "all"):
+    """Return unified multimodal rule-based conflict report (FYP1 Final)."""
+    from backend.model_registry import get_forecasting_lab_analysis
+    lab = get_forecasting_lab_analysis(ticker, as_of_date=as_of_date, horizon=horizon)
+    return lab.get("unified_conflicts") or {
+        "ticker": ticker.upper(),
+        "as_of_date": lab.get("actual_as_of_date"),
+        "conflicts": [],
+        "total_count": 0,
+    }
+
+
+@app.get("/api/stocks/{ticker}/recommendation")
+def get_stock_recommendation(
+    ticker: str,
+    as_of_date: str | None = None,
+    horizon: str = "10d",
+    is_holding: bool = False,
+    risk_tolerance: str = "balanced",
+):
+    """Return deterministic quantitative recommendation (BUY/HOLD/WAIT/SELL/AVOID/ABSTAIN) (FYP1 Final)."""
+    from backend.model_registry import get_forecasting_lab_analysis
+    from backend import recommendation_synthesizer
+
+    h_clean = (horizon or "10d").lower().replace("d", "")
+    lab = get_forecasting_lab_analysis(ticker, as_of_date=as_of_date, horizon="all")
+    return recommendation_synthesizer.synthesize_recommendation(
+        ticker=ticker,
+        as_of_date=lab.get("actual_as_of_date"),
+        horizon=f"{h_clean}d" if h_clean in ("5", "10", "20") else "10d",
+        is_holding=is_holding,
+        risk_tolerance=risk_tolerance,
+        forecasts=lab.get("forecasts"),
+        risk_assessment=lab.get("risk_assessment"),
+        sector_context=lab.get("sector_context"),
+        conflicts_report=lab.get("unified_conflicts"),
+    )
+
+
 # Static frontend (must be mounted last so it does not shadow /api)
 static_dir = getattr(config, "FRONTEND_DIR", config.PROJECT_DIR)
 app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")

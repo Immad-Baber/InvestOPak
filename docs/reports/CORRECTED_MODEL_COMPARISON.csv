@@ -1,0 +1,9 @@
+model_id,horizon,features,train_period,calib_period,eval_period,eval_n,accuracy,balanced_accuracy,macro_f1,log_loss,brier,ece,temperature,sha256,status
+candidate_5d_tn.joblib,5d,Technical+News,<=2024,2024_insample,2025-2026,41794,0.4371,0.3882,0.3715,1.0795,0.6510,0.0828,0.6275,0487445383255291c0e6ac06ce5f3b2ff41c647d08ec5e561ea0775c94af5280,FROZEN_PRODUCTION
+candidate_5d_tn_purged_v2.joblib,5d,Technical+News(104),<=2023_purged,2024_purged_oos,2025-2026_post_sel,41447,0.4181,0.4039,0.3850,1.0741,0.6501,0.0075,1.8185,99450049a4138ffd4a9deda03c9b64e1ded5cbb159a1083ce8be79459f43d5c1,RESEARCH_CANDIDATE
+candidate_10d_tnh.joblib,10d,Technical+News+Proxy,<=2024,2024_insample,2025-2026,41206,0.4150,0.3895,0.3714,1.1110,0.6728,0.1030,0.6258,bdceaa8788766515726564262a5804161b1b18221c3029170e9ebc1cc699e444,FROZEN_PRODUCTION
+candidate_10d_tnh_proxy_purged_v2.joblib,10d,Technical+News+Proxy(107),<=2023_purged,2024_purged_oos,2025-2026_post_sel,41417,0.3393,0.3525,0.2347,1.0952,0.6644,0.0250,10.0000,b8fe7c864eb7a370b84d3b049fc4e955bd94ef4384612f08034a3a5650858f7a,RESEARCH_CANDIDATE
+exp_C_causal_hmm_hard,10d,Technical+News+CausalHMM_Hard(66),<=2023_purged,2024_purged_oos,2025-2026_post_sel,41206,0.4273,0.4287,0.4259,1.0736,0.6496,0.0350,OOS_fitted,N/A,RESEARCH_EXPERIMENT
+exp_D_causal_hmm_probs,10d,Technical+News+CausalHMM_Probs(66),<=2023_purged,2024_purged_oos,2025-2026_post_sel,41206,0.4232,0.4225,0.4224,1.0724,0.6494,0.0341,OOS_fitted,N/A,RESEARCH_EXPERIMENT
+candidate_20d_tfn.joblib,20d,Technical+Fund+News,<=2024,2024_insample,2025-2026,40038,0.5294,0.5379,0.5114,0.7703,0.5609,0.1712,0.5736,613cae157380b33bb62b38e515eee193d1f4b44ff38ff98f3c18816a32ce413b,FROZEN_PRODUCTION
+candidate_20d_tfn_purged_v2.joblib,20d,Technical+News(104),<=2023_purged,2024_purged_oos,2025-2026_post_sel,41357,0.5132,0.5166,0.4459,0.6949,0.2509,0.0202,10.0000,b982fe18073f3d1abfc145b1f19f7d009dc7d9743aa3a0a3a80716472e2d5e2f,RESEARCH_CANDIDATE

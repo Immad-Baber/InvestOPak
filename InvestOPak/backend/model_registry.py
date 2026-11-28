@@ -872,6 +872,44 @@ def get_forecasting_lab_analysis(
         }
     }
 
+    # FYP1 Final Quantitative Modules (Risk, Sector Context, Unified Conflicts, Recommendation)
+    risk_assessment = {}
+    sector_ctx = {}
+    unified_conflicts = {}
+    recommendation = {}
+    try:
+        from backend import risk_engine, sector_context as sec_mod, conflicts as conf_mod, recommendation_synthesizer
+        risk_assessment = risk_engine.compute_risk_metrics(ticker_clean, as_of_date=actual_date_str)
+        sector_ctx = sec_mod.compute_sector_context(ticker_clean, as_of_date=actual_date_str)
+        tech_snap = {"rsi_14": rsi_14, "macd_hist": macd_hist, "close": current_close, "ema_20": ema_20}
+        fund_snap = {"pe_ratio": pe_ratio, "roe": roe_val, "debt_to_equity": debt_equity, "earnings_growth_yoy": yoy_growth} if has_pit else {}
+        news_snap = {"article_count_7d": news_count_7d, "sentiment_score": news_comp_7d, "news_has_article": news_count_7d > 0}
+        reg_snap = {"regime": regime_label, "confidence": regime_conf}
+        unified_conflicts = conf_mod.detect_multimodal_conflicts(
+            ticker=ticker_clean,
+            as_of_date=actual_date_str,
+            forecasts=forecasts,
+            technical_snapshot=tech_snap,
+            fundamentals=fund_snap,
+            news_snapshot=news_snap,
+            regime_info=reg_snap,
+            risk_assessment=risk_assessment,
+            sector=sector_ctx.get("sector"),
+        )
+        rec_h = f"{horizon_clean}d" if horizon_clean in ("5", "10", "20") else "10d"
+        recommendation = recommendation_synthesizer.synthesize_recommendation(
+            ticker=ticker_clean,
+            as_of_date=actual_date_str,
+            horizon=rec_h,
+            is_holding=False,
+            forecasts=forecasts,
+            risk_assessment=risk_assessment,
+            sector_context=sector_ctx,
+            conflicts_report=unified_conflicts,
+        )
+    except Exception:
+        pass
+
     return {
         "status": "success",
         "ticker": ticker_clean,
@@ -928,6 +966,10 @@ def get_forecasting_lab_analysis(
             },
             "conflicting_signals": conflicts
         },
+        "risk_assessment": risk_assessment,
+        "sector_context": sector_ctx,
+        "unified_conflicts": unified_conflicts,
+        "recommendation": recommendation,
         "approaches_comparison": approaches,
         "research_benchmark": research_benchmark
     }

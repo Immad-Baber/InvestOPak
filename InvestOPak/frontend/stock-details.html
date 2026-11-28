@@ -165,6 +165,46 @@
                 </div>
             </section>
 
+            <!-- FYP1 Final: Investment Risk, Sector Context & Deterministic Recommendation -->
+            <section class="widget-card" id="fyp1-stock-quant-card" style="margin-bottom:1.25rem;">
+                <div class="widget-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                    <h3 style="margin:0;font-size:1.05rem;"><i class="fas fa-shield-halved" style="color:var(--accent-color);margin-right:6px;"></i> Investment Risk, Sector Context, Conflicts &amp; Recommendation</h3>
+                    <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                        <select id="sd-risk-tol" class="form-control" style="font-size:0.75rem;padding:2px 6px;" aria-label="Risk Tolerance">
+                            <option value="conservative">Conservative</option>
+                            <option value="balanced" selected>Balanced</option>
+                            <option value="aggressive">Aggressive</option>
+                        </select>
+                        <label style="font-size:0.75rem;display:flex;align-items:center;gap:4px;cursor:pointer;">
+                            <input type="checkbox" id="sd-is-holding"> Holding
+                        </label>
+                        <span id="sd-rec-badge" class="badge" style="font-size:0.78rem;font-weight:700;">Loading…</span>
+                    </div>
+                </div>
+                <div class="widget-body" style="padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+                    <div style="background:var(--bg-secondary);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;">Deterministic Decision (10D)</div>
+                        <div id="sd-rec-action" style="font-size:1.1rem;font-weight:700;">--</div>
+                        <div id="sd-rec-reason" style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;line-height:1.4;">--</div>
+                    </div>
+                    <div style="background:var(--bg-secondary);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;">Investment Risk Engine</div>
+                        <div id="sd-risk-class" style="font-size:1.1rem;font-weight:700;">--</div>
+                        <div id="sd-risk-metrics" style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;line-height:1.4;">--</div>
+                    </div>
+                    <div style="background:var(--bg-secondary);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;">Market &amp; Sector Context</div>
+                        <div id="sd-sector-name" style="font-size:1.1rem;font-weight:700;">--</div>
+                        <div id="sd-sector-metrics" style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;line-height:1.4;">--</div>
+                    </div>
+                    <div style="background:var(--bg-secondary);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;">Unified Multimodal Conflicts</div>
+                        <div id="sd-conflicts-count" style="font-size:1.1rem;font-weight:700;">--</div>
+                        <ul id="sd-conflicts-list" style="margin:6px 0 0;padding-left:1rem;font-size:0.76rem;color:var(--text-secondary);line-height:1.35;"></ul>
+                    </div>
+                </div>
+            </section>
+
             <!-- Layer 3 & 4: Multi-Factor ML Forecast & SHAP Explainability -->
             <section class="widget-card" id="ml-explainability-card" style="margin-bottom:1.25rem;">
                 <div class="widget-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
@@ -547,6 +587,56 @@
                         btnToggle.innerHTML = isHidden ? '<i class="fas fa-eye-slash" style="margin-right:4px;"></i> Hide guide' : '<i class="fas fa-circle-question" style="margin-right:4px;"></i> How it works';
                     };
                 }
+
+                // Fetch FYP1 Final Risk, Sector Context, Unified Conflicts & Quantitative Recommendation
+                async function loadQuantContext() {
+                    try {
+                        const tol = document.getElementById('sd-risk-tol')?.value || 'balanced';
+                        const hold = document.getElementById('sd-is-holding')?.checked ? 'true' : 'false';
+                        const [rRes, sRes, cRes, recRes] = await Promise.all([
+                            fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/risk`),
+                            fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/sector-context`),
+                            fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/conflicts`),
+                            fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/recommendation?horizon=10d&risk_tolerance=${tol}&is_holding=${hold}`)
+                        ]);
+                        if (rRes.ok) {
+                            const r = await rRes.json();
+                            const rm = r.metrics || {};
+                            const elC = document.getElementById('sd-risk-class');
+                            const elM = document.getElementById('sd-risk-metrics');
+                            if (elC) elC.textContent = r.risk_classification ? `${r.risk_classification} (${r.heuristic_risk_score ?? '--'}/100)` : 'Unavailable';
+                            if (elM) elM.textContent = `Vol(60D): ${rm.vol_60d_ann_pct !== undefined && rm.vol_60d_ann_pct !== null ? Number(rm.vol_60d_ann_pct).toFixed(1)+'%' : 'N/A'} · Beta: ${rm.market_beta_60d ?? 'N/A'} · MaxDD: ${rm.max_drawdown_252d_pct !== undefined && rm.max_drawdown_252d_pct !== null ? Number(rm.max_drawdown_252d_pct).toFixed(1)+'%' : 'N/A'} · Sharpe: ${rm.sharpe_252d ?? 'N/A'}`;
+                        }
+                        if (sRes.ok) {
+                            const s = await sRes.json();
+                            const elN = document.getElementById('sd-sector-name');
+                            const elS = document.getElementById('sd-sector-metrics');
+                            const fmtP = (v) => (v !== null && v !== undefined) ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}%` : 'N/A';
+                            if (elN) elN.textContent = s.sector || 'Unmapped';
+                            if (elS) elS.textContent = `20D vs KSE100: ${fmtP((s.stock_vs_kse100_excess_pct || {})['20d'])} · vs Sector: ${fmtP((s.stock_vs_sector_excess_pct || {})['20d'])} · Breadth: ${s.sector_breadth_positive_20d_pct ?? 'N/A'}%`;
+                        }
+                        if (cRes.ok) {
+                            const c = await cRes.json();
+                            const list = c.conflicts || [];
+                            const elCnt = document.getElementById('sd-conflicts-count');
+                            const elList = document.getElementById('sd-conflicts-list');
+                            if (elCnt) elCnt.textContent = `${list.length} Active Conflict(s)`;
+                            if (elList) elList.innerHTML = list.length ? list.slice(0, 3).map(x => `<li><strong>[${x.category}·${(x.severity||'').toUpperCase()}]</strong> ${x.explanation}</li>`).join('') : '<li>No active multimodal conflicts.</li>';
+                        }
+                        if (recRes.ok) {
+                            const rec = await recRes.json();
+                            const badge = document.getElementById('sd-rec-badge');
+                            const actEl = document.getElementById('sd-rec-action');
+                            const rsnEl = document.getElementById('sd-rec-reason');
+                            if (badge) badge.textContent = rec.action || 'WAIT';
+                            if (actEl) actEl.textContent = `${rec.action || 'WAIT'} (${rec.conviction || 'None'})`;
+                            if (rsnEl) rsnEl.textContent = (rec.reasoning && rec.reasoning.length) ? rec.reasoning[0] : 'Heuristic rule-based synthesis.';
+                        }
+                    } catch (e) { console.warn('Quant context load failed:', e); }
+                }
+                document.getElementById('sd-risk-tol')?.addEventListener('change', loadQuantContext);
+                document.getElementById('sd-is-holding')?.addEventListener('change', loadQuantContext);
+                loadQuantContext();
 
                 // Fetch AI Multi-Factor Forecast & SHAP Explainability (Layer 3 & 4)
                 async function loadMLExplainability() {

@@ -1,0 +1,63 @@
+flowchart TD
+    subgraph DataLayer["Data & Feature Store (Point-in-Time)"]
+        OHLCV["PSX Stock OHLCV & KSE-100"]
+        TECH["Technical Panel (Track A)"]
+        FUND["PIT Fundamentals (v2)"]
+        NEWS["FinBERT News Panel (Track C - Frozen)"]
+        SECJSON["stock_sectors.json"]
+    end
+
+    subgraph OfflineOpt["Offline Optimization"]
+        GA["Genetic Algorithm (backend/ga.py)"]
+        GARES["docs/ga_results/*.json"]
+        GA --> GARES
+    end
+
+    subgraph ForecastLayer["Forecasting & Regime Layer (Frozen Checkpoints)"]
+        M5["5D HistGBDT (TN)"]
+        M10["10D HistGBDT (TNH - Momentum Proxy)"]
+        M20["20D HistGBDT (TFN)"]
+        HMM["Genuine 5-Seed 3-State Gaussian HMM (backend/regime.py)"]
+    end
+
+    subgraph QuantDecision["FYP1 Final Quantitative Decision Engine"]
+        RISK["Investment Risk Engine (backend/risk_engine.py)"]
+        SCTX["Market & Sector Context (backend/sector_context.py)"]
+        CONF["Unified Conflict Detector A-F (backend/conflicts.py)"]
+        SYNTH["Deterministic Recommendation Synthesizer (backend/recommendation_synthesizer.py)"]
+    end
+
+    subgraph APILayer["FastAPI & Frontend UI"]
+        API["FastAPI REST Endpoints (/api/stocks/{t}/risk, sector-context, conflicts, recommendation)"]
+        UI["forecasting-lab.html · stock-details.html · market-overview.html"]
+    end
+
+    subgraph FYP2["FYP2 Planned Agents (Deferred / Preserved)"]
+        AG1["LLM Investment Consultant"]
+        AG2["Evidence RAG Agent"]
+        AG3["LLM Disconfirmation Agent"]
+    end
+
+    OHLCV --> TECH
+    OHLCV --> RISK
+    OHLCV --> SCTX
+    OHLCV --> HMM
+    SECJSON --> SCTX
+    TECH --> M5 & M10 & M20
+    NEWS --> M5 & M10 & M20
+    FUND --> M20
+
+    M5 & M10 & M20 --> CONF
+    RISK --> CONF
+    HMM --> CONF
+    TECH & FUND & NEWS --> CONF
+
+    M5 & M10 & M20 --> SYNTH
+    RISK --> SYNTH
+    SCTX --> SYNTH
+    CONF --> SYNTH
+
+    RISK & SCTX & CONF & SYNTH --> API
+    GARES --> API
+    API --> UI
+    API -.-> FYP2

@@ -1,0 +1,50 @@
+flowchart TD
+    subgraph DataLayer["Data & Feature Store (Point-in-Time)"]
+        OHLCV["PSX Stock OHLCV & KSE-100"]
+        TECH["Technical Panel (Track A)"]
+        FUND["PIT Fundamentals (v2)"]
+        NEWS["FinBERT News Panel (Track C - Frozen Outside Scope)"]
+        SECJSON["stock_sectors.json"]
+    end
+
+    subgraph OfflineOpt["Offline Optimization (Non-Blocking)"]
+        GA["Genetic Algorithm (backend/ga.py)"]
+        GARES["docs/ga_results/*.json"]
+        GA --> GARES
+    end
+
+    subgraph ForecastLayer["Forecasting & Regime Layer"]
+        FROZEN["Frozen Production Checkpoints (5D TN, 10D TNH Proxy, 20D TFN)"]
+        PURGED["Corrected Purged Research v2 Checkpoints (Pending Promotion)"]
+        HMM["Genuine 5-Seed 3-State Gaussian HMM (backend/regime.py)"]
+    end
+
+    subgraph QuantDecision["FYP1 Final Quantitative Decision Engine"]
+        RISK["Investment Risk Engine (Implemented & Tested)"]
+        SCTX["Market & Sector Context (Implemented & Tested)"]
+        CONF["Unified Conflict Detector A-F (Implemented & Tested)"]
+        SYNTH["Recommendation Synthesizer (Implemented - Heuristic Rules)"]
+    end
+
+    subgraph APILayer["FastAPI & Frontend UI"]
+        API["FastAPI REST Endpoints (/api/stocks/{t}/risk, sector-context, conflicts, recommendation)"]
+        UI["forecasting-lab.html · stock-details.html · market-overview.html"]
+    end
+
+    subgraph FYP2["FYP2 Planned Agents (Deferred / Preserved)"]
+        AG1["LLM Investment Consultant"]
+        AG2["Evidence RAG Agent (pgvector)"]
+        AG3["LLM Disconfirmation Agent"]
+    end
+
+    OHLCV --> TECH & RISK & SCTX & HMM
+    SECJSON --> SCTX
+    TECH & NEWS --> FROZEN & PURGED
+    FUND --> FROZEN & PURGED
+    FROZEN --> CONF & SYNTH
+    RISK & SCTX & HMM --> CONF & SYNTH
+    CONF --> SYNTH
+    RISK & SCTX & CONF & SYNTH --> API
+    GARES --> API
+    API --> UI
+    API -.-> FYP2

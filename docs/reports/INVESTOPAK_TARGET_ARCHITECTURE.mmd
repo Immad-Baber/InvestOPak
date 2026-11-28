@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph Sources["PSX Market, Fundamentals & News"]
+        S1["OHLCV & KSE-100"]
+        S2["PIT Fundamentals"]
+        S3["FinBERT Sentiment"]
+    end
+
+    subgraph QuantCore["FYP1 Final Quantitative Engine (Completed)"]
+        Q1["Multi-Horizon Forecasting (5D/10D/20D)"]
+        Q2["Gaussian HMM Market Regime"]
+        Q3["Investment Risk Engine"]
+        Q4["Market & Sector Context"]
+        Q5["Rule-Based Conflict Detector"]
+        Q6["Deterministic Recommendation Synthesizer"]
+    end
+
+    subgraph FYP2Agents["FYP2 Target Multi-Agent Layer (Planned)"]
+        A1["Agent 1: LLM Investment Consultant"]
+        A2["Agent 2: Evidence & Similar Cases RAG (pgvector)"]
+        A3["Agent 3: LLM Disconfirmation Agent"]
+    end
+
+    Sources --> QuantCore
+    QuantCore --> A1 & A2 & A3
+    A2 --> A1
+    A3 --> A1

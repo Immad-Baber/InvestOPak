@@ -755,6 +755,72 @@
                 <ul id="conflicts-list" style="margin: 0; padding-left: 1.5rem; font-size: 0.82rem; line-height: 1.4;"></ul>
             </div>
 
+            <!-- FYP1 Final: Quantitative Decision, Risk & Sector Context -->
+            <div class="widget-card" id="fyp1-quant-decision-card" style="margin-bottom: 1.5rem;">
+                <div class="widget-header">
+                    <h3><i class="fas fa-shield-halved" style="color: var(--accent-color);"></i> Quantitative Decision, Investment Risk &amp; Sector Context</h3>
+                    <span class="badge" id="rec-action-badge" style="background: var(--bg-tertiary); color: var(--text-primary); font-weight: 700; font-size: 0.78rem;">HOLD</span>
+                </div>
+                <div class="widget-body" style="padding: 1.25rem;">
+                    <div class="explain-grid">
+                        <div class="explain-card">
+                            <h4><i class="fas fa-scale-balanced" style="color: #10b981;"></i> Deterministic Recommendation</h4>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Action / Conviction</span>
+                                <span class="explain-stat-value" id="rec-action-text">--</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Composite Score</span>
+                                <span class="explain-stat-value" id="rec-composite-score">--</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Horizon</span>
+                                <span class="explain-stat-value" id="rec-horizon">--</span>
+                            </div>
+                            <div id="rec-reasoning" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.4;">--</div>
+                        </div>
+                        <div class="explain-card">
+                            <h4><i class="fas fa-triangle-exclamation" style="color: #f59e0b;"></i> Investment Risk Engine</h4>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Risk Rating (Score)</span>
+                                <span class="explain-stat-value" id="risk-rating-val">--</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Ann. Vol (60D) / Beta</span>
+                                <span class="explain-stat-value" id="risk-vol-beta">--</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Max DD (252D) / VaR 95%</span>
+                                <span class="explain-stat-value" id="risk-dd-var">--</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Sharpe / Sortino</span>
+                                <span class="explain-stat-value" id="risk-sharpe-sortino">--</span>
+                            </div>
+                        </div>
+                        <div class="explain-card">
+                            <h4><i class="fas fa-layer-group" style="color: #8b5cf6;"></i> Market &amp; Sector Context</h4>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Sector</span>
+                                <span class="explain-stat-value" id="sec-name-val">--</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">20D Rel. vs KSE-100</span>
+                                <span class="explain-stat-value" id="sec-rel-kse">--</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">20D Rel. vs Sector</span>
+                                <span class="explain-stat-value" id="sec-rel-sector">--</span>
+                            </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">Sector Breadth / Rank</span>
+                                <span class="explain-stat-value" id="sec-breadth-rank">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Explainable Analysis Section -->
             <div class="widget-card" style="margin-bottom: 1.5rem;">
                 <div class="widget-header">
@@ -1679,16 +1745,49 @@
                 }
             });
 
-            // 4. Signal Conflicts
-            const conflicts = (data.explainability && data.explainability.conflicting_signals) || [];
+            // 4. Signal Conflicts (prefer unified_conflicts, fallback to legacy array)
+            const uConf = (data.unified_conflicts && data.unified_conflicts.conflicts) || [];
+            const legacyConflicts = (data.explainability && data.explainability.conflicting_signals) || [];
             const confBox = document.getElementById('conflicts-container');
             const confList = document.getElementById('conflicts-list');
-            if (conflicts.length > 0) {
-                confList.innerHTML = conflicts.map(c => `<li>${c}</li>`).join('');
+            if (uConf.length > 0) {
+                confList.innerHTML = uConf.map(c => `<li><strong>[${c.category || 'Rule'} · ${(c.severity || 'info').toUpperCase()}]</strong> ${c.explanation}</li>`).join('');
+                confBox.style.display = 'flex';
+            } else if (legacyConflicts.length > 0) {
+                confList.innerHTML = legacyConflicts.map(c => `<li>${c}</li>`).join('');
                 confBox.style.display = 'flex';
             } else {
                 confBox.style.display = 'none';
             }
+
+            // 4b. Quantitative Recommendation, Risk Engine & Sector Context
+            const rec = data.recommendation || {};
+            const rsk = data.risk_assessment || {};
+            const rm = rsk.metrics || {};
+            const sec = data.sector_context || {};
+            const pctFmt = (v) => (v !== null && v !== undefined && !isNaN(v)) ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}%` : 'N/A';
+
+            const recBadge = document.getElementById('rec-action-badge');
+            const actionStr = rec.action || 'UNAVAILABLE';
+            if (recBadge) {
+                recBadge.textContent = actionStr;
+                recBadge.style.background = actionStr === 'BUY' ? 'rgba(16,185,129,0.2)' : (actionStr === 'SELL' || actionStr === 'AVOID' ? 'rgba(239,68,68,0.2)' : 'var(--bg-tertiary)');
+                recBadge.style.color = actionStr === 'BUY' ? '#10b981' : (actionStr === 'SELL' || actionStr === 'AVOID' ? '#ef4444' : 'var(--text-primary)');
+            }
+            document.getElementById('rec-action-text').textContent = `${actionStr} (${rec.conviction || 'None'})`;
+            document.getElementById('rec-composite-score').textContent = rec.composite_score !== null && rec.composite_score !== undefined ? `${rec.composite_score} pts` : 'N/A';
+            document.getElementById('rec-horizon').textContent = (rec.horizon || '10d').toUpperCase();
+            document.getElementById('rec-reasoning').textContent = (rec.reasoning && rec.reasoning.length) ? rec.reasoning.join(' ') : 'No additional decision notes.';
+
+            document.getElementById('risk-rating-val').textContent = rsk.risk_classification ? `${rsk.risk_classification} (${rsk.heuristic_risk_score ?? '--'}/100)` : 'Unavailable';
+            document.getElementById('risk-vol-beta').textContent = `${rm.vol_60d_ann_pct !== undefined && rm.vol_60d_ann_pct !== null ? Number(rm.vol_60d_ann_pct).toFixed(1) + '%' : 'N/A'} / ${rm.market_beta_60d ?? 'N/A'}`;
+            document.getElementById('risk-dd-var').textContent = `${rm.max_drawdown_252d_pct !== undefined && rm.max_drawdown_252d_pct !== null ? Number(rm.max_drawdown_252d_pct).toFixed(1) + '%' : 'N/A'} / ${rm.var_95_1d_pct !== undefined && rm.var_95_1d_pct !== null ? Number(rm.var_95_1d_pct).toFixed(2) + '%' : 'N/A'}`;
+            document.getElementById('risk-sharpe-sortino').textContent = `${rm.sharpe_252d ?? 'N/A'} / ${rm.sortino_252d ?? 'N/A'}`;
+
+            document.getElementById('sec-name-val').textContent = sec.sector || 'Unmapped';
+            document.getElementById('sec-rel-kse').textContent = pctFmt((sec.stock_vs_kse100_excess_pct || {})['20d']);
+            document.getElementById('sec-rel-sector').textContent = pctFmt((sec.stock_vs_sector_excess_pct || {})['20d']);
+            document.getElementById('sec-breadth-rank').textContent = `${sec.sector_breadth_positive_20d_pct !== undefined && sec.sector_breadth_positive_20d_pct !== null ? sec.sector_breadth_positive_20d_pct + '%' : 'N/A'} / Rank ${sec.sector_rank_20d ?? '--'}`;
 
             // 5. Explainability Grid
             const exp = data.explainability || {};

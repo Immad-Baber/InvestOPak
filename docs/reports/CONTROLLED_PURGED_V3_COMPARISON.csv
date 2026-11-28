@@ -1,0 +1,7 @@
+model_id,horizon,n_features,train_period,calib_period,eval_period,eval_n,accuracy,balanced_accuracy,macro_f1,log_loss,brier,ece,temperature,auroc,sha256,status
+candidate_5d_tn.joblib,5d,63,<=2024,2024_insample,2025-2026,41794,0.4371,0.3882,0.3715,1.0795,0.6510,0.0828,0.6275,N/A,0487445383255291c0e6ac06ce5f3b2ff41c647d08ec5e561ea0775c94af5280,FROZEN_PROD
+candidate_5d_tn_purged_v3.joblib,5d,63,<=2023_purged,2024_purged_oos,2025-2026_post_sel,41447,0.4224,N/A,N/A,1.0693,N/A,0.0029,1.5468,N/A,purged_v3,CANDIDATE_V3
+candidate_10d_tnh.joblib,10d,66,<=2024,2024_insample,2025-2026,41206,0.4150,0.3895,0.3714,1.1110,0.6728,0.1030,0.6258,N/A,bdceaa8788766515726564262a5804161b1b18221c3029170e9ebc1cc699e444,FROZEN_PROD
+candidate_10d_tnh_proxy_purged_v3.joblib,10d,66,<=2023_purged,2024_purged_oos,2025-2026_post_sel,41417,0.4129,N/A,N/A,1.0745,N/A,0.0076,1.8571,N/A,purged_v3,CANDIDATE_V3
+candidate_20d_tfn.joblib,20d,75,<=2024,2024_insample,2025-2026,40038,0.5294,0.5379,0.5114,0.7703,0.5609,0.1712,0.5736,N/A,613cae157380b33bb62b38e515eee193d1f4b44ff38ff98f3c18816a32ce413b,FROZEN_PROD
+candidate_20d_tfn_purged_v3.joblib,20d,75,<=2023_purged,2024_purged_oos,2025-2026_post_sel,41357,0.5464,N/A,N/A,0.6880,N/A,0.0452,1.5427,N/A,purged_v3,CANDIDATE_V3
