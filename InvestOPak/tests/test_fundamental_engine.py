@@ -121,7 +121,7 @@ def test_synthetic_data_isolation():
     stmts_ogdc = get_point_in_time_statements("OGDC", "2026-11-01")
     assert len(stmts_ogdc) > 0
     assert stmts_ogdc[0]["is_synthetic"] is False
-    assert stmts_ogdc[0]["data_origin"] in ["postgres", "benchmark_curated"]
+    assert stmts_ogdc[0]["data_origin"] in ["postgres", "local_parquet", "benchmark_curated"]
 
 
 def test_negative_equity_insolvency():
@@ -184,3 +184,18 @@ def test_unrated_missing_financial_data():
         assert res["total_score"] is None
         assert "Unrated" in res["rating"]
         assert res["data_origin"] == "missing"
+
+
+def test_canonical_model_feature_mapping():
+    """Verify F4 serving-to-training schema alignment produces all 17 canonical fundamental features."""
+    from backend.fundamental_engine import (
+        CANONICAL_FUNDAMENTAL_MODEL_FEATURES,
+        build_fundamental_model_features,
+    )
+
+    df_feat = build_fundamental_model_features("OGDC", "2026-10-01", current_price=190.0)
+    assert list(df_feat.columns) == CANONICAL_FUNDAMENTAL_MODEL_FEATURES
+    assert len(df_feat) == 1
+    assert df_feat["fund_pe_ratio"].iloc[0] > 0
+    assert df_feat["is_financial_sector"].iloc[0] == 0.0
+    assert -1.0 <= df_feat["fund_equity_ratio_v2"].iloc[0] <= 1.0

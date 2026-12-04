@@ -520,3 +520,82 @@ def compute_fundamental_score(
         "signals": signals,
         "summary": summary
     }
+
+
+CANONICAL_FUNDAMENTAL_MODEL_FEATURES: List[str] = [
+    "fund_pe_ratio",
+    "fund_earnings_yield_pct",
+    "fund_roe_v2",
+    "fund_roa_v2",
+    "fund_net_profit_margin_v2",
+    "fund_operating_margin_v2",
+    "fund_gross_margin_v2",
+    "fund_is_loss_making",
+    "is_financial_sector",
+    "fund_debt_to_equity_v2",
+    "fund_debt_to_assets_v2",
+    "fund_equity_ratio_v2",
+    "fund_ocf_to_net_income_v2",
+    "fund_ocf_to_liabilities_v2",
+    "fund_fcf_to_revenue_v2",
+    "fund_revenue_growth_yoy",
+    "fund_earnings_growth_yoy",
+]
+
+
+def build_fundamental_model_features(
+    symbol: str,
+    as_of_date: Any,
+    current_price: Optional[float] = None,
+    allow_synthetic: bool = False,
+) -> pd.DataFrame:
+    """Build a 1-row DataFrame matching the exact 17-feature schema of fundamental_only_v1 (F4).
+
+    Guarantees identical feature names and units (decimal ratios vs percentage earnings yield)
+    between offline training (`track_b_fundamental_panel.parquet`) and live backend serving.
+    Missing ratios are kept as NaN for native handling by HistGradientBoostingClassifier.
+    """
+    res = calculate_fundamental_ratios(symbol, as_of_date, current_price=current_price, allow_synthetic=allow_synthetic)
+    r = res.get("ratios") or {}
+    sector_str = str(res.get("sector") or "").lower()
+    is_fin = 1.0 if any(k in sector_str for k in ("bank", "insurance", "leasing", "modaraba", "investment", "mutual fund")) else 0.0
+
+    if not r:
+        row = {c: np.nan for c in CANONICAL_FUNDAMENTAL_MODEL_FEATURES}
+        row["is_financial_sector"] = is_fin
+        return pd.DataFrame([row], columns=CANONICAL_FUNDAMENTAL_MODEL_FEATURES)
+
+    stmts = get_point_in_time_statements(symbol, as_of_date, allow_synthetic=allow_synthetic)
+    latest = stmts[-1] if stmts else {}
+    liab = float(latest.get("total_liabilities") or 0.0)
+    ttm_ocf = sum(float(s.get("operating_cash_flow") or 0.0) for s in (stmts[-4:] if len(stmts) >= 4 else stmts)) * (4.0 / max(1, min(4, len(stmts)))) if stmts else np.nan
+    ttm_eps = r.get("ttm_eps")
+    is_eq_neg = bool(res.get("is_equity_negative", False))
+    has_yoy = len(stmts) >= 5
+
+    pe = float(r["pe_ratio"]) if r.get("pe_ratio") is not None else np.nan
+    ey = (float(ttm_eps) / float(current_price)) * 100.0 if (current_price is not None and current_price > 0 and ttm_eps is not None) else np.nan
+    eq_ratio = float(r["equity_ratio_pct"]) / 100.0 if r.get("equity_ratio_pct") is not None else np.nan
+    dte_raw = r.get("debt_to_equity")
+    dte = float(dte_raw) if (dte_raw is not None and not is_eq_neg and float(dte_raw) < 999.0) else np.nan
+
+    row = {
+        "fund_pe_ratio": pe,
+        "fund_earnings_yield_pct": ey,
+        "fund_roe_v2": (float(r["roe_pct"]) / 100.0) if (r.get("roe_pct") is not None and not is_eq_neg) else np.nan,
+        "fund_roa_v2": (float(r["roa_pct"]) / 100.0) if r.get("roa_pct") is not None else np.nan,
+        "fund_net_profit_margin_v2": (float(r["net_margin_pct"]) / 100.0) if r.get("net_margin_pct") is not None else np.nan,
+        "fund_operating_margin_v2": np.nan,
+        "fund_gross_margin_v2": np.nan,
+        "fund_is_loss_making": 1.0 if res.get("earnings_status") == "loss_making" else 0.0,
+        "is_financial_sector": is_fin,
+        "fund_debt_to_equity_v2": dte,
+        "fund_debt_to_assets_v2": (1.0 - eq_ratio) if np.isfinite(eq_ratio) else np.nan,
+        "fund_equity_ratio_v2": eq_ratio,
+        "fund_ocf_to_net_income_v2": float(r["ocf_to_ni_ratio"]) if r.get("ocf_to_ni_ratio") is not None else np.nan,
+        "fund_ocf_to_liabilities_v2": (float(ttm_ocf) / liab) if (liab > 0 and np.isfinite(ttm_ocf)) else np.nan,
+        "fund_fcf_to_revenue_v2": np.nan,
+        "fund_revenue_growth_yoy": (float(r["yoy_revenue_growth_pct"]) / 100.0) if (has_yoy and r.get("yoy_revenue_growth_pct") is not None) else np.nan,
+        "fund_earnings_growth_yoy": (float(r["yoy_net_income_growth_pct"]) / 100.0) if (has_yoy and r.get("yoy_net_income_growth_pct") is not None) else np.nan,
+    }
+    return pd.DataFrame([row], columns=CANONICAL_FUNDAMENTAL_MODEL_FEATURES).astype(np.float32)

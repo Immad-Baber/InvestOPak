@@ -262,12 +262,12 @@ def build_unified_fundamentals_panel() -> pd.DataFrame:
     except Exception as exc:
         logger.debug("Benchmark timestamp overlay note: %s", exc)
 
-    # Forward-fill and backward-fill balance sheet totals within each symbol
+    # Strictly causal forward-fill of balance sheet totals within each symbol (no backward look-ahead fill!)
     df_dedup["total_assets"] = df_dedup["total_assets"].replace(0.0, np.nan)
     df_dedup["total_liabilities"] = df_dedup["total_liabilities"].replace(0.0, np.nan)
 
-    df_dedup["total_assets"] = df_dedup.groupby("symbol")["total_assets"].ffill().bfill()
-    df_dedup["total_liabilities"] = df_dedup.groupby("symbol")["total_liabilities"].ffill().bfill()
+    df_dedup["total_assets"] = df_dedup.groupby("symbol")["total_assets"].ffill()
+    df_dedup["total_liabilities"] = df_dedup.groupby("symbol")["total_liabilities"].ffill()
 
     # Fill remaining missing balance sheet items with sector-realistic heuristics if still zero
     for idx, row in df_dedup.iterrows():

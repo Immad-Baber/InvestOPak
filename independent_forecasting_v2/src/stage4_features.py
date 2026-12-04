@@ -14,7 +14,8 @@ Enforces Part 5 strict track separation:
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Tuple
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -161,6 +162,76 @@ def attach_horizon_targets(df: pd.DataFrame, horizons: List[int]) -> pd.DataFram
         work[f"target_clean_{h}d"] = valid & (~disc_win) & (span <= max_span)
 
     return work.drop(columns=["_td"])
+
+
+def attach_kse100_excess_targets(
+    df: pd.DataFrame,
+    kse100_v2: pd.DataFrame,
+    horizons: List[int] = [20, 60, 120],
+) -> pd.DataFrame:
+    """Attach KSE-100 benchmark-adjusted excess-return targets for each horizon.
+
+    For each row (trading_date -> target_end_date_{h}d), computes:
+        target_kse100_ret_{h}d_pct = (KSE100(target_end_date) / KSE100(trading_date) - 1) * 100
+        target_excess_ret_{h}d_pct = target_ret_{h}d_pct - target_kse100_ret_{h}d_pct
+        target_excess_cls_{h}d     = 3-class direction using cfg.HORIZON_THRESHOLDS[h]
+    """
+    work = df.copy()
+    work["_orig_idx"] = np.arange(len(work))
+    work["_td"] = pd.to_datetime(work["trading_date"])
+
+    idx = kse100_v2[["trading_date", "close"]].copy()
+    idx["_kdt"] = pd.to_datetime(idx["trading_date"])
+    idx["_kclose"] = pd.to_numeric(idx["close"], errors="coerce")
+    idx = idx.dropna(subset=["_kdt", "_kclose"]).sort_values("_kdt").drop_duplicates("_kdt")
+
+    # Match KSE-100 start close strictly backward (<= trading_date)
+    work = work.sort_values("_td").reset_index(drop=True)
+    work = pd.merge_asof(
+        work,
+        idx[["_kdt", "_kclose"]].rename(columns={"_kclose": "_kse_start"}),
+        left_on="_td",
+        right_on="_kdt",
+        direction="backward",
+        tolerance=pd.Timedelta(days=5),
+    ).drop(columns=["_kdt"])
+
+    for h in horizons:
+        end_col = f"target_end_date_{h}d"
+        ret_col = f"target_ret_{h}d_pct"
+        if end_col not in work.columns or ret_col not in work.columns:
+            continue
+        work["_end_dt"] = pd.to_datetime(work[end_col], errors="coerce")
+        valid_end = work["_end_dt"].notna()
+        end_sub = work.loc[valid_end, ["_orig_idx", "_end_dt"]].sort_values("_end_dt")
+        end_merged = pd.merge_asof(
+            end_sub,
+            idx[["_kdt", "_kclose"]].rename(columns={"_kclose": "_kse_end"}),
+            left_on="_end_dt",
+            right_on="_kdt",
+            direction="backward",
+            tolerance=pd.Timedelta(days=5),
+        )
+        end_map = end_merged.set_index("_orig_idx")["_kse_end"]
+        kse_end = work["_orig_idx"].map(end_map)
+        kse_start = work["_kse_start"].replace(0.0, np.nan)
+        kse_ret = ((kse_end / kse_start) - 1.0) * 100.0
+        excess_ret = pd.to_numeric(work[ret_col], errors="coerce") - kse_ret
+
+        bear_thr, bull_thr = cfg.HORIZON_THRESHOLDS[h]
+        cls = pd.Series(pd.NA, index=work.index, dtype="Int64")
+        valid = excess_ret.notna()
+        cls.loc[valid & (excess_ret < bear_thr)] = 0
+        cls.loc[valid & (excess_ret >= bear_thr) & (excess_ret <= bull_thr)] = 1
+        cls.loc[valid & (excess_ret > bull_thr)] = 2
+
+        work[f"target_kse100_ret_{h}d_pct"] = kse_ret
+        work[f"target_excess_ret_{h}d_pct"] = excess_ret
+        work[f"target_excess_cls_{h}d"] = cls
+        work = work.drop(columns=["_end_dt"])
+
+    work = work.sort_values("_orig_idx").drop(columns=["_orig_idx", "_td", "_kse_start"]).reset_index(drop=True)
+    return work
 
 
 def build_track_a_technical_dataset(
@@ -352,6 +423,7 @@ def build_track_a_technical_dataset(
 def build_track_b_fundamental_dataset(
     ohlcv_v2: pd.DataFrame,
     fund_pit_v2: pd.DataFrame,
+    kse100_v2: Optional[pd.DataFrame] = None,
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     """Build strictly PIT Track B Fundamental-Only panel (zero technical indicators!).
 
@@ -372,6 +444,14 @@ def build_track_b_fundamental_dataset(
     ].copy()
     base["prediction_timestamp"] = base["available_from_timestamp"]
     base = attach_horizon_targets(base, horizons=[20, 60, 120])
+    if kse100_v2 is None:
+        kse_path = cfg.DATA_V2_DIR / "market_index_kse100_v2.parquet"
+        if not kse_path.exists():
+            kse_path = Path(__file__).resolve().parents[2] / "InvestOPak" / "backend" / "data" / "market_index_kse100_v2.parquet"
+        if kse_path.exists():
+            kse100_v2 = pd.read_parquet(kse_path)
+    if kse100_v2 is not None:
+        base = attach_kse100_excess_targets(base, kse100_v2, horizons=[20, 60, 120])
 
     # Prepare PIT fundamentals sorted strictly by available_from_timestamp (UTC)
     f = fund_pit_v2.copy()

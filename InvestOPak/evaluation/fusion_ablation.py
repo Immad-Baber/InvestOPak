@@ -11,8 +11,10 @@ WHY THIS DESIGN (for the viva)
   earlier data. Training stops 31 calendar days before the test year because a 20-trading-day
   label from late December would otherwise overlap the test period (label leakage).
 * class_weight="balanced": without it a model can score ~40% "accuracy" by always predicting
-  the biggest class (module 1's fundamental_only_v1 does exactly that: balanced accuracy 0.333).
-  Macro-F1 and balanced accuracy are therefore the headline metrics, not accuracy.
+  the biggest class. Macro-F1, balanced accuracy, MCC, and per-class recall are therefore the
+  headline metrics, not accuracy alone.
+* Explicit feature whitelist (#22) for fundamentals + 2022+ verified PIT cohort support (#21).
+* Exact target_end_date purging (#27): training stops strictly when target_end_date_20d < test_year.
 * Same model, same rows, same folds for every feature set, so differences come from the
   features alone. A feature set "helps" only if it wins in most years, not just on average.
 * Excluded from features: raw price levels (non-stationary), anything containing "target",
@@ -41,6 +43,18 @@ EXCLUDE_TECH = {
 }
 FUTURE_MARKERS = ("target", "fwd", "end_date", "future")
 
+# Explicit verified PIT fundamental feature whitelist (#22 — replaces fragile prefix globbing)
+FUNDAMENTAL_FEATURE_WHITELIST: List[str] = [
+    "fund_pe_ratio", "fund_earnings_yield_pct", "fund_roe_v2", "fund_roa_v2",
+    "fund_net_profit_margin_v2", "fund_operating_margin_v2", "fund_gross_margin_v2",
+    "fund_is_loss_making", "is_financial_sector",
+    "fund_debt_to_equity_v2", "fund_debt_to_assets_v2", "fund_equity_ratio_v2",
+    "fund_ocf_to_net_income_v2", "fund_ocf_to_liabilities_v2", "fund_fcf_to_revenue_v2",
+    "fund_revenue_growth_yoy", "fund_earnings_growth_yoy",
+    "fund_statement_age_days", "has_verified_pit_fundamental",
+]
+FUNDAMENTAL_VERIFIED_MIN_DATE = "2022-01-01"
+
 
 def _numeric_features(df: pd.DataFrame, prefix_ok, exclude=()) -> List[str]:
     cols = []
@@ -58,23 +72,27 @@ def load_panel(min_date: str) -> tuple:
     b = pd.read_parquet(DATA / "track_b_fundamental_panel.parquet")
     c = pd.read_parquet(DATA / "track_c_news_panel.parquet")
     tech = _numeric_features(a, lambda _c: True, EXCLUDE_TECH)
-    fund = _numeric_features(b, lambda col: col.startswith("fund_") or col.startswith("has_"))
+    fund = [col for col in FUNDAMENTAL_FEATURE_WHITELIST if col in b.columns]
     news = _numeric_features(c, lambda col: col.startswith("news_"))
-    base = a[KEYS + [TARGET, "target_clean_20d", "is_discontinuity_bar"] + tech]
-    df = (base.merge(b[KEYS + fund], on=KEYS, how="left")
+    end_cols = ["target_end_date_20d"] if "target_end_date_20d" in a.columns else []
+    base = a[KEYS + [TARGET, "target_clean_20d", "is_discontinuity_bar"] + end_cols + tech]
+    fund_merge_cols = [c for c in fund if c not in base.columns]
+    df = (base.merge(b[KEYS + fund_merge_cols], on=KEYS, how="left")
               .merge(c[KEYS + news], on=KEYS, how="left"))
     df["trading_date"] = pd.to_datetime(df["trading_date"])
+    if "target_end_date_20d" in df.columns:
+        df["target_end_date_20d"] = pd.to_datetime(df["target_end_date_20d"], errors="coerce")
     df = df[(df["trading_date"] >= min_date) & df[TARGET].notna()
             & df["target_clean_20d"].fillna(False).astype(bool) & ~df["is_discontinuity_bar"].fillna(False).astype(bool)]
     df[TARGET] = df[TARGET].astype(int)
-    for col in tech + fund + news:  # booleans/nullable ints -> float so missing values are NaN
+    for col in dict.fromkeys(tech + fund + news):  # booleans/nullable ints -> float so missing values are NaN
         df[col] = pd.to_numeric(df[col], errors="coerce").astype("float32")
     return df.reset_index(drop=True), {"technical": tech, "fundamental": fund, "news": news}
 
 
 def run(first_test_year: int, min_date: str, seed: int = 42, last_test_year: int = 9999) -> Dict:
     from sklearn.ensemble import HistGradientBoostingClassifier
-    from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
+    from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score, matthews_corrcoef
 
     df, groups = load_panel(min_date)
     sets = {
@@ -82,14 +100,27 @@ def run(first_test_year: int, min_date: str, seed: int = 42, last_test_year: int
         "technical+fundamental": groups["technical"] + groups["fundamental"],
         "technical+news": groups["technical"] + groups["news"],
         "technical+fundamental+news": groups["technical"] + groups["fundamental"] + groups["news"],
+        "fundamental_only": groups["fundamental"],
         "news_only": groups["news"],
     }
     years = sorted(y for y in df["trading_date"].dt.year.unique() if first_test_year <= y <= last_test_year)
-    out: Dict = {"rows": int(len(df)), "n_features": {k: len(v) for k, v in sets.items()},
+    out: Dict = {"rows": int(len(df)), "min_date": min_date,
+                 "fundamental_verified_pit_window_note": (
+                     "Verified PIT fundamental coverage >=82% begins 2022-01-01; pre-2022 folds have sparse fundamentals (#21)."
+                     if min_date < FUNDAMENTAL_VERIFIED_MIN_DATE else "Restricted to verified 2022+ PIT fundamental window (#21)."
+                 ),
+                 "n_features": {k: len(v) for k, v in sets.items()},
                  "class_share": df[TARGET].value_counts(normalize=True).round(4).sort_index().to_dict(),
                  "folds": []}
     for year in years:
-        train = df[df["trading_date"] < pd.Timestamp(year=year, month=1, day=1) - pd.Timedelta(days=31)]
+        year_start = pd.Timestamp(year=year, month=1, day=1)
+        if "target_end_date_20d" in df.columns and df["target_end_date_20d"].notna().any():
+            # Strict target-window purging (#27): every training label must resolve strictly before test year starts
+            train = df[(df["trading_date"] < year_start) & (df["target_end_date_20d"] < year_start)]
+            if not train.empty:
+                assert train["target_end_date_20d"].max() < year_start, "Train target window overlaps test year!"
+        else:
+            train = df[df["trading_date"] < year_start - pd.Timedelta(days=31)]
         test = df[df["trading_date"].dt.year == year]
         if len(train) < 5000 or len(test) < 500:
             continue
@@ -98,20 +129,31 @@ def run(first_test_year: int, min_date: str, seed: int = 42, last_test_year: int
         y = test[TARGET].to_numpy()
         fold["majority_class"] = {"accuracy": round(float((y == majority).mean()), 4),
                                   "macro_f1": round(float(f1_score(y, np.full_like(y, majority), average="macro")), 4),
-                                  "balanced_accuracy": 0.3333}
+                                  "balanced_accuracy": 0.3333,
+                                  "mcc": 0.0}
         for name, feats in sets.items():
             t0 = time.time()
             # Drop features with no variation in THIS fold's training data (e.g. news columns that
             # are all-empty in early years). Decided on training rows only, so no test information leaks.
             feats = [f for f in feats if train[f].nunique(dropna=True) > 1]
+            if not feats:
+                fold[name] = {"n_features_used": 0, "accuracy": 0.0, "macro_f1": 0.0,
+                              "balanced_accuracy": 0.0, "mcc": 0.0, "per_class_recall": {}, "fit_seconds": 0.0}
+                continue
             model = HistGradientBoostingClassifier(
                 max_iter=150, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=200,
                 l2_regularization=1.0, class_weight="balanced", random_state=seed)
             model.fit(train[feats], train[TARGET])
             pred = model.predict(test[feats])
+            per_rec = {
+                lbl: round(float((pred[y == idx] == idx).mean()), 4) if (y == idx).any() else 0.0
+                for idx, lbl in [(0, "BEARISH"), (1, "SIDEWAYS"), (2, "BULLISH")]
+            }
             fold[name] = {"n_features_used": len(feats), "accuracy": round(float(accuracy_score(y, pred)), 4),
                           "macro_f1": round(float(f1_score(y, pred, average="macro")), 4),
                           "balanced_accuracy": round(float(balanced_accuracy_score(y, pred)), 4),
+                          "mcc": round(float(matthews_corrcoef(y, pred)), 4),
+                          "per_class_recall": per_rec,
                           "fit_seconds": round(time.time() - t0, 1)}
         out["folds"].append(fold)
         print(f"{year}: " + " | ".join(f"{k} {fold[k]['macro_f1']:.3f}" for k in ["majority_class", *sets]), flush=True)
@@ -120,8 +162,10 @@ def run(first_test_year: int, min_date: str, seed: int = 42, last_test_year: int
     for name in ["majority_class", *sets]:
         vals = [f[name]["macro_f1"] for f in out["folds"]]
         bal = [f[name]["balanced_accuracy"] for f in out["folds"]]
+        mccs = [f[name].get("mcc", 0.0) for f in out["folds"]]
         summary[name] = {"mean_macro_f1": round(float(np.mean(vals)), 4), "std_macro_f1": round(float(np.std(vals)), 4),
-                         "mean_balanced_accuracy": round(float(np.mean(bal)), 4)}
+                         "mean_balanced_accuracy": round(float(np.mean(bal)), 4),
+                         "mean_mcc": round(float(np.mean(mccs)), 4)}
     for name in sets:
         if name == "technical":
             continue

@@ -19,7 +19,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -307,6 +307,288 @@ def _audit_and_recover_pdfs() -> Dict[str, Any]:
     }
 
 
+def sanitize_and_recompute_fundamentals_pit_v2(
+    df_in: pd.DataFrame,
+    sbp_csv_path: Optional[Path] = None,
+) -> Tuple[pd.DataFrame, Dict[str, Any]]:
+    """Clean upstream scraper corruption and recompute verified PIT ratios on fundamentals_pit_v2.
+
+    Fixes three concrete upstream bugs without introducing look-ahead bias:
+    1. Removes known scraper placeholder artifacts (12.121, 158.029) across statement fields.
+    2. Nulls corrupted kse100_fundamentals_annual rows where 2025 EPS leaked into both
+       revenue_pkr_millions and net_income_pkr_millions (revenue == net_income).
+    3. Nulls corrupted balance-sheet rows where Total Equity & Liabilities was mis-mapped
+       into total_liabilities_pkr_millions (total_assets == total_liabilities), which caused
+       433 false negative-equity flags and 89.6% missing ROE / D-E for non-financials.
+    4. Recovers authentic SBP audited annual figures from company_financials_clean.csv
+       (non-PSX SBP rows scaled from PKR Thousands -> PKR Millions) strictly on matching
+       (canonical_ticker, fiscal_year) for existing PIT-verified ANN filings.
+    5. Corrects verified 1000x PKR-Billions -> PKR-Millions scale shifts on quarterly balance
+       sheets against strictly prior audited filings, and causally carries forward prior
+       verified balance sheets (<= 400 days old, pub_prev < pub_curr) to P&L-only quarters.
+    6. Recomputes all v2 accounting ratios and strictly causal YoY/QoQ growths with scale guards.
+    """
+    df = df_in.copy()
+
+    # 1. Remove known placeholder artifacts (12.121, 158.029)
+    placeholder_cols = [
+        "revenue_pkr_millions",
+        "net_income_pkr_millions",
+        "total_assets_pkr_millions",
+        "total_liabilities_pkr_millions",
+        "operating_cash_flow_pkr_millions",
+        "total_debt_pkr_millions",
+        "gross_profit_pkr_millions",
+        "operating_profit_pkr_millions",
+        "free_cash_flow_pkr_millions",
+    ]
+    placeholder_cells_cleaned = 0
+    for col in placeholder_cols:
+        if col in df.columns:
+            s = pd.to_numeric(df[col], errors="coerce")
+            bad = ((s - 12.121).abs() < 0.05) | ((s - 158.029).abs() < 0.05)
+            placeholder_cells_cleaned += int(bad.sum())
+            df.loc[bad, col] = np.nan
+
+    # 2. Clean kse100_fundamentals_annual rows where revenue == net_income (leaked future EPS)
+    rev_raw = pd.to_numeric(df["revenue_pkr_millions"], errors="coerce")
+    ni_raw = pd.to_numeric(df["net_income_pkr_millions"], errors="coerce")
+    src = df.get("source_dataset", pd.Series("", index=df.index)).astype(str)
+    bad_rev_ni = (src == "kse100_fundamentals_annual") & rev_raw.notna() & ni_raw.notna() & ((rev_raw - ni_raw).abs() < 1e-3) & (rev_raw != 0)
+    df.loc[bad_rev_ni, ["revenue_pkr_millions", "net_income_pkr_millions"]] = np.nan
+
+    # 3. Clean total_assets == total_liabilities (Total Equity & Liabilities mis-mapped to liabilities)
+    a_raw = pd.to_numeric(df["total_assets_pkr_millions"], errors="coerce")
+    l_raw = pd.to_numeric(df["total_liabilities_pkr_millions"], errors="coerce")
+    bad_a_eq_l = a_raw.notna() & l_raw.notna() & ((a_raw - l_raw).abs() < 1e-3) & (a_raw >= 0)
+    df.loc[bad_a_eq_l, "total_liabilities_pkr_millions"] = np.nan
+    if "total_debt_pkr_millions" in df.columns:
+        df.loc[bad_a_eq_l, "total_debt_pkr_millions"] = np.nan
+    bad_ann_bs = bad_a_eq_l & (src == "kse100_fundamentals_annual")
+    df.loc[bad_ann_bs, "total_assets_pkr_millions"] = np.nan
+
+    # 4. Recover authentic SBP audited annual figures on exact (canonical_ticker, fiscal_year) for ANN filings
+    recovered_sbp_rows = 0
+    if sbp_csv_path is not None and sbp_csv_path.exists():
+        cf = pd.read_csv(sbp_csv_path)
+        cf["sym"] = cf["symbol"].astype(str).str.strip().str.upper()
+        cf["fy"] = pd.to_numeric(cf["fiscal_year"], errors="coerce")
+        cf_sbp = cf[~cf["sbp_organization"].astype(str).str.startswith("PSX-")].copy()
+        sbp_num_cols = [
+            "total_assets", "shareholders_equity", "non_current_liabilities",
+            "current_liabilities", "revenue_sales", "net_profit_after_tax",
+            "gross_profit", "operating_profit", "operating_cash_flow",
+        ]
+        for c in sbp_num_cols:
+            if c in cf_sbp.columns:
+                cf_sbp[c] = pd.to_numeric(cf_sbp[c], errors="coerce") / 1000.0
+        cf_sbp["total_liabilities_sbp"] = cf_sbp["non_current_liabilities"].fillna(0.0) + cf_sbp["current_liabilities"].fillna(0.0)
+        cf_sbp.loc[cf_sbp["non_current_liabilities"].isna() & cf_sbp["current_liabilities"].isna(), "total_liabilities_sbp"] = np.nan
+        m_liab_miss = cf_sbp["total_liabilities_sbp"].isna() & cf_sbp["total_assets"].notna() & cf_sbp["shareholders_equity"].notna()
+        cf_sbp.loc[m_liab_miss, "total_liabilities_sbp"] = cf_sbp.loc[m_liab_miss, "total_assets"] - cf_sbp.loc[m_liab_miss, "shareholders_equity"]
+        cf_sbp = cf_sbp.sort_values(["sym", "fy"]).drop_duplicates(subset=["sym", "fy"], keep="last")
+        sbp_lookup = cf_sbp.set_index(["sym", "fy"])
+
+        for idx, row in df.iterrows():
+            if str(row.get("periodicity", "")) != "ANN":
+                continue
+            sym = str(row.get("canonical_ticker", "")).strip().upper()
+            fy = pd.to_numeric(row.get("fiscal_year"), errors="coerce")
+            if pd.isna(fy) or (sym, fy) not in sbp_lookup.index:
+                continue
+            sbp = sbp_lookup.loc[(sym, fy)]
+            did = False
+            if pd.isna(row.get("total_assets_pkr_millions")) and pd.notna(sbp.get("total_assets")) and sbp["total_assets"] > 0:
+                df.at[idx, "total_assets_pkr_millions"] = float(sbp["total_assets"]); did = True
+            if pd.isna(row.get("total_liabilities_pkr_millions")) and pd.notna(sbp.get("total_liabilities_sbp")) and sbp["total_liabilities_sbp"] >= 0:
+                df.at[idx, "total_liabilities_pkr_millions"] = float(sbp["total_liabilities_sbp"]); did = True
+            if pd.isna(row.get("shareholders_equity_pkr_millions")) and pd.notna(sbp.get("shareholders_equity")):
+                df.at[idx, "shareholders_equity_pkr_millions"] = float(sbp["shareholders_equity"]); did = True
+            if pd.isna(row.get("revenue_pkr_millions")) and pd.notna(sbp.get("revenue_sales")) and sbp["revenue_sales"] > 0:
+                df.at[idx, "revenue_pkr_millions"] = float(sbp["revenue_sales"]); did = True
+            if pd.isna(row.get("net_income_pkr_millions")) and pd.notna(sbp.get("net_profit_after_tax")):
+                df.at[idx, "net_income_pkr_millions"] = float(sbp["net_profit_after_tax"]); did = True
+            if "gross_profit_pkr_millions" in df.columns and pd.isna(row.get("gross_profit_pkr_millions")) and pd.notna(sbp.get("gross_profit")):
+                df.at[idx, "gross_profit_pkr_millions"] = float(sbp["gross_profit"])
+            if "operating_profit_pkr_millions" in df.columns and pd.isna(row.get("operating_profit_pkr_millions")) and pd.notna(sbp.get("operating_profit")):
+                df.at[idx, "operating_profit_pkr_millions"] = float(sbp["operating_profit"])
+            ocf_cur = pd.to_numeric(row.get("operating_cash_flow_pkr_millions"), errors="coerce")
+            if (pd.isna(ocf_cur) or ocf_cur == 0.0) and pd.notna(sbp.get("operating_cash_flow")):
+                df.at[idx, "operating_cash_flow_pkr_millions"] = float(sbp["operating_cash_flow"])
+            if did:
+                recovered_sbp_rows += 1
+
+    # 5. Strictly chronological per-ticker unit-scale check (1000x Billions->Millions) & causal balance-sheet carry-forward
+    df["_pub_dt"] = pd.to_datetime(df["publication_date"], errors="coerce")
+    df["_pe_dt"] = pd.to_datetime(df["period_end_date"], errors="coerce")
+    df = df.sort_values(["canonical_ticker", "_pub_dt", "_pe_dt"]).reset_index(drop=True)
+
+    rescaled_billions = 0
+    causal_bs_carried = 0
+    for _tkr, g in df.groupby("canonical_ticker", sort=False):
+        last_bs = None
+        last_pub = None
+        for idx in g.index:
+            pub = df.at[idx, "_pub_dt"]
+            cur_a = pd.to_numeric(df.at[idx, "total_assets_pkr_millions"], errors="coerce")
+            cur_l = pd.to_numeric(df.at[idx, "total_liabilities_pkr_millions"], errors="coerce")
+            cur_eq = pd.to_numeric(df.at[idx, "shareholders_equity_pkr_millions"], errors="coerce")
+
+            # Detect verified 1000x Billions-vs-Millions shift on quarterly filings against prior audited assets
+            if last_bs is not None and pd.notna(cur_a) and cur_a > 0 and last_bs[0] > 2000.0:
+                ratio_1000 = (cur_a * 1000.0) / last_bs[0]
+                if 0.4 <= ratio_1000 <= 2.5 and cur_a < last_bs[0] * 0.01:
+                    cur_a = cur_a * 1000.0
+                    df.at[idx, "total_assets_pkr_millions"] = cur_a
+                    if pd.notna(cur_l) and cur_l >= 0:
+                        cur_l = cur_l * 1000.0
+                        df.at[idx, "total_liabilities_pkr_millions"] = cur_l
+                    if pd.notna(cur_eq):
+                        cur_eq = cur_eq * 1000.0
+                        df.at[idx, "shareholders_equity_pkr_millions"] = cur_eq
+                    rescaled_billions += 1
+
+            eff_eq = cur_eq if pd.notna(cur_eq) else (cur_a - cur_l if (pd.notna(cur_a) and pd.notna(cur_l) and cur_a > 0) else np.nan)
+            if pd.notna(cur_a) and pd.notna(cur_l) and pd.notna(eff_eq) and cur_a > 0 and abs(cur_a - cur_l) > 1e-3:
+                last_bs = (float(cur_a), float(cur_l), float(eff_eq))
+                last_pub = pub
+            elif last_bs is not None and pd.notna(pub) and pd.notna(last_pub) and (pub > last_pub) and ((pub - last_pub).days <= 400):
+                if pd.isna(cur_a):
+                    df.at[idx, "total_assets_pkr_millions"] = last_bs[0]
+                if pd.isna(cur_l):
+                    df.at[idx, "total_liabilities_pkr_millions"] = last_bs[1]
+                if pd.isna(cur_eq):
+                    df.at[idx, "shareholders_equity_pkr_millions"] = last_bs[2]
+                causal_bs_carried += 1
+
+    # 6. Recover shareholders' equity via exact accounting identity & recompute all v2 ratios with scale guards
+    assets = pd.to_numeric(df["total_assets_pkr_millions"], errors="coerce")
+    liab = pd.to_numeric(df["total_liabilities_pkr_millions"], errors="coerce")
+    eq_orig = pd.to_numeric(df["shareholders_equity_pkr_millions"], errors="coerce")
+    ni = pd.to_numeric(df["net_income_pkr_millions"], errors="coerce")
+    rev = pd.to_numeric(df["revenue_pkr_millions"], errors="coerce")
+    ocf = pd.to_numeric(df["operating_cash_flow_pkr_millions"], errors="coerce")
+    gp = pd.to_numeric(df.get("gross_profit_pkr_millions", pd.Series(np.nan, index=df.index)), errors="coerce")
+    op = pd.to_numeric(df.get("operating_profit_pkr_millions", pd.Series(np.nan, index=df.index)), errors="coerce")
+    fcf = pd.to_numeric(df.get("free_cash_flow_pkr_millions", pd.Series(np.nan, index=df.index)), errors="coerce")
+
+    can_recover_eq = eq_orig.isna() & assets.notna() & liab.notna() & (assets > 0)
+    eq_v2 = eq_orig.copy()
+    eq_v2.loc[can_recover_eq] = assets.loc[can_recover_eq] - liab.loc[can_recover_eq]
+    df["shareholders_equity_v2_pkr_millions"] = eq_v2
+    df["equity_recovery_provenance"] = np.where(
+        eq_orig.notna(),
+        "REPORTED_DIRECT_OR_SBP_OR_CAUSAL_BS",
+        np.where(can_recover_eq, "ACCOUNTING_IDENTITY_ASSETS_MINUS_LIABILITIES", "UNAVAILABLE"),
+    )
+    df["is_negative_equity_v2"] = (eq_v2 <= 0).where(eq_v2.notna(), np.nan)
+
+    roe_raw = pd.Series(np.where(eq_v2 > 0, ni / eq_v2, np.nan), index=df.index)
+    roa_raw = pd.Series(np.where(assets > 0, ni / assets, np.nan), index=df.index)
+    npm_raw = pd.Series(np.where(rev.abs() > 1e-6, ni / rev, np.nan), index=df.index)
+    opm_raw = pd.Series(np.where(rev.abs() > 1e-6, op / rev, np.nan), index=df.index)
+    gpm_raw = pd.Series(np.where(rev.abs() > 1e-6, gp / rev, np.nan), index=df.index)
+    dta_raw = pd.Series(np.where(assets > 0, liab / assets, np.nan), index=df.index)
+    dte_raw = pd.Series(np.where(eq_v2 > 0, liab / eq_v2, np.nan), index=df.index)
+    eqr_raw = pd.Series(np.where(assets > 0, eq_v2 / assets, np.nan), index=df.index)
+    ocf_l_raw = pd.Series(np.where(liab > 0, ocf / liab, np.nan), index=df.index)
+    ocf_ni_raw = pd.Series(np.where(ni.abs() > 1e-6, ocf / ni, np.nan), index=df.index)
+    fcf_r_raw = pd.Series(np.where(rev.abs() > 1e-6, fcf / rev, np.nan), index=df.index)
+
+    # Guard impossible mixed-unit ratio explosions (e.g. PKR Thousands P&L vs PKR Millions Assets)
+    df["roe_v2"] = roe_raw.where(roe_raw.abs() <= 10.0, np.nan)
+    df["roa_v2"] = roa_raw.where(roa_raw.abs() <= 5.0, np.nan)
+    df["net_profit_margin_v2"] = npm_raw.where(npm_raw.abs() <= 5.0, np.nan)
+    df["operating_margin_v2"] = opm_raw.where(opm_raw.abs() <= 5.0, np.nan)
+    df["gross_margin_v2"] = gpm_raw.where(gpm_raw.abs() <= 5.0, np.nan)
+    df["debt_to_assets_v2"] = dta_raw.where((dta_raw >= 0.0) & (dta_raw <= 2.0), np.nan)
+    df["debt_to_equity_v2"] = dte_raw.where((dte_raw >= 0.0) & (dte_raw <= 50.0), np.nan)
+    df["equity_ratio_v2"] = eqr_raw.where((eqr_raw >= -1.0) & (eqr_raw <= 1.0), np.nan)
+    df["ocf_to_liabilities_v2"] = ocf_l_raw.where(ocf_l_raw.abs() <= 20.0, np.nan)
+    df["ocf_to_net_income_v2"] = ocf_ni_raw.where(ocf_ni_raw.abs() <= 50.0, np.nan)
+    df["fcf_to_revenue_v2"] = fcf_r_raw.where(fcf_r_raw.abs() <= 5.0, np.nan)
+
+    # 7. Recompute strictly causal YoY & sequential growth within (canonical_ticker, periodicity)
+    df = df.sort_values(["canonical_ticker", "periodicity", "_pub_dt", "_pe_dt"]).reset_index(drop=True)
+    rev_growth = np.full(len(df), np.nan)
+    earn_growth = np.full(len(df), np.nan)
+    eps_growth = np.full(len(df), np.nan)
+    asset_growth = np.full(len(df), np.nan)
+    ocf_growth = np.full(len(df), np.nan)
+    ni_qoq = np.full(len(df), np.nan)
+    filing_seq_count = np.zeros(len(df), dtype=float)
+
+    for (_tkr, _per), g in df.groupby(["canonical_ticker", "periodicity"], sort=False):
+        idxs = g.index.to_numpy()
+        pe_dates = g["_pe_dt"].to_numpy()
+        pub_dates = g["_pub_dt"].to_numpy()
+        rev_arr = pd.to_numeric(g["revenue_pkr_millions"], errors="coerce").to_numpy()
+        ni_arr = pd.to_numeric(g["net_income_pkr_millions"], errors="coerce").to_numpy()
+        eps_arr = pd.to_numeric(g["eps"], errors="coerce").to_numpy()
+        ass_arr = pd.to_numeric(g["total_assets_pkr_millions"], errors="coerce").to_numpy()
+        ocf_arr = pd.to_numeric(g["operating_cash_flow_pkr_millions"], errors="coerce").to_numpy()
+
+        for pos_i in range(len(idxs)):
+            cur_idx = idxs[pos_i]
+            filing_seq_count[cur_idx] = float(pos_i + 1)
+            if pos_i > 0 and pub_dates[pos_i - 1] < pub_dates[pos_i]:
+                prev_ni = ni_arr[pos_i - 1]
+                if np.isfinite(ni_arr[pos_i]) and np.isfinite(prev_ni) and abs(prev_ni) > 1e-6:
+                    val = (ni_arr[pos_i] - prev_ni) / abs(prev_ni)
+                    if abs(val) <= 20.0:
+                        ni_qoq[cur_idx] = val
+            for pos_j in range(pos_i - 1, -1, -1):
+                if pub_dates[pos_j] >= pub_dates[pos_i]:
+                    continue
+                delta_d = (pe_dates[pos_i] - pe_dates[pos_j]) / np.timedelta64(1, "D")
+                if 320 <= delta_d <= 410:
+                    if np.isfinite(rev_arr[pos_i]) and np.isfinite(rev_arr[pos_j]) and rev_arr[pos_j] > 1e-6:
+                        val = (rev_arr[pos_i] - rev_arr[pos_j]) / rev_arr[pos_j]
+                        if abs(val) <= 20.0:
+                            rev_growth[cur_idx] = val
+                    if np.isfinite(ni_arr[pos_i]) and np.isfinite(ni_arr[pos_j]) and abs(ni_arr[pos_j]) > 1e-6:
+                        val = (ni_arr[pos_i] - ni_arr[pos_j]) / abs(ni_arr[pos_j])
+                        if abs(val) <= 20.0:
+                            earn_growth[cur_idx] = val
+                    if np.isfinite(eps_arr[pos_i]) and np.isfinite(eps_arr[pos_j]) and abs(eps_arr[pos_j]) > 1e-6:
+                        val = (eps_arr[pos_i] - eps_arr[pos_j]) / abs(eps_arr[pos_j])
+                        if abs(val) <= 20.0:
+                            eps_growth[cur_idx] = val
+                    if np.isfinite(ass_arr[pos_i]) and np.isfinite(ass_arr[pos_j]) and ass_arr[pos_j] > 1e-6:
+                        val = (ass_arr[pos_i] - ass_arr[pos_j]) / ass_arr[pos_j]
+                        if abs(val) <= 20.0:
+                            asset_growth[cur_idx] = val
+                    if np.isfinite(ocf_arr[pos_i]) and np.isfinite(ocf_arr[pos_j]) and abs(ocf_arr[pos_j]) > 1e-6:
+                        val = (ocf_arr[pos_i] - ocf_arr[pos_j]) / abs(ocf_arr[pos_j])
+                        if abs(val) <= 20.0:
+                            ocf_growth[cur_idx] = val
+                    break
+
+    # Preserve existing verified YoY growth only when recomputed is NaN AND current rev/ni wasn't corrupted
+    orig_rg = pd.to_numeric(df.get("revenue_growth_yoy", pd.Series(np.nan, index=df.index)), errors="coerce")
+    orig_eg = pd.to_numeric(df.get("earnings_growth_yoy", pd.Series(np.nan, index=df.index)), errors="coerce")
+    df["revenue_growth_yoy"] = np.where(np.isfinite(rev_growth), rev_growth, np.where(df["revenue_pkr_millions"].notna(), orig_rg.where(orig_rg.abs() <= 20.0, np.nan), np.nan))
+    df["earnings_growth_yoy"] = np.where(np.isfinite(earn_growth), earn_growth, np.where(df["net_income_pkr_millions"].notna(), orig_eg.where(orig_eg.abs() <= 20.0, np.nan), np.nan))
+    df["eps_growth_yoy_v2"] = eps_growth
+    df["asset_growth_yoy_v2"] = asset_growth
+    df["ocf_growth_yoy_v2"] = ocf_growth
+    df["net_income_seq_growth_v2"] = ni_qoq
+    df["company_verified_filing_count"] = filing_seq_count
+
+    df = df.drop(columns=["_pub_dt", "_pe_dt"])
+    summary = {
+        "placeholder_cells_cleaned": placeholder_cells_cleaned,
+        "leaked_rev_eq_ni_rows_cleaned": int(bad_rev_ni.sum()),
+        "assets_eq_liab_rows_cleaned": int(bad_a_eq_l.sum()),
+        "sbp_annual_rows_recovered": recovered_sbp_rows,
+        "quarterly_billions_rescaled": rescaled_billions,
+        "causal_bs_carried_forward": causal_bs_carried,
+        "equity_recovered_via_identity": int(can_recover_eq.sum()),
+        "negative_equity_v2_count": int((df["is_negative_equity_v2"] == True).sum()),
+    }
+    return df, summary
+
+
 def remediate_fundamentals_and_pdfs() -> tuple[pd.DataFrame, Dict[str, Any]]:
     """Produce versioned v2.0.0 PIT-verified fundamentals with accounting-identity equity recovery + PDF audit."""
     m0_art = cfg.MODULE0_ART
@@ -349,94 +631,8 @@ def remediate_fundamentals_and_pdfs() -> tuple[pd.DataFrame, Dict[str, Any]]:
         "operating_margin": round(float(df["operating_profit_pkr_millions"].isna().mean() * 100.0), 2) if "operating_profit_pkr_millions" in df.columns else 100.0,
     }
 
-    # 3. Recover shareholders' equity strictly via exact accounting identity: Equity = Total Assets - Total Liabilities
-    # ONLY where both verified PIT components are present & Total Assets > 0 (ZERO fabricated values!)
-    assets = pd.to_numeric(df["total_assets_pkr_millions"], errors="coerce")
-    liab = pd.to_numeric(df["total_liabilities_pkr_millions"], errors="coerce")
-    eq_orig = pd.to_numeric(df["shareholders_equity_pkr_millions"], errors="coerce")
-    ni = pd.to_numeric(df["net_income_pkr_millions"], errors="coerce")
-    rev = pd.to_numeric(df["revenue_pkr_millions"], errors="coerce")
-    ocf = pd.to_numeric(df["operating_cash_flow_pkr_millions"], errors="coerce")
-    gp = pd.to_numeric(df.get("gross_profit_pkr_millions", pd.Series(np.nan, index=df.index)), errors="coerce")
-    op = pd.to_numeric(df.get("operating_profit_pkr_millions", pd.Series(np.nan, index=df.index)), errors="coerce")
-    fcf = pd.to_numeric(df.get("free_cash_flow_pkr_millions", pd.Series(np.nan, index=df.index)), errors="coerce")
-
-    can_recover_eq = eq_orig.isna() & assets.notna() & liab.notna() & (assets > 0)
-    eq_v2 = eq_orig.copy()
-    eq_v2.loc[can_recover_eq] = assets.loc[can_recover_eq] - liab.loc[can_recover_eq]
-    df["shareholders_equity_v2_pkr_millions"] = eq_v2
-    df["equity_recovery_provenance"] = np.where(
-        eq_orig.notna(),
-        "REPORTED_DIRECT",
-        np.where(can_recover_eq, "ACCOUNTING_IDENTITY_ASSETS_MINUS_LIABILITIES", "UNAVAILABLE"),
-    )
-    df["is_negative_equity_v2"] = (eq_v2 <= 0).where(eq_v2.notna(), np.nan)
-
-    # 4. Recompute verified accounting ratios ONLY when all components are valid & denominator > 0
-    df["roe_v2"] = np.where(eq_v2 > 0, ni / eq_v2, np.nan)
-    df["roa_v2"] = np.where(assets > 0, ni / assets, np.nan)
-    df["net_profit_margin_v2"] = np.where(rev.abs() > 1e-6, ni / rev, np.nan)
-    df["operating_margin_v2"] = np.where(rev.abs() > 1e-6, op / rev, np.nan)
-    df["gross_margin_v2"] = np.where(rev.abs() > 1e-6, gp / rev, np.nan)
-    df["debt_to_assets_v2"] = np.where(assets > 0, liab / assets, np.nan)
-    df["debt_to_equity_v2"] = np.where(eq_v2 > 0, liab / eq_v2, np.nan)
-    df["equity_ratio_v2"] = np.where(assets > 0, eq_v2 / assets, np.nan)
-    df["ocf_to_liabilities_v2"] = np.where(liab > 0, ocf / liab, np.nan)
-    df["ocf_to_net_income_v2"] = np.where(ni.abs() > 1e-6, ocf / ni, np.nan)
-    df["fcf_to_revenue_v2"] = np.where(rev.abs() > 1e-6, fcf / rev, np.nan)
-
-    # 5. Strictly causal growth features computed chronologically within (canonical_ticker, periodicity)
-    df["_pub_dt"] = pd.to_datetime(df["publication_date"], errors="coerce")
-    df["_pe_dt"] = pd.to_datetime(df["period_end_date"], errors="coerce")
-    df = df.sort_values(["canonical_ticker", "periodicity", "_pub_dt", "_pe_dt"]).reset_index(drop=True)
-
-    # Compute YoY / prior-period growth ONLY from strictly earlier verified filings (pub_dt_prev < pub_dt_curr)
-    eps_growth = np.full(len(df), np.nan)
-    asset_growth = np.full(len(df), np.nan)
-    ocf_growth = np.full(len(df), np.nan)
-    ni_qoq = np.full(len(df), np.nan)
-    filing_seq_count = np.zeros(len(df), dtype=float)
-
-    for (tkr, per), g in df.groupby(["canonical_ticker", "periodicity"], sort=False):
-        idxs = g.index.to_numpy()
-        pe_dates = g["_pe_dt"].to_numpy()
-        pub_dates = g["_pub_dt"].to_numpy()
-        eps_arr = pd.to_numeric(g["eps"], errors="coerce").to_numpy()
-        ass_arr = pd.to_numeric(g["total_assets_pkr_millions"], errors="coerce").to_numpy()
-        ocf_arr = pd.to_numeric(g["operating_cash_flow_pkr_millions"], errors="coerce").to_numpy()
-        ni_arr = pd.to_numeric(g["net_income_pkr_millions"], errors="coerce").to_numpy()
-
-        for pos_i in range(len(idxs)):
-            cur_idx = idxs[pos_i]
-            filing_seq_count[cur_idx] = float(pos_i + 1)
-            # Immediate prior verified filing (for QoQ / sequential change)
-            if pos_i > 0 and pub_dates[pos_i - 1] < pub_dates[pos_i]:
-                prev_ni = ni_arr[pos_i - 1]
-                if np.isfinite(ni_arr[pos_i]) and np.isfinite(prev_ni) and abs(prev_ni) > 1e-6:
-                    ni_qoq[cur_idx] = (ni_arr[pos_i] - prev_ni) / abs(prev_ni)
-            # YoY match: strictly prior filing with period_end ~330..400 days earlier
-            for pos_j in range(pos_i - 1, -1, -1):
-                if pub_dates[pos_j] >= pub_dates[pos_i]:
-                    continue
-                delta_d = (pe_dates[pos_i] - pe_dates[pos_j]) / np.timedelta64(1, "D")
-                if 320 <= delta_d <= 410:
-                    if np.isfinite(eps_arr[pos_i]) and np.isfinite(eps_arr[pos_j]) and abs(eps_arr[pos_j]) > 1e-6:
-                        eps_growth[cur_idx] = (eps_arr[pos_i] - eps_arr[pos_j]) / abs(eps_arr[pos_j])
-                    if np.isfinite(ass_arr[pos_i]) and np.isfinite(ass_arr[pos_j]) and ass_arr[pos_j] > 1e-6:
-                        asset_growth[cur_idx] = (ass_arr[pos_i] - ass_arr[pos_j]) / ass_arr[pos_j]
-                    if np.isfinite(ocf_arr[pos_i]) and np.isfinite(ocf_arr[pos_j]) and abs(ocf_arr[pos_j]) > 1e-6:
-                        ocf_growth[cur_idx] = (ocf_arr[pos_i] - ocf_arr[pos_j]) / abs(ocf_arr[pos_j])
-                    break
-
-    df["eps_growth_yoy_v2"] = eps_growth
-    df["asset_growth_yoy_v2"] = asset_growth
-    df["ocf_growth_yoy_v2"] = ocf_growth
-    df["net_income_seq_growth_v2"] = ni_qoq
-    df["company_verified_filing_count"] = filing_seq_count
-
-    # Strict conservative PIT timestamp: if publication_date is date-only, keep Module 0's verified available_from_timestamp
-    # (already gated to 15:30 PKT on verified announcement date or next trading session)
-    df = df.drop(columns=["_pub_dt", "_pe_dt"])
+    sbp_csv = Path(__file__).resolve().parents[2] / "InvestOPak" / "backend" / "data" / "company_financials_clean.csv"
+    df, san_summary = sanitize_and_recompute_fundamentals_pit_v2(df, sbp_csv_path=sbp_csv)
     df.to_parquet(cfg.DATA_V2_DIR / "fundamentals_pit_v2.parquet", index=False)
 
     after_missing = {
@@ -452,7 +648,8 @@ def remediate_fundamentals_and_pdfs() -> tuple[pd.DataFrame, Dict[str, Any]]:
     audit = {
         "unique_verified_pit_filings": int(len(df)),
         "unique_canonical_tickers": int(df["canonical_ticker"].nunique()),
-        "equity_recovered_via_accounting_identity_count": int(can_recover_eq.sum()),
+        "sanitization_summary": san_summary,
+        "equity_recovered_via_accounting_identity_count": san_summary["equity_recovered_via_identity"],
         "missingness_before_v2_pct": before_missing,
         "missingness_after_v2_pct": after_missing,
         "pdf_recovery_audit": pdf_audit,

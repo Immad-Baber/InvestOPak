@@ -262,7 +262,7 @@ def _get_local_parquet_pit_statements(sym: str, canonical_sym: str, as_of_dt: da
             ni = float(r["net_income"])
             eps = float(r["eps"])
             shares_m = round(abs(ni) / abs(eps), 2) if eps != 0 else 500.0
-            results.append({
+            results.append((pub_dt, {
                 "symbol": sym,
                 "period_end": str(r["period_end"])[:10],
                 "published_at": pub_str,
@@ -279,8 +279,9 @@ def _get_local_parquet_pit_statements(sym: str, canonical_sym: str, as_of_dt: da
                     "net_equity": float(r["total_assets"]) - float(r["total_liabilities"]),
                     "sector": str(r.get("sector", "")),
                 }
-            })
-    return results
+            }))
+    results.sort(key=lambda item: item[0])
+    return [item[1] for item in results]
 
 
 def get_point_in_time_statements(
@@ -375,7 +376,12 @@ def get_point_in_time_statements(
         except Exception as exc:
             logger.debug("Database query error for fundamentals, falling back to local dataset: %s", exc)
 
-    # 2. Curated Benchmark Dataset (Authentic historical board announcements)
+    # 2. Local PIT Parquet dataset first (authentic scraped/SBP statements across 184 PSX stocks)
+    local_stmts = _get_local_parquet_pit_statements(sym, canonical_sym, as_of_dt)
+    if local_stmts:
+        return local_stmts
+
+    # 2.5 Curated Benchmark fallback (only when both PostgreSQL and local Parquet lack coverage)
     target_sym = sym if sym in BENCHMARK_FUNDAMENTALS else (canonical_sym if canonical_sym in BENCHMARK_FUNDAMENTALS else None)
     if target_sym:
         valid_stmts = []
@@ -403,11 +409,6 @@ def get_point_in_time_statements(
                 valid_stmts.append(stmt)
         if valid_stmts:
             return valid_stmts
-
-    # 2.5 Local Parquet fallback (guarantees offline support for all 154 stocks)
-    local_stmts = _get_local_parquet_pit_statements(sym, canonical_sym, as_of_dt)
-    if local_stmts:
-        return local_stmts
 
     # 3. If synthetic is NOT explicitly allowed, return empty list (Authentic isolation!)
     if not allow_synthetic:
