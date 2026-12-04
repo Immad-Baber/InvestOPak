@@ -65,8 +65,12 @@ PRODUCTION_MODEL_FILE = MODEL_CACHE_DIR / "investopak_production_models.pkl"
 DEFAULT_UNIVERSE = ["OGDC", "SYS", "MCB", "ENGRO"]
 
 
-def get_eligible_psx_universe(min_bars: int = 252) -> Tuple[List[str], Dict[str, str]]:
-    """Return all eligible PSX stock tickers (>= min_bars valid OHLCV sessions) and excluded reasons."""
+def get_eligible_psx_universe(min_bars: int = 252, use_postgres: bool = False) -> Tuple[List[str], Dict[str, str]]:
+    """Return all eligible PSX stock tickers (>= min_bars valid OHLCV sessions) and excluded reasons.
+
+    Defaults to `use_postgres=False` so offline training and evaluation always read the
+    versioned canonical CSV repository snapshot deterministically across environments.
+    """
     from .data_loader import list_tickers, load_stock
 
     stocks_dir = Path(__file__).resolve().parent / "data" / "stocks"
@@ -86,7 +90,7 @@ def get_eligible_psx_universe(min_bars: int = 252) -> Tuple[List[str], Dict[str,
             excluded[su] = "benchmark_index_or_archive_excluded"
             continue
         try:
-            df = load_stock(su)
+            df = load_stock(su, use_postgres=use_postgres)
             if df is None or len(df) < min_bars:
                 excluded[su] = f"insufficient_history (<{min_bars}_bars: {0 if df is None else len(df)})"
             else:
@@ -446,23 +450,44 @@ def compute_model_feature_importance(
 _PRODUCTION_BUNDLE: Optional[Dict[str, Any]] = None
 
 
+def compute_canonical_dataset_sha256(symbols: List[str]) -> str:
+    """Compute a deterministic SHA-256 fingerprint of the canonical CSV + PIT fundamental inputs."""
+    import hashlib
+    data_root = Path(__file__).resolve().parent / "data"
+    stocks_dir = data_root / "stocks"
+    h = hashlib.sha256()
+    for sym in sorted(symbols):
+        p = stocks_dir / f"{sym}.csv"
+        if p.is_file():
+            h.update(p.name.encode("utf-8"))
+            h.update(hashlib.sha256(p.read_bytes()).digest())
+    pit_p = data_root / "fundamentals_pit_v2.parquet"
+    if pit_p.is_file():
+        h.update(pit_p.name.encode("utf-8"))
+        h.update(hashlib.sha256(pit_p.read_bytes()).digest())
+    return h.hexdigest()
+
+
 def train_production_models(
     symbols: Optional[List[str]] = None,
     experiment: str = "C",
-    save_to_disk: bool = True
+    save_to_disk: bool = True,
+    use_postgres: bool = False
 ) -> Dict[str, Any]:
-    """Train production Classifier and Regressor on full eligible PSX universe history."""
+    """Train final deployment Classifier & Regressor on the canonical PSX universe history."""
     global _PRODUCTION_BUNDLE
     excluded_info: Dict[str, str] = {}
     if symbols is None:
-        syms, excluded_info = get_eligible_psx_universe(min_bars=252)
+        syms, excluded_info = get_eligible_psx_universe(min_bars=252, use_postgres=use_postgres)
         if not syms:
             syms = DEFAULT_UNIVERSE
     else:
         syms = symbols
-    logger.info("Training production models on %d stocks", len(syms))
+    logger.info("Training production models on %d stocks (use_postgres=%s)", len(syms), use_postgres)
 
-    df_uni = build_universe_dataset(syms, horizon=20, allow_synthetic=False, require_fundamentals=False)
+    df_uni = build_universe_dataset(
+        syms, horizon=20, allow_synthetic=False, require_fundamentals=False, use_postgres=use_postgres
+    )
     X, y_ret, y_dir, feature_cols = get_experiment_data(df_uni, experiment=experiment)
 
     # Guard against all-NaN feature columns if any stock lacks fundamentals
@@ -475,9 +500,13 @@ def train_production_models(
     reg = create_regressor(random_state=42)
     reg.fit(X, y_ret)
 
+    dataset_sha256 = compute_canonical_dataset_sha256(syms)
     bundle = {
         "trained_at": datetime.datetime.now().isoformat(),
         "experiment": experiment,
+        "canonical_dataset_source": "InvestOPak/backend/data/stocks/*.csv + fundamentals_pit_v2.parquet",
+        "dataset_sha256": dataset_sha256,
+        "use_postgres": use_postgres,
         "symbols": syms,
         "eligible_stock_count": len(syms),
         "excluded_tickers": excluded_info,

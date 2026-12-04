@@ -97,7 +97,8 @@ def build_stock_dataset(
     threshold: float = 3.0,
     allow_synthetic: bool = False,
     require_fundamentals: bool = True,
-    include_scores: bool = False
+    include_scores: bool = False,
+    use_postgres: bool = True
 ) -> pd.DataFrame:
     """Build a unified point-in-time feature dataset for a single PSX stock.
 
@@ -131,7 +132,7 @@ def build_stock_dataset(
 
     # 1. Load Price & Volume History
     if df is None:
-        df_price = load_stock(sym)
+        df_price = load_stock(sym, use_postgres=use_postgres)
     else:
         df_price = df.copy()
 
@@ -315,7 +316,8 @@ def build_universe_dataset(
     threshold: float = 3.0,
     allow_synthetic: bool = False,
     require_fundamentals: bool = True,
-    include_scores: bool = False
+    include_scores: bool = False,
+    use_postgres: bool = True
 ) -> pd.DataFrame:
     """Build a unified panel dataset across multiple PSX symbols.
 
@@ -349,7 +351,8 @@ def build_universe_dataset(
                 threshold=threshold,
                 allow_synthetic=allow_synthetic,
                 require_fundamentals=require_fundamentals,
-                include_scores=include_scores
+                include_scores=include_scores,
+                use_postgres=use_postgres
             )
             if not df_sym.empty:
                 frames.append(df_sym)

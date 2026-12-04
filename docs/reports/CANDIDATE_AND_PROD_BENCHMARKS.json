@@ -64,8 +64,11 @@
     }
   },
   "production_full_universe_oos": {
-    "eligible_stocks_count": 481,
-    "excluded_stocks_count": 57,
+    "canonical_dataset_source": "InvestOPak/backend/data/stocks/*.csv + fundamentals_pit_v2.parquet",
+    "dataset_sha256": "ff93b9917df3203c38b8f1888e51d1b2f88523fcf430a7ab61eb1985fd9825dd",
+    "deployment_total_samples": 1159401,
+    "eligible_stocks_count": 508,
+    "excluded_stocks_count": 30,
     "excluded_stocks": {
       "KSE100_INDEX_HISTORY_2002_2026": "non_stock_archive_or_index_excluded",
       "PSX_2002_FULL_DATA": "non_stock_archive_or_index_excluded",
@@ -94,117 +97,90 @@
       "PSX_2025_FULL_DATA": "non_stock_archive_or_index_excluded",
       "PSX_2026_FULL_DATA": "non_stock_archive_or_index_excluded",
       "SARMAAYA_ALL_HISTORICAL_DATA": "non_stock_archive_or_index_excluded",
-      "BLUEX": "insufficient_history (<252_bars: 4)",
-      "GCWL": "insufficient_history (<252_bars: 88)",
-      "GCWLPRS": "insufficient_history (<252_bars: 2)",
-      "GDL": "insufficient_history (<252_bars: 4)",
-      "GEMBCEM": "insufficient_history (<252_bars: 142)",
-      "GEMMEL": "insufficient_history (<252_bars: 138)",
-      "GEMNETS": "insufficient_history (<252_bars: 59)",
-      "GEMPACRA": "insufficient_history (<252_bars: 41)",
-      "IDEAL": "insufficient_history (<252_bars: 4)",
-      "IREIT": "insufficient_history (<252_bars: 4)",
-      "JSRR": "insufficient_history (<252_bars: 4)",
-      "JVDCPS": "insufficient_history (<252_bars: 89)",
       "KSE100": "benchmark_index_or_archive_excluded",
-      "MUGHALC": "insufficient_history (<252_bars: 54)",
-      "NATM": "insufficient_history (<252_bars: 65)",
-      "NNAR": "insufficient_history (<252_bars: 4)",
-      "PAKQATAR": "insufficient_history (<252_bars: 4)",
-      "PQGTL": "insufficient_history (<252_bars: 4)",
       "PSX": "benchmark_index_or_archive_excluded",
-      "QTECH": "insufficient_history (<252_bars: 4)",
-      "SARMAAYA": "load_error: KeyError",
-      "SELECT": "insufficient_history (<252_bars: 4)",
-      "SLM": "insufficient_history (<252_bars: 4)",
-      "SOYASUP": "insufficient_history (<252_bars: 4)",
-      "SPAC2": "insufficient_history (<252_bars: 4)",
-      "SPSL": "insufficient_history (<252_bars: 4)",
-      "SRR": "insufficient_history (<252_bars: 4)",
-      "TISL": "insufficient_history (<252_bars: 4)",
-      "WAHDAT": "insufficient_history (<252_bars: 4)",
-      "ZUMA": "insufficient_history (<252_bars: 4)"
+      "SARMAAYA": "load_error: KeyError"
     },
-    "latest_dataset_date": "2026-11-03",
+    "latest_dataset_date": "2026-11-02",
     "train_period": "2000-08-15 to 2024-06-28",
-    "eval_period": "2025-01-01 to 2026-11-03",
-    "n_train": 496083,
-    "n_eval": 191340,
+    "eval_period": "2025-01-01 to 2026-11-02",
+    "n_train": 867501,
+    "n_eval": 227976,
     "features_used": 65,
-    "accuracy": 0.3881,
-    "balanced_accuracy": 0.3803,
-    "macro_f1": 0.3633,
-    "log_loss": 1.0891,
-    "reg_mae_pct": 13.66,
-    "reg_rmse_pct": 29.45,
-    "reg_r2": -0.0279,
-    "reg_sign_accuracy": 0.4941,
+    "accuracy": 0.3849,
+    "balanced_accuracy": 0.3758,
+    "macro_f1": 0.3579,
+    "log_loss": 1.097,
+    "reg_mae_pct": 12.13,
+    "reg_rmse_pct": 23.55,
+    "reg_r2": -0.068,
+    "reg_sign_accuracy": 0.4995,
     "reg_eval_quantiles_pct": {
       "0.0": -99.87,
-      "0.01": -44.1,
-      "0.05": -21.23,
-      "0.5": -0.15,
-      "0.95": 35.11,
-      "0.99": 96.3,
-      "1.0": 1207.72
+      "0.01": -32.2,
+      "0.05": -18.19,
+      "0.5": 0.08,
+      "0.95": 31.16,
+      "0.99": 84.19,
+      "1.0": 665.99
     },
     "reg_naive_baselines": {
       "zero": {
         "const_pct": 0.0,
-        "mae_pct": 13.33,
-        "rmse_pct": 29.24
+        "mae_pct": 11.75,
+        "rmse_pct": 23.01
       },
       "train_mean": {
-        "const_pct": 1.96,
-        "mae_pct": 13.51,
-        "rmse_pct": 29.08
+        "const_pct": 1.65,
+        "mae_pct": 11.85,
+        "rmse_pct": 22.84
       },
       "train_median": {
-        "const_pct": -0.06,
-        "mae_pct": 13.33,
-        "rmse_pct": 29.25
+        "const_pct": 0.09,
+        "mae_pct": 11.75,
+        "rmse_pct": 23.0
       }
     },
     "reg_top5_abs_errors": [
       {
-        "symbol": "BML",
-        "date": "2025-07-23",
-        "close": 4.79,
-        "target_ret_pct": 1207.72,
-        "pred_ret_pct": 1.25,
-        "abs_err_pct": 1206.48
+        "symbol": "ICIBL",
+        "date": "2025-05-30",
+        "close": 1.47,
+        "target_ret_pct": 665.99,
+        "pred_ret_pct": 2.27,
+        "abs_err_pct": 663.71
       },
       {
-        "symbol": "BML",
-        "date": "2025-07-21",
-        "close": 4.81,
-        "target_ret_pct": 1201.46,
-        "pred_ret_pct": 1.18,
-        "abs_err_pct": 1200.27
+        "symbol": "ICIBL",
+        "date": "2025-05-27",
+        "close": 1.55,
+        "target_ret_pct": 597.42,
+        "pred_ret_pct": 1.89,
+        "abs_err_pct": 595.53
       },
       {
-        "symbol": "BML",
-        "date": "2025-07-22",
-        "close": 4.84,
-        "target_ret_pct": 1196.07,
-        "pred_ret_pct": 1.25,
-        "abs_err_pct": 1194.83
+        "symbol": "ASTM",
+        "date": "2026-07-24",
+        "close": 23.84,
+        "target_ret_pct": 572.57,
+        "pred_ret_pct": 0.87,
+        "abs_err_pct": 571.7
       },
       {
-        "symbol": "BML",
-        "date": "2025-07-24",
-        "close": 4.9,
-        "target_ret_pct": 1188.37,
-        "pred_ret_pct": 1.12,
-        "abs_err_pct": 1187.25
+        "symbol": "KHYT",
+        "date": "2025-05-05",
+        "close": 501.94,
+        "target_ret_pct": 572.74,
+        "pred_ret_pct": 1.61,
+        "abs_err_pct": 571.13
       },
       {
-        "symbol": "BML",
-        "date": "2025-07-18",
-        "close": 4.81,
-        "target_ret_pct": 1174.43,
-        "pred_ret_pct": 1.18,
-        "abs_err_pct": 1173.25
+        "symbol": "KPUS",
+        "date": "2026-03-19",
+        "close": 125.93,
+        "target_ret_pct": 568.92,
+        "pred_ret_pct": 4.71,
+        "abs_err_pct": 564.21
       }
     ]
   }

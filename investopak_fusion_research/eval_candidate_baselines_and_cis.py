@@ -28,7 +28,12 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "InvestOPak"))
 
 from investopak_fusion_research.train_purged_v3_models import apply_temp, compute_brier, compute_ece, load_merged_panel
-from backend.ml_engine import create_classifier, create_regressor, get_eligible_psx_universe
+from backend.ml_engine import (
+    compute_canonical_dataset_sha256,
+    create_classifier,
+    create_regressor,
+    get_eligible_psx_universe,
+)
 from backend.dataset_builder import build_universe_dataset, get_experiment_data
 
 OUT_JSON = REPO_ROOT / "docs" / "reports" / "CANDIDATE_AND_PROD_BENCHMARKS.json"
@@ -108,8 +113,10 @@ def eval_candidates_vs_baselines() -> Dict:
 
 def eval_production_universe_oos() -> Dict:
     """Chronological holdout (train <= 2024-06-30 purged by actual label end dates, eval 2025-01-01..latest)."""
-    elig, excl = get_eligible_psx_universe(min_bars=252)
-    df_uni = build_universe_dataset(elig, horizon=20, allow_synthetic=False, require_fundamentals=False)
+    elig, excl = get_eligible_psx_universe(min_bars=252, use_postgres=False)
+    df_uni = build_universe_dataset(
+        elig, horizon=20, allow_synthetic=False, require_fundamentals=False, use_postgres=False
+    )
     df_uni = df_uni.sort_index()
     X, y_ret, y_dir, feats = get_experiment_data(df_uni, experiment="C")
     dates = pd.to_datetime(X.index)
@@ -155,6 +162,9 @@ def eval_production_universe_oos() -> Dict:
         }
 
     return {
+        "canonical_dataset_source": "InvestOPak/backend/data/stocks/*.csv + fundamentals_pit_v2.parquet",
+        "dataset_sha256": compute_canonical_dataset_sha256(elig),
+        "deployment_total_samples": int(len(X)),
         "eligible_stocks_count": len(elig),
         "excluded_stocks_count": len(excl),
         "excluded_stocks": excl,

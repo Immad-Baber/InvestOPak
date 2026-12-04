@@ -1,3 +1,5 @@
+> **[HISTORICAL — SUPERSEDED]** This consolidation report is retained for historical audit traceability and is superseded by [FINAL_FYP1_FREEZE_REPORT.md](FINAL_FYP1_FREEZE_REPORT.md) (which reflects the final canonical 508-equity production dataset alignment, Python 3.12.10 + `hmmlearn==0.3.3` verification, and final repository freeze).
+
 # InvestOPak — Final Acceptance, Cleanup, Model Correction & Reproducibility Report
 
 **Completion Date:** 2026-12-04  

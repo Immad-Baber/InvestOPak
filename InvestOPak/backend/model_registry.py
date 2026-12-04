@@ -793,13 +793,13 @@ def get_forecasting_lab_analysis(
         {
             "name": "20-Day Production Baseline (ml_engine)",
             "checkpoint": "investopak_production_models.pkl",
-            "modality": "Technical + Fundamental (65 feats, 481 Eligible Equities)",
+            "modality": "Technical + Fundamental (65 feats, 508 Eligible Equities)",
             "horizon": "20 Days",
-            "target_type": "Three-Class Direction + Continuous Return",
+            "target_type": "Three-Class Direction + Continuous Return (Diagnostic)",
             "execution_status": "AVAILABLE_FOR_INFERENCE",
             "predicted_signal": "Active in Backend (/api/predict)",
             "confidence_pct": "N/A",
-            "holdout_accuracy": "38.81% OOS (2025-2026)",
+            "holdout_accuracy": "38.49% OOS (2025-2026)",
             "baseline_accuracy": "33.33% (3-Class)"
         },
         {

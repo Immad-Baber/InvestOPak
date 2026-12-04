@@ -570,7 +570,7 @@ def _synthesize_stock_history(ticker: str, stock_info: Optional[dict] = None) ->
         return None
 
 
-def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
+def load_stock(ticker: str, prefix: Optional[str] = None, use_postgres: bool = True) -> pd.DataFrame:
     """Return a clean OHLCV DataFrame indexed by date (ascending)."""
     raw_ticker = ticker.upper().strip()
     clean_ticker = re.sub(r"^PSX:", "", raw_ticker).strip()
@@ -581,8 +581,8 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
     if alias_ticker and alias_ticker not in candidates:
         candidates.append(alias_ticker)
 
-    # 0. Fetch directly from PostgreSQL market.price_bars in production runtime
-    if config.DATA_DIR == config.BASE_DIR / "data" / "stocks":
+    # 0. Fetch directly from PostgreSQL market.price_bars in production runtime when enabled
+    if use_postgres and config.DATA_DIR == config.BASE_DIR / "data" / "stocks":
         try:
             from .db.load_historical_data import fetch_stock_prices_from_postgres
             for t_cand in candidates + [raw_ticker]:
