@@ -273,6 +273,7 @@ def build_stock_dataset(
     # 7. Compute Forward Targets (Horizon H)
     # Forward percentage return: (Close[t+H] - Close[t]) / Close[t] * 100
     merged["target_return"] = ((merged["close"].shift(-horizon) - merged["close"]) / merged["close"]) * 100.0
+    merged["target_end_date"] = pd.to_datetime(merged.index).to_series(index=merged.index).shift(-horizon)
 
     # 3-Class Direction Classification: Bullish, Bearish, Sideways
     conditions = [
@@ -470,7 +471,8 @@ class PurgedWalkForwardSplitter:
         self,
         X: Union[pd.DataFrame, np.ndarray],
         y: Any = None,
-        groups: Any = None
+        groups: Any = None,
+        label_end_dates: Optional[Union[pd.Series, np.ndarray, Sequence[Any]]] = None,
     ) -> Generator[Tuple[np.ndarray, np.ndarray], None, None]:
         n_samples = len(X)
         if n_samples < (self.horizon * (self.n_splits + 1)):
@@ -484,6 +486,15 @@ class PurgedWalkForwardSplitter:
         step = test_size + embargo_samples
 
         indices = np.arange(n_samples)
+        has_dt_index = isinstance(X, (pd.DataFrame, pd.Series)) and isinstance(X.index, pd.DatetimeIndex)
+        end_ts_arr: Optional[np.ndarray] = None
+        if label_end_dates is not None:
+            end_ts_arr = pd.to_datetime(pd.Series(label_end_dates).to_numpy()).normalize().to_numpy()
+        if has_dt_index:
+            bar_dates = X.index.normalize()
+            unique_dates = bar_dates.unique().sort_values()
+            date_to_pos = {d: pos for pos, d in enumerate(unique_dates)}
+            row_date_pos = np.array([date_to_pos[d] for d in bar_dates])
 
         for i in range(self.n_splits):
             test_start = min_train_samples + (i * step)
@@ -495,17 +506,33 @@ class PurgedWalkForwardSplitter:
             test_idx = indices[test_start:test_end]
 
             # Purging: remove training samples whose forward target window extends into test_start
-            raw_train_end = test_start
-            purged_train_end = max(0, raw_train_end - self.horizon)
-
-            train_idx = indices[:purged_train_end]
-
-            # Verification: ensure zero overlap between train target window and test period
-            if len(train_idx) > 0 and len(test_idx) > 0:
-                assert train_idx[-1] + self.horizon <= test_idx[0], (
-                    f"Leakage detected: train_idx[-1]={train_idx[-1]} + horizon={self.horizon} "
-                    f"overlaps test_idx[0]={test_idx[0]}"
-                )
+            # Multi-stock panels have multiple rows per trading date; purge by unique trading dates
+            # AND enforce exact per-row label_end_date < test_start_date when provided (handles suspensions).
+            if has_dt_index:
+                test_start_date_pos = int(row_date_pos[test_start])
+                cutoff_date_pos = test_start_date_pos - self.horizon - 1
+                if cutoff_date_pos < 0:
+                    train_idx = np.array([], dtype=int)
+                else:
+                    train_mask = (indices < test_start) & (row_date_pos <= cutoff_date_pos)
+                    if end_ts_arr is not None:
+                        test_start_ts = bar_dates[test_start].to_datetime64()
+                        valid_end = np.isnat(end_ts_arr) | (end_ts_arr < test_start_ts)
+                        train_mask = train_mask & valid_end
+                    train_idx = indices[train_mask]
+                if len(train_idx) > 0 and len(test_idx) > 0:
+                    assert int(row_date_pos[train_idx[-1]]) + self.horizon < int(row_date_pos[test_idx[0]]), (
+                        f"Trading-date leakage detected across horizon={self.horizon}"
+                    )
+            else:
+                raw_train_end = test_start
+                purged_train_end = max(0, raw_train_end - self.horizon)
+                train_idx = indices[:purged_train_end]
+                if len(train_idx) > 0 and len(test_idx) > 0:
+                    assert train_idx[-1] + self.horizon <= test_idx[0], (
+                        f"Leakage detected: train_idx[-1]={train_idx[-1]} + horizon={self.horizon} "
+                        f"overlaps test_idx[0]={test_idx[0]}"
+                    )
 
             yield train_idx, test_idx
 

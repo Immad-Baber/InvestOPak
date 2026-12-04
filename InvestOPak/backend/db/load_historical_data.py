@@ -334,8 +334,9 @@ def fetch_stock_prices_from_postgres(
     if not is_postgres_available():
         return None
 
-    query = """
-        SELECT pb.bar_date AS date,
+    inner_query = """
+        SELECT DISTINCT ON (pb.bar_date)
+               pb.bar_date AS date,
                pb.open_price::float AS open,
                pb.high_price::float AS high,
                pb.low_price::float AS low,
@@ -345,8 +346,9 @@ def fetch_stock_prices_from_postgres(
         JOIN market.stocks s ON pb.stock_id = s.stock_id
         WHERE s.symbol = :symbol
           AND pb.series_type = :series_type
-        ORDER BY pb.bar_date ASC
+        ORDER BY pb.bar_date ASC, pb.ingested_at DESC, pb.price_bar_id DESC
     """
+    query = f"SELECT * FROM ({inner_query}) sub"
     if limit and limit > 0:
         query += f" LIMIT {int(limit)}"
 
@@ -362,7 +364,8 @@ def fetch_stock_prices_from_postgres(
             return None
 
         df["date"] = pd.to_datetime(df["date"])
-        df = df.set_index("date")
+        df = df.set_index("date").sort_index()
+        df = df[~df.index.duplicated(keep="last")]
         df.index.name = "date"
         return df
     except Exception as exc:

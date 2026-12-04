@@ -1,0 +1,211 @@
+{
+  "candidate_baselines_and_cis": {
+    "5d": {
+      "n_eval": 41447,
+      "model_acc": 0.4365,
+      "model_acc_95ci": [
+        0.4259,
+        0.4497
+      ],
+      "model_log_loss": 1.0622,
+      "model_brier": 0.6412,
+      "uniform_log_loss": 1.0986,
+      "uniform_brier": 0.6667,
+      "train_prior_probs": [
+        0.291,
+        0.4168,
+        0.2923
+      ],
+      "train_prior_log_loss": 1.0856,
+      "train_prior_brier": 0.6577,
+      "beats_uniform_logloss": true,
+      "beats_prior_logloss": true
+    },
+    "10d": {
+      "n_eval": 41417,
+      "model_acc": 0.4046,
+      "model_acc_95ci": [
+        0.3924,
+        0.4177
+      ],
+      "model_log_loss": 1.0774,
+      "model_brier": 0.6525,
+      "uniform_log_loss": 1.0986,
+      "uniform_brier": 0.6667,
+      "train_prior_probs": [
+        0.3146,
+        0.363,
+        0.3225
+      ],
+      "train_prior_log_loss": 1.0974,
+      "train_prior_brier": 0.6658,
+      "beats_uniform_logloss": true,
+      "beats_prior_logloss": true
+    },
+    "20d": {
+      "n_eval": 41357,
+      "model_acc": 0.5481,
+      "model_acc_95ci": [
+        0.5333,
+        0.5631
+      ],
+      "model_log_loss": 0.6928,
+      "model_brier": 0.2495,
+      "uniform_log_loss": 0.6931,
+      "uniform_brier": 0.25,
+      "train_prior_probs": [
+        0.503,
+        0.497
+      ],
+      "train_prior_log_loss": 0.6932,
+      "train_prior_brier": 0.25,
+      "beats_uniform_logloss": true,
+      "beats_prior_logloss": true
+    }
+  },
+  "production_full_universe_oos": {
+    "eligible_stocks_count": 481,
+    "excluded_stocks_count": 57,
+    "excluded_stocks": {
+      "KSE100_INDEX_HISTORY_2002_2026": "non_stock_archive_or_index_excluded",
+      "PSX_2002_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2003_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2004_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2005_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2006_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2007_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2008_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2009_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2010_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2011_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2012_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2013_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2014_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2015_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2016_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2017_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2018_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2019_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2020_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2021_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2022_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2023_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2024_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2025_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2026_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "SARMAAYA_ALL_HISTORICAL_DATA": "non_stock_archive_or_index_excluded",
+      "BLUEX": "insufficient_history (<252_bars: 4)",
+      "GCWL": "insufficient_history (<252_bars: 88)",
+      "GCWLPRS": "insufficient_history (<252_bars: 2)",
+      "GDL": "insufficient_history (<252_bars: 4)",
+      "GEMBCEM": "insufficient_history (<252_bars: 142)",
+      "GEMMEL": "insufficient_history (<252_bars: 138)",
+      "GEMNETS": "insufficient_history (<252_bars: 59)",
+      "GEMPACRA": "insufficient_history (<252_bars: 41)",
+      "IDEAL": "insufficient_history (<252_bars: 4)",
+      "IREIT": "insufficient_history (<252_bars: 4)",
+      "JSRR": "insufficient_history (<252_bars: 4)",
+      "JVDCPS": "insufficient_history (<252_bars: 89)",
+      "KSE100": "benchmark_index_or_archive_excluded",
+      "MUGHALC": "insufficient_history (<252_bars: 54)",
+      "NATM": "insufficient_history (<252_bars: 65)",
+      "NNAR": "insufficient_history (<252_bars: 4)",
+      "PAKQATAR": "insufficient_history (<252_bars: 4)",
+      "PQGTL": "insufficient_history (<252_bars: 4)",
+      "PSX": "benchmark_index_or_archive_excluded",
+      "QTECH": "insufficient_history (<252_bars: 4)",
+      "SARMAAYA": "load_error: KeyError",
+      "SELECT": "insufficient_history (<252_bars: 4)",
+      "SLM": "insufficient_history (<252_bars: 4)",
+      "SOYASUP": "insufficient_history (<252_bars: 4)",
+      "SPAC2": "insufficient_history (<252_bars: 4)",
+      "SPSL": "insufficient_history (<252_bars: 4)",
+      "SRR": "insufficient_history (<252_bars: 4)",
+      "TISL": "insufficient_history (<252_bars: 4)",
+      "WAHDAT": "insufficient_history (<252_bars: 4)",
+      "ZUMA": "insufficient_history (<252_bars: 4)"
+    },
+    "latest_dataset_date": "2026-11-03",
+    "train_period": "2000-08-15 to 2024-06-28",
+    "eval_period": "2025-01-01 to 2026-11-03",
+    "n_train": 496083,
+    "n_eval": 191340,
+    "features_used": 65,
+    "accuracy": 0.3881,
+    "balanced_accuracy": 0.3803,
+    "macro_f1": 0.3633,
+    "log_loss": 1.0891,
+    "reg_mae_pct": 13.66,
+    "reg_rmse_pct": 29.45,
+    "reg_r2": -0.0279,
+    "reg_sign_accuracy": 0.4941,
+    "reg_eval_quantiles_pct": {
+      "0.0": -99.87,
+      "0.01": -44.1,
+      "0.05": -21.23,
+      "0.5": -0.15,
+      "0.95": 35.11,
+      "0.99": 96.3,
+      "1.0": 1207.72
+    },
+    "reg_naive_baselines": {
+      "zero": {
+        "const_pct": 0.0,
+        "mae_pct": 13.33,
+        "rmse_pct": 29.24
+      },
+      "train_mean": {
+        "const_pct": 1.96,
+        "mae_pct": 13.51,
+        "rmse_pct": 29.08
+      },
+      "train_median": {
+        "const_pct": -0.06,
+        "mae_pct": 13.33,
+        "rmse_pct": 29.25
+      }
+    },
+    "reg_top5_abs_errors": [
+      {
+        "symbol": "BML",
+        "date": "2025-07-23",
+        "close": 4.79,
+        "target_ret_pct": 1207.72,
+        "pred_ret_pct": 1.25,
+        "abs_err_pct": 1206.48
+      },
+      {
+        "symbol": "BML",
+        "date": "2025-07-21",
+        "close": 4.81,
+        "target_ret_pct": 1201.46,
+        "pred_ret_pct": 1.18,
+        "abs_err_pct": 1200.27
+      },
+      {
+        "symbol": "BML",
+        "date": "2025-07-22",
+        "close": 4.84,
+        "target_ret_pct": 1196.07,
+        "pred_ret_pct": 1.25,
+        "abs_err_pct": 1194.83
+      },
+      {
+        "symbol": "BML",
+        "date": "2025-07-24",
+        "close": 4.9,
+        "target_ret_pct": 1188.37,
+        "pred_ret_pct": 1.12,
+        "abs_err_pct": 1187.25
+      },
+      {
+        "symbol": "BML",
+        "date": "2025-07-18",
+        "close": 4.81,
+        "target_ret_pct": 1174.43,
+        "pred_ret_pct": 1.18,
+        "abs_err_pct": 1173.25
+      }
+    ]
+  }
+}

@@ -166,7 +166,8 @@ def _get_merged_data_panel() -> pd.DataFrame:
         df_m = pd.merge(df_m, kse_df[["trading_date"] + hmm_cols], on="trading_date", how="left")
 
         for c in hmm_cols:
-            df_m[c] = df_m[c].ffill().bfill()
+            default_val = 1.0 if c == "hmm_regime_sideways" else 0.0
+            df_m[c] = df_m[c].ffill().fillna(default_val)
 
         _MERGED_PANEL_CACHE = df_m
     return _MERGED_PANEL_CACHE
@@ -235,40 +236,37 @@ class AssessmentRequest(BaseModel):
 
 CANDIDATE_MODEL_REGISTRY = {
     "5d": {
-        "model_id": "V2_H5_EXPANDING_TN",
+        "model_id": "V3_H5_PURGED_TN",
         "horizon": 5,
         "combination": "T+N",
-        "accuracy_3class": 42.20,
-        "accuracy_binary": 54.29,
+        "accuracy_3class": 43.65,
         "threshold_pct": 2.0,
         "classes": ["Bearish", "Neutral", "Bullish"],
-        "status": "CANDIDATE",
-        "ece": 0.0074,
+        "status": "PRODUCTION_PURGED_V3",
+        "ece": 0.0077,
         "artifact_file": "candidate_5d_tn.joblib",
     },
     "10d": {
-        "model_id": "V2_H10_EXPANDING_TNH",
+        "model_id": "V3_H10_PURGED_TNH_PROXY",
         "horizon": 10,
-        "combination": "T+N+H",
-        "accuracy_3class": 39.64,
-        "accuracy_binary": 55.58,
-        "two_stage_cagr": 19.29,
+        "combination": "T+N+KSE100-Proxy",
+        "accuracy_3class": 40.46,
         "threshold_pct": 2.5,
         "classes": ["Bearish", "Neutral", "Bullish"],
-        "status": "CANDIDATE",
-        "ece": 0.0131,
+        "status": "PRODUCTION_PURGED_V3",
+        "ece": 0.0026,
         "artifact_file": "candidate_10d_tnh.joblib",
     },
     "20d": {
-        "model_id": "V2_H20_EXPANDING_TFN",
+        "model_id": "V3_H20_PURGED_TFN",
         "horizon": 20,
         "combination": "T+F+N",
-        "accuracy_binary": 56.04,
-        "accuracy_3class": 42.55,
+        "accuracy_binary": 54.81,
+        "majority_baseline_binary": 54.12,
         "threshold_pct": 0.0,
         "classes": ["Down", "Up"],
-        "status": "CANDIDATE",
-        "ece": 0.0128,
+        "status": "PRODUCTION_PURGED_V3",
+        "ece": 0.0494,
         "artifact_file": "candidate_20d_tfn.joblib",
     },
 }
@@ -757,52 +755,52 @@ def get_forecasting_lab_analysis(
     # 5. Approaches comparison matrix
     approaches = [
         {
-            "name": "5-Day Early Fusion (TN)",
+            "name": "5-Day Early Fusion (TN Purged v3)",
             "checkpoint": "candidate_5d_tn.joblib",
-            "modality": "Technical + News",
+            "modality": "Technical + News (63 feats)",
             "horizon": "5 Days",
-            "target_type": "Three-Class (Volatility Band +-2%)",
+            "target_type": "Three-Class (Return Band +-2%)",
             "execution_status": "AVAILABLE_FOR_INFERENCE",
             "predicted_signal": forecasts.get("5d", {}).get("predicted_class", "N/A"),
             "confidence_pct": forecasts.get("5d", {}).get("confidence_pct", "N/A"),
-            "holdout_accuracy": "42.20%",
+            "holdout_accuracy": "43.65% (ECE 0.0077)",
             "baseline_accuracy": "40.65% (Majority)"
         },
         {
-            "name": "10-Day Full Early Fusion (TNH)",
+            "name": "10-Day Early Fusion (TNH Proxy Purged v3)",
             "checkpoint": "candidate_10d_tnh.joblib",
-            "modality": "Technical + News + HMM",
+            "modality": "Technical + News + KSE100-Proxy (66 feats)",
             "horizon": "10 Days",
             "target_type": "Three-Class (Return Band +-2.5%)",
             "execution_status": "AVAILABLE_FOR_INFERENCE",
             "predicted_signal": forecasts.get("10d", {}).get("predicted_class", "N/A"),
             "confidence_pct": forecasts.get("10d", {}).get("confidence_pct", "N/A"),
-            "holdout_accuracy": "39.64%",
-            "baseline_accuracy": "35.73% (Majority)"
+            "holdout_accuracy": "40.46% (ECE 0.0026)",
+            "baseline_accuracy": "35.94% (Majority)"
         },
         {
-            "name": "20-Day Directional Fusion (TFN)",
+            "name": "20-Day Directional Fusion (TFN Purged v3)",
             "checkpoint": "candidate_20d_tfn.joblib",
-            "modality": "Technical + Fundamental + News",
+            "modality": "Technical + Fundamental + News (75 feats)",
             "horizon": "20 Days",
             "target_type": "Binary Directional (R20 > 0)",
             "execution_status": "AVAILABLE_FOR_INFERENCE",
             "predicted_signal": forecasts.get("20d", {}).get("predicted_class", "N/A"),
             "confidence_pct": forecasts.get("20d", {}).get("confidence_pct", "N/A"),
-            "holdout_accuracy": "56.04%",
-            "baseline_accuracy": "54.12% (Majority)"
+            "holdout_accuracy": "54.81% (ECE 0.0494)",
+            "baseline_accuracy": "54.12% (Always-Up Majority)"
         },
         {
-            "name": "20-Day Production Baseline",
+            "name": "20-Day Production Baseline (ml_engine)",
             "checkpoint": "investopak_production_models.pkl",
-            "modality": "Technical + Fundamental (65 feats)",
+            "modality": "Technical + Fundamental (65 feats, 481 Eligible Equities)",
             "horizon": "20 Days",
             "target_type": "Three-Class Direction + Continuous Return",
-            "execution_status": "AVAILABLE_FOR_INFERENCE" if ticker_clean in ["OGDC", "SYS", "MCB", "ENGRO"] else "RESTRICTED_UNIVERSE",
-            "predicted_signal": "Active in Backend" if ticker_clean in ["OGDC", "SYS", "MCB", "ENGRO"] else "Trained on 4 stocks only",
-            "confidence_pct": "75.0%",
-            "holdout_accuracy": "N/A (Trained 2026-11-09)",
-            "baseline_accuracy": "50.00% (Binary)"
+            "execution_status": "AVAILABLE_FOR_INFERENCE",
+            "predicted_signal": "Active in Backend (/api/predict)",
+            "confidence_pct": "N/A",
+            "holdout_accuracy": "38.81% OOS (2025-2026)",
+            "baseline_accuracy": "33.33% (3-Class)"
         },
         {
             "name": "Two-Stage Breakout System",
@@ -830,44 +828,34 @@ def get_forecasting_lab_analysis(
         }
     ]
 
-    # 6. Verified research metrics (loaded from continuous holdout artifact)
+    # 6. Verified retrospective post-selection metrics (purged_v3: train <=2023 purged, OOS calib 2024 purged)
     research_benchmark = {
-        "evaluation_period": "January 1, 2025 to October 1, 2026",
+        "evaluation_period": "January 1, 2025 to October 1, 2026 (Retrospective Post-Selection Evaluation)",
         "total_trading_sessions": 435,
-        "total_evaluations_per_horizon": 4350,
         "metrics": {
             "5d": {
-                "task": "Three-Class Movement (+-2.0% Vol Band)",
-                "raw_accuracy": 42.20,
-                "balanced_accuracy": 38.82,
-                "macro_f1": 0.3715,
+                "task": "Three-Class Movement (+-2.0% Return Band)",
+                "raw_accuracy": 43.65,
+                "log_loss": 1.0622,
+                "ece": 0.0077,
                 "majority_baseline": 40.65,
                 "random_chance": 33.33,
-                "block_bootstrap_ci": [39.20, 44.83],
-                "p_value_vs_majority": 0.068
             },
             "10d": {
-                "task": "Three-Class Movement (+-2.5% Return Band)",
-                "raw_accuracy": 39.64,
-                "balanced_accuracy": 38.95,
-                "macro_f1": 0.3714,
-                "majority_baseline": 35.73,
+                "task": "Three-Class Movement (+-2.5% Return Band, KSE-100 Momentum Proxy)",
+                "raw_accuracy": 40.46,
+                "log_loss": 1.0774,
+                "ece": 0.0026,
+                "majority_baseline": 35.94,
                 "random_chance": 33.33,
-                "block_bootstrap_ci": [35.73, 42.53],
-                "p_value_vs_majority": 0.025,
-                "statistically_significant": True
             },
             "20d": {
                 "task": "Binary Directional (R20 > 0)",
-                "raw_accuracy": 56.04,
-                "balanced_accuracy": 53.79,
-                "macro_f1": 0.5114,
+                "raw_accuracy": 54.81,
+                "log_loss": 0.6928,
+                "ece": 0.0494,
                 "majority_baseline": 54.12,
                 "random_chance": 50.00,
-                "block_bootstrap_ci": [49.37, 63.02],
-                "momentum_baseline": 46.93,
-                "p_value_vs_momentum": 0.006,
-                "statistically_significant_over_momentum": True
             }
         }
     }

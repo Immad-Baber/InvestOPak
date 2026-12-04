@@ -586,7 +586,7 @@
                     </div>
 
                     <div style="font-size: 0.72rem; color: var(--text-muted);">
-                        Features: Technical (32) + FinBERT News Sentiment (7) · Chance: 33.33%
+                        Features: 63 Active (Tech + Market + News PIT) · Chance: 33.33%
                     </div>
 
                     <div class="pred-verdict-box bearish" id="verdict-box-5d">
@@ -643,7 +643,7 @@
                     </div>
 
                     <div style="font-size: 0.72rem; color: var(--text-muted);">
-                        Features: Technical (32) + News (7) + KSE HMM Regime (6) · Chance: 33.33%
+                        Features: 66 Active (Tech + News + KSE-100 Mom Proxy) · Chance: 33.33%
                     </div>
 
                     <div class="pred-verdict-box bearish" id="verdict-box-10d">
@@ -700,7 +700,7 @@
                     </div>
 
                     <div style="font-size: 0.72rem; color: var(--text-muted);">
-                        Features: Technical (32) + PIT Fundamentals (12) + News (7) · Chance: 50.00%
+                        Features: 75 Active (Tech + PIT Fund + News PIT) · Chance: 50.00%
                     </div>
 
                     <div class="pred-verdict-box bullish" id="verdict-box-20d">
@@ -970,19 +970,19 @@
                                 <td><span class="status-pill live-ready">Live Inference</span></td>
                                 <td><strong id="mat-sig-5d">Bearish</strong></td>
                                 <td id="mat-conf-5d">55.1%</td>
-                                <td><strong>42.20%</strong></td>
+                                <td><strong>43.65%</strong></td>
                                 <td>40.65% (Majority)</td>
                             </tr>
                             <tr>
                                 <td><strong>10-Day Full Fusion (TNH)</strong><br><small style="color: var(--text-muted);">candidate_10d_tnh.joblib</small></td>
-                                <td>Technical + News + HMM</td>
+                                <td>Tech + News + KSE Mom Proxy</td>
                                 <td>10 Days</td>
                                 <td>Three-Class (±2.5%)</td>
                                 <td><span class="status-pill live-ready">Live Inference</span></td>
                                 <td><strong id="mat-sig-10d">Bearish</strong></td>
                                 <td id="mat-conf-10d">45.3%</td>
-                                <td><strong>39.64%</strong></td>
-                                <td>35.73% (Majority)</td>
+                                <td><strong>40.46%</strong></td>
+                                <td>35.94% (Majority)</td>
                             </tr>
                             <tr>
                                 <td><strong>20-Day Directional Fusion (TFN)</strong><br><small style="color: var(--text-muted);">candidate_20d_tfn.joblib</small></td>
@@ -992,8 +992,8 @@
                                 <td><span class="status-pill live-ready">Live Inference</span></td>
                                 <td><strong id="mat-sig-20d">Up</strong></td>
                                 <td id="mat-conf-20d">76.8%</td>
-                                <td><strong>56.04%</strong></td>
-                                <td>54.12% (Majority) / 46.93% (Mom)</td>
+                                <td><strong>54.81%</strong></td>
+                                <td>54.12% (Up) / 46.93% (Mom)</td>
                             </tr>
                             <tr>
                                 <td><strong>20-Day Production Baseline</strong><br><small style="color: var(--text-muted);">investopak_production_models.pkl</small></td>
@@ -1002,9 +1002,9 @@
                                 <td>Three-Class + Cont. Return</td>
                                 <td><span class="status-pill live-ready">Active in Backend</span></td>
                                 <td>Active in Backend</td>
-                                <td>75.0%</td>
-                                <td>N/A (Trained 2026-11-09)</td>
-                                <td>50.00% (Binary)</td>
+                                <td>--</td>
+                                <td>38.81% OOS (481 Equities)</td>
+                                <td>33.33% (3-Class)</td>
                             </tr>
                             <tr>
                                 <td><strong>Two-Stage Breakout System</strong><br><small style="color: var(--text-muted);">Module 1 Research Ledger</small></td>
@@ -1038,40 +1038,40 @@
                 <div class="widget-header collapsible-trigger" id="benchmark-collapse-toggle">
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
                         <i class="fas fa-chevron-down chevron"></i>
-                        <h3><i class="fas fa-chart-simple" style="color: var(--accent-color);"></i> Continuous Holdout Research Benchmark (Jan 2025 – Oct 2026)</h3>
+                        <h3><i class="fas fa-chart-simple" style="color: var(--accent-color);"></i> Post-Selection Holdout Research Benchmark (Jan 2025 – Oct 2026 · purged_v3)</h3>
                     </div>
                     <span class="badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; font-weight: 700; font-size: 0.72rem;">
-                        4,350 Out-of-Sample Evaluations · 10 Stocks
+                        41,357–41,447 Panel Evaluations · 100 Equities
                     </span>
                 </div>
                 <div class="widget-body" id="benchmark-collapse-body" style="padding: 1.25rem;">
                     <div style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
-                        Strict out-of-sample continuous holdout verification executed across all 435 common trading sessions from January 1, 2025 to October 1, 2026. Models were trained strictly on data through December 31, 2024, with point-in-time features and zero lookahead leakage.
+                        Retrospective post-selection evaluation across common trading sessions from January 1, 2025 to October 1, 2026. Models were trained strictly on purged data through December 31, 2023, temperature-calibrated strictly out-of-sample on purged 2024, and verified with zero per-ticker label-end-date leakage.
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
                         <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
                             <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">5-Day Early Fusion (TN)</div>
-                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">42.20% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Random Chance: 33.33%</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Majority Baseline: 40.65%</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Bootstrap CI: [39.20%, 44.83%]</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE (Calibration): 0.0074</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">43.65% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Majority Baseline: 40.65% · Chance: 33.33%</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">LogLoss: 1.0622 (Uniform: 1.0986)</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Date-Block CI: [42.59%, 44.97%]</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE (OOS Calib): 0.0077</div>
                         </div>
                         <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
-                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">10-Day Full Fusion (TNH)</div>
-                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">39.64% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Random Chance: 33.33%</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Majority Baseline: 35.73%</div>
-                            <div style="font-size: 0.78rem; color: #10b981; font-weight: 600;">p-value vs Majority: 0.025 (Sig.)</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Bootstrap CI: [35.73%, 42.53%]</div>
+                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">10-Day Full Fusion (TNH Proxy)</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">40.46% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Majority Baseline: 35.94% · Chance: 33.33%</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">LogLoss: 1.0774 (Uniform: 1.0986)</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Date-Block CI: [39.24%, 41.77%]</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE (OOS Calib): 0.0026</div>
                         </div>
                         <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
                             <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">20-Day Directional (TFN)</div>
-                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">56.04% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(Binary)</span></div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Random Chance: 50.00%</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Momentum Baseline: 46.93%</div>
-                            <div style="font-size: 0.78rem; color: #10b981; font-weight: 600;">p-value vs Momentum: 0.006 (Sig.)</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Bootstrap CI: [49.37%, 63.02%]</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">54.81% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(Binary R20 &gt; 0%)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Always-Up: 54.12% · Momentum: 46.93%</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">LogLoss: 0.6928 (Uniform: 0.6931)</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Date-Block CI: [53.33%, 56.31%]</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE: 0.0494 · AUROC: 0.5703</div>
                         </div>
                     </div>
                 </div>

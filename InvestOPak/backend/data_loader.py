@@ -592,7 +592,16 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
         except Exception:
             pass
 
-    # 1. Fast direct file check (per-stock CSV from inception)
+    # 1. Disk store check (verified fresh against _data_signature)
+    if config.USE_DISK_CACHE:
+        store = _get_disk_store()
+        for t_cand in candidates + [raw_ticker]:
+            if (t_cand, None) in store:
+                return store[(t_cand, None)].copy()
+            if t_cand in store:
+                return store[t_cand].copy()
+
+    # 2. Fast direct file check (per-stock CSV from inception)
     for t_cand in candidates:
         direct_file = config.DATA_DIR / f"{t_cand}.csv"
         if direct_file.is_file():
@@ -601,23 +610,15 @@ def load_stock(ticker: str, prefix: Optional[str] = None) -> pd.DataFrame:
                 if not df.empty:
                     df = _with_full_history(t_cand, df, direct_file)
                     if config.USE_DISK_CACHE:
-                        store = _get_disk_store()
-                        store[t_cand] = df
-                        store[clean_ticker] = df
-                        store[(t_cand, None)] = df
-                        store[(clean_ticker, None)] = df
+                        _save_to_disk_store({
+                            t_cand: df,
+                            clean_ticker: df,
+                            (t_cand, None): df,
+                            (clean_ticker, None): df,
+                        })
                     return df.copy()
             except Exception:
                 pass
-
-    # 2. Disk store fallback
-    if config.USE_DISK_CACHE:
-        store = _get_disk_store()
-        for t_cand in candidates + [raw_ticker]:
-            if (t_cand, None) in store:
-                return store[(t_cand, None)]
-            if t_cand in store:
-                return store[t_cand]
 
     # Synthesize if known PSX stock from market overview / all_stocks
     known_map = _get_known_psx_stocks()

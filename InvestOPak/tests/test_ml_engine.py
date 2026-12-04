@@ -31,8 +31,9 @@ def test_financial_performance_simulator():
     assert perf["excess_return_pct"] == 4.25
     assert perf["profit_factor"] == 99.0
     assert perf["max_gain_pct"] == 8.0
-    assert perf["max_loss_pct"] == 5.0
+    assert perf["worst_single_trade_pct"] == 5.0
     assert perf["sharpe_ratio"] > 0.0
+    assert perf["non_compounded_trade_level"] is True
 
 
 def test_train_and_predict_production_models():
@@ -95,6 +96,59 @@ def test_evaluate_experiment():
     assert 0.0 <= reg_m["sign_accuracy_pct"] <= 100.0
 
     fin_m = eval_res["financial_metrics"]
-    assert "strategy_total_return_pct" in fin_m
+    assert "mean_trade_return_pct" in fin_m
+    assert "worst_single_trade_pct" in fin_m
+    assert fin_m.get("non_compounded_trade_level") is True
     assert "sharpe_ratio" in fin_m
+
+
+def test_purged_splitter_multi_stock_no_trading_date_overlap():
+    """Prove PurgedWalkForwardSplitter enforces >= horizon trading dates gap across multi-stock panels."""
+    import pandas as pd
+    from backend.dataset_builder import PurgedWalkForwardSplitter
+
+    # Simulate 100 trading days x 5 stocks = 500 rows with multi-stock repeated dates
+    dates = pd.bdate_range("2023-01-02", periods=100)
+    idx = dates.repeat(5)
+    X = pd.DataFrame({"f1": np.arange(len(idx), dtype=float)}, index=idx)
+    splitter = PurgedWalkForwardSplitter(n_splits=3, horizon=20, embargo_pct=0.0)
+    for train_idx, test_idx in splitter.split(X):
+        if len(train_idx) == 0:
+            continue
+        max_tr_date = X.index[train_idx[-1]]
+        min_te_date = X.index[test_idx[0]]
+        gap_bdays = int(np.sum((dates > max_tr_date) & (dates <= min_te_date)))
+        assert gap_bdays >= 20, f"Forward label overlap! Trading-date gap={gap_bdays} < 20"
+
+
+def test_purged_splitter_suspended_stock_label_end_date_purge():
+    """Prove PurgedWalkForwardSplitter purges rows whose label_end_date crosses test_start (suspended stocks)."""
+    import pandas as pd
+    from backend.dataset_builder import PurgedWalkForwardSplitter
+
+    dates = pd.bdate_range("2023-01-02", periods=120)
+    idx = dates.repeat(2)
+    # Normal stock ends h=20 sessions later; suspended stock has a row whose label_end_date is 60 days later!
+    end_dates = pd.Series(idx + pd.offsets.BDay(20), index=np.arange(len(idx)))
+    end_dates.iloc[20] = dates[-1]
+    X = pd.DataFrame({"f1": np.arange(len(idx), dtype=float)}, index=idx)
+    splitter = PurgedWalkForwardSplitter(n_splits=3, horizon=20, embargo_pct=0.0)
+    for train_idx, test_idx in splitter.split(X, label_end_dates=end_dates):
+        if len(train_idx) == 0:
+            continue
+        test_start_dt = X.index[test_idx[0]]
+        assert (pd.to_datetime(end_dates.iloc[train_idx]) < test_start_dt).all()
+
+
+def test_eligible_psx_universe_excludes_archives():
+    """Prove multi-stock historical dumps and indices are excluded from eligible equities."""
+    from backend.ml_engine import get_eligible_psx_universe
+
+    elig, excl = get_eligible_psx_universe(min_bars=252)
+    elig_set = set(elig)
+    for forbidden in ("SARMAAYA_ALL_HISTORICAL_DATA", "PSX_2025_FULL_DATA", "PSX_2005_FULL_DATA", "KSE100", "PSX"):
+        assert forbidden not in elig_set
+    assert len(elig) >= 450
+    assert "OGDC" in elig_set
+
 

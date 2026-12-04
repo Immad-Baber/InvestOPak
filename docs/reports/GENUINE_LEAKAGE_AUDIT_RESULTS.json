@@ -1,0 +1,176 @@
+{
+  "missing_artifacts": false,
+  "schema_audit": {
+    "candidate_5d_tn.joblib": {
+      "n_features": 63,
+      "suspicious_names": []
+    },
+    "candidate_10d_tnh.joblib": {
+      "n_features": 66,
+      "suspicious_names": []
+    },
+    "candidate_20d_tfn.joblib": {
+      "n_features": 75,
+      "suspicious_names": []
+    },
+    "investopak_production_models.pkl": {
+      "n_features": 65,
+      "suspicious_names": []
+    }
+  },
+  "hmmlearn_gaussian_hmm_active": true,
+  "prefix_and_perturbation_checks": [
+    {
+      "symbol": "OGDC",
+      "cutoff_date": "2022-06-30",
+      "eval_date": "2022-06-30",
+      "checked_65_pipeline_features": 65,
+      "checked_indicator_series": 15,
+      "hmm_regime_asof_max_diff": 0.0,
+      "fund_pub_pit_ok": true,
+      "max_full_vs_trunc_or_perturbed_diff": 0.0,
+      "risk_analysis_date": "2022-06-30",
+      "sector_analysis_date": "2022-06-30",
+      "passed": true
+    },
+    {
+      "symbol": "OGDC",
+      "cutoff_date": "2024-06-28",
+      "eval_date": "2024-06-28",
+      "checked_65_pipeline_features": 65,
+      "checked_indicator_series": 15,
+      "hmm_regime_asof_max_diff": 0.0,
+      "fund_pub_pit_ok": true,
+      "max_full_vs_trunc_or_perturbed_diff": 0.0,
+      "risk_analysis_date": "2024-06-28",
+      "sector_analysis_date": "2024-06-28",
+      "passed": true
+    },
+    {
+      "symbol": "HBL",
+      "cutoff_date": "2022-06-30",
+      "eval_date": "2022-06-30",
+      "checked_65_pipeline_features": 65,
+      "checked_indicator_series": 15,
+      "hmm_regime_asof_max_diff": 0.0,
+      "fund_pub_pit_ok": true,
+      "max_full_vs_trunc_or_perturbed_diff": 0.0,
+      "risk_analysis_date": "2022-06-30",
+      "sector_analysis_date": "2022-06-30",
+      "passed": true
+    },
+    {
+      "symbol": "HBL",
+      "cutoff_date": "2024-06-28",
+      "eval_date": "2024-06-28",
+      "checked_65_pipeline_features": 65,
+      "checked_indicator_series": 15,
+      "hmm_regime_asof_max_diff": 0.0,
+      "fund_pub_pit_ok": true,
+      "max_full_vs_trunc_or_perturbed_diff": 0.0,
+      "risk_analysis_date": "2024-06-28",
+      "sector_analysis_date": "2024-06-28",
+      "passed": true
+    },
+    {
+      "symbol": "SYS",
+      "cutoff_date": "2022-06-30",
+      "eval_date": "2022-06-30",
+      "checked_65_pipeline_features": 65,
+      "checked_indicator_series": 15,
+      "hmm_regime_asof_max_diff": 0.0,
+      "fund_pub_pit_ok": true,
+      "max_full_vs_trunc_or_perturbed_diff": 0.0,
+      "risk_analysis_date": "2022-06-30",
+      "sector_analysis_date": "2022-06-30",
+      "passed": true
+    },
+    {
+      "symbol": "SYS",
+      "cutoff_date": "2024-06-28",
+      "eval_date": "2024-06-28",
+      "checked_65_pipeline_features": 65,
+      "checked_indicator_series": 15,
+      "hmm_regime_asof_max_diff": 0.0,
+      "fund_pub_pit_ok": true,
+      "max_full_vs_trunc_or_perturbed_diff": 0.0,
+      "risk_analysis_date": "2024-06-28",
+      "sector_analysis_date": "2024-06-28",
+      "passed": true
+    }
+  ],
+  "stage4_recomputed_pipeline_checks": {
+    "track_a_recomputed": {
+      "checked_feature_evals": 153,
+      "max_diff": 0.0,
+      "passed": true
+    },
+    "track_b_recomputed": {
+      "checked_feature_evals": 36,
+      "max_diff": 0.0,
+      "passed": true
+    },
+    "track_c_recomputed": {
+      "checked_feature_evals": 33,
+      "max_diff": 0.0,
+      "passed": true
+    },
+    "frozen_or_upstream_unmodified": {
+      "daily_ret_pct_v2": "Precomputed inside upstream Stage 2/3 OHLCV remediation as causal bar-to-bar close return",
+      "processed_articles.parquet": "Frozen Module 2 FinBERT sentiment table (used causally with +1d availability lag via build_track_c_news_dataset)"
+    }
+  },
+  "kse100_causal_regime_proxy_checks": [
+    {
+      "cutoff_date": "2022-06-30",
+      "eval_date": "2022-06-30",
+      "max_diff": 0.0,
+      "passed": true
+    },
+    {
+      "cutoff_date": "2024-06-28",
+      "eval_date": "2024-06-28",
+      "max_diff": 0.0,
+      "passed": true
+    }
+  ],
+  "purged_split_boundary_checks": {
+    "5d": {
+      "tr_cross_into_cal": 0,
+      "cal_cross_into_ev": 0,
+      "passed": true
+    },
+    "10d": {
+      "tr_cross_into_cal": 0,
+      "cal_cross_into_ev": 0,
+      "passed": true
+    },
+    "20d": {
+      "tr_cross_into_cal": 0,
+      "cal_cross_into_ev": 0,
+      "passed": true
+    }
+  },
+  "panel_alignment_checks": {
+    "track_a_technical_panel.parquet": {
+      "rows": 230414,
+      "duplicate_symbol_dates": 0,
+      "future_source_date_violations": 0,
+      "passed": true
+    },
+    "track_b_fundamental_panel.parquet": {
+      "rows": 230414,
+      "duplicate_symbol_dates": 0,
+      "future_source_date_violations": 0,
+      "passed": true
+    },
+    "track_c_news_panel.parquet": {
+      "rows": 229876,
+      "duplicate_symbol_dates": 0,
+      "future_source_date_violations": 0,
+      "passed": true
+    }
+  },
+  "any_leak_detected": false,
+  "synthetic_positive_control_detected": true
+}
