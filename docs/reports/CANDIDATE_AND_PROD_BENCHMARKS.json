@@ -65,8 +65,8 @@
   },
   "production_full_universe_oos": {
     "canonical_dataset_source": "InvestOPak/backend/data/stocks/*.csv + fundamentals_pit_v2.parquet",
-    "dataset_sha256": "ff93b9917df3203c38b8f1888e51d1b2f88523fcf430a7ab61eb1985fd9825dd",
-    "deployment_total_samples": 1159401,
+    "dataset_sha256": "5e5e3c001c28a360cf8c42d3fe5b46596b71534a528aac4a4f5011f68dc8a0e7",
+    "deployment_total_samples": 1159893,
     "eligible_stocks_count": 508,
     "excluded_stocks_count": 30,
     "excluded_stocks": {
@@ -101,44 +101,44 @@
       "PSX": "benchmark_index_or_archive_excluded",
       "SARMAAYA": "load_error: KeyError"
     },
-    "latest_dataset_date": "2026-11-02",
+    "latest_dataset_date": "2026-11-03",
     "train_period": "2000-08-15 to 2024-06-28",
-    "eval_period": "2025-01-01 to 2026-11-02",
+    "eval_period": "2025-01-01 to 2026-11-03",
     "n_train": 867501,
-    "n_eval": 227976,
+    "n_eval": 228467,
     "features_used": 65,
-    "accuracy": 0.3849,
+    "accuracy": 0.3847,
     "balanced_accuracy": 0.3758,
-    "macro_f1": 0.3579,
-    "log_loss": 1.097,
-    "reg_mae_pct": 12.13,
+    "macro_f1": 0.3578,
+    "log_loss": 1.0971,
+    "reg_mae_pct": 12.14,
     "reg_rmse_pct": 23.55,
-    "reg_r2": -0.068,
-    "reg_sign_accuracy": 0.4995,
+    "reg_r2": -0.0681,
+    "reg_sign_accuracy": 0.4999,
     "reg_eval_quantiles_pct": {
       "0.0": -99.87,
-      "0.01": -32.2,
-      "0.05": -18.19,
-      "0.5": 0.08,
-      "0.95": 31.16,
-      "0.99": 84.19,
+      "0.01": -32.19,
+      "0.05": -18.18,
+      "0.5": 0.09,
+      "0.95": 31.18,
+      "0.99": 84.29,
       "1.0": 665.99
     },
     "reg_naive_baselines": {
       "zero": {
         "const_pct": 0.0,
-        "mae_pct": 11.75,
-        "rmse_pct": 23.01
+        "mae_pct": 11.76,
+        "rmse_pct": 23.02
       },
       "train_mean": {
         "const_pct": 1.65,
-        "mae_pct": 11.85,
+        "mae_pct": 11.86,
         "rmse_pct": 22.84
       },
       "train_median": {
         "const_pct": 0.09,
-        "mae_pct": 11.75,
-        "rmse_pct": 23.0
+        "mae_pct": 11.76,
+        "rmse_pct": 23.01
       }
     },
     "reg_top5_abs_errors": [

@@ -799,7 +799,7 @@ def get_forecasting_lab_analysis(
             "execution_status": "AVAILABLE_FOR_INFERENCE",
             "predicted_signal": "Active in Backend (/api/predict)",
             "confidence_pct": "N/A",
-            "holdout_accuracy": "38.49% OOS (2025-2026)",
+            "holdout_accuracy": "38.47% OOS (2025-2026)",
             "baseline_accuracy": "33.33% (3-Class)"
         },
         {
