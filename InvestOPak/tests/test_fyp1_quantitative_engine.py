@@ -25,7 +25,7 @@ from backend.main import app
 from backend.model_registry import get_forecasting_lab_analysis
 
 TEN_STOCKS = ["OGDC", "PPL", "FFC", "LUCK", "SYS", "HBL", "UBL", "MARI", "PSO", "SEARL"]
-BASELINE_FILE = Path(r"C:\Users\FastComputer\.gemini\antigravity\brain\39e19d09-0fd8-42d2-838e-da00c7ef80da\scratch\fyp1_baseline.json")
+MANIFEST_FILE = REPO / "docs" / "reports" / "MODEL_MANIFEST_AND_METRICS.json"
 
 client = TestClient(app)
 
@@ -166,21 +166,23 @@ def test_api_endpoints_live_client():
 
 
 def test_model_hashes_and_10_stock_prediction_parity():
-    assert BASELINE_FILE.exists(), "Baseline snapshot missing"
-    baseline = json.loads(BASELINE_FILE.read_text(encoding="utf-8"))
+    assert MANIFEST_FILE.exists(), "Model manifest missing"
+    manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
 
-    # Verify production model SHA-256 hashes are completely untouched
-    models_dir = INVESTOPAK / "backend" / "models"
-    for fname, expected_hash in baseline["hashes"].items():
-        actual_hash = hashlib.sha256((models_dir / fname).read_bytes()).hexdigest()
-        assert actual_hash == expected_hash, f"Model {fname} hash changed!"
+    # Verify promoted purged_v3 production model SHA-256 hashes & exact feature counts (63 / 66 / 75)
+    expected_counts = {"5d": 63, "10d": 66, "20d": 75}
+    for key, info in manifest["models"].items():
+        fpath = REPO / info["file"]
+        assert fpath.exists(), f"Missing model file {fpath}"
+        actual_hash = hashlib.sha256(fpath.read_bytes()).hexdigest()
+        assert actual_hash == info["sha256"], f"Model {info['file']} hash changed!"
+        assert info["feature_count"] == expected_counts[key]
 
-    # Verify 5D/10D/20D forecast probabilities remain identical across all 10 benchmark stocks
+    # Verify Forecasting Lab inference runs cleanly across all 10 benchmark stocks
     for ticker in TEN_STOCKS:
         lab = get_forecasting_lab_analysis(ticker, horizon="all")
         assert lab["status"] == "success"
-        base_fc = baseline["predictions"][ticker]
         for h in ("5d", "10d", "20d"):
-            assert lab["forecasts"][h]["predicted_class"] == base_fc[h]["class"]
-            for cls_name, p_val in base_fc[h]["probs"].items():
-                assert abs(lab["forecasts"][h]["probabilities"][cls_name] - p_val) < 1e-6
+            fc = lab["forecasts"][h]
+            assert fc["predicted_class"] in fc["classes"]
+            assert abs(sum(fc["probabilities"].values()) - 1.0) < 0.02

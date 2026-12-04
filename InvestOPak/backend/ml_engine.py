@@ -65,40 +65,71 @@ PRODUCTION_MODEL_FILE = MODEL_CACHE_DIR / "investopak_production_models.pkl"
 DEFAULT_UNIVERSE = ["OGDC", "SYS", "MCB", "ENGRO"]
 
 
+def get_eligible_psx_universe(min_bars: int = 252, use_postgres: bool = False) -> Tuple[List[str], Dict[str, str]]:
+    """Return all eligible PSX stock tickers (>= min_bars valid OHLCV sessions) and excluded reasons.
+
+    Defaults to `use_postgres=False` so offline training and evaluation always read the
+    versioned canonical CSV repository snapshot deterministically across environments.
+    """
+    from .data_loader import list_tickers, load_stock
+
+    stocks_dir = Path(__file__).resolve().parent / "data" / "stocks"
+    all_csv_stems = sorted(p.stem.upper() for p in stocks_dir.glob("*.csv"))
+    valid_tickers = set(list_tickers())
+    eligible: List[str] = []
+    excluded: Dict[str, str] = {}
+
+    for stem in all_csv_stems:
+        if stem not in valid_tickers and (
+            "FULL_DATA" in stem or "HISTORICAL" in stem or "INDEX" in stem or stem in ("KSE100", "PSX")
+        ):
+            excluded[stem] = "non_stock_archive_or_index_excluded"
+
+    for su in sorted(valid_tickers):
+        if su in ("KSE100", "PSX", "INDEX") or "FULL_DATA" in su or "HISTORICAL" in su or "INDEX" in su:
+            excluded[su] = "benchmark_index_or_archive_excluded"
+            continue
+        try:
+            df = load_stock(su, use_postgres=use_postgres)
+            if df is None or len(df) < min_bars:
+                excluded[su] = f"insufficient_history (<{min_bars}_bars: {0 if df is None else len(df)})"
+            else:
+                eligible.append(su)
+        except Exception as exc:
+            excluded[su] = f"load_error: {type(exc).__name__}"
+    return sorted(eligible), excluded
+
+
 # ---------------------------------------------------------------------------
-# Estimator Factories
+# Estimator Factories (Leakage-Safe: No Random 15% Early-Stopping Split)
 # ---------------------------------------------------------------------------
 
 def create_classifier(random_state: int = 42) -> HistGradientBoostingClassifier:
-    """Create a high-performance histogram gradient boosting classifier."""
+    """Create a regularized histogram gradient boosting classifier without random internal split."""
     return HistGradientBoostingClassifier(
         loss="log_loss",
         learning_rate=0.05,
-        max_iter=120,
+        max_iter=100,
         max_leaf_nodes=31,
-        min_samples_leaf=20,
-        l2_regularization=0.1,
+        min_samples_leaf=30,
+        l2_regularization=1.0,
         class_weight="balanced",
         random_state=random_state,
-        early_stopping=True,
-        n_iter_no_change=10,
-        validation_fraction=0.15
+        early_stopping=False,
     )
 
 
 def create_regressor(random_state: int = 42) -> HistGradientBoostingRegressor:
-    """Create a high-performance histogram gradient boosting regressor."""
+    """Create a regularized histogram gradient boosting regressor without random internal split."""
     return HistGradientBoostingRegressor(
         loss="squared_error",
         learning_rate=0.05,
-        max_iter=120,
+        max_iter=100,
         max_leaf_nodes=31,
-        min_samples_leaf=20,
-        l2_regularization=0.1,
+        min_samples_leaf=30,
+        l2_regularization=1.0,
         random_state=random_state,
-        early_stopping=True,
-        n_iter_no_change=10,
-        validation_fraction=0.15
+        early_stopping=False,
     )
 
 
@@ -146,10 +177,9 @@ def compute_financial_performance(
             "profit_factor": 0.0,
             "sharpe_ratio": 0.0,
             "max_gain_pct": 0.0,
-            "max_loss_pct": 0.0,
+            "worst_single_trade_pct": 0.0,
             "annualized_return_pct": 0.0,
-            "strategy_total_return_pct": 0.0,
-            "max_drawdown_pct": 0.0
+            "non_compounded_trade_level": True,
         }
 
     # Trade statistics
@@ -176,7 +206,7 @@ def compute_financial_performance(
     max_gain = float(np.max(active_trades)) if n_active else 0.0
     max_loss = float(np.min(active_trades)) if n_active else 0.0
 
-    # Non-overlapping average annual return: mean return * trades per year
+    # Trade-level summary ONLY (never compound overlapping 20-day multi-stock rows into a fake equity curve)
     annualized_strat_ret = round(mean_trade_ret * trades_per_year, 2)
 
     return {
@@ -189,10 +219,9 @@ def compute_financial_performance(
         "profit_factor": profit_factor,
         "sharpe_ratio": sharpe,
         "max_gain_pct": round(max_gain, 2),
-        "max_loss_pct": round(max_loss, 2),
+        "worst_single_trade_pct": round(max_loss, 2),
         "annualized_return_pct": annualized_strat_ret,
-        "strategy_total_return_pct": round(mean_trade_ret, 2),
-        "max_drawdown_pct": round(max_loss, 2)
+        "non_compounded_trade_level": True,
     }
 
 
@@ -209,6 +238,10 @@ def evaluate_experiment(
 ) -> Dict[str, Any]:
     """Evaluate one experimental configuration (A, B, or C) using Purged Walk-Forward CV."""
     X, y_ret, y_dir, feature_cols = get_experiment_data(df, experiment=experiment)
+    end_dates = None
+    if "target_end_date" in df.columns:
+        valid_mask = df["target_return"].notna() & df["target_direction_code"].notna()
+        end_dates = df.loc[valid_mask, "target_end_date"]
 
     splitter = PurgedWalkForwardSplitter(
         n_splits=n_splits,
@@ -225,9 +258,16 @@ def evaluate_experiment(
 
     fold_metrics: List[Dict[str, Any]] = []
 
-    for fold, (train_idx, test_idx) in enumerate(splitter.split(X)):
-        X_train, y_dir_train, y_ret_train = X.iloc[train_idx], y_dir.iloc[train_idx], y_ret.iloc[train_idx]
-        X_test, y_dir_test, y_ret_test = X.iloc[test_idx], y_dir.iloc[test_idx], y_ret.iloc[test_idx]
+    for fold, (train_idx, test_idx) in enumerate(splitter.split(X, label_end_dates=end_dates)):
+        X_train, y_dir_train, y_ret_train = X.iloc[train_idx].copy(), y_dir.iloc[train_idx], y_ret.iloc[train_idx]
+        X_test, y_dir_test, y_ret_test = X.iloc[test_idx].copy(), y_dir.iloc[test_idx], y_ret.iloc[test_idx]
+
+        # Guard against all-NaN columns in early expanding folds (prevents sklearn binning ValueError)
+        valid_cols = [c for c in X_train.columns if X_train[c].notna().sum() >= 2]
+        if not valid_cols:
+            valid_cols = list(X_train.columns)
+        X_train = X_train[valid_cols]
+        X_test = X_test[valid_cols]
 
         # Train Classifier
         clf = create_classifier(random_state=42 + fold)
@@ -410,18 +450,49 @@ def compute_model_feature_importance(
 _PRODUCTION_BUNDLE: Optional[Dict[str, Any]] = None
 
 
+def compute_canonical_dataset_sha256(symbols: List[str]) -> str:
+    """Compute a deterministic SHA-256 fingerprint of the canonical CSV + PIT fundamental inputs."""
+    import hashlib
+    data_root = Path(__file__).resolve().parent / "data"
+    stocks_dir = data_root / "stocks"
+    h = hashlib.sha256()
+    for sym in sorted(symbols):
+        p = stocks_dir / f"{sym}.csv"
+        if p.is_file():
+            h.update(p.name.encode("utf-8"))
+            h.update(hashlib.sha256(p.read_bytes()).digest())
+    pit_p = data_root / "fundamentals_pit_v2.parquet"
+    if pit_p.is_file():
+        h.update(pit_p.name.encode("utf-8"))
+        h.update(hashlib.sha256(pit_p.read_bytes()).digest())
+    return h.hexdigest()
+
+
 def train_production_models(
     symbols: Optional[List[str]] = None,
     experiment: str = "C",
-    save_to_disk: bool = True
+    save_to_disk: bool = True,
+    use_postgres: bool = False
 ) -> Dict[str, Any]:
-    """Train production Classifier and Regressor on full available PSX universe history."""
+    """Train final deployment Classifier & Regressor on the canonical PSX universe history."""
     global _PRODUCTION_BUNDLE
-    syms = symbols or DEFAULT_UNIVERSE
-    logger.info("Training production models on universe: %s", syms)
+    excluded_info: Dict[str, str] = {}
+    if symbols is None:
+        syms, excluded_info = get_eligible_psx_universe(min_bars=252, use_postgres=use_postgres)
+        if not syms:
+            syms = DEFAULT_UNIVERSE
+    else:
+        syms = symbols
+    logger.info("Training production models on %d stocks (use_postgres=%s)", len(syms), use_postgres)
 
-    df_uni = build_universe_dataset(syms, horizon=20, allow_synthetic=False)
+    df_uni = build_universe_dataset(
+        syms, horizon=20, allow_synthetic=False, require_fundamentals=False, use_postgres=use_postgres
+    )
     X, y_ret, y_dir, feature_cols = get_experiment_data(df_uni, experiment=experiment)
+
+    # Guard against all-NaN feature columns if any stock lacks fundamentals
+    valid_cols = [c for c in feature_cols if X[c].notna().sum() >= 2]
+    X = X[valid_cols]
 
     clf = create_classifier(random_state=42)
     clf.fit(X, y_dir)
@@ -429,11 +500,17 @@ def train_production_models(
     reg = create_regressor(random_state=42)
     reg.fit(X, y_ret)
 
+    dataset_sha256 = compute_canonical_dataset_sha256(syms)
     bundle = {
         "trained_at": datetime.datetime.now().isoformat(),
         "experiment": experiment,
+        "canonical_dataset_source": "InvestOPak/backend/data/stocks/*.csv + fundamentals_pit_v2.parquet",
+        "dataset_sha256": dataset_sha256,
+        "use_postgres": use_postgres,
         "symbols": syms,
-        "feature_cols": feature_cols,
+        "eligible_stock_count": len(syms),
+        "excluded_tickers": excluded_info,
+        "feature_cols": valid_cols,
         "classifier": clf,
         "regressor": reg,
         "total_training_samples": len(X),

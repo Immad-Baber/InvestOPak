@@ -195,7 +195,6 @@ def test_full_file_and_slices_overlap_without_double_counting(data_dir):
     df = data_loader.load_stock("FFC")
     assert len(df) == 600 and df.index.is_unique
 
-@pytest.mark.skip(reason="Temporarily disabled")
 def test_store_survives_disk_cache(data_dir, tmp_path, monkeypatch):
     monkeypatch.setattr(config, "USE_DISK_CACHE", True)
     monkeypatch.setattr(config, "CACHE_DIR", tmp_path / "cache")
