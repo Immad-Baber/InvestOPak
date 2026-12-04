@@ -16,6 +16,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import balanced_accuracy_score, f1_score, matthews_corrcoef
+from sklearn.utils.class_weight import compute_sample_weight
 
 _MODULE_DIR = Path(__file__).resolve().parent.parent
 if str(_MODULE_DIR) not in sys.path:
@@ -30,7 +31,7 @@ from models.regressor import XGBoostReturnRegressor
 
 logger = logging.getLogger("investopak.module1.experiment_b")
 
-FUNDAMENTAL_HORIZON_DAYS: int = 60
+FUNDAMENTAL_HORIZON_DAYS: int = 120
 
 ALL_PSX_FUNDAMENTAL_FEATURES: List[str] = [
     "fund_pe_ratio", "fund_earnings_yield_pct", "fund_roe_v2", "fund_roa_v2",
@@ -120,16 +121,17 @@ class HistGBDirectionClassifier:
         eval_set: Optional[List[tuple]] = None,
         balance_classes: bool = True,
         tune_thresholds: bool = True,
+        sample_weight: Optional[np.ndarray] = None,
     ) -> HistGBDirectionClassifier:
         """Fit native-NaN HistGradientBoostingClassifier and optionally calibrate class multipliers on val."""
         self.feature_names = list(X.columns)
         hgb_params = dict(self.params)
-        if not balance_classes:
+        if sample_weight is not None or not balance_classes:
             hgb_params["class_weight"] = None
 
         y_arr = np.asarray(y, dtype=int)
         self.model = HistGradientBoostingClassifier(**hgb_params)
-        self.model.fit(X[self.feature_names], y_arr)
+        self.model.fit(X[self.feature_names], y_arr, sample_weight=sample_weight)
         self.is_fitted = True
 
         self.class_multipliers = np.array([1.0, 1.0, 1.0], dtype=float)
@@ -278,12 +280,14 @@ def run_fundamental_only_experiment(
     use_all_psx_panel: bool = True,
     horizon_days: int = FUNDAMENTAL_HORIZON_DAYS,
     use_excess_return_target: bool = True,
+    use_filing_weights: bool = True,
 ) -> Dict[str, Any]:
-    """Execute Experiment B: 3-class 60-day KSE-100 Excess-Return Fundamental-only model."""
+    """Execute Experiment B: 3-class 120-day KSE-100 Excess-Return Fundamental-only model."""
     logger.info(
-        "Starting Experiment B (Fundamental Only, %dd horizon, excess=%s)...",
+        "Starting Experiment B (Fundamental Only, %dd horizon, excess=%s, filing_wt=%s)...",
         horizon_days,
         use_excess_return_target,
+        use_filing_weights,
     )
     data_source_label = "combined_universe_fallback"
     loaded = (
@@ -343,6 +347,16 @@ def run_fundamental_only_experiment(
     y_test_reg = pd.Series(test_df["future_return_pct"])
 
     # 1. Validation-only hyperparameter selection over min_samples_leaf (#18, #19, F2)
+    # Inverse filing-frequency weighting ensures repeated daily rows of a single filing
+    # do not over-weight individual quarterly reports during training.
+    y_train_arr = np.asarray(y_train_cls, dtype=int)
+    train_sw: Optional[np.ndarray] = None
+    if use_filing_weights and "filing_uid" in train_df.columns:
+        bal_sw = np.asarray(compute_sample_weight("balanced", y_train_arr), dtype=float)
+        filing_counts = train_df["filing_uid"].map(train_df["filing_uid"].value_counts()).to_numpy(dtype=float)
+        train_sw = bal_sw / np.maximum(filing_counts, 1.0)
+        train_sw = train_sw * (len(train_sw) / float(train_sw.sum()))
+
     val_selection_log: List[Dict[str, Any]] = []
     best_clf: Optional[HistGBDirectionClassifier] = None
     best_val_obj = -1.0
@@ -353,7 +367,14 @@ def run_fundamental_only_experiment(
         params = FUNDAMENTAL_HGB_BASE_PARAMS.copy()
         params["min_samples_leaf"] = leaf
         cand = HistGBDirectionClassifier(params=params)
-        cand.fit(X_train, y_train_cls, eval_set=[(X_val, y_val_cls)], balance_classes=True, tune_thresholds=True)
+        cand.fit(
+            X_train,
+            y_train_cls,
+            eval_set=[(X_val, y_val_cls)],
+            balance_classes=True,
+            tune_thresholds=True,
+            sample_weight=train_sw,
+        )
         val_preds = cand.predict(X_val)
         val_f1 = float(f1_score(y_val_arr, val_preds, average="macro", zero_division=0))
         val_bal = float(balanced_accuracy_score(y_val_arr, val_preds))
@@ -426,8 +447,9 @@ def run_fundamental_only_experiment(
             feature_names=active_features,
             metadata={
                 "experiment": "Experiment B (Fundamental Only)",
-                "version": f"fund_only_v2.0_all_psx_{horizon_days}d_excess_hgb",
+                "version": f"fund_only_v2.1_all_psx_{horizon_days}d_excess_filingwt_hgb",
                 "model_type": "HistGradientBoostingClassifier",
+                "filing_weighted": bool(train_sw is not None),
                 "selected_min_samples_leaf": best_leaf,
                 "class_multipliers": results["class_multipliers"],
                 "horizon_days": horizon_days,

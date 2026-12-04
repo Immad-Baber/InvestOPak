@@ -2,36 +2,36 @@
                   INVESTOPAK MODULE 1 - MODEL BENCHMARK COMPARISON                      
 ========================================================================================
 NOTE: Technical/Combined = 20d raw (7 tickers, 2000-2026, n=6,732 test).
-      Fundamental Only   = 60d KSE-100 excess (97 PIT PSX tickers, 2022-2026, n=14,575).
+      Fundamental Only   = 120d KSE-100 excess + filing-weighted (96 PIT PSX tickers, 2022-2026, n=13631).
 
 1. CLASSIFICATION METRICS (3-CLASS DIRECTION: BEARISH / SIDEWAYS / BULLISH)
 Metric                    | Technical Only   | Fundamental Only | Combined Model  
 --------------------------------------------------------------------------------
-Accuracy                  | 0.3841           | 0.3788           | 0.3760          
-Balanced Accuracy         | 0.3455           | 0.3419           | 0.3389          
-Macro F1                  | 0.3364           | 0.3176           | 0.3307          
-Macro Precision           | 0.3468           | 0.3479           | 0.3394          
-Macro Recall              | 0.3455           | 0.3419           | 0.3389          
-MCC                       | 0.0227           | 0.0125           | 0.0128          
-Recall (BEARISH)          | 0.2628           | 0.6746           | 0.2584          
-Recall (SIDEWAYS)         | 0.1760           | 0.1480           | 0.1775          
-Recall (BULLISH)          | 0.5977           | 0.2032           | 0.5808          
+Accuracy                  | 0.3841           | 0.3952           | 0.3760          
+Balanced Accuracy         | 0.3455           | 0.3456           | 0.3389          
+Macro F1                  | 0.3364           | 0.3334           | 0.3307          
+Macro Precision           | 0.3468           | 0.3461           | 0.3394          
+Macro Recall              | 0.3455           | 0.3456           | 0.3389          
+MCC                       | 0.0227           | 0.0319           | 0.0128          
+Recall (BEARISH)          | 0.2628           | 0.6298           | 0.2584          
+Recall (SIDEWAYS)         | 0.1760           | 0.2052           | 0.1775          
+Recall (BULLISH)          | 0.5977           | 0.2018           | 0.5808          
 
 2. REGRESSION METRICS (CONTINUOUS RETURN PREDICTION)
 Metric                    | Technical Only   | Fundamental Only | Combined Model  
 --------------------------------------------------------------------------------
-MAE (%)                   | 7.9808           | 9.9647           | 7.9473          
-RMSE (%)                  | 12.0745          | 15.2774          | 11.9894         
-R2 Score                  | -0.1916          | -0.0444          | -0.1748         
-Directional Hit Rate (%)  | 53.8200          | 60.5000          | 53.6700         
+MAE (%)                   | 7.9808           | 14.2210          | 7.9473          
+RMSE (%)                  | 12.0745          | 22.6608          | 11.9894         
+R2 Score                  | -0.1916          | -0.0570          | -0.1748         
+Directional Hit Rate (%)  | 53.8200          | 62.7500          | 53.6700         
 
 3. FINANCIAL BACKTESTING METRICS (1-DAY LAG, 25 BPS COSTS, 10 BPS SLIPPAGE)
 Metric                    | Technical Only   | Fundamental Only | Combined Model  
 --------------------------------------------------------------------------------
-Total Return (%)          | 36.5400          | 2.3700           | 21.8900         
-Sharpe Ratio              | 0.6200           | 0.5600           | 0.4100          
-Max Drawdown (%)          | -27.9400         | -5.8100          | -28.9900        
-Win Rate (%)              | 49.8000          | 52.4000          | 50.1000         
-Trades Count              | 554.0000         | 124.0000         | 578.0000        
+Total Return (%)          | 36.5400          | 1.1900           | 21.8900         
+Sharpe Ratio              | 0.6200           | 0.2600           | 0.4100          
+Max Drawdown (%)          | -27.9400         | -7.6100          | -28.9900        
+Win Rate (%)              | 49.8000          | 48.4000          | 50.1000         
+Trades Count              | 554.0000         | 108.0000         | 578.0000        
 
 ========================================================================================
