@@ -199,11 +199,17 @@ CREATE INDEX IF NOT EXISTS idx_ingestion_runs_source_time
 
 CREATE TABLE IF NOT EXISTS app.users (
     user_id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    auth_provider    VARCHAR(50) NOT NULL DEFAULT 'supabase',
+    auth_provider    VARCHAR(50) NOT NULL DEFAULT 'local',
     auth_subject     TEXT NOT NULL,
+    full_name        TEXT,
     email            TEXT,
+    password_hash    TEXT,
+    investor_profile VARCHAR(60) NOT NULL DEFAULT 'Retail Investor',
+    role             VARCHAR(20) NOT NULL DEFAULT 'user'
+                     CHECK (role IN ('user', 'admin')),
     account_status   VARCHAR(20) NOT NULL DEFAULT 'active'
                      CHECK (account_status IN ('active', 'suspended', 'closed')),
+    last_login_at    TIMESTAMPTZ,
     created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     UNIQUE (auth_provider, auth_subject)
@@ -211,6 +217,32 @@ CREATE TABLE IF NOT EXISTS app.users (
 CREATE UNIQUE INDEX IF NOT EXISTS uq_app_users_email_lower
     ON app.users (LOWER(email))
     WHERE email IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS app.user_sessions (
+    session_id       UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id          UUID NOT NULL REFERENCES app.users(user_id) ON DELETE CASCADE,
+    token_hash       TEXT NOT NULL UNIQUE,
+    user_agent       TEXT,
+    ip_address       TEXT,
+    expires_at       TIMESTAMPTZ NOT NULL,
+    revoked_at       TIMESTAMPTZ,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_user_sessions_user_active
+    ON app.user_sessions (user_id, expires_at DESC)
+    WHERE revoked_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS app.password_reset_tokens (
+    reset_id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id          UUID NOT NULL REFERENCES app.users(user_id) ON DELETE CASCADE,
+    token_hash       TEXT NOT NULL UNIQUE,
+    expires_at       TIMESTAMPTZ NOT NULL,
+    used_at          TIMESTAMPTZ,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_password_reset_tokens_user_active
+    ON app.password_reset_tokens (user_id, expires_at DESC)
+    WHERE used_at IS NULL;
 
 CREATE TABLE IF NOT EXISTS app.investment_preferences (
     user_id          UUID PRIMARY KEY REFERENCES app.users(user_id) ON DELETE CASCADE,

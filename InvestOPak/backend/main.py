@@ -179,6 +179,14 @@ try:
 except Exception as _sh_err:
     logger.warning(f"System health router mount skipped: {_sh_err}")
 
+# Mount PostgreSQL Authentication Router (/api/auth/*)
+try:
+    from .auth import auth_router, ensure_auth_schema
+    app.include_router(auth_router)
+    ensure_auth_schema()
+except Exception as _auth_err:
+    logger.warning(f"Authentication router mount skipped: {_auth_err}")
+
 # The static mount below serves the whole project folder. Keep secrets and source out of it:
 # .env (API keys), anything starting with ".", the backend/tests folders, databases, caches and source files.
 _BLOCKED_DIRS = ("backend", "tests", "node_modules", "__pycache__")
@@ -194,7 +202,12 @@ async def block_private_files(request: Request, call_next):
                 or (parts and parts[0] in _BLOCKED_DIRS)
                 or path.lower().endswith(_BLOCKED_SUFFIXES)):
             return JSONResponse({"detail": "Not found"}, status_code=404)
-    return await call_next(request)
+    response = await call_next(request)
+    lower_path = path.lower()
+    if not lower_path.startswith("/api/") and (lower_path == "/" or lower_path.endswith((".html", ".js"))):
+        response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+        response.headers["Pragma"] = "no-cache"
+    return response
 
 
 @app.get("/api/health")
@@ -516,7 +529,7 @@ class OptimizationRequest(BaseModel):
 def database_status():
     """Return live PostgreSQL database health, schema table counts, and row counts."""
     from sqlalchemy import text
-    if not database.is_postgres_available():
+    if not database.is_postgres_available() or database.engine is None:
         return {
             "status": "offline",
             "message": "PostgreSQL is currently unreachable."
@@ -581,7 +594,7 @@ def start_optimization(req: OptimizationRequest, background_tasks: BackgroundTas
 def get_optimization_run(run_id: int):
     """Poll status of a background optimization run."""
     from sqlalchemy import text
-    if not database.is_postgres_available():
+    if not database.is_postgres_available() or database.engine is None:
         raise HTTPException(503, detail="Database offline.")
 
     with database.engine.connect() as conn:
@@ -767,7 +780,7 @@ def portfolio_live_summary():
     """Compute real-time portfolio valuation, daily P&L, sector weights, and alerts from PSX CSV bars."""
     import pandas as pd
 
-    holdings_spec = [
+    holdings_spec: List[Dict[str, Any]] = [
         {"ticker": "ENGRO", "csv_aliases": ["ENGROH", "ENGRO"], "name": "Engro Corporation Ltd.", "sector": "Fertilizer", "shares": 1200, "avg_cost": 280.50},
         {"ticker": "OGDC", "csv_aliases": ["OGDC"], "name": "Oil & Gas Development Co.", "sector": "Oil & Gas", "shares": 2500, "avg_cost": 95.00},
         {"ticker": "SYS", "csv_aliases": ["SYS"], "name": "Systems Limited", "sector": "Technology", "shares": 450, "avg_cost": 410.00},

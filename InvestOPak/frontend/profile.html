@@ -7,6 +7,49 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=20261017_2">
+    <style>
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.25rem;
+            max-width: 960px;
+            margin-top: 1.25rem;
+        }
+        .auth-alert {
+            display: none;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            margin-bottom: 0.9rem;
+            font-weight: 500;
+        }
+        .auth-alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #dc2626;
+        }
+        .auth-alert-success {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #059669;
+        }
+        .pw-field-wrap { position: relative; }
+        .pw-field-wrap input { padding-right: 2.5rem; }
+        .pw-toggle-btn {
+            position: absolute;
+            right: 0.65rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+    </style>
 </head>
 <body class="dashboard-body">
     <aside class="sidebar">
@@ -35,7 +78,7 @@
             <div class="top-nav-actions">
                 <button id="theme-toggle"><i class="fas fa-moon"></i></button>
                 <a href="notifications.html" class="nav-icon-btn"><i class="fas fa-bell"></i><span class="badge">2</span></a>
-                <a href="profile.html" class="user-profile" style="text-decoration: none; color: inherit;"><div class="avatar">IB</div><span>Immad Baber</span></a>
+                <a href="profile.html" class="user-profile" style="text-decoration: none; color: inherit;"><div class="avatar">G</div><span>Guest</span></a>
             </div>
         </header>
 
@@ -44,23 +87,98 @@
                 <h1>My Profile</h1>
             </div>
 
-            <div class="widget-card" style="max-width: 600px;">
-                <div class="widget-body" style="display: flex; gap: 2rem; align-items: center;">
-                    <div style="width: 100px; height: 100px; background-color: var(--accent-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: bold;">
-                        IB
+            <!-- Summary Card -->
+            <div class="widget-card" style="max-width: 960px;">
+                <div class="widget-body" style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                    <div id="profile-avatar" style="width: 92px; height: 92px; background-color: var(--accent-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: bold; flex-shrink: 0;">
+                        G
                     </div>
-                    <div>
-                        <h2>Immad Baber</h2>
-                        <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">immadbaber@gmail.com</p>
-                        <span class="badge bullish-badge">Pro Subscriber</span>
-                        <div style="margin-top: 1rem;">
-                            <a href="login.html" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-right-from-bracket"></i> Sign Out / Switch Account</a>
+                    <div style="flex: 1; min-width: 220px;">
+                        <h2 id="profile-name" style="margin-bottom: 0.25rem;">Guest Investor</h2>
+                        <p id="profile-email" style="color: var(--text-secondary); margin-bottom: 0.5rem;">Loading account...</p>
+                        <span id="profile-badge" class="badge bullish-badge">Investor</span>
+                        <div id="profile-actions" style="margin-top: 1rem;">
+                            <a href="login.html" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-right-from-bracket"></i> Sign In / Switch Account</a>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authenticated Management Cards (shown only when signed in) -->
+            <div id="profile-manage-grid" class="profile-grid" style="display: none;">
+                <!-- Edit Profile Details -->
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <h3><i class="fas fa-user-pen" style="color: var(--accent-color);"></i> Edit Profile</h3>
+                    </div>
+                    <div class="widget-body">
+                        <div id="profile-edit-alert" class="auth-alert" role="alert"></div>
+                        <form id="profile-edit-form" novalidate>
+                            <div class="form-group">
+                                <label for="edit-full-name">Full Name</label>
+                                <input type="text" id="edit-full-name" required minlength="2" maxlength="120" placeholder="Your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-investor-profile">Investor Profile</label>
+                                <select id="edit-investor-profile">
+                                    <option value="Retail Investor">Retail Investor</option>
+                                    <option value="Active Trader">Active Trader</option>
+                                    <option value="Quantitative Analyst / Fund Manager">Quantitative Analyst / Fund Manager</option>
+                                    <option value="Research / Student">Research / Student</option>
+                                </select>
+                            </div>
+                            <button type="submit" id="profile-edit-submit" class="btn btn-primary" style="width: 100%; height: 38px; font-weight: 600;">
+                                <i class="fas fa-check"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Change Password -->
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <h3><i class="fas fa-lock" style="color: var(--accent-color);"></i> Change Password</h3>
+                    </div>
+                    <div class="widget-body">
+                        <div id="profile-pw-alert" class="auth-alert" role="alert"></div>
+                        <form id="profile-pw-form" novalidate>
+                            <div class="form-group">
+                                <label for="cur-password">Current Password</label>
+                                <div class="pw-field-wrap">
+                                    <input type="password" id="cur-password" required autocomplete="current-password" placeholder="Enter current password">
+                                    <button type="button" class="pw-toggle-btn" data-target="cur-password" aria-label="Show or hide password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <div class="pw-field-wrap">
+                                    <input type="password" id="new-password" required autocomplete="new-password" placeholder="8+ chars with a letter & number">
+                                    <button type="button" class="pw-toggle-btn" data-target="new-password" aria-label="Show or hide password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-new-password">Confirm New Password</label>
+                                <div class="pw-field-wrap">
+                                    <input type="password" id="confirm-new-password" required autocomplete="new-password" placeholder="Re-enter new password">
+                                    <button type="button" class="pw-toggle-btn" data-target="confirm-new-password" aria-label="Show or hide password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" id="profile-pw-submit" class="btn btn-primary" style="width: 100%; height: 38px; font-weight: 600;">
+                                <i class="fas fa-shield-halved"></i> Update Password
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
         </main>
     </div>
-    <script src="js/main.js?v=20261017_2"></script>
+    <script src="js/main.js?v=20261205_auth1"></script>
+    <script src="js/auth.js?v=2"></script>
 </body>
 </html>

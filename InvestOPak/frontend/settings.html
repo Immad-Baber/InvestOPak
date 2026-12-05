@@ -80,8 +80,8 @@
                 </button>
                 <a href="notifications.html" class="nav-icon-btn"><i class="fas fa-bell"></i><span class="badge">2</span></a>
                 <a href="profile.html" class="user-profile">
-                    <div class="avatar">IB</div>
-                    <span>Immad Baber</span>
+                    <div class="avatar">G</div>
+                    <span>Guest</span>
                 </a>
             </div>
         </header>
@@ -236,11 +236,11 @@
                         <div class="widget-body">
                             <div class="form-group">
                                 <label>Account Holder</label>
-                                <input type="text" value="Immad Baber" readonly style="background: var(--bg-tertiary);">
+                                <input id="settings-account-name" type="text" value="Guest Session" readonly style="background: var(--bg-tertiary);">
                             </div>
                             <div class="form-group">
                                 <label>Registered Email</label>
-                                <input type="email" value="immadbaber@gmail.com" readonly style="background: var(--bg-tertiary);">
+                                <input id="settings-account-email" type="email" value="Not signed in" readonly style="background: var(--bg-tertiary);">
                             </div>
                             <div class="form-group">
                                 <label>PSX Broker API Connection</label>
@@ -261,7 +261,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=20261017_2"></script>
+    <script src="js/main.js?v=20261205_auth1"></script>
     <script>
         function switchTab(sectionKey, navItem) {
             document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
