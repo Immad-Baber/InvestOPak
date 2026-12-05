@@ -1,0 +1,391 @@
+{
+  "raw_records": 40275,
+  "unique_articles": 39346,
+  "scope_counts": {
+    "MARKET_WIDE": 15499,
+    "NON_FINANCIAL": 13335,
+    "COMPANY_SPECIFIC": 5610,
+    "SECTOR_WIDE": 4902
+  },
+  "text_coverage": {
+    "FULL_TEXT": 31569,
+    "DESCRIPTION": 6200,
+    "HEADLINE_ONLY": 1577
+  },
+  "timestamp_precision": {
+    "DATE": 39346
+  },
+  "links_total": 18480,
+  "links_primary_or_secondary": 10618,
+  "distinct_tickers_linked": 248,
+  "match_type_counts": {
+    "company_alias": 13967,
+    "safe_ticker_any_case": 2099,
+    "explicit_ticker": 1286,
+    "contextual_ticker": 1125,
+    "context_alias": 2,
+    "historical_ticker": 1
+  },
+  "per_ticker_old_vs_new_top60": [
+    {
+      "ticker": "AHCL",
+      "new_v2": 665,
+      "old_track_c_panel": 29,
+      "old_processed_articles_v1": 27
+    },
+    {
+      "ticker": "AHL",
+      "new_v2": 633,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 1
+    },
+    {
+      "ticker": "KEL",
+      "new_v2": 580,
+      "old_track_c_panel": 85,
+      "old_processed_articles_v1": 94
+    },
+    {
+      "ticker": "OGDC",
+      "new_v2": 509,
+      "old_track_c_panel": 190,
+      "old_processed_articles_v1": 146
+    },
+    {
+      "ticker": "PSO",
+      "new_v2": 450,
+      "old_track_c_panel": 11,
+      "old_processed_articles_v1": 9
+    },
+    {
+      "ticker": "PPL",
+      "new_v2": 410,
+      "old_track_c_panel": 15,
+      "old_processed_articles_v1": 17
+    },
+    {
+      "ticker": "SNGP",
+      "new_v2": 349,
+      "old_track_c_panel": 38,
+      "old_processed_articles_v1": 49
+    },
+    {
+      "ticker": "UBL",
+      "new_v2": 344,
+      "old_track_c_panel": 5,
+      "old_processed_articles_v1": 5
+    },
+    {
+      "ticker": "SSGC",
+      "new_v2": 343,
+      "old_track_c_panel": 11,
+      "old_processed_articles_v1": 13
+    },
+    {
+      "ticker": "PIAA",
+      "new_v2": 335,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 139
+    },
+    {
+      "ticker": "NBP",
+      "new_v2": 315,
+      "old_track_c_panel": 4,
+      "old_processed_articles_v1": 6
+    },
+    {
+      "ticker": "HBL",
+      "new_v2": 310,
+      "old_track_c_panel": 10,
+      "old_processed_articles_v1": 9
+    },
+    {
+      "ticker": "PPP",
+      "new_v2": 307,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 2
+    },
+    {
+      "ticker": "PTC",
+      "new_v2": 279,
+      "old_track_c_panel": 45,
+      "old_processed_articles_v1": 40
+    },
+    {
+      "ticker": "LUCK",
+      "new_v2": 256,
+      "old_track_c_panel": 22,
+      "old_processed_articles_v1": 20
+    },
+    {
+      "ticker": "MARI",
+      "new_v2": 225,
+      "old_track_c_panel": 27,
+      "old_processed_articles_v1": 35
+    },
+    {
+      "ticker": "MEBL",
+      "new_v2": 214,
+      "old_track_c_panel": 13,
+      "old_processed_articles_v1": 12
+    },
+    {
+      "ticker": "HUBC",
+      "new_v2": 208,
+      "old_track_c_panel": 13,
+      "old_processed_articles_v1": 12
+    },
+    {
+      "ticker": "SYS",
+      "new_v2": 107,
+      "old_track_c_panel": 166,
+      "old_processed_articles_v1": 4
+    },
+    {
+      "ticker": "ENGROH",
+      "new_v2": 164,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 6
+    },
+    {
+      "ticker": "BOP",
+      "new_v2": 161,
+      "old_track_c_panel": 17,
+      "old_processed_articles_v1": 21
+    },
+    {
+      "ticker": "CNERGY",
+      "new_v2": 158,
+      "old_track_c_panel": 9,
+      "old_processed_articles_v1": 10
+    },
+    {
+      "ticker": "MCB",
+      "new_v2": 114,
+      "old_track_c_panel": 16,
+      "old_processed_articles_v1": 12
+    },
+    {
+      "ticker": "FFC",
+      "new_v2": 107,
+      "old_track_c_panel": 14,
+      "old_processed_articles_v1": 15
+    },
+    {
+      "ticker": "BAFL",
+      "new_v2": 100,
+      "old_track_c_panel": 13,
+      "old_processed_articles_v1": 21
+    },
+    {
+      "ticker": "POL",
+      "new_v2": 100,
+      "old_track_c_panel": 4,
+      "old_processed_articles_v1": 8
+    },
+    {
+      "ticker": "PRL",
+      "new_v2": 95,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 6
+    },
+    {
+      "ticker": "BAHL",
+      "new_v2": 92,
+      "old_track_c_panel": 6,
+      "old_processed_articles_v1": 13
+    },
+    {
+      "ticker": "TRG",
+      "new_v2": 91,
+      "old_track_c_panel": 4,
+      "old_processed_articles_v1": 6
+    },
+    {
+      "ticker": "ATRL",
+      "new_v2": 87,
+      "old_track_c_panel": 15,
+      "old_processed_articles_v1": 17
+    },
+    {
+      "ticker": "MLCF",
+      "new_v2": 75,
+      "old_track_c_panel": 8,
+      "old_processed_articles_v1": 7
+    },
+    {
+      "ticker": "NRL",
+      "new_v2": 75,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 5
+    },
+    {
+      "ticker": "PNSC",
+      "new_v2": 73,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 4
+    },
+    {
+      "ticker": "ICCI",
+      "new_v2": 72,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 1
+    },
+    {
+      "ticker": "AGP",
+      "new_v2": 62,
+      "old_track_c_panel": 2,
+      "old_processed_articles_v1": 3
+    },
+    {
+      "ticker": "HASCOL",
+      "new_v2": 58,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 2
+    },
+    {
+      "ticker": "SAZEW",
+      "new_v2": 58,
+      "old_track_c_panel": 20,
+      "old_processed_articles_v1": 14
+    },
+    {
+      "ticker": "INDU",
+      "new_v2": 57,
+      "old_track_c_panel": 6,
+      "old_processed_articles_v1": 15
+    },
+    {
+      "ticker": "ENGRO",
+      "new_v2": 52,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 3
+    },
+    {
+      "ticker": "UNITY",
+      "new_v2": 48,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 9
+    },
+    {
+      "ticker": "TPL",
+      "new_v2": 45,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 0
+    },
+    {
+      "ticker": "FCCL",
+      "new_v2": 44,
+      "old_track_c_panel": 12,
+      "old_processed_articles_v1": 12
+    },
+    {
+      "ticker": "DGKC",
+      "new_v2": 42,
+      "old_track_c_panel": 4,
+      "old_processed_articles_v1": 6
+    },
+    {
+      "ticker": "PSX",
+      "new_v2": 42,
+      "old_track_c_panel": 6,
+      "old_processed_articles_v1": 19
+    },
+    {
+      "ticker": "PSMC",
+      "new_v2": 39,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 13
+    },
+    {
+      "ticker": "BOK",
+      "new_v2": 37,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 6
+    },
+    {
+      "ticker": "PIOC",
+      "new_v2": 36,
+      "old_track_c_panel": 15,
+      "old_processed_articles_v1": 15
+    },
+    {
+      "ticker": "EFERT",
+      "new_v2": 35,
+      "old_track_c_panel": 15,
+      "old_processed_articles_v1": 13
+    },
+    {
+      "ticker": "FATIMA",
+      "new_v2": 35,
+      "old_track_c_panel": 9,
+      "old_processed_articles_v1": 7
+    },
+    {
+      "ticker": "HCAR",
+      "new_v2": 35,
+      "old_track_c_panel": 5,
+      "old_processed_articles_v1": 3
+    },
+    {
+      "ticker": "SRVI",
+      "new_v2": 35,
+      "old_track_c_panel": 8,
+      "old_processed_articles_v1": 8
+    },
+    {
+      "ticker": "APL",
+      "new_v2": 34,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 1
+    },
+    {
+      "ticker": "FABL",
+      "new_v2": 34,
+      "old_track_c_panel": 4,
+      "old_processed_articles_v1": 8
+    },
+    {
+      "ticker": "MTL",
+      "new_v2": 34,
+      "old_track_c_panel": 13,
+      "old_processed_articles_v1": 8
+    },
+    {
+      "ticker": "WAFI",
+      "new_v2": 34,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 7
+    },
+    {
+      "ticker": "PSEL",
+      "new_v2": 30,
+      "old_track_c_panel": 7,
+      "old_processed_articles_v1": 7
+    },
+    {
+      "ticker": "ABL",
+      "new_v2": 29,
+      "old_track_c_panel": 5,
+      "old_processed_articles_v1": 5
+    },
+    {
+      "ticker": "ILP",
+      "new_v2": 27,
+      "old_track_c_panel": 4,
+      "old_processed_articles_v1": 5
+    },
+    {
+      "ticker": "PAKT",
+      "new_v2": 26,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 2
+    },
+    {
+      "ticker": "BIPL",
+      "new_v2": 25,
+      "old_track_c_panel": 0,
+      "old_processed_articles_v1": 12
+    }
+  ]
+}

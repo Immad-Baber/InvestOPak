@@ -117,3 +117,25 @@ def test_export_does_not_overwrite_existing_human_labels(tmp_path):
     res = export_v101_blind_evaluation_package(output_dir=tmp_path, processed_jsonl_path=tmp_path / "absent.jsonl")
     assert res["status"] == "SKIPPED_EXISTING_HUMAN_LABELS_PRESERVED"
     assert (tmp_path / "eval_v101_adjudication_master.csv").read_bytes() == before
+
+
+def test_calibrator_cv_groups_syndicated_copies_and_has_chronological_holdout():
+    """Copies of one news event must never be on both sides of a CV split (review item 16)."""
+    import numpy as np
+    import pandas as pd
+    from training.train_stacked_calibrator import cross_validate, event_groups
+
+    rng = np.random.default_rng(0)
+    n = 240
+    df = pd.DataFrame({
+        "syndication_cluster_id": [f"c{i // 3}" for i in range(n)],          # 3 copies per event
+        "publication_timestamp": pd.date_range("2020-01-01", periods=n, freq="D").astype(str),
+        "headline": [f"story {i // 3}" for i in range(n)], "model_text": "x"})
+    g = event_groups(df)
+    assert len(set(g)) == n // 3
+    y = np.array(["POSITIVE", "NEGATIVE", "NEUTRAL"])[(np.arange(n) // 3) % 3]
+    X = np.log(np.clip(rng.dirichlet([1, 1, 1], n), 1e-6, 1))
+    X = np.hstack([X, X])
+    out = cross_validate(X, y, g, df["publication_timestamp"])
+    assert out["n_events"] == n // 3 and "StratifiedGroupKFold" in out["protocol"]
+    assert out["chronological_holdout"]["n_test"] > 0

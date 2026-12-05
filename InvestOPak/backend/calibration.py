@@ -757,7 +757,7 @@ def get_calibration_metrics(
 
     records = storage.list_resolved_predictions(ticker=ticker, source=source)
     if len(records) == 0 and (source is None or source == "walkforward"):
-        bench_file = config.PROJECT_DIR / "docs" / "walkforward_benchmark.json"
+        bench_file = config.DOCS_DIR / "walkforward_benchmark.json"
         if bench_file.exists():
             try:
                 import json

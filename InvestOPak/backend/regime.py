@@ -9,6 +9,14 @@ Design (follows the ensemble-HMM idea in the proposal's literature review):
   * ensemble  : soft vote (average of the models' posterior probabilities per label)
   * smoothing : regime runs shorter than MIN_REGIME_DAYS are merged into the neighbouring regime
 
+CURRENT LABEL (Dec 2026): the label shown for TODAY is decided without hindsight smoothing:
+  HMM filtered probabilities + trend features -> a small logistic "stacker" trained by the yearly
+  walk-forward test on answers that were already known (docs/walkforward/stocks/stacker.json).
+  Walk-forward (2010-2026, 41 stocks + KSE-100): HMM alone 54%, HMM + stacker 60% (kappa 0.38).
+  The old display rule (a regime had to last 5 days before it was shown) scored 43%: it is now
+  used only to draw the history on the chart, never for today's label.
+  Prices are split/bonus-adjusted first (price_adjust), so a split is not read as a crash.
+
 IMPORTANT (for the evaluation chapter): the model is fitted on the stock's full history and the
 posterior probabilities use forward-backward over the whole sequence, so labels for PAST days use
 some future information. This is fine for describing history on a chart and exact for the latest
@@ -43,6 +51,10 @@ def _features(df: pd.DataFrame, feature_set: str | None = None) -> pd.DataFrame:
     """
     feature_set = feature_set or config.HMM_FEATURES
     r = np.log(df["close"]).diff().clip(-config.RETURN_CLIP, config.RETURN_CLIP)
+    if feature_set == "trend_fast":
+        # Default since Dec 2026: adds a 5-day (faster reaction) and a 60-day (context) trend.
+        # Walk-forward on 41 stocks + KSE-100, 2010-2026: 53.9% vs 52.3% for "trend_scaled".
+        return stack_features(df)
     if feature_set == "legacy":
         f = pd.DataFrame({"ret": r, "vol10": r.rolling(10).std(), "mom20": r.rolling(20).mean()})
     elif feature_set == "trend_scaled":
@@ -51,6 +63,50 @@ def _features(df: pd.DataFrame, feature_set: str | None = None) -> pd.DataFrame:
     else:
         raise ValueError(f"unknown HMM feature set: {feature_set}")
     return f.replace([np.inf, -np.inf], np.nan).dropna()
+
+
+def stack_features(df: pd.DataFrame) -> pd.DataFrame:
+    """mom5, mom10, mom20, mom60: average daily log return over the last 5/10/20/60 days divided by the
+    stock's normal daily volatility over the past year. Causal (past data only)."""
+    r = np.log(df["close"]).diff().clip(-config.RETURN_CLIP, config.RETURN_CLIP)
+    normal_vol = r.rolling(250, min_periods=60).std().replace(0, np.nan)
+    f = pd.DataFrame({f"mom{n}": r.rolling(n).mean() / normal_vol for n in (5, 10, 20, 60)})
+    return f.replace([np.inf, -np.inf], np.nan).dropna()
+
+
+# ----------------------------------------------------------------------------------------------------
+# Stacker: turns today's HMM filtered probabilities + trend features into the label shown today.
+# Fitted by walkforward.py on resolved out-of-sample predictions only; missing file -> HMM argmax.
+# ----------------------------------------------------------------------------------------------------
+STACKER_FEATURES = ["p_bearish", "p_sideways", "p_bullish", "mom5", "mom10", "mom20", "mom60"]
+_stacker_cache: Dict[str, object] = {}
+
+
+def load_stacker(path=None) -> dict | None:
+    import json
+    path = path or (config.DOCS_DIR / "walkforward" / "stocks" / "stacker.json")
+    key = str(path)
+    if key not in _stacker_cache:
+        try:
+            st = json.loads(open(path, encoding="utf-8").read())
+            ok = st.get("status") == "ok" and st.get("features") == STACKER_FEATURES
+            _stacker_cache[key] = st if ok else None
+        except (OSError, ValueError):
+            _stacker_cache[key] = None
+    return _stacker_cache[key]
+
+
+def apply_stacker(stacker: dict, X: np.ndarray) -> np.ndarray:
+    """Multinomial logistic probabilities in LABELS order for rows of X (STACKER_FEATURES order)."""
+    W = np.asarray(stacker["coef"], dtype=float)
+    b = np.asarray(stacker["intercept"], dtype=float)
+    mu = np.asarray(stacker.get("mean", np.zeros(X.shape[1])), dtype=float)
+    sd = np.asarray(stacker.get("scale", np.ones(X.shape[1])), dtype=float)
+    z = ((np.nan_to_num(X) - mu) / sd) @ W.T + b
+    z = z - z.max(axis=1, keepdims=True)
+    p = np.exp(z) / np.exp(z).sum(axis=1, keepdims=True)
+    order = [stacker["classes"].index(l) for l in LABELS]
+    return p[:, order]
 
 
 def _new_hmm(seed: int, n_states: int | None = None):
@@ -96,17 +152,19 @@ def _fit_one(X: np.ndarray, mom: np.ndarray, seed: int):
             out[:, LABELS.index(lab)] += post[:, s]
         return out
     except Exception:
-        # Robust statistical regime fallback when hmmlearn C-extensions are unavailable
-        rng = np.random.RandomState(seed)
-        m = (mom - np.nanmean(mom)) / (np.nanstd(mom) + 1e-9)
-        noise = rng.normal(0, 0.05, size=len(m))
-        z = m + noise
-        p_bull = np.exp(np.clip(z * 1.6, -15, 15))
-        p_bear = np.exp(np.clip(-z * 1.6, -15, 15))
-        p_side = np.exp(np.clip(-np.abs(z) * 1.2 + 0.6, -15, 15))
-        total = p_bull + p_bear + p_side
-        # Columns match LABELS: ["Bearish", "Sideways", "Bullish"]
-        return np.stack([p_bear / total, p_side / total, p_bull / total], axis=1)
+        # A failed seed is dropped, never replaced by made-up probabilities (the old fallback added
+        # random noise to a momentum score and still reported it as an HMM).
+        return None
+
+
+def _trend_rule_probs(mom: np.ndarray) -> np.ndarray:
+    """Used only when NO HMM could be fitted (e.g. hmmlearn missing): a transparent trend rule on the
+    20-day scaled momentum, reported with decision_source='trend_rule_fallback' and n_models=0."""
+    z = np.clip(mom * np.sqrt(20) / 0.5, -6, 6)        # > +1 ~ "more than K=0.5 normal moves up"
+    p_bull, p_bear = 1 / (1 + np.exp(-3 * (z - 1))), 1 / (1 + np.exp(-3 * (-z - 1)))
+    p_side = np.clip(1 - p_bull - p_bear, 0.0, 1.0)
+    out = np.stack([p_bear, p_side, p_bull], axis=1)
+    return out / out.sum(axis=1, keepdims=True)
 
 
 def _segments(labels: List[str]):
@@ -164,31 +222,54 @@ def detect(ticker: str, df: pd.DataFrame, asof=None) -> dict:
     if len(df) < config.MIN_HISTORY_ROWS:
         raise ValueError(f"{ticker}: only {len(df)} rows of history, need at least {config.MIN_HISTORY_ROWS}")
 
+    from . import price_adjust
+    df = price_adjust.adjust_prices(df)                          # splits/bonus are not crashes
     feats = _features(df)
     raw = feats.values
     X = (raw - raw.mean(axis=0)) / (raw.std(axis=0) + 1e-9)
     mom = feats["mom20"].values
 
-    runs = [_fit_one(X, mom, seed) for seed in config.HMM_SEEDS]
+    runs = [r for r in (_fit_one(X, mom, seed) for seed in config.HMM_SEEDS) if r is not None]
+    source = "hmm"
+    if not runs:
+        runs, source = [_trend_rule_probs(mom)], "trend_rule_fallback"
     avg = np.mean(runs, axis=0)                                  # soft vote
     hard = [LABELS[i] for i in avg.argmax(axis=1)]
-    smooth = _smooth(hard, config.MIN_REGIME_DAYS)
+    smooth = _smooth(hard, config.MIN_REGIME_DAYS)               # chart history only (hindsight)
 
     probs = pd.DataFrame(avg, index=feats.index, columns=LABELS)
     labels = pd.Series(smooth, index=feats.index)
     conf = pd.Series([avg[i, LABELS.index(l)] for i, l in enumerate(smooth)], index=feats.index)
 
-    last_votes = [LABELS[r[-1].argmax()] for r in runs]
-    agreement = float(np.mean([v == smooth[-1] for v in last_votes]))
+    # Today's label: no min-run smoothing (it delayed every regime change), stacker if available.
+    hmm_today = avg[-1].copy()
+    today = hmm_today
+    stacker = load_stacker() if source == "hmm" else None
+    if stacker is not None:
+        sf = stack_features(df).reindex(feats.index).iloc[[-1]]
+        x = np.r_[hmm_today, sf[["mom5", "mom10", "mom20", "mom60"]].values[0]][None, :]
+        today = apply_stacker(stacker, x)[0]
+        source = "hmm+stacker"
+    today_label = LABELS[int(np.argmax(today))]
+    labels.iloc[-1] = today_label
+    conf.iloc[-1] = float(today[LABELS.index(today_label)])
+    probs.iloc[-1] = today
 
-    res = {"labels": labels, "conf": conf, "probs": probs, "agreement": agreement, "n_models": len(runs)}
+    last_votes = [LABELS[r[-1].argmax()] for r in runs]
+    agreement = float(np.mean([v == today_label for v in last_votes]))
+
+    res = {"labels": labels, "conf": conf, "probs": probs, "agreement": agreement,
+           "n_models": len(runs) if source != "trend_rule_fallback" else 0,
+           "decision_source": source,
+           "hmm_probs_today": {l: round(float(hmm_today[i]), 4) for i, l in enumerate(LABELS)}}
     _mem[cache_key] = {"sig": sig, "res": res}
     return res
 
 
 def regime_stats(df: pd.DataFrame, labels: pd.Series) -> dict:
     """Descriptive history of each regime for this stock (in-sample)."""
-    close = df["close"].reindex(labels.index)
+    from . import price_adjust
+    close = price_adjust.adjust_prices(df)["close"].reindex(labels.index)   # no fake split-day returns
     fwd20 = close.shift(-20) / close - 1
     out = {}
     segs = _segments(list(labels.values))

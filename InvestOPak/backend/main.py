@@ -233,10 +233,10 @@ def engine_status():
         "tests": (root / "tests").exists(),
     }
     reports = {
-        "data_quality": (root / "docs" / "data_quality_report.md").exists(),
-        "hmm_selection": (root / "docs" / "hmm_state_selection.md").exists(),
-        "test_results": (root / "docs" / "TEST_RESULTS.md").exists(),
-        "ga_example": (root / "docs" / "ga_results" / "LUCK.json").exists(),
+        "data_quality": (config.DOCS_DIR / "data_quality_report.md").exists(),
+        "hmm_selection": (config.DOCS_DIR / "hmm_state_selection.md").exists(),
+        "test_results": (config.DOCS_DIR / "TEST_RESULTS.md").exists(),
+        "ga_example": (config.DOCS_DIR / "ga_results" / "LUCK.json").exists(),
     }
     # Validation status is evidence-based and deliberately distinct from file presence.
     component_status = {
@@ -262,12 +262,12 @@ def engine_status():
 def engine_artifacts():
     """List only reviewable Markdown/JSON artifacts under the project docs directory."""
     from pathlib import Path
-    docs = config.PROJECT_DIR / "docs"
+    docs = config.DOCS_DIR
     items = []
     if docs.exists():
         for path in sorted(docs.rglob("*")):
             if path.is_file() and path.suffix.lower() in {".md", ".json"}:
-                rel = path.relative_to(config.PROJECT_DIR).as_posix()
+                rel = path.relative_to(docs.parent).as_posix()
                 items.append({"name": path.name, "path": rel, "bytes": path.stat().st_size})
     return {"count": len(items), "items": items}
 
@@ -276,9 +276,7 @@ def engine_artifacts():
 def ga_result(ticker: str):
     """Return the latest saved GA experiment for a ticker, if one exists."""
     import json
-    path = config.PROJECT_DIR / "docs" / "ga_results" / f"{ticker.upper().strip()}.json"
-    if not path.is_file():
-        path = config.PROJECT_DIR.parent / "docs" / "ga_results" / f"{ticker.upper().strip()}.json"
+    path = config.DOCS_DIR / "ga_results" / f"{ticker.upper().strip()}.json"
     if not path.is_file():
         raise HTTPException(404, detail=f"No saved GA experiment for {ticker.upper().strip()}. Run backend.ga for this ticker first.")
     try:

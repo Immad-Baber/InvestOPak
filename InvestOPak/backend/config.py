@@ -14,7 +14,7 @@ DATABASE_URL = os.getenv("DATABASE_URL", None)  # PostgreSQL connection string e
 # Regime detection
 HMM_SEEDS = [0, 1, 2, 3, 4]        # ensemble of 5 HMMs (soft voting)
 HMM_STATES = 3                     # bullish / sideways / bearish
-HMM_FEATURES = "trend_scaled"      # see regime._features; "legacy" = original return/vol10/mom20 inputs
+HMM_FEATURES = "trend_fast"        # see regime._features: mom5/10/20/60; "trend_scaled" = mom10/20; "legacy" = original
 MIN_HISTORY_ROWS = 250             # about one trading year
 MIN_REGIME_DAYS = 5                # shorter flips are merged into the neighbouring regime
 RETURN_CLIP = 0.15                 # clip daily log-returns (guards against unadjusted splits/bonus issues)
@@ -30,7 +30,17 @@ STALE_DAYS = 365                   # WARN if the last row is older than this
 
 # Price store: merged, de-duplicated prices cached on disk (first start builds it, about a minute)
 USE_DISK_CACHE = True
-DOCS_DIR = Path(os.getenv("INVESTOPAK_DOCS", PROJECT_DIR / "docs"))    # reports and saved results
+# Reports and saved results (GA genomes, regime walk-forward, calibrator). In the repository they live
+# in the top-level docs/ folder, one level above InvestOPak/. The old default (InvestOPak/docs) does not
+# exist, so the app silently never loaded saved GA genomes or the regime calibrator.
+def _default_docs_dir() -> Path:
+    for cand in (PROJECT_DIR / "docs", PROJECT_DIR.parent / "docs"):
+        if (cand / "ga_results").exists() or (cand / "walkforward").exists():
+            return cand
+    return PROJECT_DIR.parent / "docs"
+
+
+DOCS_DIR = Path(os.getenv("INVESTOPAK_DOCS", _default_docs_dir()))
 
 # Full-history charts: per-stock CSVs often start in 2020 while the yearly PSX_20XX_Full_Data.csv files
 # hold the same stock back to 2000-2004. When True, load_stock() joins the two (only if they agree on the

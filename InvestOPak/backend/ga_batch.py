@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 import re 
 
-from . import data_loader, ga, backtest
+from . import backtest, config, data_loader, ga
 
 
 def safe_ticker_filename(ticker: str) -> str:
@@ -28,7 +28,7 @@ def main():
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
 
-    output_dir = Path("docs/ga_results")
+    output_dir = config.DOCS_DIR / "ga_results"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     summary_path = output_dir / "batch_summary.json"

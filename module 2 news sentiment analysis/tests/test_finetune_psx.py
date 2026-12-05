@@ -1,7 +1,9 @@
-"""Fine-tuning flow with a tiny stand-in BERT (same label layout as ProsusAI/finbert), fully offline.
+"""Target-specific fine-tuning protocol with a tiny stand-in BERT (FinBERT's label layout), fully offline.
 
-Checks the protocol, not model quality: train on one file, test on another, three-way comparison,
-bootstrap CIs, refusals (overlap / too few labels / copied labels) and activation behaviour.
+Checks the PROTOCOL, not model quality: chronological event-grouped train/validation/test,
+per-epoch validation loss + macro-F1, early stopping with best-epoch restore, weighted vs standard
+loss chosen on validation, test scored once, refusals, and that the old article-level activation
+path in the inference engine still works.
 """
 
 from __future__ import annotations
@@ -27,7 +29,8 @@ WORDS = {"POSITIVE": ["profit", "surges", "record", "gains", "dividend"],
 @pytest.fixture(scope="module")
 def tiny_bert(tmp_path_factory):
     d = tmp_path_factory.mktemp("tinybert")
-    vocab = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "company"] + [w for ws in WORDS.values() for w in ws]
+    vocab = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "company", "ogdc", "pso"] + \
+        [w for ws in WORDS.values() for w in ws]
     (d / "vocab.txt").write_text("\n".join(vocab))
     tok = transformers.BertTokenizer(str(d / "vocab.txt"))
     cfg = transformers.BertConfig(vocab_size=len(vocab), hidden_size=32, num_hidden_layers=1, num_attention_heads=2,
@@ -40,15 +43,20 @@ def tiny_bert(tmp_path_factory):
     return str(d)
 
 
-def _sheet(n, prefix, seed, label_col, extra=None):
+def _labelled(n=900, seed=1, imbalance=False):
     rng = np.random.default_rng(seed)
-    labels = np.array(["POSITIVE", "NEGATIVE", "NEUTRAL"] * (n // 3))
-    heads = [f"company {rng.choice(WORDS[l])} {rng.choice(WORDS[l])}" for l in labels]
-    df = pd.DataFrame({"article_id": [f"{prefix}{i}" for i in range(len(labels))], "headline": heads,
-                       label_col: labels, "is_human_verified": True})
-    for k, v in (extra or {}).items():
-        df[k] = v
-    return df
+    base = ["POSITIVE", "NEGATIVE", "NEUTRAL"]
+    labels = rng.choice(base, n, p=[0.6, 0.25, 0.15] if imbalance else None)
+    dates = pd.date_range("2015-01-01", periods=n // 3, freq="7D").repeat(3)[:n]
+    rows = []
+    for i, (l, d) in enumerate(zip(labels, dates)):
+        rows.append({"item_id": f"T{i}", "article_id": f"A{i // 3}", "event_id": f"E{i // 3}",
+                     "published_at": d.date().isoformat(), "target": rng.choice(["ogdc", "pso"]),
+                     "headline": f"company {rng.choice(WORDS[l])} {rng.choice(WORDS[l])}",
+                     "text_for_annotation": "", "adjudicated_label": l, "is_human_verified": "TRUE"})
+    # an article judged NOT about its target is excluded from training and counted
+    rows.append({**rows[0], "item_id": "TX", "adjudicated_label": "NOT_ABOUT_TARGET"})
+    return pd.DataFrame(rows)
 
 
 @pytest.fixture()
@@ -60,33 +68,96 @@ def env(tmp_path, monkeypatch):
     import training.finetune_finbert_psx as ft
 
     monkeypatch.setattr(ft, "get_settings", lambda: s)
-    monkeypatch.setitem(ft.RECIPE, "epochs", 3)
+    monkeypatch.setitem(ft.RECIPE, "max_epochs", 6)
     monkeypatch.setitem(ft.RECIPE, "learning_rate", 5e-3)  # tiny model learns fast; real recipe is 2e-5
-    train = _sheet(150, "tr", 1, "adjudicated_article_sentiment")
-    test = _sheet(150, "te", 2, "human_verified_label")
-    train.to_csv(s.labels_dir / "train.csv", index=False)
-    test.to_csv(s.labels_dir / "test.csv", index=False)
+    _labelled().to_csv(s.labels_dir / "labels.csv", index=False)
     return ft, s
 
 
-def test_finetune_protocol_end_to_end(env, tiny_bert):
+def test_chronological_event_split_never_splits_an_event():
+    import training.finetune_finbert_psx as ft
+    df = _labelled(300)
+    df = df[df["adjudicated_label"] != "NOT_ABOUT_TARGET"].copy()
+    df["published_at"] = pd.to_datetime(df["published_at"])
+    split = ft.chronological_event_split(df)
+    assert split.groupby(df["event_id"]).nunique().max() == 1             # an event lives in one split
+    last_train = df.loc[split == "train", "published_at"].max()
+    first_val = df.loc[split == "validation", "published_at"].min()
+    last_val = df.loc[split == "validation", "published_at"].max()
+    first_test = df.loc[split == "test", "published_at"].min()
+    assert last_train <= first_val and last_val <= first_test             # strictly chronological
+    assert 0.6 < (split == "train").mean() < 0.8
+
+
+def test_protocol_end_to_end(env, tiny_bert):
     ft, s = env
-    res = ft.main(s.labels_dir / "train.csv", s.labels_dir / "test.csv", "ai_assisted", activate=True,
+    res = ft.main(s.labels_dir / "labels.csv", "human", loss="both", activate=True,
                   base_model_id=tiny_bert, local_files_only=True)
-    assert set(res["test_metrics"]) == {"finbert_raw", "finbert_finetuned"}  # no calibrator trained here
-    assert res["train_label_source"] == "ai_assisted"
-    ci = res["paired_bootstrap_95ci"]["finetuned_vs_raw"]["ci95"]
-    assert ci[0] <= res["paired_bootstrap_95ci"]["finetuned_vs_raw"]["accuracy_gain"] <= ci[1]
-    assert (s.models_dir / "finbert_psx_ft_v1" / "config.json").exists()
-    assert json.loads((s.metrics_dir / "finetune_psx_results.json").read_text())["test_file"] == "test.csv"
-    # The easy synthetic task must be learned, so the fine-tuned model wins and is activated.
-    assert res["finetuned_wins_on_macro_f1"] and res["activated"]
+    assert res["label_audit"]["not_about_target_rows"] == 1
+    runs = res["loss_variants_trained"]
+    assert [r["weighted"] for r in runs] == [False, True]                 # both losses compared
+    for r in runs:                                                        # per-epoch validation logged
+        assert all({"val_loss", "val_macro_f1", "train_loss"} <= set(h) for h in r["history"])
+        best = max(r["history"], key=lambda h: (h["val_macro_f1"], -h["val_loss"]))
+        assert r["best_epoch"] == best["epoch"]                           # best epoch kept, not last
+    chosen = max(runs, key=lambda r: (r["best_val_macro_f1"], -r["best_val_loss"]))
+    assert res["selected_variant"] == ("class_weighted" if chosen["weighted"] else "standard")
+    assert {"accuracy", "balanced_accuracy", "macro_f1", "mcc", "per_class"} <= set(res["test_once"]["finbert_finetuned"])
+    assert (s.models_dir / "finbert_psx_target_v2" / "config.json").exists()
+    saved = json.loads((s.metrics_dir / "finetune_psx_results.json").read_text())
+    assert saved["selection_rule"].endswith("test not used")
+    # easy synthetic task: beats raw (random) model on validation -> activated
+    assert res["activated"]
+
+    from sentiment.target_model import TargetSentimentModel
+    m = TargetSentimentModel.load_active(s.models_dir)
+    assert m is not None
+    sc = m.score(["ogdc", "pso"], ["company profit surges", "company loss plunges"])
+    assert sc[0] > sc[1]
 
 
-def test_engine_uses_activated_model_and_disables_calibrator(env, tiny_bert):
+def test_early_stopping_stops_before_max_epochs(env, tiny_bert, monkeypatch):
     ft, s = env
-    ft.main(s.labels_dir / "train.csv", s.labels_dir / "test.csv", "human", activate=True,
-            base_model_id=tiny_bert, local_files_only=True)
+    monkeypatch.setitem(ft.RECIPE, "max_epochs", 12)
+    monkeypatch.setitem(ft.RECIPE, "patience", 1)
+    res = ft.main(s.labels_dir / "labels.csv", "human", loss="standard", base_model_id=tiny_bert, local_files_only=True)
+    assert len(res["loss_variants_trained"][0]["history"]) < 12
+
+
+def test_refusals(env, tiny_bert):
+    ft, s = env
+    with pytest.raises(SystemExit, match="independent human labels"):
+        ft.main(s.labels_dir / "labels.csv", "ai_assisted", base_model_id=tiny_bert, local_files_only=True)
+    _labelled(200).to_csv(s.labels_dir / "small.csv", index=False)
+    with pytest.raises(SystemExit, match="too small"):
+        ft.main(s.labels_dir / "small.csv", "human", base_model_id=tiny_bert, local_files_only=True)
+
+    # copy guard: raw FinBERT predicts exactly the test labels -> labels look copied from the model
+    df = _labelled()
+    gold = dict(zip(df["headline"], df["adjudicated_label"]))
+    original = ft.predict_proba
+
+    def fake(model, tok, targets, texts, batch_size=32):
+        if targets:
+            return original(model, tok, targets, texts, batch_size)
+        return np.array([[float(c == gold[t]) for c in ft.CLASSES] for t in texts])
+
+    ft.predict_proba = fake
+    try:
+        with pytest.raises(SystemExit, match="look copied"):
+            ft.main(s.labels_dir / "labels.csv", "human", base_model_id=tiny_bert, local_files_only=True)
+    finally:
+        ft.predict_proba = original
+
+
+def test_engine_still_uses_activated_article_model(tmp_path, tiny_bert):
+    """The article-level path (finbert_psx_ft_v1 + ACTIVE) is unchanged by the new target model."""
+    import shutil
+    s = dataclasses.replace(get_settings(), artifacts_dir=tmp_path, models_dir=tmp_path / "models",
+                            metrics_dir=tmp_path / "metrics", labels_dir=tmp_path / "labels")
+    v1 = s.models_dir / "finbert_psx_ft_v1"
+    shutil.copytree(tiny_bert, v1)
+    (v1 / "ACTIVE").write_text("finbert_psx_ft_v1")
     from sentiment.inference import STACKED_CALIBRATOR_FILENAME, SentimentInferenceEngine
     from sentiment.stacked_calibrator import CLASSES, StackedSentimentCalibrator
 
@@ -94,37 +165,7 @@ def test_engine_uses_activated_model_and_disables_calibrator(env, tiny_bert):
     StackedSentimentCalibrator().fit(X, np.array(CLASSES * 10)).save(s.models_dir / STACKED_CALIBRATOR_FILENAME)
     eng = SentimentInferenceEngine(backend="finbert", settings=s)
     assert eng.using_finetuned and eng.stacker is None
-    assert eng.active_model_version == "finbert_psx_ft_v1"
     pred = eng.predict_batch(["company profit surges"])[0]
     assert abs(sum(pred.probabilities.values()) - 1) < 1e-4
-
-    (s.models_dir / "finbert_psx_ft_v1" / "ACTIVE").unlink()  # switching back is just deleting the file
-    eng2 = SentimentInferenceEngine(backend="finbert", settings=s)
-    assert not eng2.using_finetuned and eng2.stacker is not None
-
-
-def test_refuses_overlap_small_test_and_copied_labels(env, tiny_bert):
-    ft, s = env
-    test = pd.read_csv(s.labels_dir / "test.csv")
-    test.iloc[:5].assign(article_id=lambda d: "tr" + d.index.astype(str)).pipe(
-        lambda d: pd.concat([d, test.iloc[5:]])).to_csv(s.labels_dir / "overlap.csv", index=False)
-    with pytest.raises(SystemExit, match="also training"):
-        ft.main(s.labels_dir / "train.csv", s.labels_dir / "overlap.csv", "human", False, tiny_bert, True)
-    test.iloc[:60].to_csv(s.labels_dir / "small.csv", index=False)
-    with pytest.raises(SystemExit, match="too small"):
-        ft.main(s.labels_dir / "train.csv", s.labels_dir / "small.csv", "human", False, tiny_bert, True)
-
-    # Copy guard: make "raw FinBERT" predict exactly the test labels, as when labels are copied from it.
-    gold = dict(zip(test["headline"], test["human_verified_label"]))
-    import training.finetune_finbert_psx as ftmod
-
-    def fake_probs(model, texts):
-        return [{c: float(c == gold[t]) for c in ("POSITIVE", "NEGATIVE", "NEUTRAL")} for t in texts]
-
-    original = ftmod._probs
-    ftmod._probs = fake_probs
-    try:
-        with pytest.raises(SystemExit, match="look copied"):
-            ft.main(s.labels_dir / "train.csv", s.labels_dir / "test.csv", "human", False, tiny_bert, True)
-    finally:
-        ftmod._probs = original
+    (v1 / "ACTIVE").unlink()
+    assert SentimentInferenceEngine(backend="finbert", settings=s).stacker is not None

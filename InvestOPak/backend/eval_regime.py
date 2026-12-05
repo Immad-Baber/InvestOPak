@@ -4,7 +4,7 @@ import argparse, json
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from . import data_loader, regime, storage
+from . import config, data_loader, regime, storage
 
 SIDEWAYS_BAND=0.03
 
@@ -38,5 +38,5 @@ def evaluate(ticker, df, years=5, step=20, horizon=20, log=False):
 def main():
  ap=argparse.ArgumentParser(); ap.add_argument('--ticker',required=True); ap.add_argument('--years',type=int,default=5); ap.add_argument('--step',type=int,default=20); ap.add_argument('--horizon',type=int,default=20); ap.add_argument('--log',action='store_true'); a=ap.parse_args()
  df=data_loader.load_stock(a.ticker); result=evaluate(a.ticker,df,a.years,a.step,a.horizon,a.log)
- out=Path('docs/eval_regime'); out.mkdir(parents=True,exist_ok=True); (out/f'{a.ticker.upper()}.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n',encoding='utf-8'); print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
+ out=config.DOCS_DIR/'eval_regime'; out.mkdir(parents=True,exist_ok=True); (out/f'{a.ticker.upper()}.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n',encoding='utf-8'); print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
 if __name__=='__main__': main()

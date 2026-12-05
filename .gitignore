@@ -39,6 +39,8 @@ htmlcov/
 Thumbs.db
 
 # walk-forward test: resume cache and full daily predictions are large and regenerable
+docs/walkforward/**/cache/
+docs/walkforward/**/predictions.csv.gz
 InvestGen-Landing/docs/walkforward/**/cache/
 InvestGen-Landing/docs/walkforward/**/predictions.csv.gz
 
@@ -80,3 +82,8 @@ InvestOPak/.env
 module 2 news sentiment analysis/artifacts/processed_data/*.pre_stacked_backup.jsonl
 module 2 news sentiment analysis/artifacts/labels/*__*.csv
 *.bak
+
+InvestOPak/news data/raw/*.jsonl
+
+catboost_info/
+*.pre_rebuild_backup.*

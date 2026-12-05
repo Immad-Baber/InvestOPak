@@ -211,9 +211,11 @@ section("5. Saved GA integration")
 
 def _ga_integration():
     # Existing result should load and map into indicator parameters.
-    genome = service._load_ga_genome("FTHM")
+    # Use any saved result (FTHM was never optimised, so this check used to always be skipped).
+    saved = sorted(p.stem for p in (config.DOCS_DIR / "ga_results").glob("*.json") if p.stem != "batch_summary")
+    genome = service._load_ga_genome(saved[0]) if saved else None
     if genome is None:
-        raise RuntimeError("SKIP: docs/ga_results/FTHM.json is unavailable")
+        raise RuntimeError(f"SKIP: no saved GA result in {config.DOCS_DIR / 'ga_results'}")
 
     params = service._ga_indicator_params(genome)
     assert params["rsi"] == genome["rsi_period"]

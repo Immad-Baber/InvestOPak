@@ -53,9 +53,57 @@ SECTOR_PATTERNS: Dict[str, re.Pattern] = {
 }
 
 MARKET_WIDE_RE = re.compile(
-    r"\b(?:psx|pakistan\s+stock\s+exchange|kse-?100|kse-?30|benchmark\s+index|stock\s+market|equities|bourse|sbp|imf|monetary\s+policy|interest\s+rate|inflation|budget|fbr|economy|rupee)\b",
+    r"\b(?:psx|pakistan\s+stock\s+exchange|kse-?100|kse-?30|benchmark\s+index|stock\s+market|"
+    r"market\s+watch|stocks|shares|equities|bourse|index|sbp|imf|monetary\s+policy|policy\s+rate|"
+    r"interest\s+rate|inflation|budget|fbr|economy|rupee|forex|reserves|current\s+account|t-?bills?)\b",
     re.IGNORECASE,
 )
+
+# Pakistani banks, utilities and the airline field "department" sports teams (HBL, NBP, UBL, KESC,
+# PIA, WAPDA) and sponsor leagues ("HBL PSL"). In a sports story the company name is a team name,
+# not company news, so links are dropped unless the text is also clearly financial.
+SPORTS_CONTEXT_RE = re.compile(
+    r"\b(?:cricket|psl\w*|t20|odi|test\s+match|wickets?|innings|batsm[ae]n|bowl(?:er|ing)|trophy|"
+    r"football|hockey|squash|league|tournament|ppfl|quaid|fc|goals?|semi-?final|final|"
+    r"defeats?|defeated|beat|beats|thrash(?:ed)?|outclass(?:ed)?|stun(?:s|ned)?|pummel|"
+    r"clinch(?:es|ed)?|squad|players?|captain|coach|championship|cup)\b",
+    re.IGNORECASE,
+)
+STRONG_FINANCE_RE = re.compile(
+    r"\b(?:shares?|stock|psx|kse|dividend|eps|earnings|revenue|net\s+profit|profit\s+after\s+tax|"
+    r"privati[sz]ation|ipo|acquisition|merger|stake|deposits|advances|loan|financing|rs\.?\s?\d|"
+    r"billion|million|quarter|results)\b",
+    re.IGNORECASE,
+)
+
+# Short names that are ambiguous OUTSIDE a given context: alias -> (ticker, required context regex).
+# "IMC" is Indus Motor Company in car news but the Islamabad Metropolitan Corporation elsewhere.
+CONTEXT_REQUIRED_ALIASES: Dict[str, Tuple[str, re.Pattern]] = {
+    "imc": ("INDU", re.compile(r"\b(?:motors?|toyota|corolla|yaris|fortuner|hilux|cars?|vehicles?|"
+                               r"auto(?:mobile)?s?|car\s+import)\b", re.IGNORECASE)),
+}
+# "PIA-style reforms", "OGDC-like model": the name describes something else.
+DESCRIPTIVE_USE_RE = re.compile(r"^[\s-]+(?:style|like|model|type|esque)\b", re.IGNORECASE)
+# "former PSO MD", "ex-HBL chief": a person's past employer, not news about the company.
+FORMER_EMPLOYEE_BEFORE_RE = re.compile(r"\b(?:former|ex)[\s-]+$", re.IGNORECASE)
+ROLE_AFTER_RE = re.compile(r"^[\s-]+(?:md|ceo|cfo|chairman|chief|head|official|officials|employee|"
+                           r"president|director|executive|boss)\b", re.IGNORECASE)
+
+# Tickers / short names that are never ordinary English words, so they can be matched in ANY case.
+# Needed because ~97% of historical headlines were rebuilt from URL slugs in sentence case
+# ("Govt appoints ... as Pso chairman", "Nbp posts profit"), which the uppercase-only rule missed.
+# Deliberately excluded: BOP (balance of payments), ISL (Indian Super League), PIA (airline is not
+# the listed entity), POL, PTC, APL, AGP, DCR, SYS (ordinary words or other meanings).
+CASE_INSENSITIVE_SAFE_TICKERS: Dict[str, str] = {
+    "pso": "PSO", "nbp": "NBP", "hbl": "HBL", "ubl": "UBL", "mcb": "MCB", "ogdc": "OGDC",
+    "ogdcl": "OGDC", "ppl": "PPL", "ffc": "FFC", "ffbl": "FFC", "kel": "KEL", "kesc": "KEL",
+    "sngpl": "SNGP", "sngp": "SNGP", "ssgc": "SSGC", "ssgcl": "SSGC", "efert": "EFERT",
+    "hubco": "HUBC", "hubc": "HUBC", "ptcl": "PTC", "psmc": "PSMC", "nrl": "NRL", "prl": "PRL",
+    "atrl": "ATRL", "bafl": "BAFL", "bahl": "BAHL", "mebl": "MEBL", "akbl": "AKBL", "fccl": "FCCL",
+    "dgkc": "DGKC", "mlcf": "MLCF", "pioc": "PIOC", "kapco": "KAPCO", "epcl": "EPCL", "mpcl": "MARI",
+    "trg": "TRG", "searl": "SEARL", "luck": "LUCK", "lotchem": "LOTCHEM", "hascol": "HASCOL",
+    "byco": "CNERGY", "cnergyico": "CNERGY", "netsol": "NETSOL", "interloop": "ILP",
+}
 
 
 @dataclass
@@ -138,6 +186,11 @@ class PSXCompanyMatcher:
         full_text = f"{hl}. {bd}".strip(". ").strip() if bd else hl
         has_equity_context = bool(EQUITY_CONTEXT_RE.search(full_text))
 
+        # Sports story about a department team ("Pia defeat hbl in football league", "HBL PSL"):
+        # not company news unless clearly financial ("HBL renews PSL sponsorship for Rs2 billion").
+        if SPORTS_CONTEXT_RE.search(full_text) and len(STRONG_FINANCE_RE.findall(full_text)) < 2:
+            return EntityLinkResult(companies=[], sectors=[], scope="OTHER")
+
         # ticker -> best match accumulation (tracks matched spans to prevent overlapping alias double-counting)
         hits: Dict[str, Dict[str, object]] = {}
 
@@ -193,6 +246,10 @@ class PSXCompanyMatcher:
             if resolved:
                 # If inside plain parentheses like (OIL), still require equity context for ambiguous symbols
                 is_paren_only = bool(m.group(3)) and not (m.group(1) or m.group(2))
+                # "Pakistan Stock Exchange (PSX)" names the market, not the listed company PSX.
+                if is_paren_only and resolved in ("PSX", "KSE") and re.search(
+                        r"stock\s+exchange\s*$", full_text[max(0, m.start() - 30):m.start()], re.IGNORECASE):
+                    continue
                 if is_paren_only and raw_sym in AMBIGUOUS_SYMBOLS and not has_equity_context:
                     continue
                 in_hl = m.start() < len(hl)
@@ -212,7 +269,8 @@ class PSXCompanyMatcher:
             # Never match generic "pakistan stock exchange" as ticker PSX unless explicit corporate entity "limited"
             if ticker == "PSX" and "limited" not in alias:
                 continue
-            matches = list(pat.finditer(full_text))
+            matches = [m for m in pat.finditer(full_text)
+                       if not DESCRIPTIVE_USE_RE.match(full_text[m.end():m.end() + 12])]
             if not matches:
                 continue
             in_hl = any(m.start() < len(hl) for m in matches)
@@ -228,6 +286,26 @@ class PSXCompanyMatcher:
                 conf,
                 spans=[(m.start(), m.end()) for m in matches],
             )
+
+        # 3a. Case-insensitive match for tickers that are never English words (see constant above).
+        #     "luck" is only accepted with equity context because "luck" is also an English word.
+        for m in re.finditer(r"(?<![A-Za-z0-9])([A-Za-z]{3,9})(?![A-Za-z0-9])", full_text):
+            sym = CASE_INSENSITIVE_SAFE_TICKERS.get(m.group(1).lower())
+            if not sym or (sym == "LUCK" and not has_equity_context):
+                continue
+            if DESCRIPTIVE_USE_RE.match(full_text[m.end():m.end() + 12]):
+                continue
+            _register(sym, "safe_ticker_any_case", m.group(1),
+                      self._extract_snippet(full_text, m.start(), m.end()),
+                      m.start() < len(hl), 0.86, spans=[(m.start(), m.end())])
+
+        # 3b. Aliases that need context (IMC = Indus Motor only in car/auto news)
+        for alias, (sym, ctx_re) in CONTEXT_REQUIRED_ALIASES.items():
+            if not ctx_re.search(full_text):
+                continue
+            for m in re.finditer(r"(?<![A-Za-z0-9])" + re.escape(alias) + r"(?![A-Za-z0-9])", full_text, re.IGNORECASE):
+                _register(sym, "context_alias", m.group(0), self._extract_snippet(full_text, m.start(), m.end()),
+                          m.start() < len(hl), 0.85, spans=[(m.start(), m.end())])
 
         # 3. Bare uppercase ticker matching ONLY when strict financial/equity context exists
         if has_equity_context:
@@ -267,6 +345,22 @@ class PSXCompanyMatcher:
                     ):
                         _register(resolved, "metadata_verified", raw_t, hl[:160], True, 0.80)
 
+        # 4b. Overlapping names: in "Bank AL Habib Bank", "bank al habib" (BAHL) and "habib bank"
+        #     (HBL) share words. If every span of one company overlaps a LONGER span of another
+        #     company, the shorter match is a spurious reading of the same words.
+        def _inside(a: Tuple[int, int], b: Tuple[int, int]) -> bool:
+            return max(a[0], b[0]) < min(a[1], b[1]) and (b[1] - b[0]) > (a[1] - a[0])
+        for t in list(hits):
+            spans_t = hits[t]["spans"]
+            if spans_t and any(
+                all(any(_inside(a, b) for b in hits[o]["spans"]) for a in spans_t)
+                for o in hits if o != t and hits[o]["spans"]
+            ):
+                del hits[t]
+        # "HBL PMI" / "HBL manufacturing PMI" is an economy-wide indicator HBL publishes: market news.
+        if "HBL" in hits and re.search(r"\bpmi\b", full_text, re.IGNORECASE):
+            del hits["HBL"]
+
         # 5. Compute relevance tier (PRIMARY / SECONDARY / INCIDENTAL)
         company_matches: List[CompanyMatch] = []
         total_companies = len(hits)
@@ -274,6 +368,18 @@ class PSXCompanyMatcher:
             in_hl = bool(info["in_headline"])
             mc = int(info["mention_count"])
             conf = float(info["base_conf"])
+            spans_i = info["spans"] or []
+            only_former = bool(spans_i) and all(
+                FORMER_EMPLOYEE_BEFORE_RE.search(full_text[max(0, a - 12):a])
+                and ROLE_AFTER_RE.match(full_text[b:b + 20]) for a, b in spans_i)
+            if only_former:
+                # past employer of a person in the story: keep the link for audit, never PRIMARY
+                company_matches.append(CompanyMatch(
+                    ticker=str(info["ticker"]), company_name=str(info["company_name"]),
+                    sector=str(info["sector"]), relevance="INCIDENTAL", confidence=round(min(conf, 0.6), 4),
+                    match_type=str(info["match_type"]), matched_text=str(info["matched_text"]),
+                    evidence_span=str(info["evidence_span"]), in_headline=in_hl, mention_count=mc))
+                continue
 
             if in_hl and total_companies <= 2:
                 relevance = "PRIMARY"

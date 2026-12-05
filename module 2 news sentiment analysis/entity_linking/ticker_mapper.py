@@ -134,8 +134,12 @@ CURATED_PSX_ALIASES: Dict[str, Tuple[str, str, List[str], List[str]]] = {
               ["power cement"], []),
 
     # Fertilizer & Chemicals
+    # FFBL was a separately listed company until it merged into FFC (Jan 2025). The price panel has
+    # FFBL rows up to 2024-12, so its news must stay on FFBL, not be moved to FFC.
     "FFC": ("Fauji Fertilizer Company Limited", "Fertilizer",
-            ["fauji fertilizer company", "fauji fertilizer", "fauji fertilizer bin qasim", "ffbl", "ffc"], ["FFBL"]),
+            ["fauji fertilizer company", "fauji fertilizer", "ffc"], []),
+    "FFBL": ("Fauji Fertilizer Bin Qasim Limited", "Fertilizer",
+             ["fauji fertilizer bin qasim", "ffbl"], []),
     "EFERT": ("Engro Fertilizers Limited", "Fertilizer",
               ["engro fertilizers", "engro fertilizer", "efert"], []),
     "ENGRO": ("Engro Corporation Limited", "Fertilizer",
@@ -193,7 +197,7 @@ CURATED_PSX_ALIASES: Dict[str, Tuple[str, str, List[str], List[str]]] = {
 
     # Automobile Assembler & Parts / Tyres
     "INDU": ("Indus Motor Company Limited", "Automobile Assembler",
-             ["indus motor company", "indus motor", "toyota indus", "imc"], []),
+             ["indus motor company", "indus motor", "toyota indus"], []),
     "HCAR": ("Honda Atlas Cars (Pakistan) Limited", "Automobile Assembler",
              ["honda atlas cars", "honda atlas"], []),
     "PSMC": ("Pak Suzuki Motor Company Limited", "Automobile Assembler",
