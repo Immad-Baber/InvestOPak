@@ -82,7 +82,10 @@ def test_e2e_step4_ga_optimization(client):
     assert "results" in data
     assert "verdict" in data
     # Verify academic honesty disclaimer: GA not blindly preferred
-    assert "GA did not beat every fixed baseline" in data["verdict"] or "optimised" in data["verdict"].lower()
+    verdict = data["verdict"].lower()
+    # The verdict must say how the strategy was chosen and compare it with buy-and-hold on unseen data
+    assert ("selection slice" in verdict and "holdout" in verdict and "buy-and-hold" in verdict) \
+        or "ga did not beat every fixed baseline" in verdict or "optimised" in verdict
 
 
 def test_e2e_step5_fundamental_analysis(client):

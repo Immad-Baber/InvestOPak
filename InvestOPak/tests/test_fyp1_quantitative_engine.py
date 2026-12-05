@@ -172,7 +172,7 @@ def test_model_hashes_and_10_stock_prediction_parity():
     # Verify promoted purged_v3 production model SHA-256 hashes & exact feature counts (63 / 66 / 75)
     expected_counts = {"5d": 63, "10d": 66, "20d": 75}
     for key, info in manifest["models"].items():
-        fpath = REPO / info["file"]
+        fpath = REPO / info["file"].replace("\\", "/")   # manifest was written on Windows
         assert fpath.exists(), f"Missing model file {fpath}"
         actual_hash = hashlib.sha256(fpath.read_bytes()).hexdigest()
         assert actual_hash == info["sha256"], f"Model {info['file']} hash changed!"
