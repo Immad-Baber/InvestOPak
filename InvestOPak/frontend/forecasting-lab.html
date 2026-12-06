@@ -582,11 +582,11 @@
                             <div class="horizon-badge">5-Day Short Momentum</div>
                             <div style="font-size: 0.75rem; color: var(--text-muted);">Task: Three-Class (±2.0% Vol Band)</div>
                         </div>
-                        <span class="model-tag" id="tag-5d">candidate_5d_tn.joblib</span>
+                        <span class="model-tag" id="tag-5d">candidate_5d_t.joblib</span>
                     </div>
 
                     <div style="font-size: 0.72rem; color: var(--text-muted);">
-                        Features: 63 Active (Tech + Market + News PIT) · Chance: 33.33%
+                        Features: 52 Active (Technical Only) · Chance: 33.33%
                     </div>
 
                     <div class="pred-verdict-box bearish" id="verdict-box-5d">
@@ -639,11 +639,11 @@
                             <div class="horizon-badge">10-Day Swing Forecast</div>
                             <div style="font-size: 0.75rem; color: var(--text-muted);">Task: Three-Class (±2.5% Return Band)</div>
                         </div>
-                        <span class="model-tag" id="tag-10d">candidate_10d_tnh.joblib</span>
+                        <span class="model-tag" id="tag-10d">candidate_10d_t.joblib</span>
                     </div>
 
                     <div style="font-size: 0.72rem; color: var(--text-muted);">
-                        Features: 66 Active (Tech + News + KSE-100 Mom Proxy) · Chance: 33.33%
+                        Features: 52 Active (Technical Only) · Chance: 33.33%
                     </div>
 
                     <div class="pred-verdict-box bearish" id="verdict-box-10d">
@@ -963,25 +963,25 @@
                         <tbody id="matrix-tbody">
                             <!-- Populated dynamically -->
                             <tr>
-                                <td><strong>5-Day Early Fusion (TN)</strong><br><small style="color: var(--text-muted);">candidate_5d_tn.joblib</small></td>
-                                <td>Technical + News</td>
+                                <td><strong>5-Day Technical Only (T)</strong><br><small style="color: var(--text-muted);">candidate_5d_t.joblib</small></td>
+                                <td>Technical Only (52 feats)</td>
                                 <td>5 Days</td>
                                 <td>Three-Class (±2.0%)</td>
                                 <td><span class="status-pill live-ready">Live Inference</span></td>
                                 <td><strong id="mat-sig-5d">--</strong></td>
                                 <td id="mat-conf-5d">--</td>
-                                <td><strong>43.65%</strong></td>
+                                <td><strong>40.94%</strong></td>
                                 <td>40.65% (Majority)</td>
                             </tr>
                             <tr>
-                                <td><strong>10-Day Full Fusion (TNH)</strong><br><small style="color: var(--text-muted);">candidate_10d_tnh.joblib</small></td>
-                                <td>Tech + News + KSE Mom Proxy</td>
+                                <td><strong>10-Day Technical Only (T)</strong><br><small style="color: var(--text-muted);">candidate_10d_t.joblib</small></td>
+                                <td>Technical Only (52 feats)</td>
                                 <td>10 Days</td>
                                 <td>Three-Class (±2.5%)</td>
                                 <td><span class="status-pill live-ready">Live Inference</span></td>
                                 <td><strong id="mat-sig-10d">--</strong></td>
                                 <td id="mat-conf-10d">--</td>
-                                <td><strong>40.46%</strong></td>
+                                <td><strong>39.61%</strong></td>
                                 <td>35.94% (Majority)</td>
                             </tr>
                             <tr>

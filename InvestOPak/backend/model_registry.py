@@ -177,10 +177,10 @@ def _get_candidate_bundle(horizon_days: int):
     global _MODEL_BUNDLES
     if horizon_days not in _MODEL_BUNDLES:
         fname = {
-            5: "candidate_5d_tn.joblib",
-            10: "candidate_10d_tnh.joblib",
+            5: "candidate_5d_t.joblib",
+            10: "candidate_10d_t.joblib",
             20: "candidate_20d_tfn.joblib"
-        }.get(horizon_days, "candidate_10d_tnh.joblib")
+        }.get(horizon_days, "candidate_10d_t.joblib")
 
         path = MODELS_DIR / fname
         if path.exists():
@@ -236,26 +236,26 @@ class AssessmentRequest(BaseModel):
 
 CANDIDATE_MODEL_REGISTRY = {
     "5d": {
-        "model_id": "V3_H5_PURGED_TN",
+        "model_id": "V3_H5_PURGED_T",
         "horizon": 5,
-        "combination": "T+N",
-        "accuracy_3class": 43.65,
+        "combination": "T (Technical Only)",
+        "accuracy_3class": 40.94,
         "threshold_pct": 2.0,
         "classes": ["Bearish", "Neutral", "Bullish"],
         "status": "PRODUCTION_PURGED_V3",
-        "ece": 0.0077,
-        "artifact_file": "candidate_5d_tn.joblib",
+        "ece": 0.0128,
+        "artifact_file": "candidate_5d_t.joblib",
     },
     "10d": {
-        "model_id": "V3_H10_PURGED_TNH_PROXY",
+        "model_id": "V3_H10_PURGED_T",
         "horizon": 10,
-        "combination": "T+N+KSE100-Proxy",
-        "accuracy_3class": 40.46,
+        "combination": "T (Technical Only)",
+        "accuracy_3class": 39.61,
         "threshold_pct": 2.5,
         "classes": ["Bearish", "Neutral", "Bullish"],
         "status": "PRODUCTION_PURGED_V3",
-        "ece": 0.0026,
-        "artifact_file": "candidate_10d_tnh.joblib",
+        "ece": 0.0120,
+        "artifact_file": "candidate_10d_t.joblib",
     },
     "20d": {
         "model_id": "V3_H20_PURGED_TFN",
@@ -265,7 +265,8 @@ CANDIDATE_MODEL_REGISTRY = {
         "majority_baseline_binary": 54.12,
         "threshold_pct": 0.0,
         "classes": ["Down", "Up"],
-        "status": "PRODUCTION_PURGED_V3",
+        "status": "LIVE_DEMO_ONLY_RETIRED_FOR_FUTURE",
+        "retirement_reason": "Walk-forward 2024-2026 validation showed high variance across regime shifts; Fundamentals and News are kept as independent context rather than predictive fusion.",
         "ece": 0.0494,
         "artifact_file": "candidate_20d_tfn.joblib",
     },
@@ -755,36 +756,36 @@ def get_forecasting_lab_analysis(
     # 5. Approaches comparison matrix
     approaches = [
         {
-            "name": "5-Day Early Fusion (TN Purged v3)",
-            "checkpoint": "candidate_5d_tn.joblib",
-            "modality": "Technical + News (63 feats)",
+            "name": "5-Day Technical Only (T Purged v3)",
+            "checkpoint": "candidate_5d_t.joblib",
+            "modality": "Technical Only (52 feats)",
             "horizon": "5 Days",
             "target_type": "Three-Class (Return Band +-2%)",
             "execution_status": "AVAILABLE_FOR_INFERENCE",
             "predicted_signal": forecasts.get("5d", {}).get("predicted_class", "N/A"),
             "confidence_pct": forecasts.get("5d", {}).get("confidence_pct", "N/A"),
-            "holdout_accuracy": "43.65% (ECE 0.0077)",
+            "holdout_accuracy": "40.94% (ECE 0.0128)",
             "baseline_accuracy": "40.65% (Majority)"
         },
         {
-            "name": "10-Day Early Fusion (TNH Proxy Purged v3)",
-            "checkpoint": "candidate_10d_tnh.joblib",
-            "modality": "Technical + News + KSE100-Proxy (66 feats)",
+            "name": "10-Day Technical Only (T Purged v3)",
+            "checkpoint": "candidate_10d_t.joblib",
+            "modality": "Technical Only (52 feats)",
             "horizon": "10 Days",
             "target_type": "Three-Class (Return Band +-2.5%)",
             "execution_status": "AVAILABLE_FOR_INFERENCE",
             "predicted_signal": forecasts.get("10d", {}).get("predicted_class", "N/A"),
             "confidence_pct": forecasts.get("10d", {}).get("confidence_pct", "N/A"),
-            "holdout_accuracy": "40.46% (ECE 0.0026)",
+            "holdout_accuracy": "39.61% (ECE 0.0120)",
             "baseline_accuracy": "35.94% (Majority)"
         },
         {
-            "name": "20-Day Directional Fusion (TFN Purged v3)",
+            "name": "20-Day Directional Fusion (TFN Purged v3 — Live Demo Only)",
             "checkpoint": "candidate_20d_tfn.joblib",
             "modality": "Technical + Fundamental + News (75 feats)",
             "horizon": "20 Days",
             "target_type": "Binary Directional (R20 > 0)",
-            "execution_status": "AVAILABLE_FOR_INFERENCE",
+            "execution_status": "LIVE_DEMO_ONLY (Not used for future: walk-forward 2024-2026 showed regime-shift instability; Fundamentals & News retained as independent context)",
             "predicted_signal": forecasts.get("20d", {}).get("predicted_class", "N/A"),
             "confidence_pct": forecasts.get("20d", {}).get("confidence_pct", "N/A"),
             "holdout_accuracy": "54.81% (ECE 0.0494)",
