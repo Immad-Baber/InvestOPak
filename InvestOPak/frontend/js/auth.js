@@ -110,6 +110,51 @@
         const emailInput = document.getElementById('email');
         const passwordInput = document.getElementById('password');
         const rememberInput = document.getElementById('remember-me');
+        const recaptchaWrap = document.getElementById('recaptcha-wrap');
+        const recaptchaContainer = document.getElementById('recaptcha-container');
+
+        let recaptchaEnabled = false;
+        let recaptchaWidgetId = null;
+
+        function resetRecaptcha() {
+            if (recaptchaEnabled && recaptchaWidgetId !== null && window.grecaptcha) {
+                try { window.grecaptcha.reset(recaptchaWidgetId); } catch (_) {}
+            }
+        }
+
+        // Load public auth config and render Google reCAPTCHA v2 checkbox if enabled on server
+        fetch('/api/auth/config', { method: 'GET', cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((cfg) => {
+                if (!cfg || !cfg.recaptcha_enabled || !cfg.recaptcha_site_key || !recaptchaContainer) return;
+                recaptchaEnabled = true;
+                if (recaptchaWrap) recaptchaWrap.style.display = 'block';
+
+                const renderWidget = () => {
+                    if (!window.grecaptcha || typeof window.grecaptcha.render !== 'function') return;
+                    if (recaptchaWidgetId !== null) return;
+                    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    recaptchaWidgetId = window.grecaptcha.render(recaptchaContainer, {
+                        sitekey: cfg.recaptcha_site_key,
+                        theme: isDark ? 'dark' : 'light',
+                    });
+                };
+
+                if (window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+                    renderWidget();
+                } else {
+                    window.__investopakRecaptchaReady = renderWidget;
+                    if (!document.getElementById('google-recaptcha-script')) {
+                        const s = document.createElement('script');
+                        s.id = 'google-recaptcha-script';
+                        s.src = 'https://www.google.com/recaptcha/api.js?onload=__investopakRecaptchaReady&render=explicit';
+                        s.async = true;
+                        s.defer = true;
+                        document.head.appendChild(s);
+                    }
+                }
+            })
+            .catch(() => {});
 
         // If already signed in, show quick banner or proceed smoothly
         fetchMe().then((user) => {
@@ -132,6 +177,19 @@
                 return;
             }
 
+            let recaptcha_token = null;
+            if (recaptchaEnabled) {
+                if (!window.grecaptcha || recaptchaWidgetId === null) {
+                    showBanner(alertEl, 'reCAPTCHA is still loading. Please wait a moment and try again.', 'error');
+                    return;
+                }
+                recaptcha_token = window.grecaptcha.getResponse(recaptchaWidgetId) || '';
+                if (!recaptcha_token) {
+                    showBanner(alertEl, 'Please complete the "I\'m not a robot" verification before signing in.', 'error');
+                    return;
+                }
+            }
+
             const origHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Signing In…';
@@ -141,7 +199,7 @@
                     method: 'POST',
                     credentials: 'same-origin',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password, remember_me }),
+                    body: JSON.stringify({ email, password, remember_me, recaptcha_token }),
                 });
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
@@ -149,6 +207,7 @@
                         ? data.detail
                         : 'Sign in failed. Please check your credentials.';
                     showBanner(alertEl, detail, 'error');
+                    resetRecaptcha();
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = origHtml;
                     return;
@@ -160,6 +219,7 @@
                 setTimeout(() => { window.location.href = safeNext; }, 500);
             } catch (_) {
                 showBanner(alertEl, 'Unable to reach InvestOPak server. Please make sure the backend is running.', 'error');
+                resetRecaptcha();
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = origHtml;
             }
