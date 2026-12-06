@@ -367,8 +367,8 @@
                         <i class="fas fa-flask"></i> Open in Forecasting Lab
                     </a>
                 </div>
-                <div class="widget-body" style="padding:1.15rem;">
-                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1rem;">
+                <div class="widget-body" style="padding:1.15rem;" id="fund-card-body">
+                    <div id="fund-card-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1rem;">
                         <div style="background:var(--bg-secondary); padding:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
                             <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Fundamental Health</div>
                             <div id="fund-card-score" style="font-size:1.45rem; font-weight:800; color:#8b5cf6; margin:4px 0;">--/100</div>
@@ -397,7 +397,16 @@
                     </div>
                     <div id="fund-card-details" style="font-size:0.78rem; color:var(--text-secondary); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border-color);">
                         <span id="fund-card-subscores">Sub-scores: P: -- | V: -- | S: -- | G: --</span>
-                        <span id="fund-card-period">Reporting Period: -- (PIT Verified)</span>
+                        <span id="fund-card-period">Reporting Period: --</span>
+                    </div>
+                    <div id="fund-card-empty" style="display:none; padding:1.1rem 1.25rem; border-radius:12px; background:var(--bg-primary); border:1px dashed var(--border-strong); color:var(--text-secondary); font-size:0.84rem; line-height:1.55;">
+                        <div style="display:flex; align-items:flex-start; gap:0.75rem;">
+                            <i class="fas fa-circle-info" style="color:var(--accent-color); font-size:1.05rem; margin-top:2px;"></i>
+                            <div>
+                                <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.2rem;" id="fund-empty-title">No Verified Point-in-Time Financial Filings Available</div>
+                                <div>Authentic quarterly financial statements are currently covered for <strong>184 major PSX equities</strong> (2,421 PIT filings). InvestOPak does not fabricate synthetic financial ratios for uncovered tickers &mdash; technical indicators, HMM + stacker regime, risk metrics, and calibrated ML forecasts above remain active.</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -930,15 +939,29 @@
                         const subsEl = document.getElementById('fund-card-subscores');
                         const periodEl = document.getElementById('fund-card-period');
 
+                        const gridEl = document.getElementById('fund-card-grid');
+                        const detailsEl = document.getElementById('fund-card-details');
+                        const emptyEl = document.getElementById('fund-card-empty');
+                        const emptyTitle = document.getElementById('fund-empty-title');
+
                         const totalScore = fundData.total_score ?? fundData.fundamental_score;
-                        const healthRating = fundData.rating || fundData.health_rating || 'Evaluated';
-                        if (totalScore !== undefined && totalScore !== null) {
-                            scoreEl.textContent = `${Number(totalScore).toFixed(0)}/100`;
-                            ratingEl.textContent = healthRating;
-                        } else {
-                            scoreEl.textContent = '--/100';
-                            ratingEl.textContent = 'No PIT filings found';
+                        const isMissing = fundData.data_origin === 'missing' || totalScore === undefined || totalScore === null;
+
+                        if (isMissing) {
+                            if (gridEl) gridEl.style.display = 'none';
+                            if (detailsEl) detailsEl.style.display = 'none';
+                            if (emptyTitle) emptyTitle.textContent = `No Verified Point-in-Time Financial Filings for ${cleanTicker}`;
+                            if (emptyEl) emptyEl.style.display = 'block';
+                            return;
                         }
+
+                        if (gridEl) gridEl.style.display = 'grid';
+                        if (detailsEl) detailsEl.style.display = 'flex';
+                        if (emptyEl) emptyEl.style.display = 'none';
+
+                        const healthRating = fundData.rating || fundData.health_rating || 'Evaluated';
+                        scoreEl.textContent = `${Number(totalScore).toFixed(0)}/100`;
+                        ratingEl.textContent = healthRating;
                         const r = fundData.key_ratios || fundData.ratios || {};
                         if (r.pe_ratio !== undefined && r.pe_ratio !== null) {
                             peEl.textContent = `${Number(r.pe_ratio).toFixed(2)}x`;
@@ -952,6 +975,10 @@
                         }
                         if (r.debt_to_equity !== undefined && r.debt_to_equity !== null) {
                             deEl.textContent = Number(r.debt_to_equity).toFixed(2);
+                        } else if (r.equity_ratio_pct !== undefined && r.equity_ratio_pct !== null) {
+                            deEl.textContent = `${Number(r.equity_ratio_pct).toFixed(1)}%`;
+                            const deSub = document.getElementById('fund-card-de-sub');
+                            if (deSub) deSub.textContent = 'Equity / Assets (Bank)';
                         } else {
                             deEl.textContent = 'N/A';
                         }
@@ -965,12 +992,18 @@
                         subsEl.textContent = `Sub-scores: Profitability: ${subs.profitability ?? '--'}/30 | Valuation: ${subs.valuation ?? '--'}/25 | Solvency: ${subs.solvency ?? '--'}/25 | Growth: ${subs.growth ?? '--'}/20`;
                         const pEnd = fundData.latest_period_end || fundData.period_end || 'Latest';
                         const pubRaw = fundData.latest_published_at || fundData.published_at;
-                        const pubAt = pubRaw ? String(pubRaw).substring(0, 10) : 'Verified';
+                        const pubAt = pubRaw ? String(pubRaw).substring(0, 10) : 'PIT Verified';
                         periodEl.textContent = `Fiscal Period: ${pEnd} (Published: ${pubAt})`;
                     } catch (e) {
                         console.warn('Fundamentals loading error:', e);
-                        const rEl = document.getElementById('fund-card-rating');
-                        if (rEl) rEl.textContent = 'Filing records pending';
+                        const gridEl = document.getElementById('fund-card-grid');
+                        const detailsEl = document.getElementById('fund-card-details');
+                        const emptyEl = document.getElementById('fund-card-empty');
+                        const emptyTitle = document.getElementById('fund-empty-title');
+                        if (gridEl) gridEl.style.display = 'none';
+                        if (detailsEl) detailsEl.style.display = 'none';
+                        if (emptyTitle) emptyTitle.textContent = `Fundamental Filings Unavailable for ${cleanTicker}`;
+                        if (emptyEl) emptyEl.style.display = 'block';
                     }
                 }
                 loadFundamentals();
