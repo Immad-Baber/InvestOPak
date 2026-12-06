@@ -177,6 +177,7 @@ def test_auth_full_lifecycle(monkeypatch):
                 conn.execute(text("DELETE FROM app.users WHERE LOWER(email) = :email"), {"email": test_email})
 
 
+@pytest.mark.skipif(not database.is_postgres_available(), reason="PostgreSQL not available")
 def test_login_recaptcha_enforcement(monkeypatch):
     """Verify /api/auth/config and server-side reCAPTCHA enforcement on /api/auth/login."""
     import httpx
