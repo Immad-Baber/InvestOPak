@@ -125,6 +125,71 @@ def describe_signals(df: pd.DataFrame, ind: Dict[str, dict]) -> Dict[str, dict]:
         elif v <= 20: text, tone = f"Oversold ({v:.0f})", "bullish"
         else:         text, tone = f"Neutral ({v:.0f})", "neutral"
         out["stoch"] = dict(text=text, tone=tone, value=round(v, 1))
+
+    # SMA 50/200 (Golden / Death Cross)
+    if "sma" in ind:
+        s50 = ind["sma"]["lines"]["sma50"].dropna()
+        s200 = ind["sma"]["lines"]["sma200"].dropna()
+        if len(s50) and len(s200):
+            v50, v200 = float(s50.iloc[-1]), float(s200.iloc[-1])
+            spread = ((v50 - v200) / v200 * 100.0) if v200 else 0.0
+            if v50 > v200 and last > v50:
+                text, tone = f"Golden Cross (+{spread:.1f}%)", "bullish"
+            elif v50 < v200 and last < v50:
+                text, tone = f"Death Cross ({spread:.1f}%)", "bearish"
+            else:
+                text, tone = f"Transition ({spread:+.1f}%)", "neutral"
+            out["sma"] = dict(text=text, tone=tone, value=round(spread, 2))
+
+    # ROC 10D (%)
+    if "roc" in ind:
+        rc = ind["roc"]["lines"]["roc10"].dropna()
+        if len(rc):
+            v = float(rc.iloc[-1])
+            if v >= 3.0:    text, tone = f"Positive momentum ({v:+.1f}%)", "bullish"
+            elif v <= -3.0: text, tone = f"Negative momentum ({v:+.1f}%)", "bearish"
+            else:           text, tone = f"Flat momentum ({v:+.1f}%)", "neutral"
+            out["roc"] = dict(text=text, tone=tone, value=round(v, 2))
+
+    # Relative Volume (20D)
+    if "relvol" in ind:
+        rv = ind["relvol"]["lines"]["rel_vol_20d"].dropna()
+        if len(rv):
+            v = float(rv.iloc[-1])
+            if v >= 1.5:   text, tone = f"Volume surge ({v:.2f}x avg)", "bullish"
+            elif v <= 0.6: text, tone = f"Thin volume ({v:.2f}x avg)", "neutral"
+            else:          text, tone = f"Normal volume ({v:.2f}x avg)", "neutral"
+            out["relvol"] = dict(text=text, tone=tone, value=round(v, 2))
+
+    # Realized Volatility (20D Annualized %)
+    if "rvol" in ind:
+        vol = ind["rvol"]["lines"]["vol_20d"].dropna()
+        if len(vol):
+            v = float(vol.iloc[-1])
+            if v >= 45.0:   text, tone = f"Elevated volatility ({v:.1f}%)", "bearish"
+            elif v <= 20.0: text, tone = f"Calm regime ({v:.1f}%)", "bullish"
+            else:           text, tone = f"Moderate ({v:.1f}%)", "neutral"
+            out["rvol"] = dict(text=text, tone=tone, value=round(v, 1))
+
+    # Bollinger %B
+    if "bb_pctb" in ind:
+        pb = ind["bb_pctb"]["lines"]["pctb"].dropna()
+        if len(pb):
+            v = float(pb.iloc[-1])
+            if v > 0.85:   text, tone = f"Upper extreme ({v:.2f})", "bearish"
+            elif v < 0.15: text, tone = f"Lower extreme ({v:.2f})", "bullish"
+            else:          text, tone = f"Mid-band ({v:.2f})", "neutral"
+            out["bb_pctb"] = dict(text=text, tone=tone, value=round(v, 3))
+
+    # Distance from EMA-200 (%)
+    if "dist_ema" in ind:
+        de = ind["dist_ema"]["lines"]["dist_ema200"].dropna()
+        if len(de):
+            v = float(de.iloc[-1])
+            if v >= 2.0:    text, tone = f"Above EMA-200 ({v:+.1f}%)", "bullish"
+            elif v <= -2.0: text, tone = f"Below EMA-200 ({v:+.1f}%)", "bearish"
+            else:           text, tone = f"Near EMA-200 ({v:+.1f}%)", "neutral"
+            out["dist_ema"] = dict(text=text, tone=tone, value=round(v, 2))
     return out
 
 

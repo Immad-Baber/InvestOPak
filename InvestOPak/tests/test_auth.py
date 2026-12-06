@@ -23,8 +23,10 @@ def test_password_hashing_round_trip():
 
 
 @pytest.mark.skipif(not database.is_postgres_available(), reason="PostgreSQL not available")
-def test_auth_full_lifecycle():
+def test_auth_full_lifecycle(monkeypatch):
     """End-to-end test: register -> duplicate 409 -> /me -> profile update -> logout -> revoked 401 -> login."""
+    monkeypatch.delenv("RECAPTCHA_SITE_KEY", raising=False)
+    monkeypatch.delenv("RECAPTCHA_SECRET_KEY", raising=False)
     assert ensure_auth_schema() is True
 
     test_email = f"pytest_auth_{uuid.uuid4().hex[:10]}@investopak.test"
@@ -173,3 +175,51 @@ def test_auth_full_lifecycle():
         if database.engine is not None:
             with database.engine.begin() as conn:
                 conn.execute(text("DELETE FROM app.users WHERE LOWER(email) = :email"), {"email": test_email})
+
+
+def test_login_recaptcha_enforcement(monkeypatch):
+    """Verify /api/auth/config and server-side reCAPTCHA enforcement on /api/auth/login."""
+    import httpx
+
+    monkeypatch.setenv("RECAPTCHA_SITE_KEY", "test_site_key_123")
+    monkeypatch.setenv("RECAPTCHA_SECRET_KEY", "test_secret_key_456")
+    client = TestClient(app)
+
+    # 1. Public config exposes site key (never secret key)
+    r_cfg = client.get("/api/auth/config")
+    assert r_cfg.status_code == 200
+    cfg = r_cfg.json()
+    assert cfg["recaptcha_enabled"] is True
+    assert cfg["recaptcha_site_key"] == "test_site_key_123"
+    assert "test_secret_key_456" not in r_cfg.text
+
+    # 2. Missing recaptcha_token rejected with 400
+    r_missing = client.post("/api/auth/login", json={
+        "email": "someone@example.com",
+        "password": "Password123",
+    })
+    assert r_missing.status_code == 400
+
+    # 3. Failed Google verification rejected with 400
+    class _FakeResp:
+        def __init__(self, payload):
+            self._payload = payload
+        def json(self):
+            return self._payload
+
+    monkeypatch.setattr(httpx, "post", lambda *a, **kw: _FakeResp({"success": False, "error-codes": ["invalid-input-response"]}))
+    r_bad = client.post("/api/auth/login", json={
+        "email": "someone@example.com",
+        "password": "Password123",
+        "recaptcha_token": "bad_token",
+    })
+    assert r_bad.status_code == 400
+
+    # 4. Successful Google verification passes reCAPTCHA check and reaches credential lookup (401 for nonexistent user)
+    monkeypatch.setattr(httpx, "post", lambda *a, **kw: _FakeResp({"success": True}))
+    r_ok_cap = client.post("/api/auth/login", json={
+        "email": "nonexistent_recaptcha_test@investopak.test",
+        "password": "Password123",
+        "recaptcha_token": "valid_token",
+    })
+    assert r_ok_cap.status_code == 401

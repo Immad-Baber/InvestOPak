@@ -11,6 +11,7 @@ import datetime
 from email.message import EmailMessage
 import hashlib
 import hmac
+import json
 import logging
 import os
 import re
@@ -18,6 +19,8 @@ import secrets
 import smtplib
 from pathlib import Path
 from typing import Any, Dict, Optional
+import urllib.parse
+import urllib.request
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
@@ -56,6 +59,7 @@ class LoginRequest(BaseModel):
     email: str = Field(..., min_length=5, max_length=254)
     password: str = Field(..., min_length=1, max_length=128)
     remember_me: bool = Field(default=False)
+    recaptcha_token: Optional[str] = Field(default=None, max_length=4096)
 
 
 class ProfileUpdateRequest(BaseModel):
@@ -173,6 +177,63 @@ def _send_reset_email_if_configured(to_email: str, full_name: str, reset_code: s
     except Exception as exc:
         logger.error("SMTP password reset email failed for %s: %s", to_email, exc)
         return False, str(exc)
+
+
+def _get_recaptcha_keys() -> tuple[str, str]:
+    site_key = os.getenv("RECAPTCHA_SITE_KEY", "").strip()
+    secret_key = os.getenv("RECAPTCHA_SECRET_KEY", "").strip()
+    return site_key, secret_key
+
+
+def _verify_recaptcha_token(token: Optional[str], remote_ip: Optional[str] = None) -> None:
+    """Verify a Google reCAPTCHA v2 token when RECAPTCHA_SITE_KEY and RECAPTCHA_SECRET_KEY are set."""
+    site_key, secret_key = _get_recaptcha_keys()
+    if not site_key or not secret_key:
+        return
+
+    cleaned = (token or "").strip()
+    if not cleaned:
+        raise HTTPException(
+            status_code=400,
+            detail="Please complete the \"I'm not a robot\" verification before signing in.",
+        )
+
+    form_data: Dict[str, str] = {"secret": secret_key, "response": cleaned}
+    if remote_ip:
+        form_data["remoteip"] = remote_ip
+
+    try:
+        try:
+            import httpx
+            res = httpx.post(
+                "https://www.google.com/recaptcha/api/siteverify",
+                data=form_data,
+                timeout=8.0,
+            )
+            payload = res.json()
+        except ImportError:
+            encoded = urllib.parse.urlencode(form_data).encode("utf-8")
+            req = urllib.request.Request(
+                "https://www.google.com/recaptcha/api/siteverify",
+                data=encoded,
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        logger.error("reCAPTCHA verification request failed: %s", exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Could not verify reCAPTCHA with Google right now. Please try again.",
+        )
+
+    if not payload.get("success"):
+        logger.warning("reCAPTCHA verification rejected: %s", payload.get("error-codes"))
+        raise HTTPException(
+            status_code=400,
+            detail="reCAPTCHA verification failed or expired. Please complete the check again.",
+        )
 
 
 def _validate_email(raw_email: str) -> str:
@@ -377,6 +438,17 @@ def get_current_user_from_request(request: Request) -> Optional[Dict[str, Any]]:
 # FastAPI Auth Endpoints
 # ---------------------------------------------------------------------------
 
+@auth_router.get("/config")
+def get_auth_config() -> Dict[str, Any]:
+    """Return public client-safe authentication settings (e.g., reCAPTCHA site key)."""
+    site_key, secret_key = _get_recaptcha_keys()
+    enabled = bool(site_key and secret_key)
+    return {
+        "recaptcha_enabled": enabled,
+        "recaptcha_site_key": site_key if enabled else None,
+    }
+
+
 @auth_router.post("/register", status_code=201)
 def register_user(payload: RegisterRequest, request: Request, response: Response) -> Dict[str, Any]:
     """Create a new user account in PostgreSQL (`app.users`) and start a logged-in session."""
@@ -457,6 +529,7 @@ def login_user(payload: LoginRequest, request: Request, response: Response) -> D
     """Authenticate an existing user against `app.users` and issue an HttpOnly session cookie."""
     eng = _require_db()
     email = _validate_email(payload.email)
+    _verify_recaptcha_token(payload.recaptcha_token, request.client.host if request.client else None)
 
     with eng.begin() as conn:
         user_row = conn.execute(

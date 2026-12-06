@@ -12,7 +12,10 @@ import pandas as pd
 
 from . import calibration, config, conflicts, data_loader, indicators, recommender, regime, storage
 
-DRAWN = ["rsi", "macd", "bb", "ema", "adx", "obv", "atr", "stoch"]
+DRAWN = [
+    "rsi", "macd", "bb", "ema", "sma", "adx", "obv", "atr",
+    "stoch", "roc", "relvol", "rvol", "bb_pctb", "dist_ema",
+]
 
 
 def _load_ga_genome(ticker: str) -> Optional[dict]:

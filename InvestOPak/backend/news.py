@@ -101,7 +101,13 @@ SECTOR_MAP = {
         "discom", "capacity payment", "solar", "wind energy"
     ],
     "Automobile Assemblers": [
-        "auto", "automobile", "car", "assembler", "indu", "psmc", "hcar", "toyota", "honda", "suzuki"
+        "auto", "automobile", "car", "assembler", "indu", "psmc", "hcar", "toyota", "honda", "suzuki", "sazew", "mtl", "tractor"
+    ],
+    "Pharma & Healthcare": [
+        "pharma", "pharmaceutical", "medicine", "drug", "searl", "glaxo", "gsk", "agp", "abot", "feroz", "healthcare", "hospital"
+    ],
+    "Textile & Exports": [
+        "textile", "garment", "apparel", "yarn", "fabric", "interloop", "ilp", "nml", "nishat", "gul ahmed", "gadt", "exports", "export"
     ],
     "Geopolitics & Macro Economy": [
         "imf", "extended fund facility", "eff", "world bank", "geopolitical", "middle east",
