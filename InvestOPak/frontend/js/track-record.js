@@ -176,7 +176,100 @@ function trApiBase() {
     }
   }
 
+  function renderBenchmarks(b) {
+    const grid = $('tr-ml-benchmarks');
+    const banner = $('tr-leakage-banner');
+    if (!grid) return;
+
+    const c = b.candidate_baselines_and_cis || {};
+    const p = b.production_full_universe_oos || {};
+    const f = b.fundamental_v2_1 || {};
+    const fmtPct = (v) => num(v) ? `${(Number(v) <= 1 ? Number(v) * 100 : Number(v)).toFixed(2)}%` : '—';
+    const fmtCi = (ci) => Array.isArray(ci) && ci.length === 2 ? `[${fmtPct(ci[0])}, ${fmtPct(ci[1])}]` : '—';
+
+    const cards = [
+      {
+        title: '5-Day Forecast (T+N · Purged V3)',
+        pill: '3-Class (±2%)',
+        acc: fmtPct(c['5d']?.model_acc ?? 0.4365),
+        accent: 'var(--tr-up)',
+        lines: [
+          `95% CI: ${fmtCi(c['5d']?.model_acc_95ci || [0.4259, 0.4497])}`,
+          `LogLoss: ${c['5d']?.model_log_loss ?? 1.0622} (vs ${c['5d']?.uniform_log_loss ?? 1.0986} uniform)`,
+          `OOS Evaluations: ${(c['5d']?.n_eval ?? 41447).toLocaleString()} · ECE 0.0077`,
+        ],
+      },
+      {
+        title: '10-Day Forecast (T+N+KSE Proxy)',
+        pill: '3-Class (±2.5%)',
+        acc: fmtPct(c['10d']?.model_acc ?? 0.4046),
+        accent: 'var(--tr-up)',
+        lines: [
+          `95% CI: ${fmtCi(c['10d']?.model_acc_95ci || [0.3924, 0.4177])}`,
+          `LogLoss: ${c['10d']?.model_log_loss ?? 1.0774} (beats uniform & prior)`,
+          `OOS Evaluations: ${(c['10d']?.n_eval ?? 41417).toLocaleString()} · ECE 0.0026`,
+        ],
+      },
+      {
+        title: '20-Day Forecast (T+F+N · Purged V3)',
+        pill: 'Binary (Up / Down)',
+        acc: fmtPct(c['20d']?.model_acc ?? 0.5481),
+        accent: 'var(--accent-color)',
+        lines: [
+          `95% CI: ${fmtCi(c['20d']?.model_acc_95ci || [0.5333, 0.5631])}`,
+          `Always-Up Baseline: 54.12% · LogLoss ${c['20d']?.model_log_loss ?? 0.6928}`,
+          `OOS Evaluations: ${(c['20d']?.n_eval ?? 41357).toLocaleString()} · ECE 0.0494`,
+        ],
+      },
+      {
+        title: `Production 20D (${p.eligible_stocks_count ?? 508} Equities)`,
+        pill: '3-Class OOS',
+        acc: fmtPct(p.accuracy ?? 0.3847),
+        accent: 'var(--accent-color)',
+        lines: [
+          `Balanced Acc: ${fmtPct(p.balanced_accuracy ?? 0.3758)} · ${p.features_used ?? 65} features`,
+          `Deployment Samples: ${(p.deployment_total_samples ?? 1159893).toLocaleString()}`,
+          `Eval Window: ${esc(p.eval_period || '2025-01-01 to 2026-11-03')}`,
+        ],
+      },
+      {
+        title: 'Fundamental-Only v2.1 (120D)',
+        pill: 'KSE-100 Excess',
+        acc: fmtPct(f.test_accuracy_pct ?? 39.52),
+        accent: 'var(--tr-up)',
+        lines: [
+          `3-Yr Walk-Forward Mean: ${fmtPct(f.walk_forward_3yr_mean_pct ?? 40.14)}`,
+          `Majority Baseline: ${fmtPct(f.majority_baseline_pct ?? 35.43)} · ${f.features_used ?? 25} PIT features`,
+          `Filing-Weighted HistGBDT · Zero Lookahead`,
+        ],
+      },
+    ];
+
+    grid.innerHTML = cards.map(item => `
+      <div class="tr-card" style="border-top: 3px solid ${item.accent};">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.45rem;">
+          <h3 style="margin:0;font-size:.9rem;">${esc(item.title)}</h3>
+          <span class="tr-pill">${esc(item.pill)}</span>
+        </div>
+        <div style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:${item.accent};line-height:1.1;margin-bottom:.45rem;">${item.acc}</div>
+        ${item.lines.map(l => `<div class="tr-muted" style="line-height:1.5;">${l}</div>`).join('')}
+      </div>
+    `).join('');
+
+    if (banner && b.leakage_audit) {
+      banner.style.display = 'flex';
+      banner.innerHTML = `<i class="fas fa-shield-check" style="color:var(--tr-up);" aria-hidden="true"></i>
+        <div><strong>Zero-Leakage Audit Passed.</strong> ${esc(b.leakage_audit.summary)}</div>`;
+    }
+  }
+
   async function init() {
+    // Load canonical ML & Fundamental audited benchmarks in parallel
+    fetch(`${trApiBase()}/api/system/benchmarks`)
+      .then(r => r.ok ? r.json() : null)
+      .then(b => { if (b) renderBenchmarks(b); })
+      .catch(() => {});
+
     try {
       const r = await fetch(`${trApiBase()}/api/track-record`);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);

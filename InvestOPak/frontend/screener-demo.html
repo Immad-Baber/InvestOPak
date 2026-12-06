@@ -764,8 +764,8 @@
     <div class="canvas-header-left" style="flex-wrap: wrap; gap: 10px;">
       <span class="live-dot"></span>
       <h3><i class="fas fa-chart-line" style="color:var(--accent-color);"></i> Live Analysis Canvas</h3>
-      <div class="regime-badge active" id="regime-badge" title="Market regime labels describe the detected market phase. They do not guarantee future price movements or investment returns." style="background: rgba(239, 68, 68, 0.14); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 0.70rem; padding: 3px 9px; border-radius: 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
-        <i class="fas fa-arrow-trend-down"></i> KSE-100: Trending Bearish (70%)
+      <div class="regime-badge active" id="regime-badge" title="Market regime labels describe the detected market phase. They do not guarantee future price movements or investment returns." style="background: rgba(148, 163, 184, 0.14); color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 0.70rem; padding: 3px 9px; border-radius: 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+        <i class="fas fa-circle-notch fa-spin"></i> KSE-100: Loading regime…
       </div>
       <span class="regime-helper-note" title="Market regime labels describe the detected market phase. They do not guarantee future price movements or investment returns." style="cursor:help; font-size:0.72rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:4px; margin-left:2px;">
         <i class="fas fa-circle-info"></i>
@@ -792,17 +792,24 @@
     <!-- Body sections -->
   <div class="canvas-body">
 
-    <!-- Indicators -->
+    <!-- Indicators (All 14 ML-Engine Technical Indicators) -->
     <div class="indicators-box">
-      <p class="section-label">Active Indicators</p>
+      <p class="section-label">Active Indicators <span style="font-weight:500;color:var(--text-muted);text-transform:none;letter-spacing:0;">(14 ML Model Features)</span></p>
       <div class="chips-row">
-        <div class="chip" id="chip-rsi"  onclick="toggleIndicator(this)" data-tip="<strong>RSI (14)</strong><br>Relative Strength Index: Measures momentum to spot overbought or oversold conditions.">RSI</div>
-        <div class="chip" id="chip-macd" onclick="toggleIndicator(this)" data-tip="<strong>MACD (26)</strong><br>Compares two moving averages to show trend direction and momentum strength.">MACD</div>
-        <div class="chip" id="chip-bb"   onclick="toggleIndicator(this)" data-tip="<strong>Bollinger Bands (20)</strong><br>Shows volatility bands. Price at upper band may reverse down; lower band may bounce up.">Bollinger Bands</div>
-        <div class="chip" id="chip-adx"  onclick="toggleIndicator(this)" data-tip="<strong>ADX</strong><br>Average Directional Index: Measures trend strength regardless of direction. >25 = strong trend.">ADX</div>
-        <div class="chip" id="chip-obv"  onclick="toggleIndicator(this)" data-tip="<strong>OBV</strong><br>On-Balance Volume: Uses volume flow to confirm price trends and detect accumulation/distribution.">OBV</div>
-        <div class="chip" id="chip-ema"  onclick="toggleIndicator(this)" data-tip="<strong>EMA</strong><br>Exponential Moving Average: a smoothed average of recent prices. Price above a rising EMA signals an uptrend.">EMA</div>
-        <div class="chip" id="chip-atr"  onclick="toggleIndicator(this)" data-tip="<strong>ATR</strong><br>Average True Range: Measures volatility to help set safe, calibrated stop-loss levels.">ATR</div>
+        <div class="chip" id="chip-rsi"      onclick="toggleIndicator(this)" data-tip="<strong>RSI (14)</strong><br>Relative Strength Index: Measures momentum to spot overbought (&gt;70) or oversold (&lt;30) conditions.">RSI</div>
+        <div class="chip" id="chip-macd"     onclick="toggleIndicator(this)" data-tip="<strong>MACD (12,26,9)</strong><br>Compares fast and slow EMAs to show trend direction and momentum shifts.">MACD</div>
+        <div class="chip" id="chip-bb"       onclick="toggleIndicator(this)" data-tip="<strong>Bollinger Bands (20, 2σ)</strong><br>Volatility envelope around SMA-20. Highlights price extremes and volatility squeezes.">Bollinger Bands</div>
+        <div class="chip" id="chip-ema"      onclick="toggleIndicator(this)" data-tip="<strong>EMA (20/50)</strong><br>Exponential Moving Averages used by our ML models to track short/medium trend alignment.">EMA (20/50)</div>
+        <div class="chip" id="chip-sma"      onclick="toggleIndicator(this)" data-tip="<strong>SMA (50/200)</strong><br>Golden Cross / Death Cross moving averages used in our 508-equity ML spread features.">SMA (50/200)</div>
+        <div class="chip" id="chip-adx"      onclick="toggleIndicator(this)" data-tip="<strong>ADX (14) + DI+/DI-</strong><br>Measures trend strength (&gt;25 = strong trend) with directional movement indicators.">ADX / DI</div>
+        <div class="chip" id="chip-stoch"    onclick="toggleIndicator(this)" data-tip="<strong>Stochastic (14,3)</strong><br>Tracks where price closes inside its recent high-low range (&gt;80 overbought, &lt;20 oversold).">Stochastic</div>
+        <div class="chip" id="chip-roc"      onclick="toggleIndicator(this)" data-tip="<strong>ROC (10D %)</strong><br>10-Day Rate of Change momentum percentage used by our Purged V3 forecasting models.">ROC (10D)</div>
+        <div class="chip" id="chip-obv"      onclick="toggleIndicator(this)" data-tip="<strong>OBV</strong><br>On-Balance Volume: Tracks cumulative volume flow to confirm accumulation or distribution.">OBV</div>
+        <div class="chip" id="chip-relvol"   onclick="toggleIndicator(this)" data-tip="<strong>Relative Volume (20D)</strong><br>Today's volume divided by 20-day average volume (&gt;1.5x signals institutional activity).">Rel Volume</div>
+        <div class="chip" id="chip-atr"      onclick="toggleIndicator(this)" data-tip="<strong>ATR (14)</strong><br>Average True Range: Measures daily price range volatility for risk-calibrated stop-loss sizing.">ATR</div>
+        <div class="chip" id="chip-rvol"     onclick="toggleIndicator(this)" data-tip="<strong>Realized Volatility (20D %)</strong><br>Annualized 20-day return volatility used in our Purged V3 volatility regime features.">Volatility (20D)</div>
+        <div class="chip" id="chip-bb_pctb"  onclick="toggleIndicator(this)" data-tip="<strong>Bollinger %B</strong><br>Normalized position of price within Bollinger Bands (0 = lower band, 1 = upper band).">Bollinger %B</div>
+        <div class="chip" id="chip-dist_ema" onclick="toggleIndicator(this)" data-tip="<strong>Dist EMA-200 (%)</strong><br>Percentage distance of price above or below EMA-200 — core stationary trend feature in our ML models.">Dist EMA-200</div>
       </div>
     </div>
 
@@ -823,7 +830,7 @@
       <div class="conf-bar-track">
         <div class="conf-bar-fill" id="conf-meter"></div>
       </div>
-      <p class="conf-sub">Regime-detection confidence (HMM ensemble agreement). Calibrated forecast confidence (Brier/ECE) arrives in a later iteration.</p>
+      <p class="conf-sub">Regime-detection confidence (HMM ensemble agreement). View full out-of-sample Brier/ECE calibration metrics on the <a href="track-record.html">System Accuracy</a> page.</p>
     </div>
 
     <!-- Under the Hood Panel (Engine Diagnostics) -->
@@ -1026,13 +1033,45 @@
             atr: {
                 label: 'ATR',
                 humanText: "This measures how volatile the candles are. It helps us figure out exactly how far away to place our stop-loss so we don't get chopped out by normal market noise."
+            },
+            ema: {
+                label: 'EMA (20/50)',
+                humanText: "Fast and slow Exponential Moving Averages track trend direction closely. Price holding above a rising EMA-20 and EMA-50 confirms bullish momentum."
+            },
+            sma: {
+                label: 'SMA (50/200)',
+                humanText: "The institutional Golden Cross / Death Cross benchmark. When SMA-50 trades above SMA-200, the longer-term structure favors buyers."
+            },
+            stoch: {
+                label: 'Stochastic (14,3)',
+                humanText: "Shows where today's close sits inside its 14-day high-low range. Readings above 80 signal stretched highs; below 20 signal potential oversold bounces."
+            },
+            roc: {
+                label: 'ROC (10D %)',
+                humanText: "Measures the 10-day percentage price velocity used by our Purged V3 forecasting models. Positive ROC confirms upward thrust."
+            },
+            relvol: {
+                label: 'Relative Volume (20D)',
+                humanText: "Compares today's share volume against the 20-day average. Spikes above 1.5x confirm strong conviction behind breakouts or reversals."
+            },
+            rvol: {
+                label: 'Volatility (20D Ann %)',
+                humanText: "Annualized 20-day realized return volatility. Helps separate calm trending phases from high-risk turbulent selloffs."
+            },
+            bb_pctb: {
+                label: 'Bollinger %B',
+                humanText: "Places price on a 0-to-1 scale inside the Bollinger Bands: above 0.85 nears the upper envelope, below 0.15 nears the lower envelope."
+            },
+            dist_ema: {
+                label: 'Dist EMA-200 (%)',
+                humanText: "Shows how far (%) the stock is extended above or below its long-term EMA-200 — a core stationary feature in our ML pipeline."
             }
         };
 
         // ═══════════════ InvestOPak backend integration (Iteration 1) ═══════════════
         // The page talks to the FastAPI backend (backend/main.py). If the backend is not reachable
         // everything falls back to the original demo behaviour.
-        const API_BASE = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+        const API_BASE = (location.protocol === 'file:' || (location.port && location.port !== '8000')) ? 'http://localhost:8000' : '';
         const sessionId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
         const prefs = { goal: null, risk: null };      // answers from the first two chat questions
         let analysis = null;                           // latest /analysis response (null = demo mode)
@@ -1395,6 +1434,25 @@
             return patterns;
         }
 
+        // Version-safe marker helper (supports both Lightweight Charts v4 setMarkers and v5 createSeriesMarkers)
+        let candleMarkersPlugin = null;
+        function applyCandleMarkers(markers) {
+            if (!candleSeries) return;
+            try {
+                if (typeof candleSeries.setMarkers === 'function') {
+                    candleSeries.setMarkers(markers);
+                } else if (typeof LightweightCharts !== 'undefined' && typeof LightweightCharts.createSeriesMarkers === 'function') {
+                    if (!candleMarkersPlugin) {
+                        candleMarkersPlugin = LightweightCharts.createSeriesMarkers(candleSeries, markers);
+                    } else {
+                        candleMarkersPlugin.setMarkers(markers);
+                    }
+                }
+            } catch (err) {
+                console.warn('Screener marker render skipped:', err);
+            }
+        }
+
         // Set candles data on chart series
         function setCandles(data) {
             viewData = data;
@@ -1419,9 +1477,9 @@
                             uniqueMarkers.push(m);
                         }
                     }
-                    candleSeries.setMarkers(uniqueMarkers);
+                    applyCandleMarkers(uniqueMarkers);
                 } else {
-                    candleSeries.setMarkers([]);
+                    applyCandleMarkers([]);
                 }
             }
         }
@@ -1565,12 +1623,20 @@
         // called when the user picks a stock: real data if the backend answers, demo data otherwise
         async function updateChartToStock(stock) {
             analysis = null; backendSeries = {}; recommendedIds = []; analysisError = '';
+            let fetched = null;
             try {
-                applyAnalysisToChart(await loadAnalysis(stock));
+                fetched = await loadAnalysis(stock);
             } catch (e) {
                 analysisError = e.message || String(e);
                 setBackendStatus(false);
                 if (!e.http) updateChartToStockFallback(stock);     // only fake data when the server is unreachable
+                return;
+            }
+            try {
+                applyAnalysisToChart(fetched);
+            } catch (renderErr) {
+                console.error('Error rendering screener analysis:', renderErr);
+                setBackendStatus(true, fetched);
             }
         }
 
@@ -1612,7 +1678,13 @@
             adx:  "ADX is a strength meter. It does not say up or down, only how strong the trend is.",
             obv:  "OBV watches volume: are more shares changing hands on up days or on down days?",
             atr:  "ATR measures how far the price normally moves in a day, so you can place a sensible stop-loss.",
-            stoch: "Stochastic shows where today's price sits inside its recent high-low range."
+            stoch: "Stochastic shows where today's price sits inside its recent high-low range.",
+            sma: "SMA 50/200 compares medium-term and long-term averages to spot Golden Cross uptrends or Death Cross downtrends.",
+            roc: "ROC (10D) measures how fast the price has climbed or fallen over the last 10 trading sessions.",
+            relvol: "Relative Volume compares today's trading activity to the past 20 days — above 1.5x means unusually heavy participation.",
+            rvol: "20-Day Volatility shows how wildly the stock has been swinging on an annualized basis.",
+            bb_pctb: "Bollinger %B tells you exactly where price stands between the lower band (0) and upper band (1).",
+            dist_ema: "Dist EMA-200 shows how far (%) today's price sits above or below its long-term 200-day average."
         };
 
         function buildEli5Message() {
@@ -2096,29 +2168,103 @@
             return res;
         }
 
+        function calcStoch(data, period = 14) {
+            const res = [];
+            for (let i = period - 1; i < data.length; i++) {
+                let lo = Infinity, hi = -Infinity;
+                for (let j = i - period + 1; j <= i; j++) {
+                    if (data[j].low < lo) lo = data[j].low;
+                    if (data[j].high > hi) hi = data[j].high;
+                }
+                const val = hi > lo ? ((data[i].close - lo) / (hi - lo)) * 100 : 50;
+                res.push({ time: data[i].time, value: parseFloat(val.toFixed(2)) });
+            }
+            return res;
+        }
+        function calcROC(data, period = 10) {
+            const res = [];
+            for (let i = period; i < data.length; i++) {
+                const prev = data[i - period].close || 1;
+                res.push({ time: data[i].time, value: parseFloat((((data[i].close / prev) - 1) * 100).toFixed(2)) });
+            }
+            return res;
+        }
+        function calcRelVol(data, period = 20) {
+            const res = [];
+            for (let i = 0; i < data.length; i++) {
+                const start = Math.max(0, i - period + 1);
+                let sum = 0;
+                for (let j = start; j <= i; j++) sum += (data[j].volume || 0);
+                const avg = sum / (i - start + 1);
+                const ratio = avg > 0 ? (data[i].volume || 0) / avg : 1;
+                res.push({ time: data[i].time, value: parseFloat(ratio.toFixed(2)) });
+            }
+            return res;
+        }
+        function calcRealizedVol(data, period = 20) {
+            const rets = data.map((d, i) => i === 0 ? 0 : ((d.close - data[i - 1].close) / (data[i - 1].close || 1)));
+            const res = [];
+            for (let i = period; i < data.length; i++) {
+                const slice = rets.slice(i - period + 1, i + 1);
+                const mean = slice.reduce((a, b) => a + b, 0) / slice.length;
+                const variance = slice.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / slice.length;
+                res.push({ time: data[i].time, value: parseFloat((Math.sqrt(variance) * Math.sqrt(252) * 100).toFixed(2)) });
+            }
+            return res;
+        }
+        function calcBBPctB(data, period = 20) {
+            return calcSMA(data, period, x => x.close).map((v, idx) => {
+                const i = idx + period - 1;
+                const slice = data.slice(Math.max(0, i - period + 1), i + 1);
+                const mean = v.value;
+                const std = Math.sqrt(slice.reduce((s, x) => s + Math.pow(x.close - mean, 2), 0) / slice.length);
+                const upper = mean + 2 * std, lower = mean - 2 * std;
+                const val = upper > lower ? (data[i].close - lower) / (upper - lower) : 0.5;
+                return { time: v.time, value: parseFloat(val.toFixed(3)) };
+            });
+        }
+        function calcDistEMA(data, period = 200) {
+            const em = calcEMA(data, Math.min(period, Math.max(20, data.length - 1)), x => x.close);
+            const map = new Map(em.map(p => [p.time, p.value]));
+            const res = [];
+            for (const d of data) {
+                const e = map.get(d.time);
+                if (e && e > 0) res.push({ time: d.time, value: parseFloat((((d.close / e) - 1) * 100).toFixed(2)) });
+            }
+            return res;
+        }
+
         const INDICATOR_CONFIG = {
-            rsi:  { type: 'oscillator', label: 'RSI (14)', color: '#f59e0b', lineWidth: 2, calc: (d) => calcRSI(d, 14) },
-            macd: { type: 'oscillator', label: 'MACD (26,12)', color: '#8b5cf6', lineWidth: 2, extra: ['#94a3b8'], calc: (d) => calcMACD(d, 12, 26) },
-            bb:   { type: 'overlay', label: 'BB Upper', color: 'rgba(100,180,255,0.7)', lineWidth: 1,
-                    calc: (d) => calcSMA(d, 20, x => x.close).map((v, i) => {
-                        const slice = d.slice(Math.max(0, i - 19), i + 1);
-                        const mean = v.value;
-                        const std = Math.sqrt(slice.reduce((s, x) => s + Math.pow(x.close - mean, 2), 0) / slice.length);
-                        return { time: v.time, value: parseFloat((mean + 2 * std).toFixed(4)) };
-                    }),
-                    calc2: (d) => calcSMA(d, 20, x => x.close).map((v, i) => {
-                        const slice = d.slice(Math.max(0, i - 19), i + 1);
-                        const mean = v.value;
-                        const std = Math.sqrt(slice.reduce((s, x) => s + Math.pow(x.close - mean, 2), 0) / slice.length);
-                        return { time: v.time, value: parseFloat((mean - 2 * std).toFixed(4)) };
-                    }),
-                    color2: 'rgba(100,180,255,0.7)'
-                  },
-            adx:  { type: 'oscillator', label: 'ADX (14)', color: '#eab308', lineWidth: 1, extra: ['#10b981', '#ef4444'], calc: (d) => calcADX(d, 14) },
-            obv:  { type: 'oscillator', label: 'OBV', color: '#14b8a6', lineWidth: 2, calc: (d) => calcOBV(d) },
-            atr:  { type: 'oscillator', label: 'ATR (14)', color: '#f43f5e', lineWidth: 1, calc: (d) => calcATR(d, 14) },
-            ema:  { type: 'overlay', label: 'EMA (20/50)', color: '#3b82f6', color2: '#f97316', lineWidth: 2,
-                    calc: (d) => calcEMA(d, 20, x => x.close), calc2: (d) => calcEMA(d, 50, x => x.close) },
+            rsi:      { type: 'oscillator', label: 'RSI (14)', color: '#f59e0b', lineWidth: 2, calc: (d) => calcRSI(d, 14) },
+            macd:     { type: 'oscillator', label: 'MACD (12,26,9)', color: '#8b5cf6', lineWidth: 2, extra: ['#94a3b8'], calc: (d) => calcMACD(d, 12, 26) },
+            bb:       { type: 'overlay', label: 'Bollinger (20, 2σ)', color: 'rgba(100,180,255,0.75)', lineWidth: 1,
+                        calc: (d) => calcSMA(d, 20, x => x.close).map((v, i) => {
+                            const slice = d.slice(Math.max(0, i - 19), i + 1);
+                            const mean = v.value;
+                            const std = Math.sqrt(slice.reduce((s, x) => s + Math.pow(x.close - mean, 2), 0) / slice.length);
+                            return { time: v.time, value: parseFloat((mean + 2 * std).toFixed(4)) };
+                        }),
+                        calc2: (d) => calcSMA(d, 20, x => x.close).map((v, i) => {
+                            const slice = d.slice(Math.max(0, i - 19), i + 1);
+                            const mean = v.value;
+                            const std = Math.sqrt(slice.reduce((s, x) => s + Math.pow(x.close - mean, 2), 0) / slice.length);
+                            return { time: v.time, value: parseFloat((mean - 2 * std).toFixed(4)) };
+                        }),
+                        color2: 'rgba(100,180,255,0.75)'
+                      },
+            ema:      { type: 'overlay', label: 'EMA (20/50)', color: '#3b82f6', color2: '#f97316', lineWidth: 2,
+                        calc: (d) => calcEMA(d, 20, x => x.close), calc2: (d) => calcEMA(d, 50, x => x.close) },
+            sma:      { type: 'overlay', label: 'SMA (50/200)', color: '#10b981', color2: '#ec4899', lineWidth: 2,
+                        calc: (d) => calcSMA(d, 50, x => x.close), calc2: (d) => calcSMA(d, 200, x => x.close) },
+            adx:      { type: 'oscillator', label: 'ADX (14)', color: '#eab308', lineWidth: 2, extra: ['#10b981', '#ef4444'], calc: (d) => calcADX(d, 14) },
+            stoch:    { type: 'oscillator', label: 'Stochastic (14,3)', color: '#06b6d4', lineWidth: 2, extra: ['#f97316'], calc: (d) => calcStoch(d, 14) },
+            roc:      { type: 'oscillator', label: 'ROC (10D %)', color: '#22c55e', lineWidth: 2, calc: (d) => calcROC(d, 10) },
+            obv:      { type: 'oscillator', label: 'OBV', color: '#14b8a6', lineWidth: 2, calc: (d) => calcOBV(d) },
+            relvol:   { type: 'oscillator', label: 'Rel Volume (20D)', color: '#6366f1', lineWidth: 2, calc: (d) => calcRelVol(d, 20) },
+            atr:      { type: 'oscillator', label: 'ATR (14)', color: '#f43f5e', lineWidth: 2, calc: (d) => calcATR(d, 14) },
+            rvol:     { type: 'oscillator', label: 'Volatility (20D Ann %)', color: '#a855f7', lineWidth: 2, calc: (d) => calcRealizedVol(d, 20) },
+            bb_pctb:  { type: 'oscillator', label: 'Bollinger %B', color: '#0ea5e9', lineWidth: 2, calc: (d) => calcBBPctB(d, 20) },
+            dist_ema: { type: 'oscillator', label: 'Dist EMA-200 (%)', color: '#ec4899', lineWidth: 2, calc: (d) => calcDistEMA(d, 200) },
         };
 
         function syncCrosshair(chart1, chart2) {
@@ -2211,6 +2357,16 @@
                             if (id === 'rsi') {
                                 series.createPriceLine({ price: 70, color: 'rgba(239, 68, 68, 0.5)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'OB' });
                                 series.createPriceLine({ price: 30, color: 'rgba(16, 185, 129, 0.5)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'OS' });
+                            } else if (id === 'stoch') {
+                                series.createPriceLine({ price: 80, color: 'rgba(239, 68, 68, 0.5)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'OB' });
+                                series.createPriceLine({ price: 20, color: 'rgba(16, 185, 129, 0.5)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'OS' });
+                            } else if (id === 'roc' || id === 'dist_ema') {
+                                series.createPriceLine({ price: 0, color: 'rgba(148, 163, 184, 0.6)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: '0%' });
+                            } else if (id === 'relvol') {
+                                series.createPriceLine({ price: 1.5, color: 'rgba(16, 185, 129, 0.55)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: '1.5x' });
+                            } else if (id === 'bb_pctb') {
+                                series.createPriceLine({ price: 0.85, color: 'rgba(239, 68, 68, 0.5)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'Upper' });
+                                series.createPriceLine({ price: 0.15, color: 'rgba(16, 185, 129, 0.5)', lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'Lower' });
                             }
                             
                             // Sync time scales via logical range

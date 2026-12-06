@@ -243,13 +243,13 @@
                                 <input id="settings-account-email" type="email" value="Not signed in" readonly style="background: var(--bg-tertiary);">
                             </div>
                             <div class="form-group">
-                                <label>PSX Broker API Connection</label>
+                                <label>PSX Market Data &amp; Feed Connection</label>
                                 <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
                                     <div>
-                                        <div style="font-weight: 600; font-size: 0.85rem;">AKD Securities Feed (Live Gateway)</div>
-                                        <div style="font-size: 0.75rem; color: var(--bullish);">Connected · Latency: 12ms</div>
+                                        <div style="font-weight: 600; font-size: 0.85rem;" id="settings-feed-name">PyPSX &amp; Sarmaaya PSX Market Feed</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-muted);" id="settings-feed-status">Checking live data feed status…</div>
                                     </div>
-                                    <button class="btn btn-secondary btn-sm">Manage Key</button>
+                                    <a href="dashboard.html" class="btn btn-secondary btn-sm">View Dashboard</a>
                                 </div>
                             </div>
                         </div>
@@ -263,6 +263,26 @@
 
     <script src="js/main.js?v=20261205_auth1"></script>
     <script>
+        (async function hydrateSettingsFeedStatus() {
+            const statusEl = document.getElementById('settings-feed-status');
+            if (!statusEl) return;
+            try {
+                const [mRes, dRes] = await Promise.all([
+                    fetch('/api/market/sync-status'),
+                    fetch('/api/database/status')
+                ]);
+                const m = mRes.ok ? await mRes.json() : {};
+                const d = dRes.ok ? await dRes.json() : {};
+                const dbPart = d.status === 'online'
+                    ? `Database Online (${(d.total_stocks || 0).toLocaleString()} stocks)`
+                    : 'Local CSV Store Active';
+                const latestBar = m.latest_db_bar_date ? ` · Latest bar: ${m.latest_db_bar_date}` : '';
+                statusEl.textContent = `${m.provider || 'PSX Feed'} · ${dbPart}${latestBar}`;
+                statusEl.style.color = 'var(--bullish)';
+            } catch (_) {
+                statusEl.textContent = 'Offline / local cache mode';
+            }
+        })();
         function switchTab(sectionKey, navItem) {
             document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
             document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));

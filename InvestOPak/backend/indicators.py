@@ -87,6 +87,30 @@ def stochastic(df: pd.DataFrame, n: int = 14, d: int = 3) -> pd.DataFrame:
     return pd.DataFrame({"k": k, "d": k.rolling(d, min_periods=d).mean()})
 
 
+def roc(close: pd.Series, n: int = 10) -> pd.Series:
+    """Rate of Change (%) over n trading sessions (used by Stage 4 ML models)."""
+    return close.pct_change(n) * 100.0
+
+
+def relative_volume(df: pd.DataFrame, n: int = 20) -> pd.Series:
+    """Volume relative to its n-day rolling average (volume_ratio / rel_vol_20d)."""
+    v = df["volume"].astype(float)
+    avg = v.rolling(n, min_periods=1).mean().replace(0, np.nan)
+    return (v / avg).fillna(1.0)
+
+
+def realized_volatility(close: pd.Series, n: int = 20) -> pd.Series:
+    """Annualized rolling realized volatility (%) over n sessions (vol_20d)."""
+    rets = close.pct_change()
+    return rets.rolling(n, min_periods=n).std() * np.sqrt(252.0) * 100.0
+
+
+def dist_from_ema(close: pd.Series, n: int = 200) -> pd.Series:
+    """Percentage distance of close from EMA(n) (dist_ema_200)."""
+    base = ema(close, n).replace(0, np.nan)
+    return ((close / base) - 1.0) * 100.0
+
+
 def compute_all(df: pd.DataFrame, p: dict) -> Dict[str, dict]:
     """Compute every indicator once. Returns {id: {"label", "panel", "lines": {name: Series}, "params"}}.
 
@@ -102,6 +126,12 @@ def compute_all(df: pd.DataFrame, p: dict) -> Dict[str, dict]:
     b = bollinger(c, bn, bk)
     a = adx(df, p["adx"])
     st = stochastic(df, sk, sd)
+    s50 = sma(c, 50)
+    s200 = sma(c, 200)
+    roc10 = roc(c, 10)
+    rvol20 = realized_volatility(c, 20)
+    relv20 = relative_volume(df, 20)
+    d_ema200 = dist_from_ema(c, 200)
     return {
         "rsi":  dict(label=f"RSI ({p['rsi']})", panel="oscillator", params={"period": p["rsi"]},
                      lines={"rsi": rsi(c, p["rsi"])}),
@@ -111,6 +141,8 @@ def compute_all(df: pd.DataFrame, p: dict) -> Dict[str, dict]:
                      lines={"upper": b["upper"], "lower": b["lower"], "mid": b["mid"]}),
         "ema":  dict(label=f"EMA ({fast}/{slow})", panel="overlay", params={"fast": fast, "slow": slow},
                      lines={f"ema{fast}": ema(c, fast), f"ema{slow}": ema(c, slow)}),
+        "sma":  dict(label="SMA (50/200)", panel="overlay", params={"fast": 50, "slow": 200},
+                     lines={"sma50": s50, "sma200": s200}),
         "adx":  dict(label=f"ADX ({p['adx']})", panel="oscillator", params={"period": p["adx"]},
                      lines={"adx": a["adx"], "plus_di": a["plus_di"], "minus_di": a["minus_di"]}),
         "obv":  dict(label="OBV", panel="oscillator", params={}, lines={"obv": obv(df)}),
@@ -118,6 +150,16 @@ def compute_all(df: pd.DataFrame, p: dict) -> Dict[str, dict]:
                      lines={"atr": atr(df, p["atr"])}),
         "stoch": dict(label=f"Stochastic ({sk},{sd})", panel="oscillator", params={"k": sk, "d": sd},
                       lines={"k": st["k"], "d": st["d"]}),
+        "roc": dict(label="ROC (10D %)", panel="oscillator", params={"period": 10},
+                    lines={"roc10": roc10}),
+        "relvol": dict(label="Rel Volume (20D)", panel="oscillator", params={"period": 20},
+                       lines={"rel_vol_20d": relv20}),
+        "rvol": dict(label="Volatility (20D Ann %)", panel="oscillator", params={"period": 20},
+                     lines={"vol_20d": rvol20}),
+        "bb_pctb": dict(label="Bollinger %B", panel="oscillator", params={"period": bn},
+                        lines={"pctb": b["pctb"]}),
+        "dist_ema": dict(label="Dist EMA-200 (%)", panel="oscillator", params={"period": 200},
+                         lines={"dist_ema200": d_ema200}),
         # helper series used by the signal/recommendation logic (not drawn)
         "_bb": dict(frame=b), "_adx": dict(frame=a), "_macd": dict(frame=m),
     }

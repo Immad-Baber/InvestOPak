@@ -114,16 +114,20 @@
         <main class="dashboard-content">
             <div class="welcome-header">
                 <div>
-                    <h1>How often is our market regime right?</h1>
+                    <h1>System Accuracy · KSE-100 &amp; Model Track Record</h1>
                     <p class="tr-intro" id="tr-method">We replayed PSX history as if the app had been running live, then checked every day's regime label against what prices show the market was really doing.</p>
+                </div>
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+                    <a href="forecasting-lab.html" class="btn btn-primary btn-sm"><i class="fas fa-flask"></i> Open Forecasting Lab</a>
+                    <a href="calibration.html" class="btn btn-secondary btn-sm"><i class="fas fa-sliders"></i> Calibration Detail</a>
                 </div>
             </div>
 
-            <div id="tr-root" class="tr-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading the track record…</div>
+            <div id="tr-root" class="tr-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading KSE-100 &amp; system track record…</div>
             <div id="tr-error" class="tr-card" style="display:none;"></div>
 
             <div id="tr-content" style="display:none;">
-                <!-- 1. Headline for the whole market -->
+                <!-- 1. Headline for the whole market (KSE-100) -->
                 <section class="tr-card" aria-labelledby="tr-hero-title">
                     <div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:baseline;">
                         <h3 id="tr-hero-title">KSE-100 index · <span id="tr-hero-period"></span></h3>
@@ -138,6 +142,16 @@
                     </div>
                     <div class="tr-verdict" id="tr-hero-verdict"></div>
                 </section>
+
+                <!-- 1b. Latest Audited Multi-Horizon & Fundamental Model Benchmarks -->
+                <div class="tr-section">
+                    <h2>Latest Audited Forecasting &amp; Fundamental Model Results</h2>
+                    <p>Strictly out-of-sample holdout results (Jan 2025 – Nov 2026) trained on purged historical data with zero lookahead leakage.</p>
+                </div>
+                <div id="tr-ml-benchmarks" class="tr-grid" style="margin-bottom:1rem;">
+                    <div class="tr-card"><span class="tr-muted"><i class="fas fa-circle-notch fa-spin"></i> Loading latest model benchmarks…</span></div>
+                </div>
+                <div id="tr-leakage-banner" class="tr-verdict" data-level="useful" style="display:none;margin-top:0;margin-bottom:1.25rem;"></div>
 
                 <!-- 2. Each regime -->
                 <div class="tr-section">
@@ -210,7 +224,7 @@
     </div>
 
     <script src="js/main.js?v=20261205_auth1"></script>
-    <script src="js/track-record.js?v=2"></script>
+    <script src="js/track-record.js?v=20261206_1"></script>
     <script src="js/live-market.js?v=20261018_1"></script>
 </body>
 </html>

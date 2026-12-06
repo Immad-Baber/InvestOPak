@@ -30,7 +30,8 @@ STALE_DAYS = 365                   # WARN if the last row is older than this
 
 # Price store: merged, de-duplicated prices cached on disk (first start builds it, about a minute)
 USE_DISK_CACHE = True
-DOCS_DIR = Path(os.getenv("INVESTOPAK_DOCS", PROJECT_DIR / "docs"))    # reports and saved results
+_DEFAULT_DOCS_DIR = (PROJECT_DIR / "docs") if (PROJECT_DIR / "docs").exists() else (PROJECT_DIR.parent / "docs")
+DOCS_DIR = Path(os.getenv("INVESTOPAK_DOCS", _DEFAULT_DOCS_DIR))    # reports and saved results
 
 # Full-history charts: per-stock CSVs often start in 2020 while the yearly PSX_20XX_Full_Data.csv files
 # hold the same stock back to 2000-2004. When True, load_stock() joins the two (only if they agree on the

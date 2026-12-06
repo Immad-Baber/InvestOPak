@@ -24,12 +24,17 @@
             }
             .news-toolbar {
                 display: flex;
+                flex-direction: column;
+                gap: 0.65rem;
+                padding-bottom: 0.85rem;
+                border-bottom: 1px solid var(--border-color, #e2e8f0);
+            }
+            .news-toolbar-row {
+                display: flex;
                 justify-content: space-between;
                 align-items: center;
                 flex-wrap: wrap;
-                gap: 0.75rem;
-                padding-bottom: 0.75rem;
-                border-bottom: 1px solid var(--border-color, #e2e8f0);
+                gap: 0.5rem;
             }
             .news-tabs {
                 display: flex;
@@ -40,12 +45,93 @@
                 background: var(--bg-hover, #f1f5f9);
                 color: var(--text-secondary, #64748b);
                 border: 1px solid var(--border-color, #e2e8f0);
-                padding: 0.35rem 0.75rem;
+                padding: 0.32rem 0.7rem;
                 border-radius: 9999px;
-                font-size: 0.75rem;
+                font-size: 0.74rem;
                 font-weight: 600;
                 cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
                 transition: all 0.2s ease;
+            }
+            .news-tab-count {
+                font-size: 0.65rem;
+                font-weight: 700;
+                padding: 0.05rem 0.38rem;
+                border-radius: 9999px;
+                background: rgba(100, 116, 139, 0.14);
+                color: inherit;
+            }
+            .news-tab-btn.active .news-tab-count {
+                background: rgba(255, 255, 255, 0.24);
+                color: #ffffff;
+            }
+            .news-controls-group {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 0.45rem;
+            }
+            .news-select, .news-search-input {
+                background: var(--bg-primary, #f8fafc);
+                color: var(--text-primary, #0f172a);
+                border: 1px solid var(--border-color, #e2e8f0);
+                border-radius: 6px;
+                padding: 0.32rem 0.6rem;
+                font-size: 0.74rem;
+                font-family: inherit;
+                outline: none;
+            }
+            .news-search-input { width: 170px; }
+            .news-view-toggle {
+                display: inline-flex;
+                border: 1px solid var(--border-color, #e2e8f0);
+                border-radius: 6px;
+                overflow: hidden;
+            }
+            .news-view-btn {
+                background: transparent;
+                border: none;
+                padding: 0.3rem 0.6rem;
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: var(--text-secondary, #64748b);
+                cursor: pointer;
+            }
+            .news-view-btn.active {
+                background: var(--accent-color, #3b82f6);
+                color: #ffffff;
+            }
+            .news-sector-group {
+                margin-bottom: 1.25rem;
+            }
+            .news-sector-group:last-child { margin-bottom: 0; }
+            .news-sector-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+                padding: 0.45rem 0.75rem;
+                margin-bottom: 0.7rem;
+                border-radius: 8px;
+                background: var(--bg-tertiary, #f1f5f9);
+                border-left: 3px solid var(--accent-color, #3b82f6);
+            }
+            .news-sector-title {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                font-size: 0.82rem;
+                font-weight: 700;
+                color: var(--text-primary, #0f172a);
+            }
+            .news-sector-meta {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                font-size: 0.7rem;
+                color: var(--text-muted, #64748b);
             }
             .news-tab-btn:hover {
                 background: var(--accent-light, rgba(59, 130, 246, 0.1));
@@ -238,6 +324,35 @@
 
     let allNewsItems = [];
     let currentFilter = 'ALL';
+    let currentSourceFilter = 'ALL';
+    let currentSentimentFilter = 'ALL';
+    let currentSearchQuery = '';
+    let currentViewMode = 'SECTOR';
+
+    const SECTOR_CATALOG = [
+        { id: 'ALL', label: 'All Sectors', icon: 'fa-layer-group', keywords: [] },
+        { id: 'BANKS', label: 'Banks & Financials', icon: 'fa-building-columns', keywords: ['bank', 'financial', 'sbp', 'kibor', 'forex', 'rupee', 'hbl', 'ubl', 'mcb', 'mebl'] },
+        { id: 'ENERGY', label: 'Oil & Gas / Energy', icon: 'fa-oil-well', keywords: ['oil', 'gas', 'energy', 'petroleum', 'refinery', 'crude', 'ogdc', 'ppl', 'pso', 'lng'] },
+        { id: 'CEMENT', label: 'Cement & Construction', icon: 'fa-helmet-safety', keywords: ['cement', 'construction', 'luck', 'dgkc', 'mlcf', 'fccl', 'chcc', 'clinker', 'infrastructure'] },
+        { id: 'FERTILIZER', label: 'Fertilizer & Agri', icon: 'fa-seedling', keywords: ['fertilizer', 'agriculture', 'urea', 'dap', 'engro', 'ffc', 'efert', 'fatima', 'wheat', 'cotton'] },
+        { id: 'POWER', label: 'Power & Utilities', icon: 'fa-bolt', keywords: ['power', 'utilities', 'nepra', 'electricity', 'tariff', 'hubco', 'hubc', 'solar', 'wapda'] },
+        { id: 'TECH', label: 'Tech & Telecom', icon: 'fa-microchip', keywords: ['technology', 'telecom', 'software', 'sys', 'trg', 'ptcl', 'it export', 'digital'] },
+        { id: 'AUTOS', label: 'Automobiles', icon: 'fa-car', keywords: ['auto', 'automobile', 'car', 'toyota', 'honda', 'suzuki', 'indu', 'hcar', 'psmc', 'sazew'] },
+        { id: 'PHARMA_TEXTILE', label: 'Pharma & Textiles', icon: 'fa-capsules', keywords: ['pharma', 'healthcare', 'medicine', 'searl', 'textile', 'garment', 'apparel', 'ilp', 'nml', 'export'] },
+        { id: 'MACRO', label: 'Macro & Geopolitics', icon: 'fa-globe', keywords: ['macro', 'geopolit', 'imf', 'world bank', 'inflation', 'cpi', 'fbr', 'budget', 'tax', 'fiscal', 'psx'] },
+    ];
+
+    function classifyItemSectors(item) {
+        const hay = `${item.sectors || ''} ${item.title || ''} ${(item.stocks || []).join(' ')}`.toLowerCase();
+        const matched = [];
+        for (const sec of SECTOR_CATALOG) {
+            if (sec.id === 'ALL') continue;
+            if (sec.keywords.some(kw => hay.includes(kw))) {
+                matched.push(sec.id);
+            }
+        }
+        return matched.length ? matched : ['MACRO'];
+    }
 
     // Resolve the ticker for a widget: data-ticker="ENGRO" or data-ticker="auto" (reads ?ticker= from URL)
     function resolveTicker(target) {
@@ -329,12 +444,60 @@
         return [];
     }
 
-    function renderNewsCards(container, items, ticker = null) {
+    function renderSingleCardHtml(item) {
+        const sentClass = item.sentiment === 'BULLISH' ? 'sent-bullish' : (item.sentiment === 'BEARISH' ? 'sent-bearish' : 'sent-neutral');
+        const stocksHtml = (item.stocks || ['KSE100']).map(s => `
+            <a href="pattern-terminal.html?symbol=${encodeURIComponent(s)}" class="news-stock-tag" title="View ${s} in Pattern Terminal">
+                ${s}
+            </a>
+        `).join('');
+
+        return `
+            <div class="news-card-item">
+                <div>
+                    <div class="news-card-top">
+                        <span class="news-source-badge">
+                            <span class="news-live-dot"></span>
+                            ${item.source}
+                        </span>
+                        <span class="news-sent-pill ${sentClass}">
+                            ${item.sentiment} ${item.confidence ? item.confidence + '%' : ''}
+                        </span>
+                    </div>
+                    <h4 class="news-title">
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer">
+                            ${item.title}
+                        </a>
+                    </h4>
+                    <p class="news-summary">${item.summary || item.title}</p>
+                </div>
+                <div class="news-card-bottom">
+                    <div class="news-sectors" title="${item.sectors || ''}">
+                        <i class="fas fa-industry" style="opacity: 0.7; margin-right: 3px;"></i>
+                        ${item.sectors || 'Macro & PSX'}
+                    </div>
+                    <div class="news-stocks-row">
+                        <div class="news-tags-wrap">
+                            ${stocksHtml}
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <span class="news-time-badge"><i class="far fa-clock"></i> ${item.time_ago || 'Recent'}</span>
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="news-read-link" title="Read full source">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderNewsCards(container, items, ticker = null, groupBySector = false) {
         if (!items || items.length === 0) {
             container.innerHTML = `
                 <div style="text-align: center; padding: 2rem; color: var(--text-muted, #94a3b8); font-size: 0.85rem;">
                     <i class="fas fa-rss" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block; opacity: 0.5;"></i>
-                    ${ticker ? 'No recent news mentioning ' + ticker + ' yet.' : 'No news articles found for this filter.'}
+                    ${ticker ? 'No recent news mentioning ' + ticker + ' yet.' : 'No news articles match this sector or filter.'}
                 </div>
             `;
             return;
@@ -350,55 +513,46 @@
             html += `<div style="font-size:0.78rem; color:var(--text-muted, #94a3b8); margin:0 0 0.6rem;">
                         <i class="fas fa-info-circle" style="margin-right:0.35rem;"></i>${msg}</div>`;
         }
-        html += '<div class="news-grid">';
-        items.forEach(item => {
-            const sentClass = item.sentiment === 'BULLISH' ? 'sent-bullish' : (item.sentiment === 'BEARISH' ? 'sent-bearish' : 'sent-neutral');
-            const stocksHtml = (item.stocks || ['KSE100']).map(s => `
-                <a href="pattern-terminal.html?symbol=${encodeURIComponent(s)}" class="news-stock-tag" title="View ${s} in Pattern Terminal">
-                    ${s}
-                </a>
-            `).join('');
 
-            html += `
-                <div class="news-card-item">
-                    <div>
-                        <div class="news-card-top">
-                            <span class="news-source-badge">
-                                <span class="news-live-dot"></span>
-                                ${item.source}
+        if (groupBySector && !ticker && currentFilter === 'ALL') {
+            const buckets = new Map();
+            items.forEach(item => {
+                const primarySec = classifyItemSectors(item)[0] || 'MACRO';
+                if (!buckets.has(primarySec)) buckets.set(primarySec, []);
+                buckets.get(primarySec).push(item);
+            });
+
+            SECTOR_CATALOG.forEach(sec => {
+                if (sec.id === 'ALL') return;
+                const list = buckets.get(sec.id);
+                if (!list || !list.length) return;
+                const bullCnt = list.filter(x => x.sentiment === 'BULLISH').length;
+                const bearCnt = list.filter(x => x.sentiment === 'BEARISH').length;
+                const toneBadge = bullCnt > bearCnt
+                    ? '<span class="news-sent-pill sent-bullish">Mostly Bullish</span>'
+                    : (bearCnt > bullCnt ? '<span class="news-sent-pill sent-bearish">Mostly Bearish</span>' : '<span class="news-sent-pill sent-neutral">Mixed / Neutral</span>');
+
+                html += `
+                    <section class="news-sector-group">
+                        <div class="news-sector-header">
+                            <span class="news-sector-title">
+                                <i class="fas ${sec.icon}" style="color: var(--accent-color, #3b82f6);"></i>
+                                ${sec.label}
                             </span>
-                            <span class="news-sent-pill ${sentClass}">
-                                ${item.sentiment} ${item.confidence ? item.confidence + '%' : ''}
+                            <span class="news-sector-meta">
+                                ${toneBadge}
+                                <span>${list.length} ${list.length === 1 ? 'article' : 'articles'}</span>
                             </span>
                         </div>
-                        <h4 class="news-title">
-                            <a href="${item.url}" target="_blank" rel="noopener noreferrer">
-                                ${item.title}
-                            </a>
-                        </h4>
-                        <p class="news-summary">${item.summary || item.title}</p>
-                    </div>
-                    <div class="news-card-bottom">
-                        <div class="news-sectors" title="${item.sectors || ''}">
-                            <i class="fas fa-industry" style="opacity: 0.7; margin-right: 3px;"></i>
-                            ${item.sectors || 'PSX Macro'}
+                        <div class="news-grid">
+                            ${list.map(renderSingleCardHtml).join('')}
                         </div>
-                        <div class="news-stocks-row">
-                            <div class="news-tags-wrap">
-                                ${stocksHtml}
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <span class="news-time-badge"><i class="far fa-clock"></i> ${item.time_ago || 'Recent'}</span>
-                                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="news-read-link" title="Read full source">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        });
-        html += '</div>';
+                    </section>
+                `;
+            });
+        } else {
+            html += '<div class="news-grid">' + items.map(renderSingleCardHtml).join('') + '</div>';
+        }
 
         container.innerHTML = html;
     }
@@ -407,21 +561,26 @@
         currentFilter = filter;
         let filtered = allNewsItems;
 
-        if (filter === 'BRECORDER') {
-            filtered = allNewsItems.filter(i => i.source.toLowerCase().includes('recorder'));
-        } else if (filter === 'TRIBUNE') {
-            filtered = allNewsItems.filter(i => i.source.toLowerCase().includes('tribune'));
-        } else if (filter === 'DAWN') {
-            filtered = allNewsItems.filter(i => i.source.toLowerCase().includes('dawn'));
-        } else if (filter === 'MACRO') {
-            filtered = allNewsItems.filter(i => (i.sectors || '').toLowerCase().includes('macro') || (i.sectors || '').toLowerCase().includes('geopolitics') || (i.sectors || '').toLowerCase().includes('imf'));
-        } else if (filter === 'ENERGY') {
-            filtered = allNewsItems.filter(i => (i.sectors || '').toLowerCase().includes('oil') || (i.sectors || '').toLowerCase().includes('energy') || (i.sectors || '').toLowerCase().includes('gas'));
-        } else if (filter === 'BANKS') {
-            filtered = allNewsItems.filter(i => (i.sectors || '').toLowerCase().includes('bank') || (i.sectors || '').toLowerCase().includes('financial'));
+        if (filter && filter !== 'ALL') {
+            filtered = filtered.filter(i => classifyItemSectors(i).includes(filter));
+        }
+        if (currentSourceFilter && currentSourceFilter !== 'ALL') {
+            filtered = filtered.filter(i => (i.source || '').toLowerCase().includes(currentSourceFilter.toLowerCase()));
+        }
+        if (currentSentimentFilter && currentSentimentFilter !== 'ALL') {
+            filtered = filtered.filter(i => (i.sentiment || '').toUpperCase() === currentSentimentFilter);
+        }
+        if (currentSearchQuery) {
+            const q = currentSearchQuery.toLowerCase();
+            filtered = filtered.filter(i =>
+                (i.title || '').toLowerCase().includes(q) ||
+                (i.summary || '').toLowerCase().includes(q) ||
+                (i.sectors || '').toLowerCase().includes(q) ||
+                (i.stocks || []).some(s => String(s).toLowerCase().includes(q))
+            );
         }
 
-        renderNewsCards(gridContainer, filtered, ticker);
+        renderNewsCards(gridContainer, filtered, ticker, currentViewMode === 'SECTOR');
     }
 
     async function initNewsWidgets() {
@@ -431,13 +590,14 @@
         if (!targets.length) return;
 
         for (const target of targets) {
-            const limit = parseInt(target.getAttribute('data-limit') || '15', 10);
+            const baseLimit = parseInt(target.getAttribute('data-limit') || '15', 10);
             const showTabs = target.getAttribute('data-tabs') === '1';
             const ticker = resolveTicker(target);
+            const limit = (showTabs && !ticker) ? Math.max(baseLimit, 36) : baseLimit;
 
             target.innerHTML = `
                 <div style="text-align: center; padding: 2rem; color: var(--text-muted, #94a3b8); font-size: 0.85rem;">
-                    <i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i> Loading live Pakistan business &amp; geopolitical news...
+                    <i class="fas fa-spinner fa-spin" style="margin-right: 0.5rem;"></i> Loading live PSX sector news...
                 </div>
             `;
 
@@ -452,32 +612,110 @@
                 const toolbar = document.createElement('div');
                 toolbar.className = 'news-toolbar';
 
-                const tabs = [
-                    { id: 'ALL', label: 'All Live Feeds' },
-                    { id: 'BRECORDER', label: 'Business Recorder' },
-                    { id: 'TRIBUNE', label: 'The Express Tribune' },
-                    { id: 'DAWN', label: 'Dawn News' },
-                    { id: 'MACRO', label: 'Macro & Geopolitics' },
-                    { id: 'ENERGY', label: 'Energy & Oil' },
-                    { id: 'BANKS', label: 'Banks & Forex' },
-                ];
-
                 const tabsWrap = document.createElement('div');
                 tabsWrap.className = 'news-tabs';
 
-                tabs.forEach(t => {
-                    const btn = document.createElement('button');
-                    btn.className = `news-tab-btn ${t.id === 'ALL' ? 'active' : ''}`;
-                    btn.textContent = t.label;
-                    btn.onclick = () => {
-                        tabsWrap.querySelectorAll('.news-tab-btn').forEach(b => b.classList.remove('active'));
-                        btn.classList.add('active');
-                        applyFilter(gridContainer, t.id);
-                    };
-                    tabsWrap.appendChild(btn);
-                });
+                function buildSectorTabs() {
+                    tabsWrap.innerHTML = '';
+                    SECTOR_CATALOG.forEach(sec => {
+                        const count = sec.id === 'ALL'
+                            ? allNewsItems.length
+                            : allNewsItems.filter(i => classifyItemSectors(i).includes(sec.id)).length;
+                        if (sec.id !== 'ALL' && count === 0) return;
+
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `news-tab-btn ${sec.id === currentFilter ? 'active' : ''}`;
+                        btn.innerHTML = `<i class="fas ${sec.icon}" style="font-size:0.68rem;"></i> ${sec.label} <span class="news-tab-count">${count}</span>`;
+                        btn.onclick = () => {
+                            tabsWrap.querySelectorAll('.news-tab-btn').forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            applyFilter(gridContainer, sec.id, ticker);
+                        };
+                        tabsWrap.appendChild(btn);
+                    });
+                }
+                buildSectorTabs();
+
+                const controlsRow = document.createElement('div');
+                controlsRow.className = 'news-toolbar-row';
+
+                const leftControls = document.createElement('div');
+                leftControls.className = 'news-controls-group';
+
+                // View toggle: Grouped by Sector vs Flat Grid
+                const viewToggle = document.createElement('div');
+                viewToggle.className = 'news-view-toggle';
+                const btnBySector = document.createElement('button');
+                btnBySector.type = 'button';
+                btnBySector.className = 'news-view-btn active';
+                btnBySector.innerHTML = '<i class="fas fa-folder-tree"></i> By Sector';
+                const btnFlat = document.createElement('button');
+                btnFlat.type = 'button';
+                btnFlat.className = 'news-view-btn';
+                btnFlat.innerHTML = '<i class="fas fa-grip"></i> Flat Feed';
+                btnBySector.onclick = () => {
+                    currentViewMode = 'SECTOR';
+                    btnBySector.classList.add('active');
+                    btnFlat.classList.remove('active');
+                    applyFilter(gridContainer, currentFilter, ticker);
+                };
+                btnFlat.onclick = () => {
+                    currentViewMode = 'FLAT';
+                    btnFlat.classList.add('active');
+                    btnBySector.classList.remove('active');
+                    applyFilter(gridContainer, currentFilter, ticker);
+                };
+                viewToggle.appendChild(btnBySector);
+                viewToggle.appendChild(btnFlat);
+
+                // Source selector
+                const sourceSel = document.createElement('select');
+                sourceSel.className = 'news-select';
+                sourceSel.setAttribute('aria-label', 'Filter by news source');
+                sourceSel.innerHTML = `
+                    <option value="ALL">All Sources</option>
+                    <option value="recorder">Business Recorder</option>
+                    <option value="tribune">The Express Tribune</option>
+                    <option value="dawn">Dawn</option>
+                `;
+                sourceSel.onchange = () => {
+                    currentSourceFilter = sourceSel.value;
+                    applyFilter(gridContainer, currentFilter, ticker);
+                };
+
+                // Sentiment selector
+                const sentSel = document.createElement('select');
+                sentSel.className = 'news-select';
+                sentSel.setAttribute('aria-label', 'Filter by sentiment');
+                sentSel.innerHTML = `
+                    <option value="ALL">All Sentiment</option>
+                    <option value="BULLISH">Bullish</option>
+                    <option value="NEUTRAL">Neutral</option>
+                    <option value="BEARISH">Bearish</option>
+                `;
+                sentSel.onchange = () => {
+                    currentSentimentFilter = sentSel.value;
+                    applyFilter(gridContainer, currentFilter, ticker);
+                };
+
+                // Search input
+                const searchInput = document.createElement('input');
+                searchInput.type = 'search';
+                searchInput.className = 'news-search-input';
+                searchInput.placeholder = 'Search ticker or headline…';
+                searchInput.oninput = () => {
+                    currentSearchQuery = (searchInput.value || '').trim();
+                    applyFilter(gridContainer, currentFilter, ticker);
+                };
+
+                leftControls.appendChild(viewToggle);
+                leftControls.appendChild(sourceSel);
+                leftControls.appendChild(sentSel);
+                leftControls.appendChild(searchInput);
 
                 const syncBtn = document.createElement('button');
+                syncBtn.type = 'button';
                 syncBtn.className = 'news-sync-btn';
                 syncBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Sync Live Feeds';
                 syncBtn.title = 'Refresh live feeds from Business Recorder, Tribune & Dawn';
@@ -486,6 +724,7 @@
                     try {
                         await fetch(`${API_BASE}/api/news/sync`, { method: 'POST' });
                         allNewsItems = await fetchLiveNews(limit, ticker);
+                        buildSectorTabs();
                         applyFilter(gridContainer, currentFilter, ticker);
                     } catch (e) {
                         console.warn('Sync failed:', e);
@@ -497,8 +736,11 @@
                     }
                 };
 
+                controlsRow.appendChild(leftControls);
+                controlsRow.appendChild(syncBtn);
+
                 toolbar.appendChild(tabsWrap);
-                toolbar.appendChild(syncBtn);
+                toolbar.appendChild(controlsRow);
                 wrapper.appendChild(toolbar);
             }
 

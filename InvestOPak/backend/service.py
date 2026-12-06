@@ -12,13 +12,16 @@ import pandas as pd
 
 from . import calibration, config, conflicts, data_loader, indicators, recommender, regime, storage
 
-DRAWN = ["rsi", "macd", "bb", "ema", "adx", "obv", "atr", "stoch"]
+DRAWN = [
+    "rsi", "macd", "bb", "ema", "sma", "adx", "obv", "atr",
+    "stoch", "roc", "relvol", "rvol", "bb_pctb", "dist_ema",
+]
 
 
 def _load_ga_genome(ticker: str) -> Optional[dict]:
     """Load a saved GA genome for a ticker, or return None."""
     safe_ticker = re.sub(r'[<>:"/\\|?*]', "_", ticker.upper().strip())
-    path = config.PROJECT_DIR / "docs" / "ga_results" / f"{safe_ticker}.json"
+    path = config.DOCS_DIR / "ga_results" / f"{safe_ticker}.json"
 
     try:
         with path.open("r", encoding="utf-8") as file:

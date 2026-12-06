@@ -94,10 +94,10 @@
                         <span id="dashboard-kse100-price" class="bearish" style="font-weight: 600;"><span style="opacity:.6">Loading…</span></span>
                         <span style="color: var(--text-muted);">·</span>
                         <span>Regime:</span>
-                        <span class="regime-status-pill bearish-badge has-tip" id="dashboard-regime-pill" style="border-bottom: none !important; text-decoration: none !important; cursor: pointer;">
-                            <i class="fas fa-arrow-trend-down"></i>
-                            <span>Trending Bearish (70%)</span>
-                            <span class="tip-box" style="top: calc(100% + 8px) !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; width: 240px !important; text-align: center !important;">PSX KSE-100 Benchmark HMM Ensemble. In place since 2026-09-02 (30 days). Model agreement: 100%.</span>
+                        <span class="regime-status-pill neutral-badge has-tip" id="dashboard-regime-pill" style="border-bottom: none !important; text-decoration: none !important; cursor: pointer;">
+                            <i class="fas fa-circle-notch fa-spin"></i>
+                            <span>Loading regime…</span>
+                            <span class="tip-box" style="top: calc(100% + 8px) !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; width: 240px !important; text-align: center !important;">Fetching live PSX KSE-100 Benchmark HMM Ensemble regime…</span>
                         </span>
                     </div>
                 </div>
@@ -271,14 +271,14 @@
 
             </div>
 
-            <!-- Pakistan business & IMF news (backend/news.py, public RSS feeds) -->
+            <!-- Pakistan business & PSX sector news (backend/news.py, public RSS feeds) -->
             <div class="widget-card" id="dashboard-news" style="margin-bottom: 1.25rem;">
                 <div class="widget-header">
-                    <h3><i class="fas fa-newspaper" style="color: var(--accent-color); font-size: 0.85rem;"></i> Market &amp; IMF News</h3>
-                    <span class="badge badge-blue">Dawn · Business Recorder · Tribune · more</span>
+                    <h3><i class="fas fa-newspaper" style="color: var(--accent-color); font-size: 0.85rem;"></i> Market &amp; Sector News</h3>
+                    <span class="badge badge-blue">Organized by PSX Sector · Dawn · Business Recorder · Tribune</span>
                 </div>
                 <div class="widget-body" style="padding: 1rem 1.25rem;">
-                    <div data-news data-tabs="1" data-limit="12"></div>
+                    <div data-news data-tabs="1" data-limit="36"></div>
                 </div>
             </div>
         </main>
@@ -287,7 +287,7 @@
     <script src="js/main.js?v=20261205_auth1"></script>
     <script src="js/chart-range.js?v=2"></script>
     <script src="js/dashboard_data.js?v=20261017_3"></script>
-    <script src="js/news.js?v=20261023_1"></script>
+    <script src="js/news.js?v=20261206_sectors1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
     <script>
         (async function loadLiveDashboardPortfolio() {
