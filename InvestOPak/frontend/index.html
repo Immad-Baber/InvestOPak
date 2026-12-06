@@ -4,91 +4,312 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InvestOPak | Home</title>
-    <!-- Google Fonts -->
+    <title>InvestOPak | Empirical Market Intelligence for PSX Equities</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
-        rel="stylesheet">
-    <!-- Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=20261206_emerald2">
+    <style>
+        body.landing-body {
+            background: var(--bg-app);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .landing-nav {
+            width: 100%;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(245, 243, 238, 0.88);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        [data-theme="dark"] .landing-nav {
+            background: rgba(12, 18, 16, 0.9);
+        }
+        .landing-nav-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0.85rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .landing-nav-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+        .landing-signin-link {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.45rem 0.65rem;
+            border-radius: 8px;
+        }
+        .landing-signin-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+        .landing-hero {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 5.5rem 1.75rem 3.5rem;
+            text-align: center;
+        }
+        .landing-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.38rem 0.95rem;
+            border-radius: 999px;
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            color: var(--accent-color);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1.75rem;
+        }
+        .landing-hero h1 {
+            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(2.45rem, 5.2vw, 4.1rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            color: var(--text-primary);
+            margin-bottom: 1.35rem;
+        }
+        .landing-hero .accent-gradient {
+            background: linear-gradient(95deg, #1b6b52 0%, #2b6f6a 55%, #5b4d8a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="dark"] .landing-hero .accent-gradient {
+            background: linear-gradient(95deg, #34d399 0%, #2dd4bf 55%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .landing-subtitle {
+            max-width: 650px;
+            margin: 0 auto 2.25rem;
+            font-size: 1.04rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        .landing-cta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.25rem;
+        }
+        .landing-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 12px;
+            background: var(--accent-color);
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(27, 107, 82, 0.25);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .landing-cta-primary:hover {
+            background: var(--accent-hover);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        .landing-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.65rem;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.96rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: var(--shadow-xs);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .landing-cta-secondary:hover {
+            border-color: var(--accent-border);
+            color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+        .landing-trust-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.75rem;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .landing-trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .landing-trust-item i {
+            color: var(--accent-color);
+        }
+        .landing-features {
+            max-width: 1180px;
+            margin: 1rem auto 4rem;
+            padding: 0 1.75rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem;
+        }
+        .landing-feature-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.65rem 1.55rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .landing-feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .landing-feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 1.05rem;
+        }
+        .landing-feature-icon.emerald { background: #e8f5f0; color: #1b6b52; }
+        .landing-feature-icon.violet { background: #f1eef9; color: #61489b; }
+        .landing-feature-icon.amber { background: #fef5e5; color: #b45309; }
+        [data-theme="dark"] .landing-feature-icon.emerald { background: rgba(46,168,126,0.16); color: #34d399; }
+        [data-theme="dark"] .landing-feature-icon.violet { background: rgba(139,92,246,0.16); color: #c4b5fd; }
+        [data-theme="dark"] .landing-feature-icon.amber { background: rgba(245,158,11,0.16); color: #fbbf24; }
+        .landing-feature-card h3 {
+            font-size: 1.08rem;
+            margin-bottom: 0.55rem;
+        }
+        .landing-feature-card p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        @media (max-width: 860px) {
+            .landing-features { grid-template-columns: 1fr; }
+            .landing-hero { padding-top: 3.25rem; }
+        }
+    </style>
 </head>
 
-<body>
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="logo">Invest<span>OPak</span></a>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="forecasting-lab.html">Forecasting Lab</a></li>
-                <li><a href="screener-demo.html">AI Screener</a></li>
-                <li><a href="market-overview.html">Market Overview</a></li>
-                <li><a href="track-record.html">System Accuracy</a></li>
-                <li><a href="how-it-works.html">How It Works</a></li>
-            </ul>
-            <div class="nav-actions">
-                <button id="theme-toggle" aria-label="Toggle Theme">
+<body class="landing-body">
+    <header class="landing-nav">
+        <div class="landing-nav-inner">
+            <a href="index.html" class="psx-brand-link">
+                <span class="psx-brand-logo-img" aria-hidden="true"></span>
+                <span>Invest<span style="color: var(--accent-color);">OPak</span></span>
+                <span class="psx-brand-badge">PSX AI</span>
+            </a>
+            <div class="landing-nav-actions">
+                <button type="button" id="theme-toggle" class="psx-icon-circle" aria-label="Toggle Theme" title="Toggle Theme">
                     <i class="fas fa-moon"></i>
                 </button>
-                <a href="login.html" class="btn btn-secondary" style="padding: 0.45rem 0.95rem; font-size: 0.85rem;"><i class="fas fa-arrow-right-to-bracket"></i> Login</a>
-                <a href="signup.html" class="btn btn-primary" style="padding: 0.45rem 0.95rem; font-size: 0.85rem;"><i class="fas fa-user-plus"></i> Sign Up</a>
+                <a href="login.html" class="landing-signin-link">Sign In</a>
+                <a href="dashboard.html" class="btn btn-primary" style="padding: 0.52rem 1.05rem; font-size: 0.85rem; border-radius: 10px;">
+                    <i class="fas fa-sparkles"></i> Get Started
+                </a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <main>
-        <section class="hero container">
-            <h1>Smarter Investing on the PSX, Powered by Multi Agent AI</h1>
-            <p>A self-adaptive investment intelligence system that predicts, validates, and calibrates stock behavior
-                giving you institutional grade insights for the Pakistan Stock Exchange.</p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="screener-demo.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.8rem 1.5rem;"><i class="fas fa-robot"></i> Launch AI Screener</a>
-                <a href="dashboard.html" class="btn btn-secondary" style="font-size: 1.1rem; padding: 0.8rem 1.5rem;"><i class="fas fa-chart-pie"></i> Open Dashboard</a>
+    <main style="flex: 1;">
+        <section class="landing-hero">
+            <div class="landing-eyebrow">
+                <i class="fas fa-shield-halved"></i>
+                <span>Pakistan Stock Exchange AI Research &amp; Intelligence Platform</span>
+            </div>
+            <h1>
+                Empirical Market Intelligence<br>
+                for <span class="accent-gradient">PSX Equities</span>
+            </h1>
+            <p class="landing-subtitle">
+                Multi-factor quantitative models, calibrated 5D, 10D, and 20D directional forecasts,
+                HMM + logistic stacker market regimes, point-in-time financials, and FinBERT news sentiment
+                built exclusively for Pakistan's capital markets.
+            </p>
+            <div class="landing-cta-row">
+                <a href="dashboard.html" class="landing-cta-primary">
+                    <span>Launch Platform</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="screener-demo.html" class="landing-cta-secondary">
+                    <i class="fas fa-sliders"></i>
+                    <span>Open AI Screener</span>
+                </a>
+            </div>
+            <div class="landing-trust-row">
+                <span class="landing-trust-item"><i class="fas fa-circle-check"></i> 508 Active PSX Equities</span>
+                <span class="landing-trust-item"><i class="fas fa-circle-check"></i> Zero Lookahead Audited</span>
+                <span class="landing-trust-item"><i class="fas fa-circle-check"></i> Point-in-Time Fundamentals</span>
             </div>
         </section>
 
-        <section class="section container">
-            <h2 class="section-title">Why InvestOPak?</h2>
-            <div class="grid">
-                <div class="card">
-                    <i class="fas fa-brain card-icon"></i>
-                    <h3>Self-Adaptive AI</h3>
-                    <p>Unlike static models, InvestOPak uses Hidden Markov Models and Genetic Algorithms to adapt
-                        dynamically to changing PSX market regimes.</p>
-                </div>
-                <div class="card">
-                    <i class="fas fa-chart-line card-icon"></i>
-                    <h3>Calibrated Confidence</h3>
-                    <p>Every forward-looking prediction comes with a continuously validated confidence score, rigorously
-                        backtested and measured against real outcomes.</p>
-                </div>
-                <div class="card">
-                    <i class="fas fa-shield-alt card-icon"></i>
-                    <h3>Disconfirmation Engine</h3>
-                    <p>Our unique disconfirmation agent actively surfaces historical analogs that contradict the primary
-                        signal, protecting you from blind spots.</p>
-                </div>
-            </div> 
+        <section class="landing-features">
+            <div class="landing-feature-card">
+                <div class="landing-feature-icon emerald"><i class="fas fa-microchip"></i></div>
+                <h3>Regime-Adaptive AI</h3>
+                <p>Combines a Gaussian Hidden Markov Model with a causal logistic stacker and corporate-action adjusted returns to adapt to changing PSX regimes.</p>
+            </div>
+            <div class="landing-feature-card">
+                <div class="landing-feature-icon violet"><i class="fas fa-sliders"></i></div>
+                <h3>Calibrated Forecasts &amp; SHAP</h3>
+                <p>Every 5D, 10D, and 20D forecast is temperature-calibrated on purged chronological splits with SHAP attributions and benchmark tracking.</p>
+            </div>
+            <div class="landing-feature-card">
+                <div class="landing-feature-icon amber"><i class="fas fa-shield-halved"></i></div>
+                <h3>Multimodal Conflict Guardrails</h3>
+                <p>Surfaces disagreements across technicals, bank-aware fundamentals, FinBERT news, KSE-100 regime, and liquidity risk before issuing a decision.</p>
+            </div>
         </section>
     </main>
 
     <footer>
         <div class="container footer-content">
-            <div class="logo">Invest<span>OPak</span></div>
+            <a href="index.html" class="psx-brand-link" style="font-size: 1rem;">
+                <span class="psx-brand-logo-img" style="width: 30px; height: 30px;" aria-hidden="true"></span>
+                <span>Invest<span style="color: var(--accent-color);">OPak</span></span>
+            </a>
             <div class="footer-links">
+                <a href="track-record.html">System Accuracy</a>
+                <a href="how-it-works.html">How It Works</a>
                 <a href="privacy.html">Privacy Policy</a>
                 <a href="terms.html">Terms of Service</a>
                 <a href="disclaimer.html">Disclaimer</a>
             </div>
-            <div class="copyright">&copy; 2026 InvestOPak Team. All rights reserved.</div>
+            <div class="copyright">&copy; 2026 InvestOPak Team. Research &amp; decision support only.</div>
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261205_auth1"></script>
-    <script src="js/live-market.js?v=20261018_1"></script>
+    <script src="js/main.js?v=20261206_emerald3"></script>
 </body>
 
 </html>

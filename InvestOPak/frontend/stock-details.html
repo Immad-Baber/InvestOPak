@@ -6,7 +6,7 @@
     <title>InvestOPak | Stock Analysis Details</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261017_2" rel="stylesheet"/>
+    <link href="css/style.css?v=20261206_emerald2" rel="stylesheet"/>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
     <script src="js/chart-range.js?v=2"></script>
@@ -56,17 +56,26 @@
         </header>
 
         <main class="dashboard-content" id="main-content" style="opacity: 0; transition: opacity 0.2s ease;">
+            <!-- Clean Top Stock Switcher Bar (matches unified analysis workspace) -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:16px;padding:0.75rem 1.15rem;margin-bottom:1.1rem;box-shadow:var(--shadow-xs);">
+                <div style="position:relative;flex:1;min-width:240px;max-width:440px;display:flex;align-items:center;">
+                    <i class="fas fa-search" style="position:absolute;left:0.85rem;color:var(--text-muted);font-size:0.82rem;pointer-events:none;"></i>
+                    <input type="text" id="stock-quick-switch" placeholder="Search 500+ PSX stocks (e.g. OGDC, MEBL, SYS, LUCK)..." autocomplete="off" style="width:100%;padding:0.52rem 0.9rem 0.52rem 2.3rem;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-primary);color:var(--text-primary);font-family:inherit;font-size:0.84rem;outline:none;"/>
+                    <div id="stock-quick-switch-dropdown" class="psx-search-dropdown" style="width:100%;"></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                    <a class="btn btn-secondary btn-sm" id="btn-open-forecasting-lab" href="forecasting-lab.html"><i class="fas fa-flask" style="color: var(--accent-color);"></i> Forecasting Lab</a>
+                    <a class="btn btn-secondary btn-sm" id="btn-open-terminal" href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a>
+                    <button class="btn btn-secondary btn-sm" id="btn-toggle-watchlist"><i class="fas fa-star"></i> Watchlist</button>
+                    <button class="btn btn-primary btn-sm" id="btn-run-ai"><i class="fas fa-bolt"></i> Run AI Analysis</button>
+                </div>
+            </div>
+
             <!-- Header -->
             <div class="welcome-header" style="align-items: center; margin-bottom: 1rem;">
                 <div>
-                    <h1 id="stock-report-title" style="font-size: 1.5rem; margin-bottom: 2px;">Loading...</h1>
+                    <h1 id="stock-report-title" style="font-size: 1.55rem; margin-bottom: 2px;">Loading...</h1>
                     <div id="stock-price-header" style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Loading...</div>
-                </div>
-                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <a class="btn btn-secondary btn-sm" id="btn-open-forecasting-lab" href="forecasting-lab.html"><i class="fas fa-flask" style="color: var(--accent-color);"></i> Forecasting Lab</a>
-                    <a class="btn btn-secondary btn-sm" id="btn-open-terminal" href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a>
-                    <button class="btn btn-secondary btn-sm" id="btn-toggle-watchlist"><i class="fas fa-star"></i> Add to Watchlist</button>
-                    <button class="btn btn-primary btn-sm" id="btn-run-ai"><i class="fas fa-bolt"></i> Run Full AI Analysis</button>
                 </div>
             </div>
 
@@ -419,7 +428,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=20261205_auth1"></script>
+    <script src="js/main.js?v=20261206_emerald3"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const urlParams = new URLSearchParams(window.location.search);
@@ -921,13 +930,18 @@
                         const subsEl = document.getElementById('fund-card-subscores');
                         const periodEl = document.getElementById('fund-card-period');
 
-                        if (fundData.fundamental_score !== undefined) {
-                            scoreEl.textContent = `${Number(fundData.fundamental_score).toFixed(0)}/100`;
-                            ratingEl.textContent = `${fundData.health_rating || 'Normal'} Health`;
+                        const totalScore = fundData.total_score ?? fundData.fundamental_score;
+                        const healthRating = fundData.rating || fundData.health_rating || 'Evaluated';
+                        if (totalScore !== undefined && totalScore !== null) {
+                            scoreEl.textContent = `${Number(totalScore).toFixed(0)}/100`;
+                            ratingEl.textContent = healthRating;
+                        } else {
+                            scoreEl.textContent = '--/100';
+                            ratingEl.textContent = 'No PIT filings found';
                         }
-                        const r = fundData.ratios || {};
+                        const r = fundData.key_ratios || fundData.ratios || {};
                         if (r.pe_ratio !== undefined && r.pe_ratio !== null) {
-                            peEl.textContent = Number(r.pe_ratio).toFixed(2);
+                            peEl.textContent = `${Number(r.pe_ratio).toFixed(2)}x`;
                         } else {
                             peEl.textContent = 'N/A';
                         }
@@ -948,9 +962,10 @@
                         }
 
                         const subs = fundData.subscores || {};
-                        subsEl.textContent = `Sub-scores: Profitability: ${subs.profitability ?? '--'}/25 | Valuation: ${subs.valuation ?? '--'}/25 | Solvency: ${subs.solvency ?? '--'}/25 | Growth: ${subs.growth ?? '--'}/25`;
-                        const pEnd = fundData.period_end || 'Latest';
-                        const pubAt = fundData.published_at ? fundData.published_at.substring(0, 10) : 'Verified';
+                        subsEl.textContent = `Sub-scores: Profitability: ${subs.profitability ?? '--'}/30 | Valuation: ${subs.valuation ?? '--'}/25 | Solvency: ${subs.solvency ?? '--'}/25 | Growth: ${subs.growth ?? '--'}/20`;
+                        const pEnd = fundData.latest_period_end || fundData.period_end || 'Latest';
+                        const pubRaw = fundData.latest_published_at || fundData.published_at;
+                        const pubAt = pubRaw ? String(pubRaw).substring(0, 10) : 'Verified';
                         periodEl.textContent = `Fiscal Period: ${pEnd} (Published: ${pubAt})`;
                     } catch (e) {
                         console.warn('Fundamentals loading error:', e);
@@ -1029,7 +1044,7 @@
             }, 80);
         });
     </script>
-    <script src="js/main.js?v=20261205_auth1"></script>
+    <script src="js/main.js?v=20261206_emerald3"></script>
     <script src="js/adaptive-analysis.js"></script>
     <script src="js/news.js?v=20261206_sectors1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>

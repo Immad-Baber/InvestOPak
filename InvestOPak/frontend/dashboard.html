@@ -3,115 +3,261 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>InvestOPak | Financial Dashboard</title>
+    <title>InvestOPak | PSX Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261017_3" rel="stylesheet"/>
+    <link href="css/style.css?v=20261206_emerald2" rel="stylesheet"/>
     <style>
-        .regime-status-pill, .regime-status-pill.has-tip, .market-status .has-tip, .market-status span.has-tip {
+        .psx-page-hero {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.35rem;
+        }
+        .psx-page-hero-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+        .psx-page-hero-title h1 {
+            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin: 0;
+        }
+        .psx-feed-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.24rem 0.65rem;
+            border-radius: 999px;
+            background: var(--accent-light);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-border);
+        }
+        .psx-page-hero-sub {
+            margin-top: 0.3rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .psx-hero-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        /* Featured Top-10 Model Rankings + KSE-100 Stats Split Section */
+        .kse-hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.35rem;
+        }
+        .kse-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .kse-card-head {
+            padding: 1.1rem 1.35rem 0.95rem;
+            background: linear-gradient(180deg, var(--accent-light) 0%, var(--bg-secondary) 100%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .kse-head-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .kse-title-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+        .kse-circle-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: var(--accent-color);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .kse-title-wrap h2 {
+            font-size: 1.06rem;
+            margin: 0;
+        }
+        .kse-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.16rem 0.55rem;
+            border-radius: 999px;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+        .kse-session-meta {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .kse-price-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            margin-top: 0.65rem;
+        }
+        .kse-big-price {
+            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        /* Top-10 Model Table Polish */
+        .top10-rank-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+        .top10-rank-pill.top3 {
+            background: var(--accent-light);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-border);
+        }
+        .prob-bar-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            justify-content: flex-end;
+        }
+        .prob-bar-track {
+            width: 56px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--bg-tertiary);
+            overflow: hidden;
+        }
+        .prob-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--accent-color);
+        }
+        .top10-foot {
+            padding: 0.7rem 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        /* Right KSE-100 Session Stats Card */
+        .kse-stats-body {
+            padding: 0.85rem 1.35rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+            flex: 1;
+        }
+        .kse-stat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.68rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.85rem;
+        }
+        .kse-stat-row:last-of-type { border-bottom: none; }
+        .kse-stat-label { color: var(--text-secondary); font-weight: 500; }
+        .kse-stat-val { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+
+        .regime-status-pill, .regime-status-pill.has-tip {
             border-bottom: none !important;
             text-decoration: none !important;
         }
-        .has-tip .tip-box, .regime-tooltip {
+        .has-tip .tip-box {
             top: calc(100% + 8px) !important;
             bottom: auto !important;
             left: 50% !important;
             transform: translateX(-50%) !important;
-            width: 220px !important;
+            width: 230px !important;
             text-align: center !important;
             padding: 8px 12px !important;
             font-size: 0.75rem !important;
-            font-weight: 400 !important;
-            line-height: 1.4 !important;
-            border-radius: 6px !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+            border-radius: 8px !important;
         }
-        .has-tip .tip-box::after, .regime-tooltip::after {
-            bottom: 100% !important;
-            top: auto !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            border: 5px solid transparent !important;
-            border-bottom-color: #0f172a !important;
-            border-top-color: transparent !important;
+        @media (max-width: 1024px) {
+            .kse-hero-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body class="dashboard-body">
 
-    <!-- Sidebar -->
     <aside class="sidebar">
-        <div class="sidebar-header">
-            <a class="logo" href="index.html">Invest<span>OPak</span></a>
-        </div>
+        <div class="sidebar-header"><a class="logo" href="index.html">Invest<span>OPak</span></a></div>
         <ul class="sidebar-nav">
-            <li><a class="active" href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
-            <li><a href="forecasting-lab.html"><i class="fas fa-flask"></i> Forecasting Lab</a></li>
-            <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
-            <li><a href="screener-demo.html"><i class="fas fa-robot"></i> AI Screener</a></li>
-            <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
-            <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
-            <li><a href="all-stocks.html"><i class="fas fa-layer-group"></i> All Stocks</a></li>
-            <li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
-            <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
+            <li><a class="active" href="dashboard.html">Dashboard</a></li>
         </ul>
-        <div class="sidebar-footer">
-            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
-        </div>
     </aside>
 
-    <!-- Main Content Area -->
     <div class="main-wrapper">
-        <header class="top-nav">
-            <div class="top-nav-left">
-                <button class="nav-sidebar-toggle" id="nav-sidebar-toggle" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-            <div class="top-nav-actions">
-                <button aria-label="Toggle Theme" id="theme-toggle">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <a class="nav-icon-btn" href="notifications.html" title="Notifications">
-                    <i class="fas fa-bell"></i>
-                    <span class="badge">2</span>
-                </a>
-                <a class="user-profile" href="profile.html">
-                    <div class="avatar">G</div>
-                    <span>Guest</span>
-                    <i class="fas fa-chevron-down" style="font-size: 0.65rem; color: var(--text-muted);"></i>
-                </a>
-            </div>
-        </header>
+        <header class="top-nav"></header>
 
         <main class="dashboard-content">
-            <!-- Page Header -->
-            <div class="welcome-header">
+            <!-- Hero Header -->
+            <div class="psx-page-hero">
                 <div>
-                    <h1>Dashboard</h1>
-                    <div class="market-status" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                        <span>PSX KSE-100</span>
-                        <span id="dashboard-kse100-price" class="bearish" style="font-weight: 600;"><span style="opacity:.6">Loading…</span></span>
-                        <span style="color: var(--text-muted);">·</span>
-                        <span>Regime:</span>
-                        <span class="regime-status-pill neutral-badge has-tip" id="dashboard-regime-pill" style="border-bottom: none !important; text-decoration: none !important; cursor: pointer;">
-                            <i class="fas fa-circle-notch fa-spin"></i>
-                            <span>Loading regime…</span>
-                            <span class="tip-box" style="top: calc(100% + 8px) !important; bottom: auto !important; left: 50% !important; transform: translateX(-50%) !important; width: 240px !important; text-align: center !important;">Fetching live PSX KSE-100 Benchmark HMM Ensemble regime…</span>
-                        </span>
+                    <div class="psx-page-hero-title">
+                        <h1>Pakistan Stock Exchange (PSX) Today</h1>
+                        <span class="psx-feed-pill"><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Live PSX Feed</span>
                     </div>
+                    <p class="psx-page-hero-sub">Model-ranked PSX opportunities, KSE-100 HMM + stacker regime, top movers, and FinBERT sector news.</p>
                 </div>
-                <div style="display: flex; gap: 0.5rem;">
-                    <button class="btn btn-secondary" onclick="window.location.href='all-stocks.html'"><i class="fas fa-search"></i> Explore PSX</button>
-                    <button class="btn btn-primary" onclick="window.location.href='screener-demo.html'"><i class="fas fa-bolt"></i> Run AI Screener</button>
+                <div class="psx-hero-actions">
+                    <button class="btn btn-secondary" type="button" onclick="window.location.reload()"><i class="fas fa-rotate-right"></i> Refresh</button>
+                    <button class="btn btn-primary" type="button" onclick="window.location.href='screener-demo.html'"><i class="fas fa-sliders"></i> Open Screener</button>
                 </div>
             </div>
 
-            <!-- 4 Key Financial Metrics (Live PSX Portfolio & HMM Data) -->
+            <!-- 4 Live Metric Cards -->
             <div class="metrics-grid">
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Portfolio Value <span class="badge badge-blue" style="font-size: 0.58rem;">LIVE PSX</span></span>
+                        <span class="metric-label">Portfolio Value <span class="badge badge-blue" style="font-size: 0.6rem;">LIVE PSX</span></span>
                         <span class="badge bullish-badge" id="dash-total-ret-badge">--</span>
                     </div>
                     <div class="metric-value" id="dash-portfolio-value">Loading...</div>
@@ -120,20 +266,20 @@
 
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Today's P&amp;L <span class="badge badge-blue" style="font-size: 0.58rem;">EOD SYNCED</span></span>
+                        <span class="metric-label">Today's P&amp;L <span class="badge badge-blue" style="font-size: 0.6rem;">SYNCED</span></span>
                         <span class="badge bullish-badge" id="dash-today-pct-badge">--</span>
                     </div>
                     <div class="metric-value" id="dash-today-pnl">Loading...</div>
-                    <div class="metric-sub" id="dash-today-sub">Across 5 open portfolio holdings</div>
+                    <div class="metric-sub" id="dash-today-sub">Across open portfolio holdings</div>
                 </div>
 
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">AI Confidence</span>
-                        <span class="badge badge-blue">HMM Ensemble</span>
+                        <span class="metric-label">Regime Confidence</span>
+                        <span class="badge badge-blue">HMM + Stacker</span>
                     </div>
                     <div class="metric-value" id="dash-ai-conf">--%</div>
-                    <div class="metric-sub" id="dash-ai-sub">KSE-100 Macro HMM Regime</div>
+                    <div class="metric-sub" id="dash-ai-sub">KSE-100 Macro Market State</div>
                 </div>
 
                 <div class="metric-card">
@@ -146,81 +292,155 @@
                 </div>
             </div>
 
+            <!-- Featured Top-10 Model-Ranked Stocks + KSE-100 Session Stats -->
+            <section class="kse-hero-grid">
+                <div class="kse-card">
+                    <div class="kse-card-head">
+                        <div class="kse-head-top">
+                            <div class="kse-title-wrap">
+                                <span class="kse-circle-badge"><i class="fas fa-ranking-star"></i></span>
+                                <div>
+                                    <h2>Top 10 Model-Ranked PSX Opportunities</h2>
+                                    <div style="font-size: 0.76rem; color: var(--text-secondary);">Ranked by cross-sectional directional edge: P(Bullish) &minus; P(Bearish)</div>
+                                </div>
+                            </div>
+                            <span class="kse-tag" id="top10-asof-badge"><i class="far fa-calendar"></i> Loading session...</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="flex: 1;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 44px;">#</th>
+                                    <th>Ticker</th>
+                                    <th>Outlook</th>
+                                    <th class="text-right">P(Bullish)</th>
+                                    <th class="text-right">P(Bearish)</th>
+                                    <th class="text-right">Net Edge</th>
+                                    <th class="text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-top10-rankings-body">
+                                <tr>
+                                    <td colspan="7" class="text-center" style="color: var(--text-muted); padding: 2.25rem;">
+                                        <i class="fas fa-circle-notch fa-spin" style="margin-right: 0.4rem;"></i> Loading Top 10 model rankings...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="top10-foot">
+                        <span><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 0.3rem;"></i> Top Quintile probabilistic ranking for research &amp; decision support (not guaranteed profit).</span>
+                        <a href="forecasting-lab.html" style="font-weight: 700; color: var(--accent-color);">Open Full Forecasting Lab &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="kse-card">
+                    <div class="kse-card-head">
+                        <div class="kse-title-wrap">
+                            <span class="kse-circle-badge"><i class="fas fa-gauge-high"></i></span>
+                            <div>
+                                <h2 style="font-size: 1.04rem; margin: 0;">KSE-100 Index Stats</h2>
+                                <div class="kse-session-meta" id="kse-session-date">Loading latest PSX session...</div>
+                            </div>
+                        </div>
+                        <div class="kse-price-row">
+                            <span id="dashboard-kse100-price" class="kse-big-price">Loading...</span>
+                            <span class="regime-status-pill neutral-badge has-tip" id="dashboard-regime-pill" style="cursor: pointer;">
+                                <i class="fas fa-circle-notch fa-spin"></i>
+                                <span>Loading regime...</span>
+                                <span class="tip-box">Fetching live PSX KSE-100 HMM + logistic stacker regime...</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="kse-stats-body">
+                        <div class="kse-stat-row">
+                            <span class="kse-stat-label">Latest Close</span>
+                            <span class="kse-stat-val" id="kse-stat-close">--</span>
+                        </div>
+                        <div class="kse-stat-row">
+                            <span class="kse-stat-label">Previous Close</span>
+                            <span class="kse-stat-val" id="kse-stat-prev">--</span>
+                        </div>
+                        <div class="kse-stat-row">
+                            <span class="kse-stat-label">Session Change</span>
+                            <span class="kse-stat-val" id="kse-stat-change">--</span>
+                        </div>
+                        <div class="kse-stat-row">
+                            <span class="kse-stat-label">Day Range</span>
+                            <span class="kse-stat-val" id="kse-stat-range">--</span>
+                        </div>
+                        <div class="kse-stat-row">
+                            <span class="kse-stat-label">52-Week Range</span>
+                            <span class="kse-stat-val" id="kse-stat-52w">--</span>
+                        </div>
+                        <div class="kse-stat-row">
+                            <span class="kse-stat-label">Trading Volume</span>
+                            <span class="kse-stat-val" id="kse-stat-vol">--</span>
+                        </div>
+                        <div style="margin-top: auto; padding-top: 0.9rem; display: flex; gap: 0.55rem;">
+                            <a href="forecasting-lab.html" class="btn btn-primary" style="flex: 1; justify-content: center; font-size: 0.82rem;">Forecasting <i class="fas fa-arrow-right"></i></a>
+                            <a href="track-record.html" class="btn btn-secondary" style="font-size: 0.82rem;">Accuracy</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Institutional Briefing -->
             <div class="dashboard-brief">
                 <div class="brief-content">
                     <span class="brief-label"><i class="fas fa-shield-alt"></i> Intelligence Briefing</span>
                     <h2 id="dash-brief-title">Loading Live PSX Portfolio &amp; Regime Briefing...</h2>
-                    <p id="dash-brief-desc">Evaluating latest PSX closing bars and HMM regime probabilities across holdings.</p>
+                    <p id="dash-brief-desc">Evaluating latest PSX closing bars and HMM + stacker regime probabilities across holdings.</p>
                 </div>
-                <button class="btn btn-primary" onclick="window.location.href='forecasting-lab.html'">Open Forecasting Lab <i class="fas fa-arrow-right"></i></button>
+                <button class="btn btn-primary" onclick="window.location.href='stock-details.html?ticker=OGDC'">Inspect OGDC <i class="fas fa-arrow-right"></i></button>
             </div>
 
             <!-- Content Grid: Sentiment, Watchlist & Top Movers -->
             <div class="dashboard-grid-2col" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.25rem; margin-bottom: 1.25rem;">
-                
-                <!-- Left Column: Market Sentiment + Active Watchlist -->
                 <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-                    
-                    <!-- Market Sentiment Card (Matches Sample Design with live current market data) -->
+                    <!-- Market Sentiment Card -->
                     <div class="widget-card sentiment-card" id="market-sentiment-card" style="margin-bottom: 0;">
                         <div class="widget-header">
                             <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
                                 <i class="fas fa-chart-pie" style="color: var(--accent-color); font-size: 0.85rem;"></i>
                                 Market Sentiment
                             </h3>
-                            <span class="demo-badge" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); font-size: 0.62rem; padding: 2px 6px;">LIVE PSX</span>
+                            <span class="badge badge-blue" style="font-size: 0.65rem;">LIVE PSX</span>
                         </div>
                         <div class="widget-body" style="padding: 1.25rem;">
                             <div class="sentiment-container">
-                                
-                                <!-- Left: Donut Progress Ring -->
                                 <div class="sentiment-donut-wrap">
                                     <svg width="120" height="120" viewBox="0 0 120 120">
                                         <circle cx="60" cy="60" r="48" fill="none" stroke="var(--border-color)" stroke-width="9" opacity="0.45"/>
-                                        <circle id="sentiment-donut-circle" cx="60" cy="60" r="48" fill="none" stroke="#ef4444" stroke-width="9" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="90.48" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;"/>
+                                        <circle id="sentiment-donut-circle" cx="60" cy="60" r="48" fill="none" stroke="#1b6b52" stroke-width="9" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="150" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;"/>
                                     </svg>
                                     <div class="sentiment-donut-text">
-                                        <span id="sentiment-donut-label" class="sentiment-donut-label" style="color: #ef4444;">Bearish</span>
-                                        <span id="sentiment-donut-val" class="sentiment-donut-val">70%</span>
+                                        <span id="sentiment-donut-label" class="sentiment-donut-label" style="color: var(--accent-color);">Loading</span>
+                                        <span id="sentiment-donut-val" class="sentiment-donut-val">--%</span>
                                     </div>
                                 </div>
-
-                                <!-- Right: Sentiment Breakdown -->
                                 <div class="sentiment-breakdown">
-                                    <div class="sentiment-breakdown-title">
-                                        Sentiment Breakdown
-                                    </div>
+                                    <div class="sentiment-breakdown-title">Sentiment Breakdown</div>
                                     <div class="sentiment-breakdown-list">
                                         <div class="sentiment-breakdown-item">
-                                            <div style="display: flex; align-items: center;">
-                                                <span class="dot" style="background: #10b981;"></span>
-                                                <span class="label">Positive</span>
-                                            </div>
-                                            <span class="pct" id="sentiment-pct-positive">15%</span>
+                                            <div style="display: flex; align-items: center;"><span class="dot" style="background: #15803d;"></span><span class="label">Positive</span></div>
+                                            <span class="pct" id="sentiment-pct-positive">--%</span>
                                         </div>
                                         <div class="sentiment-breakdown-item">
-                                            <div style="display: flex; align-items: center;">
-                                                <span class="dot" style="background: #f59e0b;"></span>
-                                                <span class="label">Neutral</span>
-                                            </div>
-                                            <span class="pct" id="sentiment-pct-neutral">15%</span>
+                                            <div style="display: flex; align-items: center;"><span class="dot" style="background: #d97706;"></span><span class="label">Neutral</span></div>
+                                            <span class="pct" id="sentiment-pct-neutral">--%</span>
                                         </div>
                                         <div class="sentiment-breakdown-item">
-                                            <div style="display: flex; align-items: center;">
-                                                <span class="dot" style="background: #ef4444;"></span>
-                                                <span class="label">Negative</span>
-                                            </div>
-                                            <span class="pct" id="sentiment-pct-negative">70%</span>
+                                            <div style="display: flex; align-items: center;"><span class="dot" style="background: #dc2626;"></span><span class="label">Negative</span></div>
+                                            <span class="pct" id="sentiment-pct-negative">--%</span>
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
-                            
                             <div class="sentiment-card-footer">
-                                <span id="sentiment-summary-caption">PSX KSE-100 HMM &amp; 558 Equities</span>
-                                <span style="font-weight: 600;" id="sentiment-summary-regime" class="bearish">Trending Bearish</span>
+                                <span id="sentiment-summary-caption">PSX KSE-100 HMM + Stacker &amp; 508 Equities</span>
+                                <span style="font-weight: 600;" id="sentiment-summary-regime">Loading...</span>
                             </div>
                         </div>
                     </div>
@@ -237,10 +457,9 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
 
-                <!-- Today's Top 5 PSX Movers Table -->
+                <!-- Today's Top Movers Table -->
                 <div class="widget-card" style="margin-bottom: 0;">
                     <div class="widget-header">
                         <h3><i class="fas fa-chart-line" style="color: var(--accent-color); font-size: 0.85rem;"></i> Today's Top Movers</h3>
@@ -268,10 +487,9 @@
                         </div>
                     </div>
                 </div>
-
             </div>
 
-            <!-- Pakistan business & PSX sector news (backend/news.py, public RSS feeds) -->
+            <!-- Market & Sector News -->
             <div class="widget-card" id="dashboard-news" style="margin-bottom: 1.25rem;">
                 <div class="widget-header">
                     <h3><i class="fas fa-newspaper" style="color: var(--accent-color); font-size: 0.85rem;"></i> Market &amp; Sector News</h3>
@@ -284,12 +502,119 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=20261205_auth1"></script>
+    <script src="js/main.js?v=20261206_emerald3"></script>
     <script src="js/chart-range.js?v=2"></script>
     <script src="js/dashboard_data.js?v=20261017_3"></script>
     <script src="js/news.js?v=20261206_sectors1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
     <script>
+        // 1. Load Top 10 Model-Ranked Stocks from real /api/rankings?view=top&limit=10
+        (async function loadTop10ModelRankings() {
+            const tbody = document.getElementById('dashboard-top10-rankings-body');
+            const asofBadge = document.getElementById('top10-asof-badge');
+            if (!tbody) return;
+
+            const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+            try {
+                const res = await fetch(`${apiBase}/api/rankings?view=top&limit=10`);
+                if (!res.ok) throw new Error('Rankings HTTP ' + res.status);
+                const data = await res.json();
+                const items = Array.isArray(data.rankings) ? data.rankings.slice(0, 10) : [];
+
+                if (asofBadge && data.as_of_date) {
+                    asofBadge.innerHTML = `<i class="far fa-calendar"></i> Session: ${data.as_of_date}`;
+                }
+
+                if (!items.length) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding:1.75rem;color:var(--text-muted);">No ranked predictions available for the latest session.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = items.map((r, i) => {
+                    const rank = r.rank || (i + 1);
+                    const ticker = String(r.ticker || '').toUpperCase();
+                    const probs = r.probability_distribution || {};
+                    const pBull = Number(probs.bullish || 0) * 100;
+                    const pBear = Number(probs.bearish || 0) * 100;
+                    const edge = Number(r.ranking_score || 0);
+                    const label = r.classification_label || (edge > 0.05 ? 'Bullish' : 'Sideways');
+                    const badgeCls = label === 'Bullish' ? 'bullish-badge' : (label === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
+                    const edgeColor = edge >= 0 ? 'var(--bullish)' : 'var(--bearish)';
+                    const barW = Math.max(8, Math.min(100, Math.round(pBull)));
+
+                    return `
+                        <tr>
+                            <td><span class="top10-rank-pill ${rank <= 3 ? 'top3' : ''}">${rank}</span></td>
+                            <td>
+                                <a href="stock-details.html?ticker=${encodeURIComponent(ticker)}" style="font-weight:700;color:var(--text-primary);text-decoration:none;">
+                                    ${ticker}
+                                </a>
+                            </td>
+                            <td><span class="badge ${badgeCls}">${label}</span></td>
+                            <td class="text-right">
+                                <div class="prob-bar-wrap">
+                                    <div class="prob-bar-track"><div class="prob-bar-fill" style="width:${barW}%;"></div></div>
+                                    <strong style="color:var(--bullish);">${pBull.toFixed(1)}%</strong>
+                                </div>
+                            </td>
+                            <td class="text-right" style="color:var(--text-secondary);">${pBear.toFixed(1)}%</td>
+                            <td class="text-right" style="font-weight:700;color:${edgeColor};">${edge >= 0 ? '+' : ''}${(edge * 100).toFixed(1)} pts</td>
+                            <td class="text-right">
+                                <a href="forecasting-lab.html?ticker=${encodeURIComponent(ticker)}" class="btn btn-secondary btn-sm" style="padding:0.25rem 0.6rem;font-size:0.74rem;">Forecast &rarr;</a>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (e) {
+                console.warn('Top-10 rankings unavailable:', e);
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding:1.75rem;color:var(--text-muted);">Model rankings unavailable right now. <a href="forecasting-lab.html">Open Forecasting Lab</a>.</td></tr>';
+            }
+        })();
+
+        // 2. Load KSE-100 Session Stats (no chart, clean metrics only)
+        (async function loadKseStatsOnly() {
+            const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+            try {
+                const res = await fetch(`${apiBase}/api/stocks/KSE100/candles?limit=260`);
+                if (!res.ok) return;
+                const payload = await res.json();
+                const rawCandles = Array.isArray(payload) ? payload : (payload.candles || payload.data || []);
+                const normalized = rawCandles
+                    .map((c) => ({
+                        time: String(c.time || c.date || '').slice(0, 10),
+                        high: Number(c.high),
+                        low: Number(c.low),
+                        close: Number(c.close),
+                        volume: Number(c.volume || 0),
+                    }))
+                    .filter((c) => c.time && Number.isFinite(c.close) && c.close > 0);
+                if (!normalized.length) return;
+
+                const last = normalized[normalized.length - 1];
+                const prev = normalized.length > 1 ? normalized[normalized.length - 2] : last;
+                const chg = last.close - prev.close;
+                const chgPct = prev.close ? (chg / prev.close) * 100 : 0;
+                const fmtNum = (n) => Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const fmtVol = (v) => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : (v >= 1e3 ? (v / 1e3).toFixed(0) + 'k' : String(Math.round(v)));
+
+                const sessEl = document.getElementById('kse-session-date');
+                if (sessEl) sessEl.textContent = `Session: ${last.time} · PSX Official Data`;
+
+                const w52 = normalized.slice(-252);
+                const lo52 = Math.min(...w52.map((b) => b.low));
+                const hi52 = Math.max(...w52.map((b) => b.high));
+                document.getElementById('kse-stat-close').textContent = fmtNum(last.close);
+                document.getElementById('kse-stat-prev').textContent = fmtNum(prev.close);
+                const chgEl = document.getElementById('kse-stat-change');
+                chgEl.textContent = `${chg >= 0 ? '+' : ''}${fmtNum(chg)} (${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%)`;
+                chgEl.style.color = chg >= 0 ? 'var(--bullish)' : 'var(--bearish)';
+                document.getElementById('kse-stat-range').textContent = `${fmtNum(last.low)} - ${fmtNum(last.high)}`;
+                document.getElementById('kse-stat-52w').textContent = `${fmtNum(lo52)} - ${fmtNum(hi52)}`;
+                document.getElementById('kse-stat-vol').textContent = last.volume > 0 ? `${fmtVol(last.volume)} shares` : 'Index composite';
+            } catch (e) { console.warn('KSE-100 stats unavailable:', e); }
+        })();
+
+        // 3. Live Portfolio & Briefing Summary
         (async function loadLiveDashboardPortfolio() {
             const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
             try {

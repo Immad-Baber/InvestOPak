@@ -8,18 +8,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
-<link href="css/style.css?v=20261017_2" rel="stylesheet"/>
+<link href="css/style.css?v=20261206_emerald2" rel="stylesheet"/>
 <style>
         /* =============================================
            SCREENER DEMO — PREMIUM UI (Portfolio360 Style)
            ============================================= */
 
-        /* Layout */
+        /* Layout - fits cleanly in single viewport below topbar shell */
+        body.dashboard-body .dashboard-content {
+            padding: 0.75rem 1.25rem !important;
+            max-width: 1440px;
+        }
+
         .demo-wrapper {
             display: flex;
-            height: calc(100vh - 60px - 3rem);
+            min-height: 460px;
+            height: calc(100vh - 162px);
             overflow: hidden;
-            gap: 16px;
+            gap: 14px;
             padding: 0;
             max-width: 100%;
             margin: 0;
@@ -28,22 +34,27 @@
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        body.psx-notice-hidden .demo-wrapper {
+            height: calc(100vh - 126px);
+        }
+
         /* Panels */
         .glass-panel {
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
+            min-height: 0;
         }
 
         /* ── Left Panel ─ Chat ── */
         .chat-container {
-            width: 440px;
-            min-width: 400px;
-            max-width: 450px;
-            flex: 0 0 440px;
+            width: clamp(320px, 31vw, 420px);
+            min-width: 300px;
+            max-width: 430px;
+            flex: 0 0 clamp(320px, 31vw, 420px);
             flex-shrink: 0;
             position: relative;
             overflow: hidden;
@@ -51,36 +62,40 @@
         }
 
         .chat-header {
-            padding: 14px 18px;
+            padding: 12px 16px;
             border-bottom: 1px solid var(--border-color);
-            border-left: 3px solid var(--accent-color);
-            border-radius: 12px 12px 0 0;
+            border-radius: 16px 16px 0 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
             background: var(--bg-secondary);
         }
 
         .chat-header h2 {
             margin: 0;
-            font-size: 1rem;
-            font-weight: 600;
+            font-size: 0.92rem;
+            font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
             color: var(--text-primary);
+            white-space: nowrap;
         }
 
         .demo-badge {
-            font-size: 0.68rem;
+            font-size: 0.62rem;
             font-weight: 700;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.03em;
             text-transform: uppercase;
-            background: rgba(16, 185, 129, 0.12);
-            color: #10b981;
-            padding: 3px 9px;
-            border-radius: 4px;
-            border: 1px solid rgba(16,185,129,0.25);
+            background: var(--accent-light);
+            color: var(--accent-color);
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--accent-border);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .chat-messages {
@@ -124,9 +139,9 @@
         }
 
         .message.ai .avatar {
-            background: rgba(37,99,235,0.1);
+            background: var(--accent-light);
             color: var(--accent-color);
-            border: 1px solid rgba(37,99,235,0.2);
+            border: 1px solid var(--accent-border);
         }
         .message.user .avatar {
             background: rgba(16,185,129,0.1);
@@ -235,7 +250,7 @@
 
         .chat-input-area input:focus {
             border-color: var(--accent-color);
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+            box-shadow: 0 0 0 3px var(--accent-light);
         }
 
         .chat-input-area button {
@@ -258,25 +273,26 @@
 
         /* ── Right Panel ─ Canvas ── */
         .canvas-container {
-            flex: 1 1 auto;
+            flex: 1 1 0;
             min-width: 0;
-            width: calc(100% - 456px);
             padding: 0;
             display: flex;
             flex-direction: column;
             overflow-y: auto;
-            transition: flex 0.25s ease, width 0.25s ease;
+            transition: flex 0.25s ease;
         }
         .canvas-container::-webkit-scrollbar { width: 5px; }
         .canvas-container::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
 
         /* Canvas header */
         .canvas-header {
-            padding: 14px 18px;
+            padding: 12px 16px;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
             flex-shrink: 0;
         }
 
@@ -929,7 +945,7 @@
 </main>
 </div>
 <!-- Include main js to enable theme toggle across pages -->
-<script src="js/main.js?v=20261205_auth1"></script>
+<script src="js/main.js?v=20261206_emerald3"></script>
 <script>
         // State Machine & Logic
         const chat = document.getElementById('chat');
@@ -3087,6 +3103,6 @@
             }
         })();
     </script>
-    <script src="js/main.js?v=20261205_auth1"></script>
+    <script src="js/main.js?v=20261206_emerald3"></script>
 </body>
 </html>
