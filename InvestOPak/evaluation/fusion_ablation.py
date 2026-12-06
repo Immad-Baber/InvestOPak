@@ -70,10 +70,14 @@ def _numeric_features(df: pd.DataFrame, prefix_ok, exclude=()) -> List[str]:
 def load_panel(min_date: str) -> tuple:
     a = pd.read_parquet(DATA / "track_a_technical_panel.parquet")
     b = pd.read_parquet(DATA / "track_b_fundamental_panel.parquet")
-    c = pd.read_parquet(DATA / "track_c_news_panel.parquet")
+    # Corrected news panel (scripts/news_pipeline/build_news_panel_v2.py) when built; the old panel's
+    # company links were wrong (e.g. 166 articles linked to SYS where 4 are about Systems Ltd).
+    v2 = DATA / "track_c_news_panel_v2.parquet"
+    c = pd.read_parquet(v2 if v2.exists() else DATA / "track_c_news_panel.parquet")
     tech = _numeric_features(a, lambda _c: True, EXCLUDE_TECH)
     fund = [col for col in FUNDAMENTAL_FEATURE_WHITELIST if col in b.columns]
-    news = _numeric_features(c, lambda col: col.startswith("news_"))
+    news = _numeric_features(c, lambda col: col.startswith(("news_mkt_", "news_sec_", "news_comp_"))) if v2.exists() \
+        else _numeric_features(c, lambda col: col.startswith("news_"))
     end_cols = ["target_end_date_20d"] if "target_end_date_20d" in a.columns else []
     base = a[KEYS + [TARGET, "target_clean_20d", "is_discontinuity_bar"] + end_cols + tech]
     fund_merge_cols = [c for c in fund if c not in base.columns]

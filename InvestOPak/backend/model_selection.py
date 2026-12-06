@@ -42,7 +42,7 @@ def main():
         rows=compare(data_loader.load_stock(t),a.states)
         all_rows += [{"ticker":t,**r} for r in rows]
         print(t, json.dumps(rows, indent=2))
-    out=Path('docs'); out.mkdir(exist_ok=True)
+    out=config.DOCS_DIR; out.mkdir(parents=True, exist_ok=True)
     lines=['# HMM state-count selection','', 'BIC/AIC are in-sample criteria, not proof of predictive performance. Lower is preferred.', '', '| Ticker | States | Log likelihood | Parameters | BIC | AIC |','|---|---:|---:|---:|---:|---:|']
     for r in all_rows: lines.append(f"| {r['ticker']} | {r['states']} | {r['log_likelihood']:.2f} | {r['n_parameters']} | {r['bic']:.2f} | {r['aic']:.2f} |")
     lines += ['', '*Free-parameter count uses (k−1) start probabilities + k(k−1) transitions + k×d means + k×d diagonal variances. AIC/BIC are computed by hmmlearn.', '', 'Interpretation notes: fill this paragraph after reviewing the actual results. Three states are retained for interpretable bullish/sideways/bearish output unless validation evidence justifies a change.']

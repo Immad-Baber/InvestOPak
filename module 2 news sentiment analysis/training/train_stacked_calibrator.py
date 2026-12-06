@@ -175,30 +175,69 @@ def _scores(y_true, y_pred) -> Dict[str, object]:
     }
 
 
-def cross_validate(X: np.ndarray, y: np.ndarray) -> Dict[str, object]:
-    """Repeated stratified k-fold: fit on 4/5, score on the unseen 1/5, 50 times."""
-    from sklearn.metrics import accuracy_score, f1_score
-    from sklearn.model_selection import RepeatedStratifiedKFold
+def event_groups(df: pd.DataFrame) -> np.ndarray:
+    """One group per news EVENT. Syndicated copies of a story (same syndication_cluster_id, or same
+    day + same opening words) share a group so they can never be on both sides of a CV split;
+    otherwise the calibrator is scored on near-copies of its own training rows (leakage)."""
+    import re
+    if "event_id" in df.columns and df["event_id"].astype(str).str.len().gt(0).all():
+        return df["event_id"].astype(str).to_numpy()
+    if "syndication_cluster_id" in df.columns:
+        cl = df["syndication_cluster_id"].astype(str)
+    else:
+        cl = pd.Series([""] * len(df), index=df.index)
+    date = (df["publication_timestamp"].astype(str).str[:10] if "publication_timestamp" in df.columns
+            else pd.Series([""] * len(df), index=df.index))
+    words = df.get("headline", df["model_text"]).astype(str).map(
+        lambda h: " ".join([w for w in re.sub(r"[^a-z0-9 ]", " ", h.lower()).split() if len(w) > 2][:6]))
+    fallback = date + "|" + words
+    return np.where(cl.str.len().gt(0) & ~cl.isin(["nan", "None"]), "C:" + cl, "H:" + fallback)
 
-    cv = RepeatedStratifiedKFold(n_splits=N_SPLITS, n_repeats=N_REPEATS, random_state=SEED)
+
+def cross_validate(X: np.ndarray, y: np.ndarray, groups: Optional[np.ndarray] = None,
+                   dates: Optional[pd.Series] = None) -> Dict[str, object]:
+    """Event-grouped CV (StratifiedGroupKFold, repeated with different shuffles) plus a
+    chronological holdout: fit on the oldest 80% of events, score the newest 20%."""
+    from sklearn.metrics import accuracy_score, f1_score
+    from sklearn.model_selection import StratifiedGroupKFold
+
+    groups = np.arange(len(y)) if groups is None else np.asarray(groups)
     finbert_pred = np.array(CLASSES)[np.argmax(X[:, :3], axis=1)]  # raw FinBERT argmax
     acc_fb, acc_st, f1_fb, f1_st = [], [], [], []
-    for tr, te in cv.split(X, y):
-        model = StackedSentimentCalibrator(random_state=SEED).fit(X[tr], y[tr])
-        pred = np.array(model.predict(X[te]))
-        acc_st.append(accuracy_score(y[te], pred))
-        f1_st.append(f1_score(y[te], pred, average="macro"))
-        acc_fb.append(accuracy_score(y[te], finbert_pred[te]))
-        f1_fb.append(f1_score(y[te], finbert_pred[te], average="macro"))
+    n_splits = min(N_SPLITS, len(np.unique(groups)))
+    for rep in range(N_REPEATS):
+        cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=SEED + rep)
+        for tr, te in cv.split(X, y, groups):
+            assert not set(groups[tr]) & set(groups[te])          # no event on both sides
+            model = StackedSentimentCalibrator(random_state=SEED).fit(X[tr], y[tr])
+            pred = np.array(model.predict(X[te]))
+            acc_st.append(accuracy_score(y[te], pred))
+            f1_st.append(f1_score(y[te], pred, average="macro"))
+            acc_fb.append(accuracy_score(y[te], finbert_pred[te]))
+            f1_fb.append(f1_score(y[te], finbert_pred[te], average="macro"))
 
     def summary(a):
         return {"mean": round(float(np.mean(a)), 4), "std": round(float(np.std(a)), 4)}
 
-    return {
-        "protocol": f"RepeatedStratifiedKFold(n_splits={N_SPLITS}, n_repeats={N_REPEATS}, seed={SEED})",
+    out: Dict[str, object] = {
+        "protocol": f"StratifiedGroupKFold by news event (n_splits={n_splits}, {N_REPEATS} shuffles, seed={SEED})",
+        "n_events": int(len(np.unique(groups))),
         "finbert_raw": {"accuracy": summary(acc_fb), "macro_f1": summary(f1_fb)},
         "stacked_calibrator": {"accuracy": summary(acc_st), "macro_f1": summary(f1_st)},
     }
+    if dates is not None:
+        d = pd.to_datetime(pd.Series(dates).astype(str).str[:10], errors="coerce")
+        first = pd.Series(d.to_numpy()).groupby(groups).transform("min")      # event date
+        cut = first.quantile(0.8)
+        tr, te = np.flatnonzero(first <= cut), np.flatnonzero(first > cut)
+        if len(te) >= 20 and len(np.unique(y[tr])) == len(CLASSES):
+            model = StackedSentimentCalibrator(random_state=SEED).fit(X[tr], y[tr])
+            pred = np.array(model.predict(X[te]))
+            out["chronological_holdout"] = {
+                "train_until": str(pd.Timestamp(cut).date()), "n_train": int(len(tr)), "n_test": int(len(te)),
+                "finbert_raw": _scores(y[te], finbert_pred[te]),
+                "stacked_calibrator": _scores(y[te], pred)}
+    return out
 
 
 def main(test_labels: Optional[Path] = None) -> Dict[str, object]:
@@ -206,7 +245,7 @@ def main(test_labels: Optional[Path] = None) -> Dict[str, object]:
     X, y = _features(dev), dev["gold"].to_numpy()
     print(f"Development set: {len(dev)} human-verified articles {dict(pd.Series(y).value_counts())}")
 
-    cv = cross_validate(X, y)
+    cv = cross_validate(X, y, event_groups(dev), dev.get("publication_timestamp"))
     print(
         f"  FinBERT raw  CV accuracy {cv['finbert_raw']['accuracy']['mean']:.3f}"
         f" (+/- {cv['finbert_raw']['accuracy']['std']:.3f})"

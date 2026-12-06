@@ -19,4 +19,9 @@ pyarrow>=14.0.0
 shap>=0.45.0
 xgboost>=2.0.0
 reportlab>=4.0.0
-
+# News pipeline and forecasting studies
+lightgbm>=4.0.0          # evaluation/news_horizon_study.py
+catboost>=1.2.10          # evaluation/news_horizon_study.py (model comparison)
+trafilatura>=1.6.0       # scripts/news_pipeline/article_extraction.py (full article text)
+beautifulsoup4>=4.12.0   # article extraction and news collectors
+requests>=2.31.0         # refetch_real_headlines.py and news collectors

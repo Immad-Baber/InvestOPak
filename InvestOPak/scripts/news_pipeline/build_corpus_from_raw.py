@@ -46,36 +46,54 @@ MAX_BODY_CHARS = 8000  # FinBERT only reads ~512 tokens; keep enough for head+ta
 
 
 def build(raw_path: Path) -> pd.DataFrame:
+    from article_extraction import deduplicate, financial_relevance
+
     matcher = SectorEntityMatcher()
     analyzer = FinancialSentimentAnalyzer()
-    processed, seen = [], set()
+    raw = []
     for i, line in enumerate(raw_path.open("r", encoding="utf-8", errors="ignore")):
         if not line.strip():
             continue
         it = json.loads(line)
-        hl = (it.get("headline") or "").strip()
-        if len(hl) < 10:
-            continue
-        key = "".join(c for c in hl.lower() if c.isalnum())  # same de-duplication rule as before
-        if key in seen:
-            continue
-        seen.add(key)
+        it.setdefault("news_id", f"news_{i}")
+        if len((it.get("headline") or "").strip()) >= 10:
+            raw.append(it)
+    # De-duplicate by canonical URL, then near-identical text within 2 days. The old rule
+    # (same headline letters = duplicate) deleted recurring stories such as "PSX closes higher"
+    # published on different days, and kept syndicated copies whose headlines differed slightly.
+    records = [r for r in deduplicate(raw) if not r["is_duplicate"]]
+    print(f"{len(raw):,} raw records -> {len(records):,} after de-duplication")
 
-        summary = it.get("summary") or hl
-        body = (it.get("content") or "").strip()
+    processed = []
+    for it in records:
+        hl = it["headline"].strip()
+        summary = it.get("summary") or it.get("description") or hl
+        body = (it.get("content") or it.get("body") or "").strip()
         if body == summary or body == hl:
             body = ""  # collectors often copy the summary into content; that is not a body
         match_res = matcher.analyze_text(f"{hl}. {summary}")
+        rel = financial_relevance(hl, f"{summary} {body}", has_company=bool(match_res["tickers"]))
         sent_res = analyzer.analyze(body or summary, hl)
         processed.append({
-            "news_id": it.get("news_id", f"news_{i}"),
+            "news_id": it["news_id"],
             "source": it.get("source", "Unknown"),
             "published_at": it.get("published_at") or None,
+            # Separate times: when the publisher says it was published (and how precisely),
+            # what the listing page said, and when we ingested it.
+            "published_at_precision": it.get("published_at_precision")
+            or ("DATE" if len(str(it.get("published_at") or "")) == 10 else ""),
+            "published_at_listing": it.get("published_at_listing", it.get("published_at", "")),
+            "ingested_at": it.get("ingested_at") or it.get("collected_at", ""),
             "headline": hl,
             "summary": summary[:300],
-            "article_text": body[:MAX_BODY_CHARS],   # NEW: full text for Module 2 (FULL_TEXT coverage)
+            "article_text": body[:MAX_BODY_CHARS],   # full text for Module 2 (FULL_TEXT coverage)
+            "text_coverage": it.get("text_coverage") or ("FULL_TEXT" if len(body) >= 400 else
+                                                         "DESCRIPTION" if summary != hl else "HEADLINE_ONLY"),
             "headline_source": it.get("headline_source", "unknown"),
             "url": it.get("url", ""),
+            "canonical_url": it["canonical_url"],
+            "financial_score": rel["financial_score"],
+            "is_financial": rel["is_financial"],
             "primary_sector": match_res["primary_sector"],
             "all_sectors": ", ".join(match_res["sectors"]),
             "sector_count": len(match_res["sectors"]),
@@ -92,7 +110,9 @@ def build(raw_path: Path) -> pd.DataFrame:
         })
     df = pd.DataFrame(processed)
     # Missing dates stay missing (NaT) instead of being invented as 2020-01-01 like the old builder.
-    df["published_at"] = pd.to_datetime(df["published_at"], errors="coerce", format="mixed")
+    # utc=True keeps mixed "date" and "datetime+05:00" values comparable; date-only stays midnight.
+    df["published_at"] = pd.to_datetime(df["published_at"], errors="coerce", format="mixed", utc=True) \
+        .dt.tz_convert("Asia/Karachi").dt.tz_localize(None)
     return df.sort_values("published_at", ascending=False, na_position="last").reset_index(drop=True)
 
 
@@ -129,6 +149,8 @@ def main(raw_path: Path | None) -> None:
     df.to_parquet(out_dir / "master_news_corpus.parquet", index=False)
 
     has_body = (df["article_text"].str.len() >= 60).sum()
+    print(f"Financially relevant: {df['is_financial'].sum():,} of {len(df):,} "
+          f"(sentiment should only be run on these)")
     print(f"Wrote {len(df):,} articles | with article body: {has_body:,} | "
           f"headlines re-fetched from article pages: {(df['headline_source'] == 'article_page').sum():,}")
 

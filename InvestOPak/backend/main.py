@@ -275,9 +275,7 @@ def engine_artifacts():
 def ga_result(ticker: str):
     """Return the latest saved GA experiment for a ticker, if one exists."""
     import json
-    path = config.PROJECT_DIR / "docs" / "ga_results" / f"{ticker.upper().strip()}.json"
-    if not path.is_file():
-        path = config.PROJECT_DIR.parent / "docs" / "ga_results" / f"{ticker.upper().strip()}.json"
+    path = config.DOCS_DIR / "ga_results" / f"{ticker.upper().strip()}.json"
     if not path.is_file():
         raise HTTPException(404, detail=f"No saved GA experiment for {ticker.upper().strip()}. Run backend.ga for this ticker first.")
     try:

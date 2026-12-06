@@ -1,0 +1,25 @@
+{
+  "articles_used": 38860,
+  "first_news_session": "2002-01-16",
+  "scope_counts_used": {
+    "MARKET_WIDE": 15297,
+    "NON_FINANCIAL": 13197,
+    "COMPANY_SPECIFIC": 5521,
+    "SECTOR_WIDE": 4845
+  },
+  "market_articles": 15297,
+  "sector_article_assignments": 9161,
+  "company_links_used": 10442,
+  "company_tickers_in_price_panel": 97,
+  "article_sentiment_source": "module2_article_level_finbert (P(pos)-P(neg), headline; target model not activated)",
+  "company_sentiment_source": "article_level_fallback",
+  "article_sentiment_coverage": 0.9957,
+  "timing_rule": "usable on day t if published before 15:00 PKT on t (DATETIME precision); date-only and after-cutoff articles from the next trading day",
+  "precision_counts": {
+    "DATE": 38860
+  },
+  "rows": 229876,
+  "share_rows_with_company_news_20d": 0.1401,
+  "share_rows_with_sector_news_20d": 0.2444,
+  "share_rows_with_market_news_5d": 0.3673
+}

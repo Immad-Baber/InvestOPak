@@ -35,6 +35,13 @@ CALIBRATION
   The HMM's confidence is turned into "chance this label is right" with Platt scaling,
   refitted each year only on earlier years' predictions whose answer was already known.
 
+WHAT IS SCORED (Dec 2026)
+  The label the app shows today = HMM filtered probabilities + trend features (mom5/10/20/60) fed to
+  a small multinomial logistic "stacker". The stacker for year y is trained only on predictions whose
+  answer was known before 1 Jan of year y (pooled over all tested stocks); the final stacker, fitted
+  on every resolved prediction, is saved as stacker.json and used live. `overall` scores that label;
+  `hmm_only` keeps the plain HMM argmax for comparison. Prices are split/bonus-adjusted first.
+
 CAVEAT
   Neighbouring days share most of their 21-day answer window, so rows are not independent;
   the effective sample is roughly n/20. Do not read tiny differences as significant.
@@ -56,7 +63,7 @@ from typing import Dict, List, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from . import calibration, config, data_loader, regime
+from . import calibration, config, data_loader, price_adjust, regime
 
 LABELS = regime.LABELS                       # ["Bearish", "Sideways", "Bullish"]
 TRUTH_HALF_WINDOW = 10                       # H: trading days on each side of day t
@@ -67,6 +74,7 @@ MIN_TRAIN_YEARS = 2                          # later listings are tested once th
 MIN_TRAIN_ROWS = 400                         # feature rows needed to train (about 1.7 trading years)
 MIN_CAL_SAMPLES = 100                        # resolved predictions needed to fit the calibrator
 MIN_EPISODE_DAYS = 10                        # an actual regime must last this long to measure detection delay
+MIN_STACK_ROWS = 2000                        # resolved predictions needed to fit the yearly stacker
 DEFAULT_OUT = config.DOCS_DIR / "walkforward"
 
 
@@ -209,9 +217,11 @@ def walk_forward(ticker: str, df: pd.DataFrame, first_test_year: int = FIRST_TES
     ticker = ticker.upper()
     df = df.sort_index()
     df = df[~df.index.duplicated(keep="last")]
+    df = price_adjust.adjust_prices(df)        # a split is not a crash: features AND answer key
     close = df["close"].astype(float)
     feature_set = features or config.HMM_FEATURES               # "trend_scaled" (live) or "legacy"
     feats_all = features_fn(df) if features_fn else regime._features(df, feature_set)   # causal
+    stack_in = regime.stack_features(df)                         # causal inputs for the stacker
     actual = actual_regimes(close, half_window, k)               # answer key (uses future prices)
     simple = simple_rule_regimes(close, half_window, k)         # past-only baseline
     pos = pd.Series(np.arange(len(df)), index=df.index)
@@ -265,6 +275,8 @@ def walk_forward(ticker: str, df: pd.DataFrame, first_test_year: int = FIRST_TES
                 "simple_rule_hit": int(rule == act) if (known and rule) else None,
                 "hindsight_regime": (hind.get(t) if hind is not None else None),
                 "fwd_vol_20d": float(fwd_vol.iloc[i]) if np.isfinite(fwd_vol.iloc[i]) else None,
+                **{c: (float(stack_in.at[t, c]) if t in stack_in.index else None)
+                   for c in ("mom5", "mom10", "mom20", "mom60")},
             }
             year_rows.append(row)
         rows.extend(year_rows)
@@ -321,6 +333,66 @@ def add_walkforward_calibration(rows: pd.DataFrame, min_samples: int = MIN_CAL_S
                                                                 regimes=list(rows.loc[mask, "regime"]))
         rows.loc[mask, "cal_train_n"] = len(train)
     return rows
+
+
+def _fit_stacker(X: np.ndarray, y: np.ndarray):
+    from sklearn.linear_model import LogisticRegression
+    mu, sd = X.mean(axis=0), X.std(axis=0) + 1e-9
+    m = LogisticRegression(max_iter=1000, C=1.0).fit((X - mu) / sd, y)
+    return {"coef": m.coef_.tolist(), "intercept": m.intercept_.tolist(), "classes": [str(c) for c in m.classes_],
+            "mean": mu.tolist(), "scale": sd.tolist()}
+
+
+def _stack_X(rows: pd.DataFrame) -> np.ndarray:
+    return rows[regime.STACKER_FEATURES].astype(float).fillna(0.0).to_numpy()
+
+
+def add_walkforward_stacking(rows: pd.DataFrame, min_rows: int = MIN_STACK_ROWS) -> pd.DataFrame:
+    """Out-of-sample stacked label per row. Year y's stacker sees only predictions whose answer was
+    known before 1 Jan of year y. Adds stacked_regime / stacked_confidence / stacked_p_* (NaN where
+    no stacker could be fitted yet) and hmm_* copies of the plain HMM columns. The row's 'regime',
+    'confidence' and 'hit' become the label the app shows: stacked where available, else HMM."""
+    rows = rows.copy()
+    for c in ("regime", "confidence", "hit"):
+        rows[f"hmm_{c}"] = rows[c]
+    for c in ("stacked_regime", "stacked_confidence", "stacked_p_bearish", "stacked_p_sideways", "stacked_p_bullish"):
+        rows[c] = np.nan if c != "stacked_regime" else None
+    if rows.empty or not set(regime.STACKER_FEATURES) <= set(rows.columns):
+        return rows
+    known = rows["actual_regime"].notna() & rows["outcome_date"].notna()
+    X = _stack_X(rows)
+    for y in sorted(rows["test_year"].unique()):
+        tr = (known & (rows["outcome_date"] < f"{y}-01-01")).to_numpy()
+        te = (rows["test_year"] == y).to_numpy()
+        if tr.sum() < min_rows or rows.loc[tr, "actual_regime"].nunique() < 3:
+            continue
+        st = _fit_stacker(X[tr], rows.loc[tr, "actual_regime"].to_numpy())
+        p = regime.apply_stacker(st, X[te])
+        lab = np.array(LABELS)[p.argmax(axis=1)]
+        rows.loc[te, "stacked_regime"] = lab
+        rows.loc[te, "stacked_confidence"] = p.max(axis=1)
+        for i, l in enumerate(LABELS):
+            rows.loc[te, f"stacked_p_{l.lower()}"] = p[:, i]
+    has = rows["stacked_regime"].notna()
+    rows.loc[has, "regime"] = rows.loc[has, "stacked_regime"]
+    rows.loc[has, "confidence"] = rows.loc[has, "stacked_confidence"]
+    k = has & rows["actual_regime"].notna()
+    rows.loc[k, "hit"] = (rows.loc[k, "regime"] == rows.loc[k, "actual_regime"]).astype(int)
+    rows["label_source"] = np.where(has, "hmm+stacker", "hmm")
+    return rows
+
+
+def final_stacker(rows: pd.DataFrame) -> dict:
+    """Stacker fitted on ALL resolved out-of-sample predictions: the one the live app uses."""
+    if not set(regime.STACKER_FEATURES) <= set(rows.columns):
+        return {"status": "insufficient_data", "n": 0}
+    res = rows[rows["actual_regime"].notna()]
+    if len(res) < MIN_STACK_ROWS or res["actual_regime"].nunique() < 3:
+        return {"status": "insufficient_data", "n": int(len(res))}
+    st = _fit_stacker(_stack_X(res), res["actual_regime"].to_numpy())
+    return {"status": "ok", "features": regime.STACKER_FEATURES, **st,
+            "target": "actual regime (trend from 10 days before to 10 days after, volatility-scaled)",
+            "trained_on": f"{len(res)} resolved walk-forward predictions, {res['as_of'].min()} to {res['as_of'].max()}"}
 
 
 def final_calibrator(rows: pd.DataFrame) -> dict:
@@ -498,7 +570,8 @@ def _settings_key(**kw) -> str:
     return hashlib.sha1(json.dumps(kw, sort_keys=True, default=str).encode()).hexdigest()[:12]
 
 
-SCORING_VERSION = 2          # bump when the answer key or row columns change -> old cache ignored
+SCORING_VERSION = 3          # bump when the answer key or row columns change -> old cache ignored
+                             # v3: split-adjusted prices, trend_fast features, stacker inputs
 
 
 def _run_one(args):
@@ -581,6 +654,8 @@ def run(tickers: List[str], out_dir: Path = DEFAULT_OUT, jobs: int = 1, skipped:
     for col in ("actual_regime", "simple_rule_regime", "hindsight_regime", "outcome_date"):
         rows[col] = rows[col].where(rows[col].notna(), None)
 
+    rows = add_walkforward_stacking(rows)            # regime/confidence/hit = the label the app shows
+    hmm_view = rows.assign(regime=rows["hmm_regime"], confidence=rows["hmm_confidence"], hit=rows["hmm_hit"])
     pooled = add_walkforward_calibration(rows)
     per_ticker = {}
     for t, g in rows.groupby("ticker"):
@@ -603,11 +678,16 @@ def run(tickers: List[str], out_dir: Path = DEFAULT_OUT, jobs: int = 1, skipped:
         "settings": settings,
         "tickers": sorted(per_ticker), "errors": errors, "skipped": skipped or {},
         "overall": score(pooled), "by_year": score_by_year(pooled, folds),
+        "hmm_only": score(hmm_view),
+        "scored_label": "HMM filtered probabilities + walk-forward stacker (overall); plain HMM argmax (hmm_only)",
         "live_calibrator": final_calibrator(pooled),
     }
+    stacker = final_stacker(rows)
+    summary["live_stacker"] = {k: v for k, v in stacker.items() if k in ("status", "n", "trained_on", "features")}
     pooled.to_csv(out_dir / "predictions.csv.gz", index=False)
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     (out_dir / "calibrator.json").write_text(json.dumps(summary["live_calibrator"], indent=2))
+    (out_dir / "stacker.json").write_text(json.dumps(stacker, indent=2))
     (out_dir / "report.md").write_text(render_report(summary, per_ticker), encoding="utf-8")
     return summary
 
@@ -634,6 +714,9 @@ def render_report(summary: dict, per_ticker: Dict[str, dict]) -> str:
           "| | HMM | Simple trend rule (past 20 days) | Always say the most common regime |", "|---|---:|---:|---:|",
           f"| Accuracy | **{_pct(a['hmm'])}** | {_pct(a['simple_trend_rule'])} | {_pct(a['always_most_common_regime'])} ({a['most_common_regime']}) |",
           f"| Agreement beyond chance (Cohen's kappa, 0 = guessing, 1 = perfect) | **{kp['hmm']}** | {kp['simple_trend_rule']} | 0 |",
+          "", (f"The HMM column is the label the app shows (HMM + walk-forward stacker). Plain HMM without the "
+               f"stacker: accuracy {_pct(summary['hmm_only']['accuracy']['hmm'])}, kappa {summary['hmm_only']['kappa']['hmm']}."
+               if summary.get("hmm_only", {}).get("accuracy") else ""),
           "", f"Balanced accuracy (average of per-regime catch rates): {_pct(o['balanced_accuracy'])}. "
           f"Label changes per 100 days: {o['flips_per_100_days']}.", "",
           "| Regime | days HMM said it | right when said | days it really was | caught when true |", "|---|---:|---:|---:|---:|"]
@@ -702,7 +785,7 @@ def main(argv=None):
     ap.add_argument("--truth-window", type=int, default=TRUTH_HALF_WINDOW, help="H: days each side of a day for the answer key")
     ap.add_argument("--truth-k", type=float, default=TRUTH_K, help="K: trend size, in normal moves, that counts as Bull/Bear")
     ap.add_argument("--seeds", type=int, nargs="+", default=list(config.HMM_SEEDS))
-    ap.add_argument("--features", choices=["trend_scaled", "legacy"], default=config.HMM_FEATURES,
+    ap.add_argument("--features", choices=["trend_fast", "trend_scaled", "legacy"], default=config.HMM_FEATURES,
                     help="HMM inputs to test (default: the live model's)")
     ap.add_argument("--no-hindsight", action="store_true", help="skip the full-history consistency check (faster)")
     ap.add_argument("--exclude", nargs="*", default=["KSE100"], help="with --all: tickers to leave out (default: the index)")

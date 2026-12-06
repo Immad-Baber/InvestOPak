@@ -178,14 +178,17 @@ def run_optimization_worker(optimization_run_id: int) -> Dict[str, Any]:
                     )
                     VALUES (
                         :strat_id, :stock_id, :dvid,
-                        CURRENT_DATE - INTERVAL '1 year', CURRENT_DATE,
+                        CAST(:p_start AS date), CAST(:p_end AS date),
                         'completed', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
                     )
                     RETURNING backtest_run_id;
                 """), {
                     "strat_id": strat_id,
                     "stock_id": stock_id,
-                    "dvid": run_info["dataset_version_id"]
+                    "dvid": run_info["dataset_version_id"],
+                    # the real holdout period (was hard-coded to "the last year", which was wrong)
+                    "p_start": str(result.get("test_start") or result.get("split_date"))[:10],
+                    "p_end": str(result.get("test_end") or df.index[-1])[:10],
                 }).scalar()
 
                 # Save backtest metrics

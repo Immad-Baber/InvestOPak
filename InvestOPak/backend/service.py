@@ -126,6 +126,7 @@ def _compute_analysis(ticker: str, goal: Optional[str], risk: Optional[str], day
     signals = recommender.describe_signals(df, ind)
     info = regime.current_regime_info(reg["labels"], reg["conf"], reg["probs"], reg["agreement"])
     info["n_models"] = reg["n_models"]
+    info["decision_source"] = reg.get("decision_source", "hmm")     # "hmm+stacker", "hmm" or "trend_rule_fallback"
     rec = recommender.recommend(ticker, df, ind, signals, info, goal, risk)
 
     n = len(df) if days <= 0 else min(days, len(df))

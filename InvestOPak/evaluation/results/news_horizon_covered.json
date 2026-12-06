@@ -1,0 +1,307 @@
+{
+ "feature_whitelist": {
+  "technical": [
+   "daily_ret_pct_v2",
+   "kse100_ret_1d",
+   "mkt_kse100_ret_5d",
+   "mkt_kse100_ret_20d",
+   "mkt_kse100_ret_60d",
+   "mkt_kse100_dist_sma50_pct",
+   "mkt_kse100_dist_sma200_pct",
+   "mkt_kse100_vol_20d",
+   "ret_1d",
+   "ret_5d",
+   "ret_10d",
+   "ret_20d",
+   "ret_60d",
+   "ret_120d",
+   "dist_sma_10_pct",
+   "dist_sma_20_pct",
+   "dist_sma_50_pct",
+   "dist_sma_100_pct",
+   "dist_sma_200_pct",
+   "dist_ema_12_pct",
+   "dist_ema_26_pct",
+   "dist_ema_50_pct",
+   "sma_20_slope_5d_pct",
+   "sma_50_200_spread_pct",
+   "ema_12_26_spread_pct",
+   "macd_rel_pct",
+   "macd_signal_rel_pct",
+   "macd_diff_rel_pct",
+   "rsi_14",
+   "roc_10d",
+   "stoch_k_14",
+   "stoch_d_3",
+   "close_pct_rank_60d",
+   "close_pct_rank_200d",
+   "vol_10d",
+   "vol_20d",
+   "vol_60d",
+   "vol_ratio_10_60",
+   "downside_vol_20d",
+   "atr_14_pct",
+   "bb_position",
+   "bb_width_pct",
+   "hl_range_pct",
+   "rel_vol_20d",
+   "rel_vol_60d",
+   "obv_slope_20d",
+   "vol_momentum_5_20",
+   "vol_std_20d_ratio",
+   "rel_ret_20d_vs_kse100",
+   "rel_ret_60d_vs_kse100",
+   "rolling_beta_60d",
+   "mkt_breadth_above_sma50"
+  ],
+  "market": [
+   "news_mkt_count_1d",
+   "news_mkt_has_news_1d",
+   "news_mkt_count_5d",
+   "news_mkt_has_news_5d",
+   "news_mkt_sent_5d",
+   "news_mkt_count_20d",
+   "news_mkt_has_news_20d",
+   "news_mkt_sent_20d",
+   "news_mkt_sent_1d",
+   "news_mkt_intensity_20d",
+   "news_mkt_pos_share_20d",
+   "news_mkt_neg_share_20d",
+   "news_mkt_novelty_5v60",
+   "news_mkt_sent_decay_hl3",
+   "news_mkt_sent_decay_hl10",
+   "news_mkt_days_since_news"
+  ],
+  "sector": [
+   "news_sec_count_1d",
+   "news_sec_has_news_1d",
+   "news_sec_count_5d",
+   "news_sec_has_news_5d",
+   "news_sec_sent_5d",
+   "news_sec_count_20d",
+   "news_sec_has_news_20d",
+   "news_sec_sent_20d",
+   "news_sec_sent_1d",
+   "news_sec_intensity_20d",
+   "news_sec_pos_share_20d",
+   "news_sec_neg_share_20d",
+   "news_sec_novelty_5v60",
+   "news_sec_sent_decay_hl3",
+   "news_sec_sent_decay_hl10",
+   "news_sec_days_since_news"
+  ],
+  "company": [
+   "news_comp_count_1d",
+   "news_comp_has_news_1d",
+   "news_comp_count_5d",
+   "news_comp_has_news_5d",
+   "news_comp_sent_5d",
+   "news_comp_count_20d",
+   "news_comp_has_news_20d",
+   "news_comp_sent_20d",
+   "news_comp_sent_1d",
+   "news_comp_intensity_20d",
+   "news_comp_pos_share_20d",
+   "news_comp_neg_share_20d",
+   "news_comp_novelty_5v60",
+   "news_comp_sent_decay_hl3",
+   "news_comp_sent_decay_hl10",
+   "news_comp_days_since_news",
+   "news_comp_evt_earnings_20d",
+   "news_comp_evt_corporate_action_20d",
+   "news_comp_evt_legal_regulatory_20d",
+   "news_comp_evt_management_20d"
+  ]
+ },
+ "test_years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "val_year": 2020,
+ "result": {
+  "1d_excess": {
+   "n_covered_test_rows": 13735,
+   "technical": {
+    "macro_f1": 0.4272,
+    "balanced_accuracy": 0.4278,
+    "mcc": 0.1506,
+    "accuracy": 0.4427,
+    "recall_down_flat_up": [
+     0.4722,
+     0.518,
+     0.2932
+    ],
+    "n": 13735
+   },
+   "+company_news": {
+    "macro_f1": 0.4256,
+    "balanced_accuracy": 0.4276,
+    "mcc": 0.1518,
+    "accuracy": 0.4465,
+    "recall_down_flat_up": [
+     0.4652,
+     0.5534,
+     0.2641
+    ],
+    "n": 13735
+   },
+   "diff": {
+    "diff": -0.0016,
+    "ci95": [
+     -0.0065,
+     0.0038
+    ],
+    "clear_gain": false,
+    "clear_loss": false
+   }
+  },
+  "3d_excess": {
+   "n_covered_test_rows": 13616,
+   "technical": {
+    "macro_f1": 0.4142,
+    "balanced_accuracy": 0.4145,
+    "mcc": 0.1254,
+    "accuracy": 0.423,
+    "recall_down_flat_up": [
+     0.4445,
+     0.4867,
+     0.3123
+    ],
+    "n": 13616
+   },
+   "+company_news": {
+    "macro_f1": 0.4082,
+    "balanced_accuracy": 0.4129,
+    "mcc": 0.1268,
+    "accuracy": 0.4284,
+    "recall_down_flat_up": [
+     0.4996,
+     0.511,
+     0.2282
+    ],
+    "n": 13616
+   },
+   "diff": {
+    "diff": -0.006,
+    "ci95": [
+     -0.0121,
+     0.0002
+    ],
+    "clear_gain": false,
+    "clear_loss": false
+   }
+  },
+  "5d_excess": {
+   "n_covered_test_rows": 13544,
+   "technical": {
+    "macro_f1": 0.4125,
+    "balanced_accuracy": 0.4126,
+    "mcc": 0.1209,
+    "accuracy": 0.4196,
+    "recall_down_flat_up": [
+     0.4594,
+     0.4562,
+     0.3222
+    ],
+    "n": 13544
+   },
+   "+company_news": {
+    "macro_f1": 0.4005,
+    "balanced_accuracy": 0.4066,
+    "mcc": 0.116,
+    "accuracy": 0.4217,
+    "recall_down_flat_up": [
+     0.5156,
+     0.4885,
+     0.2156
+    ],
+    "n": 13544
+   },
+   "diff": {
+    "diff": -0.012,
+    "ci95": [
+     -0.0226,
+     -0.0016
+    ],
+    "clear_gain": false,
+    "clear_loss": true
+   }
+  },
+  "10d_excess": {
+   "n_covered_test_rows": 13371,
+   "technical": {
+    "macro_f1": 0.4029,
+    "balanced_accuracy": 0.4027,
+    "mcc": 0.1057,
+    "accuracy": 0.4074,
+    "recall_down_flat_up": [
+     0.4409,
+     0.416,
+     0.3513
+    ],
+    "n": 13371
+   },
+   "+company_news": {
+    "macro_f1": 0.3837,
+    "balanced_accuracy": 0.3905,
+    "mcc": 0.0913,
+    "accuracy": 0.4081,
+    "recall_down_flat_up": [
+     0.5377,
+     0.4362,
+     0.1977
+    ],
+    "n": 13371
+   },
+   "diff": {
+    "diff": -0.0192,
+    "ci95": [
+     -0.0328,
+     -0.0053
+    ],
+    "clear_gain": false,
+    "clear_loss": true
+   }
+  },
+  "20d_excess": {
+   "n_covered_test_rows": 12972,
+   "technical": {
+    "macro_f1": 0.4055,
+    "balanced_accuracy": 0.4054,
+    "mcc": 0.1081,
+    "accuracy": 0.4126,
+    "recall_down_flat_up": [
+     0.4659,
+     0.3915,
+     0.359
+    ],
+    "n": 12972
+   },
+   "+company_news": {
+    "macro_f1": 0.3696,
+    "balanced_accuracy": 0.3791,
+    "mcc": 0.0755,
+    "accuracy": 0.407,
+    "recall_down_flat_up": [
+     0.5993,
+     0.3655,
+     0.1724
+    ],
+    "n": 12972
+   },
+   "diff": {
+    "diff": -0.0359,
+    "ci95": [
+     -0.0502,
+     -0.0218
+    ],
+    "clear_gain": false,
+    "clear_loss": true
+   }
+  }
+ }
+}
