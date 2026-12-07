@@ -70,7 +70,7 @@ def test_train_and_predict_production_models():
     fund = pred["fundamental_analysis"]
     assert 0.0 <= fund["score"] <= 100.0
     assert "profitability" in fund["subscores"]
-    assert fund["data_origin"] in ["postgres", "benchmark_curated"]
+    assert fund["data_origin"] in ["postgres", "benchmark_curated", "local_parquet"]
 
     # Key drivers
     assert len(pred["key_drivers"]) >= 5
