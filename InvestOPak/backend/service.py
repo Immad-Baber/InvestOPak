@@ -10,7 +10,7 @@ from typing import Optional, Tuple
 
 import pandas as pd
 
-from . import calibration, config, conflicts, data_loader, indicators, recommender, regime, storage
+from . import calibration, config, conflicts, data_loader, indicators, live_market, recommender, regime, storage
 
 DRAWN = [
     "rsi", "macd", "bb", "ema", "sma", "adx", "obv", "atr",
@@ -92,6 +92,8 @@ def analyze(ticker: str, goal: Optional[str] = None, risk: Optional[str] = None,
     if not isinstance(ticker, str) or not ticker.strip():
         raise KeyError(ticker)
     ticker = ticker.upper().strip()
+    if live_market.sync_single_stock(ticker):
+        data_loader._frames.pop(ticker, None)
     df = data_loader.load_stock(ticker)
     sig = (len(df), str(df.index[-1]), float(df["close"].iloc[-1]))
     clean_key = (ticker, goal, risk, days)
@@ -216,6 +218,8 @@ def candles_json(ticker: str, from_year: Optional[int] = None, to_year: Optional
     cost a dictionary lookup (and a 304 when the browser already holds the same ETag).
     """
     ticker = ticker.upper().strip()
+    if live_market.sync_single_stock(ticker):
+        data_loader._frames.pop(ticker, None)
     df = data_loader.load_stock(ticker)
     sig = (len(df), str(df.index[-1]), float(df["close"].iloc[-1]), float(df["close"].iloc[0]))
     key = (ticker, from_year, to_year)

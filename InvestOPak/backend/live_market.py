@@ -519,6 +519,11 @@ def persist_quote_to_csv_and_db(symbol: str, quote: dict[str, Any]) -> None:
     last = quote.get("last")
     if not as_of or last is None or last <= 0:
         return
+    try:
+        if datetime.fromisoformat(str(as_of)[:10]).weekday() >= 5:
+            return
+    except Exception:
+        return
 
     open_p = round(float(quote.get("open") or last), 2)
     close_p = round(float(last), 2)
@@ -606,6 +611,31 @@ def persist_quote_to_csv_and_db(symbol: str, quote: dict[str, Any]) -> None:
         pass
 
 
+_SINGLE_SYNC_TS: dict[str, float] = {}
+
+
+def sync_single_stock(symbol: str, min_interval_sec: int = 300) -> bool:
+    """Fetch and persist live quote for a single stock if cooldown has elapsed."""
+    sym = str(symbol or "").upper().strip()
+    if not sym or sym == "KSE100":
+        return False
+    now = time.monotonic()
+    if now - _SINGLE_SYNC_TS.get(sym, 0.0) < min_interval_sec:
+        return False
+    _SINGLE_SYNC_TS[sym] = now
+    try:
+        quote = fetch_sarmaaya_quote(sym)
+        if not quote or not quote.get("is_live"):
+            return False
+        as_of = str(quote.get("as_of_date") or "")[:10]
+        if not as_of or datetime.fromisoformat(as_of).weekday() >= 5:
+            return False
+        persist_quote_to_csv_and_db(sym, quote)
+        return True
+    except Exception:
+        return False
+
+
 def sync_sarmaaya_market() -> dict[str, Any]:
     """Sync all live PSX stock prices from Sarmaaya API into CSV files and PostgreSQL."""
     from . import config
@@ -659,6 +689,11 @@ def sync_sarmaaya_market() -> dict[str, Any]:
         
         date_raw = str(item.get("date") or "")
         bar_date = date_raw[:10] if len(date_raw) >= 10 else today_str
+        try:
+            if datetime.fromisoformat(bar_date).weekday() >= 5:
+                continue
+        except Exception:
+            continue
 
         # Update CSV
         csv_path = config.DATA_DIR / f"{sym}.csv"
