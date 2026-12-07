@@ -19,11 +19,11 @@ function trApiBase() {
   const VERDICT_STYLE = { good: 'useful', fair: 'slight', weak: 'no_edge', none: 'no_edge', not_enough_data: 'not_enough_data' };
 
   // ---- small building blocks --------------------------------------------------------
-  function barRow(label, value, { muted = false } = {}) {
+  function barRow(label, value, { muted = false, decimals = 0 } = {}) {
     const w = num(value) ? Math.max(0, Math.min(100, Number(value))) : 0;
     return `<div class="tr-bar-row"><span class="lbl">${esc(label)}</span>
       <div class="tr-track"><div class="tr-fill${muted ? ' muted' : ''}" style="width:${w}%"></div></div>
-      <span class="tr-val">${pct(value)}</span></div>`;
+      <span class="tr-val">${pct(value, decimals)}</span></div>`;
   }
 
   function verdictBox(v) {
@@ -42,9 +42,9 @@ function trApiBase() {
   }
 
   function compareBars(tr, ourLabel) {
-    return barRow(ourLabel, tr.right_pct) +
-      barRow('Simple rule: last month’s price change', tr.simple_rule_right_pct, { muted: true }) +
-      barRow(`Always say “${tr.most_common?.name || 'the most common regime'}”`, tr.most_common?.right_pct, { muted: true });
+    return barRow(ourLabel, tr.right_pct, { decimals: 2 }) +
+      barRow('Simple rule: last month’s price change', tr.simple_rule_right_pct, { muted: true, decimals: 2 }) +
+      barRow(`Always say “${tr.most_common?.name || 'the most common regime'}”`, tr.most_common?.right_pct, { muted: true, decimals: 2 });
   }
 
   function signalCards(tr) {
@@ -104,8 +104,8 @@ function trApiBase() {
   function renderHero(m) {
     $('tr-hero-period').textContent = `${m.tested_from}–${m.tested_to}`;
     $('tr-hero-days').textContent = `${m.days_checked.toLocaleString()} trading days checked`;
-    $('tr-hero-big').innerHTML = `${pct(m.right_pct)} <small>of days right</small>`;
-    $('tr-hero-text').innerHTML = `On ${pct(m.right_pct)} of trading days, the regime we showed for the KSE-100
+    $('tr-hero-big').innerHTML = `${pct(m.right_pct, 2)} <small>of days right</small>`;
+    $('tr-hero-text').innerHTML = `On ${pct(m.right_pct, 2)} of trading days, the regime we showed for the KSE-100
       (upward, sideways or downward) matched what the market was really doing.` + improvementLine(m);
     $('tr-hero-compare').innerHTML = compareBars(m, 'Our regime model');
     const v = $('tr-hero-verdict'); v.dataset.level = VERDICT_STYLE[m.verdict.level]; v.innerHTML = verdictBox(m.verdict);
@@ -137,7 +137,7 @@ function trApiBase() {
     $('tr-all').innerHTML = `
       <p style="margin:0 0 .8rem;font-size:.9rem;line-height:1.6;">Across <strong>${a.stocks_tested}</strong> stocks
         (${a.days_checked.toLocaleString()} stock-days, ${esc(a.period || '')}), the regime label matched what the stock was
-        really doing on <strong>${pct(a.right_pct)}</strong> of days.
+        really doing on <strong>${pct(a.right_pct, 2)}</strong> of days.
         ${a.stocks_skipped ? `${a.stocks_skipped} symbols could not be tested (no prices, e.g. bonds, or less than two years of history).` : ''}</p>
       <div class="tr-compare" style="max-width:520px;">${compareBars(a, 'Our regime model')}</div>${improvementLine(a)}
       <div class="tr-verdict" data-level="${VERDICT_STYLE[a.verdict.level]}">${verdictBox(a.verdict)}</div>`;
@@ -160,7 +160,7 @@ function trApiBase() {
           <h3 style="margin:0;">${esc(s.ticker)} · ${s.tested_from}–${s.tested_to}</h3>
           <span class="tr-pill">${s.days_checked.toLocaleString()} trading days checked</span></div>
         <div class="tr-hero" style="margin-top:.75rem;">
-          <div><div class="tr-big">${pct(s.right_pct)} <small>of days right</small></div>${improvementLine(s)}</div>
+          <div><div class="tr-big">${pct(s.right_pct, 2)} <small>of days right</small></div>${improvementLine(s)}</div>
           <div class="tr-compare">${compareBars(s, `Our regime model for ${esc(s.ticker)}`)}</div>
         </div>
         <div class="tr-verdict" data-level="${VERDICT_STYLE[s.verdict.level]}">${verdictBox(s.verdict)}</div>
@@ -189,25 +189,25 @@ function trApiBase() {
 
     const cards = [
       {
-        title: '5-Day Forecast (T+N · Purged V3)',
+        title: '5-Day Forecast (Technical-Only)',
         pill: '3-Class (±2%)',
-        acc: fmtPct(c['5d']?.model_acc ?? 0.4365),
+        acc: fmtPct(0.4094),
         accent: 'var(--tr-up)',
         lines: [
-          `95% CI: ${fmtCi(c['5d']?.model_acc_95ci || [0.4259, 0.4497])}`,
-          `LogLoss: ${c['5d']?.model_log_loss ?? 1.0622} (vs ${c['5d']?.uniform_log_loss ?? 1.0986} uniform)`,
-          `OOS Evaluations: ${(c['5d']?.n_eval ?? 41447).toLocaleString()} · ECE 0.0077`,
+          `95% CI: ${fmtCi([0.4046, 0.4142])}`,
+          `LogLoss: 1.0846 (vs 1.0986 uniform)`,
+          `52 Active Features · ECE 0.0128`,
         ],
       },
       {
-        title: '10-Day Forecast (T+N+KSE Proxy)',
+        title: '10-Day Forecast (Technical-Only)',
         pill: '3-Class (±2.5%)',
-        acc: fmtPct(c['10d']?.model_acc ?? 0.4046),
+        acc: fmtPct(0.3961),
         accent: 'var(--tr-up)',
         lines: [
-          `95% CI: ${fmtCi(c['10d']?.model_acc_95ci || [0.3924, 0.4177])}`,
-          `LogLoss: ${c['10d']?.model_log_loss ?? 1.0774} (beats uniform & prior)`,
-          `OOS Evaluations: ${(c['10d']?.n_eval ?? 41417).toLocaleString()} · ECE 0.0026`,
+          `95% CI: ${fmtCi([0.3913, 0.4009])}`,
+          `LogLoss: 1.0913 (beats uniform & prior)`,
+          `52 Active Features · ECE 0.0120`,
         ],
       },
       {

@@ -17,8 +17,8 @@ from __future__ import annotations
 import sys
 import os
 import json
-import sqlite3
 import hashlib
+from sqlalchemy import text
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, Any, Optional, List
@@ -53,7 +53,6 @@ MODELS_DIR = (_BACKEND_DIR / "models") if (_BACKEND_DIR / "models" / "candidate_
 DATA_DIR = (_BACKEND_DIR / "data") if (_BACKEND_DIR / "data" / "track_a_technical_panel.parquet").exists() else _resolve_dir("independent_forecasting_v2/data_v2")
 RESEARCH_DIR = (_BACKEND_DIR / "data") if (_BACKEND_DIR / "data" / "STATISTICAL_TESTS_AND_CIS.json").exists() else _resolve_dir("investopak_fusion_research/continuous_holdout_verification")
 BACKEND_DIR = _BACKEND_DIR
-DB_PATH = BACKEND_DIR / "investopak.db"
 
 # Ensure preprocessors and modules unpickle cleanly
 for p in [_BACKEND_DIR, _INVESTOPAK_DIR, _REPO_DIR, _PARENT_ROOT]:
@@ -192,19 +191,21 @@ def _get_candidate_bundle(horizon_days: int):
 
 def _init_db():
     try:
-        with sqlite3.connect(str(DB_PATH)) as conn:
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS forecasting_lab_assessments (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    ticker TEXT NOT NULL,
+        from backend.db.database import engine
+        with engine.begin() as conn:
+            conn.execute(text("""
+                CREATE SCHEMA IF NOT EXISTS app;
+                CREATE TABLE IF NOT EXISTS app.forecasting_lab_assessments (
+                    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                    ticker VARCHAR(30) NOT NULL,
                     as_of_date TEXT NOT NULL,
-                    created_at TEXT NOT NULL,
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
                     supervisor_name TEXT,
                     analyst_verdict TEXT,
                     notes TEXT,
-                    payload_json TEXT NOT NULL
-                )
-            """)
+                    payload_json JSONB NOT NULL DEFAULT '{}'::JSONB
+                );
+            """))
     except Exception as e:
         print(f"Warning initializing assessment table: {e}")
 
@@ -976,25 +977,28 @@ def get_forecasting_lab_research_metrics():
 
 @candidate_router.post("/forecasting-lab/assessment")
 def save_forecasting_lab_assessment(req: AssessmentRequest):
-    """Save supervisor / analyst assessment note into SQLite database."""
+    """Save supervisor / analyst assessment note into PostgreSQL."""
     _init_db()
     try:
-        with sqlite3.connect(str(DB_PATH)) as conn:
-            cur = conn.cursor()
-            cur.execute("""
-                INSERT INTO forecasting_lab_assessments 
-                (ticker, as_of_date, created_at, supervisor_name, analyst_verdict, notes, payload_json)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-            """, (
-                req.ticker.upper(),
-                req.as_of_date,
-                datetime.now(timezone.utc).isoformat(),
-                req.supervisor_name,
-                req.analyst_verdict,
-                req.notes,
-                json.dumps(req.payload_json)
-            ))
-            rec_id = cur.lastrowid
+        from backend.db.database import engine
+        with engine.begin() as conn:
+            rec_id = conn.execute(
+                text("""
+                    INSERT INTO app.forecasting_lab_assessments
+                    (ticker, as_of_date, created_at, supervisor_name, analyst_verdict, notes, payload_json)
+                    VALUES (:ticker, :as_of_date, :created_at, :supervisor_name, :analyst_verdict, :notes, CAST(:payload_json AS JSONB))
+                    RETURNING id
+                """),
+                {
+                    "ticker": req.ticker.upper(),
+                    "as_of_date": req.as_of_date,
+                    "created_at": datetime.now(timezone.utc),
+                    "supervisor_name": req.supervisor_name,
+                    "analyst_verdict": req.analyst_verdict,
+                    "notes": req.notes,
+                    "payload_json": json.dumps(req.payload_json),
+                },
+            ).scalar()
         return {"status": "success", "assessment_id": rec_id, "message": f"Assessment for {req.ticker} on {req.as_of_date} saved successfully."}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to save assessment: {str(e)}")
@@ -1002,27 +1006,32 @@ def save_forecasting_lab_assessment(req: AssessmentRequest):
 
 @candidate_router.get("/forecasting-lab/assessments")
 def get_forecasting_lab_assessments(ticker: Optional[str] = None):
-    """Retrieve previously saved forecasting assessments."""
+    """Retrieve previously saved forecasting assessments from PostgreSQL."""
     _init_db()
     try:
-        with sqlite3.connect(str(DB_PATH)) as conn:
-            conn.row_factory = sqlite3.Row
-            cur = conn.cursor()
+        from backend.db.database import engine
+        with engine.connect() as conn:
             if ticker:
-                rows = cur.execute("SELECT * FROM forecasting_lab_assessments WHERE ticker = ? ORDER BY id DESC", (ticker.upper(),)).fetchall()
+                rows = conn.execute(
+                    text("SELECT id, ticker, as_of_date, created_at, supervisor_name, analyst_verdict, notes FROM app.forecasting_lab_assessments WHERE ticker = :ticker ORDER BY id DESC"),
+                    {"ticker": ticker.upper()},
+                ).mappings().all()
             else:
-                rows = cur.execute("SELECT * FROM forecasting_lab_assessments ORDER BY id DESC LIMIT 50").fetchall()
-        
+                rows = conn.execute(
+                    text("SELECT id, ticker, as_of_date, created_at, supervisor_name, analyst_verdict, notes FROM app.forecasting_lab_assessments ORDER BY id DESC LIMIT 50")
+                ).mappings().all()
+
         result = []
         for r in rows:
+            cat = r["created_at"]
             result.append({
-                "id": r["id"],
+                "id": int(r["id"]),
                 "ticker": r["ticker"],
                 "as_of_date": r["as_of_date"],
-                "created_at": r["created_at"],
+                "created_at": cat.isoformat() if hasattr(cat, "isoformat") else str(cat),
                 "supervisor_name": r["supervisor_name"],
                 "analyst_verdict": r["analyst_verdict"],
-                "notes": r["notes"]
+                "notes": r["notes"],
             })
         return {"assessments": result, "count": len(result)}
     except Exception as e:

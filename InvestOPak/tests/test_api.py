@@ -76,61 +76,55 @@ def test_api_analysis_too_little_data(monkeypatch=None):
 
 
 def test_api_analysis_success(monkeypatch=None, tmp_path=None):
-    with tempfile.TemporaryDirectory() as td:
-        db_path = pathlib.Path(td) / "test.db"
-        with patch.object(config, "DB_PATH", db_path):
-            df = _synthetic_stock_df(300)
-            mock_reg = {
-                "labels": pd.Series(["Bullish"] * 300, index=df.index),
-                "conf": pd.Series([0.85] * 300, index=df.index),
-                "probs": pd.DataFrame({"Bullish": [0.85] * 300, "Sideways": [0.10] * 300, "Bearish": [0.05] * 300}, index=df.index),
-                "agreement": 1.0,
-                "n_models": 5
-            }
-            with patch.object(data_loader, "load_stock", return_value=df):
-                with patch.object(regime, "detect", return_value=mock_reg):
-                    res = client.get("/api/stocks/LUCK/analysis?goal=Long-term%20Growth&risk=Balanced")
-                    assert res.status_code == 200
-                    data = res.json()
-                    assert data["ticker"] == "LUCK"
-                    assert "regime" in data
-                    assert data["regime"]["confidence"] == 85
-                    assert "calibration" in data
-                    assert "raw_state_confidence" in data["calibration"]
-                    assert "calibrated_outcome_prob" in data["calibration"]
-                    assert data["calibration"]["raw_state_confidence"] == 0.85
-                    assert 0.0 <= data["calibration"]["calibrated_outcome_prob"] <= 1.0
-                    assert "recommendation" in data
-                    assert "conflicts" in data
-                    assert isinstance(data["conflicts"], list)
-                    assert "indicators" in data
-                    assert "candles" in data
+    df = _synthetic_stock_df(300)
+    mock_reg = {
+        "labels": pd.Series(["Bullish"] * 300, index=df.index),
+        "conf": pd.Series([0.85] * 300, index=df.index),
+        "probs": pd.DataFrame({"Bullish": [0.85] * 300, "Sideways": [0.10] * 300, "Bearish": [0.05] * 300}, index=df.index),
+        "agreement": 1.0,
+        "n_models": 5
+    }
+    with patch.object(data_loader, "load_stock", return_value=df):
+        with patch.object(regime, "detect", return_value=mock_reg):
+            res = client.get("/api/stocks/LUCK/analysis?goal=Long-term%20Growth&risk=Balanced")
+            assert res.status_code == 200
+            data = res.json()
+            assert data["ticker"] == "LUCK"
+            assert "regime" in data
+            assert data["regime"]["confidence"] == 85
+            assert "calibration" in data
+            assert "raw_state_confidence" in data["calibration"]
+            assert "calibrated_outcome_prob" in data["calibration"]
+            assert data["calibration"]["raw_state_confidence"] == 0.85
+            assert 0.0 <= data["calibration"]["calibrated_outcome_prob"] <= 1.0
+            assert "recommendation" in data
+            assert "conflicts" in data
+            assert isinstance(data["conflicts"], list)
+            assert "indicators" in data
+            assert "candles" in data
 
 
 def test_api_decisions_post_and_get(tmp_path=None, monkeypatch=None):
-    with tempfile.TemporaryDirectory() as td:
-        db_path = pathlib.Path(td) / "test_decisions.db"
-        with patch.object(config, "DB_PATH", db_path):
-            session_id = f"test-session-{uuid.uuid4().hex[:8]}"
+    session_id = f"test-session-{uuid.uuid4().hex[:8]}"
 
-            post_res = client.post("/api/decisions", json={
-                "session_id": session_id,
-                "ticker": "LUCK",
-                "action": "accept",
-                "indicators": ["rsi", "macd", "bb"],
-                "note": "Agreed with suggested indicators"
-            })
-            assert post_res.status_code == 200
-            assert "id" in post_res.json()
+    post_res = client.post("/api/decisions", json={
+        "session_id": session_id,
+        "ticker": "LUCK",
+        "action": "accept",
+        "indicators": ["rsi", "macd", "bb"],
+        "note": "Agreed with suggested indicators"
+    })
+    assert post_res.status_code == 200
+    assert "id" in post_res.json()
 
-            get_res = client.get(f"/api/decisions?session_id={session_id}")
-            assert get_res.status_code == 200
-            decisions = get_res.json()
-            assert len(decisions) == 1
-            assert decisions[0]["session_id"] == session_id
-            assert decisions[0]["ticker"] == "LUCK"
-            assert decisions[0]["action"] == "accept"
-            assert decisions[0]["indicators"] == ["rsi", "macd", "bb"]
+    get_res = client.get(f"/api/decisions?session_id={session_id}")
+    assert get_res.status_code == 200
+    decisions = get_res.json()
+    assert len(decisions) == 1
+    assert decisions[0]["session_id"] == session_id
+    assert decisions[0]["ticker"] == "LUCK"
+    assert decisions[0]["action"] == "accept"
+    assert decisions[0]["indicators"] == ["rsi", "macd", "bb"]
 
 
 def test_api_calibration_endpoint(monkeypatch):

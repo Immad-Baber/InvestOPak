@@ -8,18 +8,18 @@ Coordinates the multi-agent decision support workflow via controlled tool callin
   - Tool 5: tool_run_disconfirmation_critic (evaluates dialectic bear-case counterarguments)
 
 Produces complete ReAct execution trace, synthesized decision card, and persists
-audit history to SQLite database.
+audit history to PostgreSQL.
 """
 
 from __future__ import annotations
 import json
-import sqlite3
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
+from sqlalchemy import text
 
 from .rag_agent import rag_agent
 from .critic_agent import critic_agent
@@ -31,8 +31,6 @@ if not (_REPO_ROOT / "investopak_fusion_research").exists():
     _REPO_ROOT = _THIS_FILE.parent.parent.parent
 REPO_ROOT = _REPO_ROOT
 
-DB_PATH = _BACKEND_DIR / "investopak.db"
-
 
 class ScreenerOrchestratorAgent:
     """Agent 1: Coordinates screening, quantitative tools, RAG, and Critic agents."""
@@ -43,22 +41,23 @@ class ScreenerOrchestratorAgent:
 
     def _init_db(self):
         try:
-            DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-            with sqlite3.connect(DB_PATH) as conn:
-                conn.execute("""
-                    CREATE TABLE IF NOT EXISTS decision_history (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        timestamp TEXT NOT NULL,
-                        ticker TEXT NOT NULL,
+            from backend.db.database import engine
+            with engine.begin() as conn:
+                conn.execute(text("""
+                    CREATE SCHEMA IF NOT EXISTS app;
+                    CREATE TABLE IF NOT EXISTS app.agent_decision_history (
+                        id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                        timestamp TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                        ticker VARCHAR(30) NOT NULL,
                         horizon_days INTEGER NOT NULL,
                         final_action TEXT NOT NULL,
-                        synthesized_confidence REAL NOT NULL,
+                        synthesized_confidence DOUBLE PRECISION NOT NULL,
                         predicted_class TEXT NOT NULL,
                         critic_verdict TEXT NOT NULL,
                         rag_citations_count INTEGER NOT NULL,
-                        execution_trace_json TEXT NOT NULL
-                    )
-                """)
+                        execution_trace_json JSONB NOT NULL DEFAULT '[]'::JSONB
+                    );
+                """))
         except Exception as e:
             print(f"Warning: could not initialize decision_history table: {e}")
 
@@ -347,23 +346,30 @@ class ScreenerOrchestratorAgent:
         execution_trace: List[Dict[str, Any]],
     ):
         try:
-            with sqlite3.connect(DB_PATH) as conn:
-                conn.execute("""
-                    INSERT INTO decision_history (
-                        timestamp, ticker, horizon_days, final_action, synthesized_confidence,
-                        predicted_class, critic_verdict, rag_citations_count, execution_trace_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """, (
-                    datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                    ticker,
-                    horizon_days,
-                    final_action,
-                    float(synthesized_confidence),
-                    predicted_class,
-                    critic_verdict,
-                    rag_citations_count,
-                    json.dumps(execution_trace)
-                ))
+            from backend.db.database import engine
+            with engine.begin() as conn:
+                conn.execute(
+                    text("""
+                        INSERT INTO app.agent_decision_history (
+                            timestamp, ticker, horizon_days, final_action, synthesized_confidence,
+                            predicted_class, critic_verdict, rag_citations_count, execution_trace_json
+                        ) VALUES (
+                            :ts, :ticker, :horizon_days, :final_action, :synthesized_confidence,
+                            :predicted_class, :critic_verdict, :rag_citations_count, CAST(:trace AS JSONB)
+                        )
+                    """),
+                    {
+                        "ts": datetime.now(timezone.utc),
+                        "ticker": ticker,
+                        "horizon_days": horizon_days,
+                        "final_action": final_action,
+                        "synthesized_confidence": float(synthesized_confidence),
+                        "predicted_class": predicted_class,
+                        "critic_verdict": critic_verdict,
+                        "rag_citations_count": rag_citations_count,
+                        "trace": json.dumps(execution_trace),
+                    },
+                )
         except Exception as e:
             print(f"Warning: could not save decision history: {e}")
 

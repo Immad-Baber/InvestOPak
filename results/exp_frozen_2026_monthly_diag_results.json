@@ -1,0 +1,912 @@
+{
+  "horizons": {
+    "5d": {
+      "tr_cutoff": "2023-12-21",
+      "cal_dates": "2024-01-01..2024-12-23",
+      "temps": {
+        "1_tech_only": 1.5611,
+        "2_tech_fund": 1.6944,
+        "5_tech_sec": 1.4837,
+        "12_redtech_news_v2_twostage": 1.9614
+      },
+      "months": {
+        "2026-01": {
+          "stocks": 93,
+          "n": 2046,
+          "maj_acc": 0.4345,
+          "dir_acc": 0.2678,
+          "models": {
+            "1_tech_only": {
+              "n": 2046,
+              "acc": 0.4355,
+              "bal_acc": 0.421,
+              "macro_f1": 0.414,
+              "auc_roc": 0.6184
+            },
+            "2_tech_fund": {
+              "n": 2046,
+              "acc": 0.4027,
+              "bal_acc": 0.3856,
+              "macro_f1": 0.3833,
+              "auc_roc": 0.574
+            },
+            "5_tech_sec": {
+              "n": 2046,
+              "acc": 0.4462,
+              "bal_acc": 0.4221,
+              "macro_f1": 0.42,
+              "auc_roc": 0.6216
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 2046,
+              "acc": 0.3216,
+              "bal_acc": 0.3582,
+              "macro_f1": 0.2239,
+              "auc_roc": 0.5359
+            }
+          }
+        },
+        "2026-02": {
+          "stocks": 93,
+          "n": 1753,
+          "maj_acc": 0.2339,
+          "dir_acc": 0.5482,
+          "models": {
+            "1_tech_only": {
+              "n": 1753,
+              "acc": 0.3885,
+              "bal_acc": 0.35,
+              "macro_f1": 0.3141,
+              "auc_roc": 0.5136
+            },
+            "2_tech_fund": {
+              "n": 1753,
+              "acc": 0.3805,
+              "bal_acc": 0.3322,
+              "macro_f1": 0.3007,
+              "auc_roc": 0.4875
+            },
+            "5_tech_sec": {
+              "n": 1753,
+              "acc": 0.3668,
+              "bal_acc": 0.3465,
+              "macro_f1": 0.3045,
+              "auc_roc": 0.5104
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 1753,
+              "acc": 0.4313,
+              "bal_acc": 0.3256,
+              "macro_f1": 0.298,
+              "auc_roc": 0.4936
+            }
+          }
+        },
+        "2026-03": {
+          "stocks": 93,
+          "n": 1860,
+          "maj_acc": 0.3237,
+          "dir_acc": 0.3468,
+          "models": {
+            "1_tech_only": {
+              "n": 1860,
+              "acc": 0.4005,
+              "bal_acc": 0.4378,
+              "macro_f1": 0.3757,
+              "auc_roc": 0.6382
+            },
+            "2_tech_fund": {
+              "n": 1860,
+              "acc": 0.3839,
+              "bal_acc": 0.4198,
+              "macro_f1": 0.3597,
+              "auc_roc": 0.6289
+            },
+            "5_tech_sec": {
+              "n": 1860,
+              "acc": 0.3742,
+              "bal_acc": 0.4168,
+              "macro_f1": 0.3375,
+              "auc_roc": 0.634
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 1860,
+              "acc": 0.2677,
+              "bal_acc": 0.3441,
+              "macro_f1": 0.1622,
+              "auc_roc": 0.5906
+            }
+          }
+        },
+        "2026-04": {
+          "stocks": 93,
+          "n": 2046,
+          "maj_acc": 0.2527,
+          "dir_acc": 0.3861,
+          "models": {
+            "1_tech_only": {
+              "n": 2046,
+              "acc": 0.325,
+              "bal_acc": 0.3427,
+              "macro_f1": 0.3267,
+              "auc_roc": 0.5018
+            },
+            "2_tech_fund": {
+              "n": 2046,
+              "acc": 0.3568,
+              "bal_acc": 0.3351,
+              "macro_f1": 0.338,
+              "auc_roc": 0.4985
+            },
+            "5_tech_sec": {
+              "n": 2046,
+              "acc": 0.305,
+              "bal_acc": 0.3163,
+              "macro_f1": 0.3147,
+              "auc_roc": 0.4805
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 2046,
+              "acc": 0.5244,
+              "bal_acc": 0.4552,
+              "macro_f1": 0.4103,
+              "auc_roc": 0.6676
+            }
+          }
+        },
+        "2026-05": {
+          "stocks": 93,
+          "n": 1581,
+          "maj_acc": 0.396,
+          "dir_acc": 0.1569,
+          "models": {
+            "1_tech_only": {
+              "n": 1581,
+              "acc": 0.3454,
+              "bal_acc": 0.3118,
+              "macro_f1": 0.2837,
+              "auc_roc": 0.4597
+            },
+            "2_tech_fund": {
+              "n": 1581,
+              "acc": 0.3985,
+              "bal_acc": 0.3698,
+              "macro_f1": 0.3382,
+              "auc_roc": 0.5166
+            },
+            "5_tech_sec": {
+              "n": 1581,
+              "acc": 0.3561,
+              "bal_acc": 0.3253,
+              "macro_f1": 0.2973,
+              "auc_roc": 0.4712
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 1581,
+              "acc": 0.2619,
+              "bal_acc": 0.2877,
+              "macro_f1": 0.2301,
+              "auc_roc": 0.4938
+            }
+          }
+        },
+        "2026-06": {
+          "stocks": 93,
+          "n": 1860,
+          "maj_acc": 0.4473,
+          "dir_acc": 0.2349,
+          "models": {
+            "1_tech_only": {
+              "n": 1860,
+              "acc": 0.3823,
+              "bal_acc": 0.3099,
+              "macro_f1": 0.3153,
+              "auc_roc": 0.4785
+            },
+            "2_tech_fund": {
+              "n": 1860,
+              "acc": 0.3871,
+              "bal_acc": 0.3371,
+              "macro_f1": 0.3341,
+              "auc_roc": 0.4713
+            },
+            "5_tech_sec": {
+              "n": 1860,
+              "acc": 0.3823,
+              "bal_acc": 0.3085,
+              "macro_f1": 0.3127,
+              "auc_roc": 0.4821
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 1860,
+              "acc": 0.2392,
+              "bal_acc": 0.3588,
+              "macro_f1": 0.2136,
+              "auc_roc": 0.5679
+            }
+          }
+        },
+        "2026-07": {
+          "stocks": 93,
+          "n": 2139,
+          "maj_acc": 0.4549,
+          "dir_acc": 0.2917,
+          "models": {
+            "1_tech_only": {
+              "n": 2139,
+              "acc": 0.4511,
+              "bal_acc": 0.3728,
+              "macro_f1": 0.3382,
+              "auc_roc": 0.582
+            },
+            "2_tech_fund": {
+              "n": 2139,
+              "acc": 0.4848,
+              "bal_acc": 0.4017,
+              "macro_f1": 0.3766,
+              "auc_roc": 0.6253
+            },
+            "5_tech_sec": {
+              "n": 2139,
+              "acc": 0.4413,
+              "bal_acc": 0.3696,
+              "macro_f1": 0.3418,
+              "auc_roc": 0.5706
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 2139,
+              "acc": 0.3838,
+              "bal_acc": 0.413,
+              "macro_f1": 0.3615,
+              "auc_roc": 0.6213
+            }
+          }
+        },
+        "2026-08": {
+          "stocks": 93,
+          "n": 1767,
+          "maj_acc": 0.5139,
+          "dir_acc": 0.2156,
+          "models": {
+            "1_tech_only": {
+              "n": 1767,
+              "acc": 0.5235,
+              "bal_acc": 0.3808,
+              "macro_f1": 0.3458,
+              "auc_roc": 0.6139
+            },
+            "2_tech_fund": {
+              "n": 1767,
+              "acc": 0.5337,
+              "bal_acc": 0.3802,
+              "macro_f1": 0.3446,
+              "auc_roc": 0.6084
+            },
+            "5_tech_sec": {
+              "n": 1767,
+              "acc": 0.528,
+              "bal_acc": 0.3792,
+              "macro_f1": 0.3435,
+              "auc_roc": 0.6165
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 1767,
+              "acc": 0.3209,
+              "bal_acc": 0.3632,
+              "macro_f1": 0.3179,
+              "auc_roc": 0.5534
+            }
+          }
+        },
+        "2026-09": {
+          "stocks": 93,
+          "n": 1991,
+          "maj_acc": 0.4525,
+          "dir_acc": 0.3014,
+          "models": {
+            "1_tech_only": {
+              "n": 1991,
+              "acc": 0.5038,
+              "bal_acc": 0.4111,
+              "macro_f1": 0.4081,
+              "auc_roc": 0.6089
+            },
+            "2_tech_fund": {
+              "n": 1991,
+              "acc": 0.5143,
+              "bal_acc": 0.4296,
+              "macro_f1": 0.4297,
+              "auc_roc": 0.6263
+            },
+            "5_tech_sec": {
+              "n": 1991,
+              "acc": 0.4932,
+              "bal_acc": 0.3995,
+              "macro_f1": 0.3932,
+              "auc_roc": 0.6073
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 1991,
+              "acc": 0.4731,
+              "bal_acc": 0.446,
+              "macro_f1": 0.4082,
+              "auc_roc": 0.6428
+            }
+          }
+        },
+        "2026-10": {
+          "stocks": 94,
+          "n": 1506,
+          "maj_acc": 0.2317,
+          "dir_acc": 0.3559,
+          "models": {
+            "1_tech_only": {
+              "n": 1506,
+              "acc": 0.4794,
+              "bal_acc": 0.4943,
+              "macro_f1": 0.4759,
+              "auc_roc": 0.6781
+            },
+            "2_tech_fund": {
+              "n": 1506,
+              "acc": 0.4223,
+              "bal_acc": 0.4455,
+              "macro_f1": 0.419,
+              "auc_roc": 0.6606
+            },
+            "5_tech_sec": {
+              "n": 1506,
+              "acc": 0.5007,
+              "bal_acc": 0.5058,
+              "macro_f1": 0.4885,
+              "auc_roc": 0.7059
+            },
+            "12_redtech_news_v2_twostage": {
+              "n": 1506,
+              "acc": 0.5359,
+              "bal_acc": 0.4937,
+              "macro_f1": 0.4701,
+              "auc_roc": 0.6961
+            }
+          }
+        }
+      },
+      "post_oct01": {
+        "stocks": 94,
+        "n": 1412,
+        "maj_acc": 0.2033,
+        "dir_acc": 0.3626,
+        "models": {
+          "1_tech_only": {
+            "n": 1412,
+            "acc": 0.4802,
+            "bal_acc": 0.5044,
+            "macro_f1": 0.4705,
+            "auc_roc": 0.6874
+          },
+          "2_tech_fund": {
+            "n": 1412,
+            "acc": 0.4178,
+            "bal_acc": 0.4508,
+            "macro_f1": 0.4098,
+            "auc_roc": 0.6711
+          },
+          "5_tech_sec": {
+            "n": 1412,
+            "acc": 0.5064,
+            "bal_acc": 0.5168,
+            "macro_f1": 0.4871,
+            "auc_roc": 0.7259
+          },
+          "12_redtech_news_v2_twostage": {
+            "n": 1412,
+            "acc": 0.5517,
+            "bal_acc": 0.4989,
+            "macro_f1": 0.4838,
+            "auc_roc": 0.7085
+          }
+        }
+      },
+      "pooled_jan_oct": {
+        "1_tech_only": {
+          "n": 18549,
+          "acc": 0.4234,
+          "bal_acc": 0.4123,
+          "macro_f1": 0.4055,
+          "auc_roc": 0.5965,
+          "n_months_ge_50pct": 2,
+          "mean_monthly_acc": 0.4235,
+          "std_monthly_acc": 0.0664,
+          "worst_month_acc": 0.325
+        },
+        "2_tech_fund": {
+          "n": 18549,
+          "acc": 0.4272,
+          "bal_acc": 0.4154,
+          "macro_f1": 0.4089,
+          "auc_roc": 0.5941,
+          "n_months_ge_50pct": 2,
+          "mean_monthly_acc": 0.4265,
+          "std_monthly_acc": 0.0617,
+          "worst_month_acc": 0.3568
+        },
+        "5_tech_sec": {
+          "n": 18549,
+          "acc": 0.4185,
+          "bal_acc": 0.4094,
+          "macro_f1": 0.4029,
+          "auc_roc": 0.5951,
+          "n_months_ge_50pct": 2,
+          "mean_monthly_acc": 0.4194,
+          "std_monthly_acc": 0.0733,
+          "worst_month_acc": 0.305
+        },
+        "12_redtech_news_v2_twostage": {
+          "n": 18549,
+          "acc": 0.3764,
+          "bal_acc": 0.3918,
+          "macro_f1": 0.3499,
+          "auc_roc": 0.5774,
+          "n_months_ge_50pct": 2,
+          "mean_monthly_acc": 0.376,
+          "std_monthly_acc": 0.1104,
+          "worst_month_acc": 0.2392
+        }
+      }
+    },
+    "10d": {
+      "tr_cutoff": "2023-12-14",
+      "cal_dates": "2024-01-01..2024-12-16",
+      "temps": {
+        "1_tech_only": 1.9425,
+        "2_tech_fund": 2.0439,
+        "3_tech_news_v2": 3.9277,
+        "7_tech_fund_news_v2_sec": 4.0469
+      },
+      "months": {
+        "2026-01": {
+          "stocks": 93,
+          "n": 2046,
+          "maj_acc": 0.3773,
+          "dir_acc": 0.3744,
+          "models": {
+            "1_tech_only": {
+              "n": 2046,
+              "acc": 0.4032,
+              "bal_acc": 0.4233,
+              "macro_f1": 0.3943,
+              "auc_roc": 0.6192
+            },
+            "2_tech_fund": {
+              "n": 2046,
+              "acc": 0.4247,
+              "bal_acc": 0.4476,
+              "macro_f1": 0.4078,
+              "auc_roc": 0.6235
+            },
+            "3_tech_news_v2": {
+              "n": 2046,
+              "acc": 0.4013,
+              "bal_acc": 0.372,
+              "macro_f1": 0.3477,
+              "auc_roc": 0.5604
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 2046,
+              "acc": 0.3886,
+              "bal_acc": 0.3723,
+              "macro_f1": 0.3521,
+              "auc_roc": 0.5674
+            }
+          }
+        },
+        "2026-02": {
+          "stocks": 93,
+          "n": 1753,
+          "maj_acc": 0.1169,
+          "dir_acc": 0.6994,
+          "models": {
+            "1_tech_only": {
+              "n": 1753,
+              "acc": 0.4735,
+              "bal_acc": 0.3654,
+              "macro_f1": 0.2973,
+              "auc_roc": 0.5037
+            },
+            "2_tech_fund": {
+              "n": 1753,
+              "acc": 0.4307,
+              "bal_acc": 0.3445,
+              "macro_f1": 0.2698,
+              "auc_roc": 0.494
+            },
+            "3_tech_news_v2": {
+              "n": 1753,
+              "acc": 0.4837,
+              "bal_acc": 0.3427,
+              "macro_f1": 0.2916,
+              "auc_roc": 0.5068
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 1753,
+              "acc": 0.5014,
+              "bal_acc": 0.344,
+              "macro_f1": 0.2922,
+              "auc_roc": 0.5057
+            }
+          }
+        },
+        "2026-03": {
+          "stocks": 93,
+          "n": 1860,
+          "maj_acc": 0.243,
+          "dir_acc": 0.4156,
+          "models": {
+            "1_tech_only": {
+              "n": 1860,
+              "acc": 0.4376,
+              "bal_acc": 0.3976,
+              "macro_f1": 0.3502,
+              "auc_roc": 0.5905
+            },
+            "2_tech_fund": {
+              "n": 1860,
+              "acc": 0.4091,
+              "bal_acc": 0.388,
+              "macro_f1": 0.3403,
+              "auc_roc": 0.5881
+            },
+            "3_tech_news_v2": {
+              "n": 1860,
+              "acc": 0.4022,
+              "bal_acc": 0.3694,
+              "macro_f1": 0.3137,
+              "auc_roc": 0.5983
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 1860,
+              "acc": 0.3995,
+              "bal_acc": 0.363,
+              "macro_f1": 0.2795,
+              "auc_roc": 0.618
+            }
+          }
+        },
+        "2026-04": {
+          "stocks": 93,
+          "n": 2046,
+          "maj_acc": 0.3094,
+          "dir_acc": 0.2698,
+          "models": {
+            "1_tech_only": {
+              "n": 2046,
+              "acc": 0.3993,
+              "bal_acc": 0.3814,
+              "macro_f1": 0.3844,
+              "auc_roc": 0.5798
+            },
+            "2_tech_fund": {
+              "n": 2046,
+              "acc": 0.3954,
+              "bal_acc": 0.3515,
+              "macro_f1": 0.3418,
+              "auc_roc": 0.5498
+            },
+            "3_tech_news_v2": {
+              "n": 2046,
+              "acc": 0.4897,
+              "bal_acc": 0.4641,
+              "macro_f1": 0.4615,
+              "auc_roc": 0.6872
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 2046,
+              "acc": 0.4902,
+              "bal_acc": 0.4511,
+              "macro_f1": 0.4408,
+              "auc_roc": 0.6843
+            }
+          }
+        },
+        "2026-05": {
+          "stocks": 93,
+          "n": 1581,
+          "maj_acc": 0.4662,
+          "dir_acc": 0.2435,
+          "models": {
+            "1_tech_only": {
+              "n": 1581,
+              "acc": 0.3763,
+              "bal_acc": 0.3409,
+              "macro_f1": 0.3343,
+              "auc_roc": 0.5108
+            },
+            "2_tech_fund": {
+              "n": 1581,
+              "acc": 0.3599,
+              "bal_acc": 0.3251,
+              "macro_f1": 0.3244,
+              "auc_roc": 0.5039
+            },
+            "3_tech_news_v2": {
+              "n": 1581,
+              "acc": 0.3504,
+              "bal_acc": 0.3485,
+              "macro_f1": 0.31,
+              "auc_roc": 0.535
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 1581,
+              "acc": 0.3314,
+              "bal_acc": 0.3488,
+              "macro_f1": 0.302,
+              "auc_roc": 0.5206
+            }
+          }
+        },
+        "2026-06": {
+          "stocks": 93,
+          "n": 1860,
+          "maj_acc": 0.379,
+          "dir_acc": 0.3828,
+          "models": {
+            "1_tech_only": {
+              "n": 1860,
+              "acc": 0.4022,
+              "bal_acc": 0.3149,
+              "macro_f1": 0.3186,
+              "auc_roc": 0.5172
+            },
+            "2_tech_fund": {
+              "n": 1860,
+              "acc": 0.3742,
+              "bal_acc": 0.3363,
+              "macro_f1": 0.333,
+              "auc_roc": 0.5246
+            },
+            "3_tech_news_v2": {
+              "n": 1860,
+              "acc": 0.3398,
+              "bal_acc": 0.3844,
+              "macro_f1": 0.3328,
+              "auc_roc": 0.5304
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 1860,
+              "acc": 0.2747,
+              "bal_acc": 0.3872,
+              "macro_f1": 0.2733,
+              "auc_roc": 0.5426
+            }
+          }
+        },
+        "2026-07": {
+          "stocks": 93,
+          "n": 2139,
+          "maj_acc": 0.4357,
+          "dir_acc": 0.2076,
+          "models": {
+            "1_tech_only": {
+              "n": 2139,
+              "acc": 0.4161,
+              "bal_acc": 0.3839,
+              "macro_f1": 0.3617,
+              "auc_roc": 0.5585
+            },
+            "2_tech_fund": {
+              "n": 2139,
+              "acc": 0.4572,
+              "bal_acc": 0.4228,
+              "macro_f1": 0.415,
+              "auc_roc": 0.6312
+            },
+            "3_tech_news_v2": {
+              "n": 2139,
+              "acc": 0.4885,
+              "bal_acc": 0.4338,
+              "macro_f1": 0.418,
+              "auc_roc": 0.5796
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 2139,
+              "acc": 0.4918,
+              "bal_acc": 0.4404,
+              "macro_f1": 0.4091,
+              "auc_roc": 0.5977
+            }
+          }
+        },
+        "2026-08": {
+          "stocks": 93,
+          "n": 1767,
+          "maj_acc": 0.3967,
+          "dir_acc": 0.3062,
+          "models": {
+            "1_tech_only": {
+              "n": 1767,
+              "acc": 0.4228,
+              "bal_acc": 0.3926,
+              "macro_f1": 0.3799,
+              "auc_roc": 0.5901
+            },
+            "2_tech_fund": {
+              "n": 1767,
+              "acc": 0.4499,
+              "bal_acc": 0.3785,
+              "macro_f1": 0.3786,
+              "auc_roc": 0.5683
+            },
+            "3_tech_news_v2": {
+              "n": 1767,
+              "acc": 0.4867,
+              "bal_acc": 0.3768,
+              "macro_f1": 0.3599,
+              "auc_roc": 0.5462
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 1767,
+              "acc": 0.5156,
+              "bal_acc": 0.3924,
+              "macro_f1": 0.3765,
+              "auc_roc": 0.5704
+            }
+          }
+        },
+        "2026-09": {
+          "stocks": 93,
+          "n": 1991,
+          "maj_acc": 0.4134,
+          "dir_acc": 0.3225,
+          "models": {
+            "1_tech_only": {
+              "n": 1991,
+              "acc": 0.4671,
+              "bal_acc": 0.4064,
+              "macro_f1": 0.3953,
+              "auc_roc": 0.5996
+            },
+            "2_tech_fund": {
+              "n": 1991,
+              "acc": 0.444,
+              "bal_acc": 0.4089,
+              "macro_f1": 0.3674,
+              "auc_roc": 0.5922
+            },
+            "3_tech_news_v2": {
+              "n": 1991,
+              "acc": 0.4802,
+              "bal_acc": 0.3989,
+              "macro_f1": 0.3939,
+              "auc_roc": 0.5823
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 1991,
+              "acc": 0.4445,
+              "bal_acc": 0.3561,
+              "macro_f1": 0.3131,
+              "auc_roc": 0.5618
+            }
+          }
+        },
+        "2026-10": {
+          "stocks": 94,
+          "n": 1036,
+          "maj_acc": 0.1438,
+          "dir_acc": 0.4903,
+          "models": {
+            "1_tech_only": {
+              "n": 1036,
+              "acc": 0.4653,
+              "bal_acc": 0.3739,
+              "macro_f1": 0.367,
+              "auc_roc": 0.594
+            },
+            "2_tech_fund": {
+              "n": 1036,
+              "acc": 0.5174,
+              "bal_acc": 0.4181,
+              "macro_f1": 0.4179,
+              "auc_roc": 0.6347
+            },
+            "3_tech_news_v2": {
+              "n": 1036,
+              "acc": 0.5232,
+              "bal_acc": 0.4829,
+              "macro_f1": 0.4705,
+              "auc_roc": 0.6452
+            },
+            "7_tech_fund_news_v2_sec": {
+              "n": 1036,
+              "acc": 0.6158,
+              "bal_acc": 0.5156,
+              "macro_f1": 0.5156,
+              "auc_roc": 0.7065
+            }
+          }
+        }
+      },
+      "post_oct01": {
+        "stocks": 94,
+        "n": 942,
+        "maj_acc": 0.155,
+        "dir_acc": 0.4894,
+        "models": {
+          "1_tech_only": {
+            "n": 942,
+            "acc": 0.4395,
+            "bal_acc": 0.3658,
+            "macro_f1": 0.3593,
+            "auc_roc": 0.5838
+          },
+          "2_tech_fund": {
+            "n": 942,
+            "acc": 0.4947,
+            "bal_acc": 0.4122,
+            "macro_f1": 0.4115,
+            "auc_roc": 0.6262
+          },
+          "3_tech_news_v2": {
+            "n": 942,
+            "acc": 0.5223,
+            "bal_acc": 0.4866,
+            "macro_f1": 0.4777,
+            "auc_roc": 0.652
+          },
+          "7_tech_fund_news_v2_sec": {
+            "n": 942,
+            "acc": 0.6062,
+            "bal_acc": 0.5201,
+            "macro_f1": 0.5184,
+            "auc_roc": 0.7136
+          }
+        }
+      },
+      "pooled_jan_oct": {
+        "1_tech_only": {
+          "n": 18079,
+          "acc": 0.4247,
+          "bal_acc": 0.4302,
+          "macro_f1": 0.424,
+          "auc_roc": 0.6136,
+          "n_months_ge_50pct": 0,
+          "mean_monthly_acc": 0.4263,
+          "std_monthly_acc": 0.0333,
+          "worst_month_acc": 0.3763
+        },
+        "2_tech_fund": {
+          "n": 18079,
+          "acc": 0.4233,
+          "bal_acc": 0.429,
+          "macro_f1": 0.4212,
+          "auc_roc": 0.6021,
+          "n_months_ge_50pct": 1,
+          "mean_monthly_acc": 0.4263,
+          "std_monthly_acc": 0.0454,
+          "worst_month_acc": 0.3599
+        },
+        "3_tech_news_v2": {
+          "n": 18079,
+          "acc": 0.4429,
+          "bal_acc": 0.4316,
+          "macro_f1": 0.4328,
+          "auc_roc": 0.6026,
+          "n_months_ge_50pct": 1,
+          "mean_monthly_acc": 0.4446,
+          "std_monthly_acc": 0.0652,
+          "worst_month_acc": 0.3398
+        },
+        "7_tech_fund_news_v2_sec": {
+          "n": 18079,
+          "acc": 0.4392,
+          "bal_acc": 0.4258,
+          "macro_f1": 0.4224,
+          "auc_roc": 0.6016,
+          "n_months_ge_50pct": 3,
+          "mean_monthly_acc": 0.4454,
+          "std_monthly_acc": 0.0993,
+          "worst_month_acc": 0.2747
+        }
+      }
+    }
+  }
+}
