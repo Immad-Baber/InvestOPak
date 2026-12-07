@@ -1,18 +1,336 @@
 <!DOCTYPE html>
-
 <html data-theme="light" lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>InvestOPak | Compare Stocks</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="css/style.css?v=20261207_uimode7" rel="stylesheet"/>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>InvestOPak | Compare PSX Stocks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="css/style.css?v=20261207_uimode8" rel="stylesheet"/>
+    <style>
+        .cmp-hero {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.15rem;
+        }
+        .cmp-hero h1 {
+            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin: 0 0 0.25rem;
+            letter-spacing: -0.02em;
+        }
+        .cmp-presets {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .cmp-preset-btn {
+            padding: 0.34rem 0.72rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+        .cmp-preset-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: var(--accent-light);
+        }
+
+        /* Picker Toolbar */
+        .cmp-toolbar {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-xs);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+        }
+        .cmp-inputs-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        .cmp-slot {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            min-width: 155px;
+        }
+        .cmp-slot label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+        }
+        .cmp-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            display: inline-block;
+        }
+        .cmp-slot input {
+            padding: 0.5rem 0.78rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        .cmp-slot input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+        .cmp-swap-btn {
+            height: 39px;
+            width: 39px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+        .cmp-swap-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: var(--accent-light);
+        }
+
+        /* Winner Summary Strip */
+        .cmp-winners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+        @media (max-width: 960px) {
+            .cmp-winners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 540px) {
+            .cmp-winners-grid { grid-template-columns: 1fr; }
+        }
+        .cmp-win-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            box-shadow: var(--shadow-xs);
+        }
+        .cmp-win-lbl {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+        .cmp-win-val {
+            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+        .cmp-win-sub {
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        /* 2-Col Visuals Row: Relative Return Chart + 4-Pillar Fundamental Bars */
+        .cmp-visuals-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        @media (max-width: 980px) {
+            .cmp-visuals-grid { grid-template-columns: 1fr; }
+        }
+        .cmp-chart-wrap {
+            position: relative;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.85rem 0.95rem 0.65rem;
+        }
+        .cmp-chart-tooltip {
+            display: none;
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.92);
+            color: #f8fafc;
+            padding: 0.45rem 0.72rem;
+            border-radius: 9px;
+            font-size: 0.73rem;
+            line-height: 1.45;
+            pointer-events: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        }
+        .cmp-legend {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+        }
+        .cmp-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            color: var(--text-primary);
+        }
+
+        /* Pillar Comparison Bars */
+        .cmp-pillar-row {
+            margin-bottom: 0.85rem;
+        }
+        .cmp-pillar-row:last-child { margin-bottom: 0; }
+        .cmp-pillar-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+        .cmp-pillar-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+        }
+        .cmp-pbar-line {
+            display: grid;
+            grid-template-columns: 54px 1fr 48px;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.71rem;
+        }
+        .cmp-pbar-track {
+            height: 8px;
+            border-radius: 999px;
+            background: var(--bg-tertiary);
+            overflow: hidden;
+        }
+        .cmp-pbar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.45s ease;
+        }
+
+        /* Comparison Matrix Table */
+        .cmp-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 640px;
+        }
+        .cmp-table th, .cmp-table td {
+            padding: 0.72rem 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.84rem;
+            vertical-align: middle;
+        }
+        .cmp-table thead th {
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            font-weight: 700;
+        }
+        .cmp-sec-row td {
+            background: var(--bg-primary);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-color);
+            padding: 0.55rem 1rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .cmp-cell-win {
+            background: rgba(27, 107, 82, 0.08);
+            font-weight: 700;
+        }
+        .cmp-win-tag {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 0.63rem;
+            font-weight: 800;
+            background: rgba(27, 107, 82, 0.16);
+            color: #15803d;
+            vertical-align: middle;
+        }
+        .cmp-col-head {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .cmp-col-head-top {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .cmp-col-links {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .cmp-col-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        .cmp-col-links a:hover { text-decoration: underline; }
+    </style>
 </head>
 <body class="dashboard-body">
-<aside class="sidebar">
-<div class="sidebar-header"><a class="logo" href="index.html">Invest<span>OPak</span></a></div>
-<ul class="sidebar-nav">
+    <aside class="sidebar">
+        <div class="sidebar-header"><a class="logo" href="index.html">Invest<span>OPak</span></a></div>
+        <ul class="sidebar-nav">
             <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
             <li><a href="forecasting-lab.html"><i class="fas fa-flask"></i> Forecasting Lab</a></li>
             <li><a href="market-overview.html"><i class="fas fa-globe"></i> Market Overview</a></li>
@@ -23,59 +341,680 @@
             <li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
             <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
         </ul>
-<div class="sidebar-footer"><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></div>
-</aside>
-<div class="main-wrapper">
-<header class="top-nav">
-<div class="top-nav-actions">
-<button id="theme-toggle"><i class="fas fa-moon"></i></button>
-<a class="nav-icon-btn" href="notifications.html"><i class="fas fa-bell"></i><span class="badge">2</span></a>
-<a class="user-profile" href="profile.html" style="text-decoration: none; color: inherit;"><div class="avatar">G</div><span>Guest</span></a>
-</div>
-</header>
-<main class="dashboard-content">
-<div class="welcome-header">
-<h1>Stock Comparison</h1>
-<p class="market-status">Side-by-side analysis of AI signals and <span class="has-tip">indicators<span class="tip-box">Mathematical calculations based on price/volume used to predict future trends.</span></span>.</p>
-</div>
-<div class="widget-card">
-<div class="widget-body" style="overflow-x: auto;">
-<table class="data-table" style="min-width: 600px;">
-<thead>
-<tr>
-<th style="width: 25%;">Metric</th>
-<th style="width: 37.5%; font-size: 1.2rem; color: var(--text-primary);">ENGRO</th>
-<th style="width: 37.5%; font-size: 1.2rem; color: var(--text-primary);">FFC</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>AI Signal (Confidence)</strong></td>
-<td><span class="badge bullish-badge">Buy (92%)</span></td>
-<td><span class="badge sideways-badge">Hold (65%)</span></td>
-</tr>
-<tr>
-<td><strong>HMM Regime</strong></td>
-<td class="bullish">Trending <span class="has-tip">Bullish<span class="tip-box">A market state where prices are expected to rise.</span></span></td>
-<td style="color: var(--text-secondary);">Sideways <span class="has-tip">Volatility<span class="tip-box">The rate at which the price of a stock increases or decreases.</span></span></td>
-</tr>
-<tr>
-<td><strong>Disconfirmation Log</strong></td>
-<td><i class="fas fa-check-circle" style="color: #10b981;"></i> Clean</td>
-<td><i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i> Minor Flag</td>
-</tr>
-<tr>
-<td><strong>P/E Ratio</strong></td>
-<td>6.8x</td>
-<td>5.2x</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</main>
-</div>
-<script src="js/main.js?v=20261207_uimode7"></script>
-    <script src="js/live-market.js?v=20261018_1"></script>
+        <div class="sidebar-footer"><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-nav"></header>
+
+        <main class="dashboard-content">
+            <!-- Hero Header + One-Click Matchups -->
+            <div class="cmp-hero">
+                <div>
+                    <h1><i class="fas fa-code-compare" style="color:var(--accent-color);margin-right:8px;"></i>PSX Stock Comparison</h1>
+                    <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">
+                        Compare up to 3 Pakistan Stock Exchange equities side by side — live normalized price returns, AI forecasts, risk, and point-in-time fundamentals.
+                    </p>
+                </div>
+                <div class="cmp-presets" aria-label="Quick PSX comparison presets">
+                    <span style="font-size:0.72rem;font-weight:700;color:var(--text-muted);margin-right:2px;">Quick Matchups:</span>
+                    <button type="button" class="cmp-preset-btn" data-preset="OGDC,MCB">OGDC vs MCB</button>
+                    <button type="button" class="cmp-preset-btn" data-preset="OGDC,PPL">OGDC vs PPL</button>
+                    <button type="button" class="cmp-preset-btn" data-preset="MCB,HBL,MEBL">MCB vs HBL vs MEBL</button>
+                    <button type="button" class="cmp-preset-btn" data-preset="LUCK,DGKC">LUCK vs DGKC</button>
+                    <button type="button" class="cmp-preset-btn" data-preset="FFC,ENGRO">FFC vs ENGRO</button>
+                </div>
+            </div>
+
+            <!-- Interactive Picker Toolbar -->
+            <form class="cmp-toolbar" id="cmp-form">
+                <datalist id="psx-tickers-datalist"></datalist>
+                <div class="cmp-inputs-row">
+                    <div class="cmp-slot">
+                        <label for="cmp-sym-0"><span class="cmp-dot" style="background:#1b6b52;"></span> Stock A</label>
+                        <input id="cmp-sym-0" list="psx-tickers-datalist" value="OGDC" placeholder="e.g. OGDC" autocomplete="off" required>
+                    </div>
+                    <button type="button" id="cmp-swap-btn" class="cmp-swap-btn" title="Swap Stock A and Stock B" aria-label="Swap stocks">
+                        <i class="fas fa-right-left"></i>
+                    </button>
+                    <div class="cmp-slot">
+                        <label for="cmp-sym-1"><span class="cmp-dot" style="background:#2563eb;"></span> Stock B</label>
+                        <input id="cmp-sym-1" list="psx-tickers-datalist" value="MCB" placeholder="e.g. MCB" autocomplete="off" required>
+                    </div>
+                    <div class="cmp-slot">
+                        <label for="cmp-sym-2"><span class="cmp-dot" style="background:#7c3aed;"></span> Stock C <span style="font-weight:500;text-transform:none;">(Optional)</span></label>
+                        <input id="cmp-sym-2" list="psx-tickers-datalist" value="" placeholder="Add 3rd (e.g. LUCK)" autocomplete="off">
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                    <button type="submit" id="cmp-run-btn" class="btn btn-primary" style="height:40px;padding:0 1.2rem;">
+                        <i class="fas fa-bolt"></i> Compare Now
+                    </button>
+                </div>
+            </form>
+
+            <!-- Status / Error Banner -->
+            <div id="cmp-status" style="display:none;margin-bottom:1rem;padding:0.75rem 1rem;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-secondary);font-size:0.84rem;color:var(--text-secondary);"></div>
+
+            <!-- Winner Summary Strip -->
+            <section class="cmp-winners-grid" id="cmp-winners-strip">
+                <div class="cmp-win-card">
+                    <div class="cmp-win-lbl">Best 6-Month Return</div>
+                    <div class="cmp-win-val" id="win-ret">--</div>
+                    <div class="cmp-win-sub" id="win-ret-sub">Comparing normalized price gain</div>
+                </div>
+                <div class="cmp-win-card">
+                    <div class="cmp-win-lbl">Strongest Fundamentals</div>
+                    <div class="cmp-win-val" id="win-fund">--</div>
+                    <div class="cmp-win-sub" id="win-fund-sub">Point-in-time 0–100 health score</div>
+                </div>
+                <div class="cmp-win-card">
+                    <div class="cmp-win-lbl">Strongest Technicals</div>
+                    <div class="cmp-win-val" id="win-tech">--</div>
+                    <div class="cmp-win-sub" id="win-tech-sub">Momentum &amp; trend score</div>
+                </div>
+                <div class="cmp-win-card">
+                    <div class="cmp-win-lbl">Lower Risk Profile</div>
+                    <div class="cmp-win-val" id="win-risk">--</div>
+                    <div class="cmp-win-sub" id="win-risk-sub">Volatility, drawdown &amp; liquidity</div>
+                </div>
+            </section>
+
+            <!-- 2-Col Visuals: Normalized Return Chart + 4-Pillar Fundamental Bars -->
+            <section class="cmp-visuals-grid">
+                <div class="widget-card" style="margin-bottom:0;">
+                    <div class="widget-header">
+                        <div>
+                            <h3 style="margin:0;"><i class="fas fa-chart-line" style="color:var(--accent-color);margin-right:6px;"></i>Relative Price Performance (%)</h3>
+                            <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">Rebased to 0% at start of window for apples-to-apples comparison</div>
+                        </div>
+                        <div class="tab-group" id="cmp-range-btns">
+                            <button type="button" class="tab-btn filter-btn" data-days="22">1M</button>
+                            <button type="button" class="tab-btn filter-btn" data-days="65">3M</button>
+                            <button type="button" class="tab-btn filter-btn active" data-days="130">6M</button>
+                            <button type="button" class="tab-btn filter-btn" data-days="252">1Y</button>
+                        </div>
+                    </div>
+                    <div class="widget-body" style="padding:1rem 1.15rem;">
+                        <div class="cmp-legend" id="cmp-chart-legend"></div>
+                        <div class="cmp-chart-wrap">
+                            <div class="cmp-chart-tooltip" id="cmp-chart-tooltip"></div>
+                            <svg id="cmp-chart-svg" viewBox="0 0 640 230" width="100%" height="230" preserveAspectRatio="none" style="display:block;overflow:visible;cursor:crosshair;"></svg>
+                            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-muted);margin-top:0.45rem;">
+                                <span id="cmp-chart-start">--</span>
+                                <span id="cmp-chart-mid">Hover chart to inspect dates</span>
+                                <span id="cmp-chart-end">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget-card" style="margin-bottom:0;">
+                    <div class="widget-header">
+                        <div>
+                            <h3 style="margin:0;"><i class="fas fa-layer-group" style="color:var(--accent-color);margin-right:6px;"></i>Fundamental 4-Pillar Breakdown</h3>
+                            <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">Bank-aware Solvency &amp; PIT financial health scores</div>
+                        </div>
+                    </div>
+                    <div class="widget-body" style="padding:1.05rem 1.2rem;" id="cmp-pillars-body">
+                        <div style="color:var(--text-muted);font-size:0.84rem;padding:1.5rem 0;text-align:center;">
+                            <i class="fas fa-circle-notch fa-spin" style="margin-right:6px;"></i> Loading pillar breakdown...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Side-by-Side Comparison Matrix -->
+            <section class="widget-card" style="margin-bottom:1.5rem;">
+                <div class="widget-header">
+                    <h3 style="margin:0;"><i class="fas fa-table-columns" style="color:var(--accent-color);margin-right:6px;"></i>Side-by-Side Metric Matrix</h3>
+                    <span style="font-size:0.74rem;color:var(--text-muted);">Green highlight marks the stronger metric in each row</span>
+                </div>
+                <div class="widget-body" style="padding:0;overflow-x:auto;">
+                    <table class="cmp-table" id="cmp-matrix-table">
+                        <thead id="cmp-matrix-head"></thead>
+                        <tbody id="cmp-matrix-body">
+                            <tr><td colspan="4" style="text-align:center;padding:2.5rem;color:var(--text-muted);"><i class="fas fa-circle-notch fa-spin" style="margin-right:6px;"></i> Fetching live PSX comparison data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js?v=20261207_uimode8"></script>
+    <script>
+        (function initComparePage() {
+            const API_BASE = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+            const COLORS = ['#1b6b52', '#2563eb', '#7c3aed'];
+
+            let currentData = [];
+            let activeDays = 130;
+            let runToken = 0;
+
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const fmtNum = (v, d = 2) => (v !== null && v !== undefined && Number.isFinite(Number(v))) ? Number(v).toFixed(d) : '—';
+            const fmtPct = (v, d = 1, plus = true) => {
+                if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
+                const n = Number(v);
+                return `${plus && n > 0 ? '+' : ''}${n.toFixed(d)}%`;
+            };
+
+            async function loadTickerList() {
+                try {
+                    const res = await fetch(`${API_BASE}/api/stocks`);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const tickers = Array.isArray(data.tickers) ? data.tickers : [];
+                    const dl = document.getElementById('psx-tickers-datalist');
+                    if (dl) {
+                        dl.innerHTML = tickers.map(t => `<option value="${esc(t)}"></option>`).join('');
+                    }
+                } catch (_) {}
+            }
+
+            function computePeriodReturn(candles, sessions) {
+                if (!Array.isArray(candles) || candles.length < 2) return null;
+                const last = Number(candles[candles.length - 1].close);
+                const startIdx = Math.max(0, candles.length - 1 - sessions);
+                const first = Number(candles[startIdx].close);
+                if (!Number.isFinite(last) || !Number.isFinite(first) || first <= 0) return null;
+                return ((last - first) / first) * 100.0;
+            }
+
+            async function fetchCoreStock(ticker, color) {
+                const sym = ticker.trim().toUpperCase();
+                const safeJson = async (url) => {
+                    try {
+                        const r = await fetch(url);
+                        return r.ok ? await r.json() : null;
+                    } catch (_) {
+                        return null;
+                    }
+                };
+
+                const [candlesRaw, multiFactor] = await Promise.all([
+                    safeJson(`${API_BASE}/api/stocks/${encodeURIComponent(sym)}/candles?limit=270`),
+                    safeJson(`${API_BASE}/api/stocks/${encodeURIComponent(sym)}/multi-factor-score`)
+                ]);
+
+                const candles = (Array.isArray(candlesRaw) ? candlesRaw : (candlesRaw?.candles || []))
+                    .map(c => ({ time: String(c.time || c.date || '').slice(0, 10), close: Number(c.close), volume: Number(c.volume || 0) }))
+                    .filter(c => c.time && Number.isFinite(c.close) && c.close > 0)
+                    .sort((a, b) => (a.time > b.time ? 1 : -1));
+
+                if (!candles.length && !multiFactor) {
+                    return { symbol: sym, color, error: `Ticker "${sym}" not found in PSX dataset.` };
+                }
+
+                const lastC = candles.length ? candles[candles.length - 1] : null;
+                const prevC = candles.length > 1 ? candles[candles.length - 2] : lastC;
+                const latestClose = multiFactor?.latest_close ?? lastC?.close ?? null;
+                const dailyChgPct = (lastC && prevC && prevC.close > 0)
+                    ? ((lastC.close - prevC.close) / prevC.close) * 100.0
+                    : null;
+
+                const fund = multiFactor?.fundamental || {};
+                const tech = multiFactor?.technical || {};
+                const sector = fund.sector || 'PSX Equities';
+
+                return {
+                    symbol: sym,
+                    color,
+                    companyName: sym,
+                    sector,
+                    latestClose,
+                    dailyChgPct,
+                    candles,
+                    ret1m: computePeriodReturn(candles, 21),
+                    ret3m: computePeriodReturn(candles, 63),
+                    ret6m: computePeriodReturn(candles, 126),
+                    ret1y: computePeriodReturn(candles, 252),
+                    techScore: tech.total_score ?? null,
+                    techRating: tech.rating || '—',
+                    fundScore: fund.total_score ?? null,
+                    fundRating: fund.rating || 'Unrated (Missing PIT Data)',
+                    fundOrigin: fund.data_origin || 'missing',
+                    fundPeriod: fund.latest_period_end || null,
+                    fundSub: fund.subscores || {},
+                    ratios: fund.key_ratios || {},
+                    action: 'Loading...',
+                    conviction: '',
+                    fc5: null,
+                    fc10: null,
+                    riskClass: 'Loading...',
+                    riskScore: null,
+                    vol60d: null,
+                    maxDd: null,
+                    sharpe: null,
+                    conflictsCount: null,
+                    hmmRegime: '—'
+                };
+            }
+
+            async function enrichWithLabAnalysis(stockObj) {
+                try {
+                    const r = await fetch(`${API_BASE}/api/v2/forecasting-lab/analysis?ticker=${encodeURIComponent(stockObj.symbol)}`);
+                    if (!r.ok) {
+                        stockObj.action = 'N/A';
+                        stockObj.riskClass = 'N/A';
+                        return;
+                    }
+                    const lab = await r.json();
+                    const rec = lab?.recommendation || {};
+                    const risk = lab?.risk_assessment || {};
+                    const fc = lab?.forecasts || {};
+                    const conflicts = (lab?.unified_conflicts?.conflicts) || [];
+                    if (lab?.market_snapshot?.company_name) stockObj.companyName = lab.market_snapshot.company_name;
+                    if (lab?.market_snapshot?.sector && stockObj.sector === 'PSX Equities') stockObj.sector = lab.market_snapshot.sector;
+                    stockObj.action = rec.action || '—';
+                    stockObj.conviction = rec.conviction || '';
+                    stockObj.fc5 = fc['5d'] || null;
+                    stockObj.fc10 = fc['10d'] || null;
+                    stockObj.riskClass = risk.risk_classification || '—';
+                    stockObj.riskScore = risk.heuristic_risk_score ?? risk.risk_score ?? null;
+                    stockObj.vol60d = risk.metrics?.annualized_volatility_60d_pct ?? null;
+                    stockObj.maxDd = risk.metrics?.max_drawdown_252d_pct ?? null;
+                    stockObj.sharpe = risk.metrics?.sharpe_ratio_252d ?? null;
+                    stockObj.conflictsCount = conflicts.length;
+                    stockObj.hmmRegime = lab?.explainability?.hmm_regime?.regime_label || '—';
+                } catch (_) {
+                    stockObj.action = 'N/A';
+                    stockObj.riskClass = 'N/A';
+                }
+            }
+
+            function pickBestIndex(stocks, getter, higherIsBetter = true) {
+                let bestIdx = -1;
+                let bestVal = null;
+                stocks.forEach((s, i) => {
+                    const v = getter(s);
+                    if (v === null || v === undefined || !Number.isFinite(Number(v))) return;
+                    const n = Number(v);
+                    if (bestVal === null || (higherIsBetter ? n > bestVal : n < bestVal)) {
+                        bestVal = n;
+                        bestIdx = i;
+                    }
+                });
+                return bestIdx;
+            }
+
+            function renderWinners(stocks) {
+                const setWin = (valId, subId, idx, textVal, subTxt) => {
+                    const vEl = document.getElementById(valId);
+                    const sEl = document.getElementById(subId);
+                    if (idx < 0 || !stocks[idx]) {
+                        vEl.innerHTML = '—';
+                        sEl.textContent = 'Unavailable for selected stocks';
+                        return;
+                    }
+                    const st = stocks[idx];
+                    vEl.innerHTML = `<span><span class="cmp-dot" style="background:${st.color};margin-right:6px;"></span>${esc(st.symbol)}</span><span style="font-size:0.92rem;color:${st.color};">${esc(textVal)}</span>`;
+                    sEl.textContent = subTxt;
+                };
+
+                const iRet = pickBestIndex(stocks, s => s.ret6m, true);
+                setWin('win-ret', 'win-ret-sub', iRet, iRet >= 0 ? fmtPct(stocks[iRet].ret6m) : '—', 'Highest 6-month cumulative price gain');
+
+                const iFund = pickBestIndex(stocks, s => s.fundScore, true);
+                setWin('win-fund', 'win-fund-sub', iFund, iFund >= 0 ? `${fmtNum(stocks[iFund].fundScore, 1)}/100` : '—', iFund >= 0 ? stocks[iFund].fundRating : '');
+
+                const iTech = pickBestIndex(stocks, s => s.techScore, true);
+                setWin('win-tech', 'win-tech-sub', iTech, iTech >= 0 ? `${fmtNum(stocks[iTech].techScore, 1)}/100` : '—', iTech >= 0 ? stocks[iTech].techRating : '');
+
+                const iRisk = pickBestIndex(stocks, s => s.riskScore, false);
+                setWin('win-risk', 'win-risk-sub', iRisk, iRisk >= 0 ? `${Math.round(stocks[iRisk].riskScore)}/100` : '—', iRisk >= 0 ? `Classification: ${stocks[iRisk].riskClass}` : '');
+            }
+
+            function renderRelativeChart(stocks, days) {
+                const svg = document.getElementById('cmp-chart-svg');
+                const legend = document.getElementById('cmp-chart-legend');
+                const tooltip = document.getElementById('cmp-chart-tooltip');
+                const startEl = document.getElementById('cmp-chart-start');
+                const endEl = document.getElementById('cmp-chart-end');
+
+                const series = stocks.map(s => {
+                    const slice = (s.candles || []).slice(-days);
+                    if (slice.length < 2) return { stock: s, pts: [], byDate: {} };
+                    const base = slice[0].close;
+                    const pts = slice.map(c => ({ date: c.time, close: c.close, pct: ((c.close - base) / base) * 100.0 }));
+                    const byDate = {};
+                    pts.forEach(p => { byDate[p.date] = p; });
+                    return { stock: s, pts, byDate };
+                }).filter(x => x.pts.length >= 2);
+
+                if (!series.length) {
+                    svg.innerHTML = '<text x="320" y="115" text-anchor="middle" fill="var(--text-muted)" font-size="13">Not enough price history to plot comparison chart.</text>';
+                    legend.innerHTML = '';
+                    return;
+                }
+
+                // Common sorted union of dates across active series
+                const dateSet = new Set();
+                series.forEach(sr => sr.pts.forEach(p => dateSet.add(p.date)));
+                const allDates = Array.from(dateSet).sort();
+
+                let minPct = 0, maxPct = 0;
+                series.forEach(sr => sr.pts.forEach(p => {
+                    if (p.pct < minPct) minPct = p.pct;
+                    if (p.pct > maxPct) maxPct = p.pct;
+                }));
+                const padPct = Math.max(2, (maxPct - minPct) * 0.12);
+                minPct -= padPct;
+                maxPct += padPct;
+                const span = Math.max(maxPct - minPct, 1);
+
+                const W = 640, H = 230, padL = 44, padR = 14, padT = 14, padB = 14;
+                const plotW = W - padL - padR;
+                const plotH = H - padT - padB;
+                const xForIdx = (i) => padL + (i / Math.max(1, allDates.length - 1)) * plotW;
+                const yForPct = (pct) => padT + (1 - (pct - minPct) / span) * plotH;
+
+                const yZero = yForPct(0);
+                let gridHtml = '';
+                [maxPct - padPct * 0.5, 0, minPct + padPct * 0.5].forEach(val => {
+                    const y = yForPct(val);
+                    const isZero = Math.abs(val) < 0.01;
+                    gridHtml += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? 'var(--border-strong)' : 'var(--border-subtle)'}" stroke-width="${isZero ? '1.2' : '1'}" ${isZero ? 'stroke-dasharray="4 4"' : ''}/>`;
+                    gridHtml += `<text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" font-size="10" font-weight="600">${val > 0 ? '+' : ''}${val.toFixed(0)}%</text>`;
+                });
+
+                let pathsHtml = '';
+                series.forEach(sr => {
+                    let d = '';
+                    let lastPt = null;
+                    allDates.forEach((dt, idx) => {
+                        const p = sr.byDate[dt];
+                        if (!p) return;
+                        const x = xForIdx(idx);
+                        const y = yForPct(p.pct);
+                        d += `${d ? ' L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
+                        lastPt = { x, y, pct: p.pct };
+                    });
+                    pathsHtml += `<path d="${d}" fill="none" stroke="${sr.stock.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+                    if (lastPt) {
+                        pathsHtml += `<circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="4.2" fill="${sr.stock.color}" stroke="var(--bg-secondary)" stroke-width="1.8"/>`;
+                    }
+                });
+
+                svg.innerHTML = `${gridHtml}${pathsHtml}<line id="cmp-hover-line" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" style="display:none;"/>`;
+
+                legend.innerHTML = series.map(sr => {
+                    const last = sr.pts[sr.pts.length - 1];
+                    const clr = last.pct >= 0 ? '#15803d' : '#dc2626';
+                    return `<span class="cmp-legend-item"><span class="cmp-dot" style="background:${sr.stock.color};"></span>${esc(sr.stock.symbol)} <span style="color:${clr};">${fmtPct(last.pct)}</span></span>`;
+                }).join('');
+
+                startEl.textContent = allDates[0] || '--';
+                endEl.textContent = allDates[allDates.length - 1] || '--';
+
+                // Interactive crosshair tooltip
+                const hoverLine = svg.querySelector('#cmp-hover-line');
+                svg.onmousemove = (ev) => {
+                    const rect = svg.getBoundingClientRect();
+                    const relX = ((ev.clientX - rect.left) / rect.width) * W;
+                    const frac = Math.max(0, Math.min(1, (relX - padL) / plotW));
+                    const idx = Math.round(frac * (allDates.length - 1));
+                    const dt = allDates[idx];
+                    if (!dt) return;
+                    const x = xForIdx(idx);
+                    if (hoverLine) {
+                        hoverLine.setAttribute('x1', x.toFixed(1));
+                        hoverLine.setAttribute('x2', x.toFixed(1));
+                        hoverLine.style.display = 'block';
+                    }
+                    const lines = [`<div style="font-weight:800;margin-bottom:2px;">${dt}</div>`];
+                    series.forEach(sr => {
+                        const p = sr.byDate[dt];
+                        if (p) {
+                            lines.push(`<div><span style="display:inline-block;width:7px;height:7px;border-radius:99px;background:${sr.stock.color};margin-right:5px;"></span><strong>${esc(sr.stock.symbol)}</strong>: ${fmtPct(p.pct)} (Rs ${p.close.toFixed(2)})</div>`);
+                        }
+                    });
+                    tooltip.innerHTML = lines.join('');
+                    tooltip.style.display = 'block';
+                };
+                svg.onmouseleave = () => {
+                    tooltip.style.display = 'none';
+                    if (hoverLine) hoverLine.style.display = 'none';
+                };
+            }
+
+            function renderPillars(stocks) {
+                const body = document.getElementById('cmp-pillars-body');
+                const pillars = [
+                    { key: 'profitability', label: 'Profitability', max: 30 },
+                    { key: 'valuation', label: 'Valuation', max: 25 },
+                    { key: 'solvency', label: 'Solvency (Bank-Aware)', max: 25 },
+                    { key: 'growth', label: 'Growth (YoY)', max: 20 }
+                ];
+                body.innerHTML = pillars.map(p => {
+                    const rows = stocks.map(s => {
+                        const hasFund = s.fundScore !== null && s.fundOrigin !== 'missing';
+                        const val = hasFund ? Number(s.fundSub[p.key] ?? 0) : null;
+                        const w = val !== null ? Math.max(2, Math.min(100, (val / p.max) * 100)) : 0;
+                        return `
+                            <div class="cmp-pbar-line">
+                                <span style="font-weight:800;color:${s.color};">${esc(s.symbol)}</span>
+                                <div class="cmp-pbar-track"><div class="cmp-pbar-fill" style="width:${w}%;background:${s.color};"></div></div>
+                                <span style="text-align:right;font-weight:700;color:var(--text-primary);">${val !== null ? `${val.toFixed(1)}/${p.max}` : 'N/A'}</span>
+                            </div>
+                        `;
+                    }).join('');
+                    return `
+                        <div class="cmp-pillar-row">
+                            <div class="cmp-pillar-head"><span>${p.label}</span><span style="font-size:0.68rem;color:var(--text-muted);">Max ${p.max} pts</span></div>
+                            <div class="cmp-pillar-bars">${rows}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function badgeForAction(act) {
+                const a = String(act || '—').toUpperCase();
+                if (a.includes('BUY') || a.includes('FAVORABLE')) return `<span class="badge bullish-badge">${esc(a)}</span>`;
+                if (a.includes('AVOID') || a.includes('SELL')) return `<span class="badge bearish-badge">${esc(a)}</span>`;
+                if (a === '—') return '<span style="color:var(--text-muted);">—</span>';
+                return `<span class="badge neutral-badge">${esc(a)}</span>`;
+            }
+
+            function badgeForSignal(fc) {
+                if (!fc || !fc.predicted_class) return '<span style="color:var(--text-muted);">N/A</span>';
+                const c = String(fc.predicted_class);
+                const cls = c.toLowerCase().includes('bull') ? 'bullish-badge' : (c.toLowerCase().includes('bear') ? 'bearish-badge' : 'neutral-badge');
+                const conf = Number.isFinite(Number(fc.confidence_pct)) ? ` (${Number(fc.confidence_pct).toFixed(0)}%)` : '';
+                return `<span class="badge ${cls}">${esc(c)}${conf}</span>`;
+            }
+
+            function renderMatrix(stocks) {
+                const thead = document.getElementById('cmp-matrix-head');
+                const tbody = document.getElementById('cmp-matrix-body');
+                const colW = `${Math.floor(74 / stocks.length)}%`;
+
+                thead.innerHTML = `
+                    <tr>
+                        <th style="width:26%;">Metric</th>
+                        ${stocks.map(s => `
+                            <th style="width:${colW};">
+                                <div class="cmp-col-head">
+                                    <div class="cmp-col-head-top">
+                                        <span class="cmp-dot" style="background:${s.color};"></span>
+                                        <span>${esc(s.symbol)}</span>
+                                    </div>
+                                    <div style="font-size:0.72rem;font-weight:500;color:var(--text-secondary);">${esc(s.companyName)}</div>
+                                    <div class="cmp-col-links">
+                                        <a href="stock-details.html?ticker=${encodeURIComponent(s.symbol)}">Details &rarr;</a>
+                                        <a href="forecasting-lab.html?ticker=${encodeURIComponent(s.symbol)}">Forecast &rarr;</a>
+                                    </div>
+                                </div>
+                            </th>
+                        `).join('')}
+                    </tr>
+                `;
+
+                const rows = [];
+                const addSec = (title) => rows.push(`<tr class="cmp-sec-row"><td colspan="${stocks.length + 1}">${title}</td></tr>`);
+                const addRow = (label, renderFn, winGetter = null, higherIsBetter = true) => {
+                    const winIdx = winGetter ? pickBestIndex(stocks, winGetter, higherIsBetter) : -1;
+                    const cells = stocks.map((s, idx) => {
+                        const isWin = winIdx === idx && stocks.length > 1;
+                        return `<td class="${isWin ? 'cmp-cell-win' : ''}">${renderFn(s)}${isWin ? '<span class="cmp-win-tag">Best</span>' : ''}</td>`;
+                    }).join('');
+                    rows.push(`<tr><td><strong>${label}</strong></td>${cells}</tr>`);
+                };
+
+                addSec('1. Market Snapshot & Historical Returns');
+                addRow('PSX Sector', s => esc(s.sector));
+                addRow('Latest Close Price', s => s.latestClose ? `<strong>Rs ${Number(s.latestClose).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>` : '—');
+                addRow('Latest Daily Move', s => `<span style="color:${(s.dailyChgPct ?? 0) >= 0 ? 'var(--bullish)' : 'var(--bearish)'};font-weight:700;">${fmtPct(s.dailyChgPct, 2)}</span>`, s => s.dailyChgPct, true);
+                addRow('1-Month Return', s => `<span style="color:${(s.ret1m ?? 0) >= 0 ? 'var(--bullish)' : 'var(--bearish)'};">${fmtPct(s.ret1m)}</span>`, s => s.ret1m, true);
+                addRow('3-Month Return', s => `<span style="color:${(s.ret3m ?? 0) >= 0 ? 'var(--bullish)' : 'var(--bearish)'};">${fmtPct(s.ret3m)}</span>`, s => s.ret3m, true);
+                addRow('6-Month Return', s => `<span style="color:${(s.ret6m ?? 0) >= 0 ? 'var(--bullish)' : 'var(--bearish)'};font-weight:700;">${fmtPct(s.ret6m)}</span>`, s => s.ret6m, true);
+                addRow('1-Year Return', s => `<span style="color:${(s.ret1y ?? 0) >= 0 ? 'var(--bullish)' : 'var(--bearish)'};">${fmtPct(s.ret1y)}</span>`, s => s.ret1y, true);
+
+                addSec('2. AI Forecasting, Technicals & Risk');
+                addRow('Deterministic Verdict', s => badgeForAction(s.action) + (s.conviction ? ` <small style="color:var(--text-muted);">(${esc(s.conviction)})</small>` : ''));
+                addRow('5-Day Technical Forecast', s => badgeForSignal(s.fc5));
+                addRow('10-Day Technical Forecast', s => badgeForSignal(s.fc10));
+                addRow('Technical Score (0–100)', s => s.techScore !== null ? `<strong>${fmtNum(s.techScore, 1)}</strong> / 100 <small style="color:var(--text-muted);">(${esc(s.techRating)})</small>` : '—', s => s.techScore, true);
+                addRow('Risk Rating & Score', s => s.riskScore !== null ? `<strong>${esc(s.riskClass)}</strong> (${Math.round(s.riskScore)}/100)` : esc(s.riskClass), s => s.riskScore, false);
+                addRow('Annualized Volatility (60D)', s => s.vol60d !== null ? `${fmtNum(s.vol60d, 1)}%` : '—', s => s.vol60d, false);
+                addRow('Max Drawdown (252D)', s => s.maxDd !== null ? `${fmtNum(s.maxDd, 1)}%` : '—', s => s.maxDd, true);
+                addRow('Active Signal Conflicts', s => s.conflictsCount === null
+                    ? '<span style="color:var(--text-muted);">Loading...</span>'
+                    : (s.conflictsCount === 0
+                        ? '<span style="color:#15803d;font-weight:700;"><i class="fas fa-circle-check"></i> Clean (0)</span>'
+                        : `<span style="color:#b45309;font-weight:700;"><i class="fas fa-triangle-exclamation"></i> ${s.conflictsCount} Flag(s)</span>`), s => s.conflictsCount, false);
+
+                addSec('3. Point-in-Time Fundamentals (Zero Lookahead)');
+                addRow('Fundamental Health Score', s => s.fundScore !== null ? `<strong>${fmtNum(s.fundScore, 1)}</strong> / 100 <small style="color:var(--text-muted);">(${esc(s.fundRating)})</small>` : '<span style="color:var(--text-muted);">No verified PIT filings</span>', s => s.fundScore, true);
+                addRow('Valuation — P/E Ratio', s => s.ratios.pe_ratio ? `${fmtNum(s.ratios.pe_ratio, 2)}x` : '—', s => (s.ratios.pe_ratio > 0 ? s.ratios.pe_ratio : null), false);
+                addRow('Valuation — P/B Ratio', s => s.ratios.pb_ratio ? `${fmtNum(s.ratios.pb_ratio, 2)}x` : '—', s => (s.ratios.pb_ratio > 0 ? s.ratios.pb_ratio : null), false);
+                addRow('Return on Equity (ROE)', s => s.ratios.roe_pct !== undefined ? fmtPct(s.ratios.roe_pct, 1, false) : '—', s => s.ratios.roe_pct, true);
+                addRow('Return on Assets (ROA)', s => s.ratios.roa_pct !== undefined ? fmtPct(s.ratios.roa_pct, 1, false) : '—', s => s.ratios.roa_pct, true);
+                addRow('Net Profit Margin', s => s.ratios.net_margin_pct !== undefined ? fmtPct(s.ratios.net_margin_pct, 1, false) : '—', s => s.ratios.net_margin_pct, true);
+                addRow('Solvency (D/E or Bank Equity/Assets)', s => {
+                    const isBank = /bank|financial/i.test(s.sector || '');
+                    if (isBank && s.ratios.equity_ratio_pct !== undefined) {
+                        return `<strong>${fmtNum(s.ratios.equity_ratio_pct, 1)}%</strong> <small style="color:var(--text-muted);">(Bank Equity/Assets)</small>`;
+                    }
+                    if (s.ratios.debt_to_equity !== undefined && s.ratios.debt_to_equity < 999) {
+                        return `${fmtNum(s.ratios.debt_to_equity, 2)}x <small style="color:var(--text-muted);">(Debt/Equity)</small>`;
+                    }
+                    return '—';
+                });
+                addRow('YoY Revenue Growth', s => s.ratios.yoy_revenue_growth_pct !== undefined ? fmtPct(s.ratios.yoy_revenue_growth_pct, 1) : '—', s => s.ratios.yoy_revenue_growth_pct, true);
+                addRow('YoY Net Income Growth', s => s.ratios.yoy_net_income_growth_pct !== undefined ? fmtPct(s.ratios.yoy_net_income_growth_pct, 1) : '—', s => s.ratios.yoy_net_income_growth_pct, true);
+                addRow('Latest PIT Filing & Origin', s => s.fundOrigin !== 'missing'
+                    ? `${esc(s.fundPeriod || 'Verified')} <span class="badge badge-neutral" style="font-size:0.65rem;margin-left:4px;">${esc(s.fundOrigin)}</span>`
+                    : '<span style="color:var(--text-muted);">Uncovered (No synthetic fallback)</span>');
+
+                tbody.innerHTML = rows.join('');
+            }
+
+            async function runComparison() {
+                const statusEl = document.getElementById('cmp-status');
+                const btn = document.getElementById('cmp-run-btn');
+                const rawSyms = [
+                    document.getElementById('cmp-sym-0').value,
+                    document.getElementById('cmp-sym-1').value,
+                    document.getElementById('cmp-sym-2').value
+                ].map(s => String(s || '').trim().toUpperCase()).filter(Boolean);
+
+                const uniqueSyms = Array.from(new Set(rawSyms)).slice(0, 3);
+                if (uniqueSyms.length < 2) {
+                    statusEl.style.display = 'block';
+                    statusEl.innerHTML = '<i class="fas fa-circle-info" style="color:var(--accent-color);margin-right:6px;"></i> Please enter at least <strong>2 different PSX tickers</strong> (for example: OGDC and MCB).';
+                    return;
+                }
+
+                // Sync URL params
+                try {
+                    const url = new URL(location.href);
+                    url.searchParams.set('a', uniqueSyms[0]);
+                    url.searchParams.set('b', uniqueSyms[1]);
+                    if (uniqueSyms[2]) url.searchParams.set('c', uniqueSyms[2]);
+                    else url.searchParams.delete('c');
+                    history.replaceState(null, '', url);
+                } catch (_) {}
+
+                const myToken = ++runToken;
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Comparing...';
+                statusEl.style.display = 'none';
+
+                try {
+                    // Phase 1 (Fast ~300ms): Prices, Technicals & PIT Fundamentals
+                    const results = await Promise.all(uniqueSyms.map((sym, i) => fetchCoreStock(sym, COLORS[i])));
+                    if (myToken !== runToken) return;
+                    const errors = results.filter(r => r.error);
+                    const valid = results.filter(r => !r.error);
+
+                    if (errors.length) {
+                        statusEl.style.display = 'block';
+                        statusEl.innerHTML = `<i class="fas fa-triangle-exclamation" style="color:#d97706;margin-right:6px;"></i> ${errors.map(e => esc(e.error)).join(' ')}`;
+                    }
+                    if (!valid.length) return;
+
+                    currentData = valid;
+                    renderWinners(valid);
+                    renderRelativeChart(valid, activeDays);
+                    renderPillars(valid);
+                    renderMatrix(valid);
+
+                    // Phase 2 (Progressive): Enrich with AI 5D/10D Forecasts, Verdict, Risk & Conflicts
+                    Promise.all(valid.map(st => enrichWithLabAnalysis(st))).then(() => {
+                        if (myToken !== runToken) return;
+                        renderWinners(valid);
+                        renderMatrix(valid);
+                    });
+                } catch (err) {
+                    statusEl.style.display = 'block';
+                    statusEl.innerHTML = `<i class="fas fa-triangle-exclamation" style="color:#dc2626;margin-right:6px;"></i> Comparison failed: ${esc(err.message)}`;
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-bolt"></i> Compare Now';
+                }
+            }
+
+            // Wire events
+            document.getElementById('cmp-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                runComparison();
+            });
+            document.getElementById('cmp-swap-btn').addEventListener('click', () => {
+                const a = document.getElementById('cmp-sym-0');
+                const b = document.getElementById('cmp-sym-1');
+                const tmp = a.value;
+                a.value = b.value;
+                b.value = tmp;
+                runComparison();
+            });
+            document.querySelectorAll('.cmp-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const parts = (btn.getAttribute('data-preset') || '').split(',');
+                    document.getElementById('cmp-sym-0').value = parts[0] || '';
+                    document.getElementById('cmp-sym-1').value = parts[1] || '';
+                    document.getElementById('cmp-sym-2').value = parts[2] || '';
+                    runComparison();
+                });
+            });
+            document.querySelectorAll('#cmp-range-btns .filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeDays = Number(btn.getAttribute('data-days')) || 130;
+                    document.querySelectorAll('#cmp-range-btns .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+                    if (currentData.length) renderRelativeChart(currentData, activeDays);
+                });
+            });
+
+            // Initialize from URL query params if present
+            const params = new URLSearchParams(location.search);
+            if (params.get('a')) document.getElementById('cmp-sym-0').value = params.get('a').toUpperCase();
+            if (params.get('b')) document.getElementById('cmp-sym-1').value = params.get('b').toUpperCase();
+            if (params.get('c')) document.getElementById('cmp-sym-2').value = params.get('c').toUpperCase();
+
+            loadTickerList();
+            runComparison();
+        })();
+    </script>
 </body>
 </html>

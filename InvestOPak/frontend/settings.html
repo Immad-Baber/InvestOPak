@@ -6,7 +6,7 @@
     <title>InvestOPak | Platform Settings</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261207_uimode7">
+    <link rel="stylesheet" href="css/style.css?v=20261207_uimode8">
     <style>
         .settings-nav {
             list-style: none;
@@ -157,29 +157,37 @@
                             </div>
 
                             <div class="form-group">
-                                <label>Default Benchmark Market</label>
-                                <select>
-                                    <option selected>Pakistan Stock Exchange (PSX KSE-100)</option>
-                                    <option>PSX KSE-30 (Liquid Index)</option>
-                                    <option>PSX All Share</option>
+                                <label for="settings-benchmark-select">Default Benchmark Market</label>
+                                <select id="settings-benchmark-select">
+                                    <option value="KSE100" selected>Pakistan Stock Exchange (PSX KSE-100)</option>
+                                    <option value="KSE30">PSX KSE-30 (Liquid Index)</option>
+                                    <option value="ALLSHR">PSX All Share</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>Base Reporting Currency</label>
-                                <select>
-                                    <option selected>PKR - Pakistani Rupee (Rs)</option>
-                                    <option>USD - US Dollar ($)</option>
+                                <label for="settings-currency-select">Base Reporting Currency</label>
+                                <select id="settings-currency-select">
+                                    <option value="PKR" selected>PKR - Pakistani Rupee (Rs)</option>
+                                    <option value="USD">USD - US Dollar ($)</option>
                                 </select>
+                                <span id="settings-fx-hint" data-no-currency-convert="1" style="display:block; font-size:0.75rem; color:var(--text-secondary); margin-top:0.35rem;">
+                                    Exchange rate: <strong>1 USD = 278.50 PKR</strong> &middot; Automatically converts all stock prices, portfolio totals, and P&amp;L across every page.
+                                </span>
                             </div>
                             <div class="form-group">
-                                <label>Data Refresh Frequency</label>
-                                <select>
-                                    <option selected>Real-time Tick Feed (PSX Fast Stream)</option>
-                                    <option>1-Minute Delayed Batch</option>
-                                    <option>5-Minute Snapshot</option>
+                                <label for="settings-refresh-select">Data Refresh Frequency</label>
+                                <select id="settings-refresh-select">
+                                    <option value="realtime" selected>Real-time Tick Feed (PSX Fast Stream)</option>
+                                    <option value="1m">1-Minute Delayed Batch</option>
+                                    <option value="5m">5-Minute Snapshot</option>
                                 </select>
                             </div>
-                            <button class="btn btn-primary btn-sm">Save General Settings</button>
+                            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                                <button type="button" id="btn-save-general-settings" class="btn btn-primary btn-sm">Save General Settings</button>
+                                <span id="general-settings-saved-msg" data-no-currency-convert="1" style="display:none; font-size:0.78rem; font-weight:700; color:var(--accent-color);">
+                                    <i class="fas fa-circle-check"></i> Saved!
+                                </span>
+                            </div>
                         </div>
                     </div>
 
@@ -301,7 +309,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=20261207_uimode7"></script>
+    <script src="js/main.js?v=20261207_uimode8"></script>
     <script>
         (async function hydrateSettingsFeedStatus() {
             const statusEl = document.getElementById('settings-feed-status');
@@ -375,6 +383,65 @@
         }
 
         syncUiModeCards(false);
+
+        // Hydrate & wire General Settings (Base Reporting Currency PKR <-> USD, Benchmark, Refresh)
+        (function initGeneralSettingsControls() {
+            const curSel = document.getElementById('settings-currency-select');
+            const bmSel = document.getElementById('settings-benchmark-select');
+            const refSel = document.getElementById('settings-refresh-select');
+            const fxHint = document.getElementById('settings-fx-hint');
+            const saveBtn = document.getElementById('btn-save-general-settings');
+            const savedMsg = document.getElementById('general-settings-saved-msg');
+
+            function updateFxHint() {
+                if (!fxHint) return;
+                const rate = typeof window.getUsdPkrRate === 'function' ? window.getUsdPkrRate() : 278.50;
+                const cur = typeof window.getInvestOPakCurrency === 'function' ? window.getInvestOPakCurrency() : 'PKR';
+                fxHint.innerHTML = `Exchange rate: <strong>1 USD = ${rate.toFixed(2)} PKR</strong> &middot; Currently displaying prices in <strong>${cur === 'USD' ? 'US Dollars ($)' : 'Pakistani Rupees (Rs)'}</strong> across all pages.`;
+            }
+
+            try {
+                if (curSel) curSel.value = typeof window.getInvestOPakCurrency === 'function' ? window.getInvestOPakCurrency() : (localStorage.getItem('investopak_currency') || 'PKR');
+                if (bmSel && localStorage.getItem('investopak_benchmark')) bmSel.value = localStorage.getItem('investopak_benchmark');
+                if (refSel && localStorage.getItem('investopak_refresh_freq')) refSel.value = localStorage.getItem('investopak_refresh_freq');
+            } catch (_) {}
+            updateFxHint();
+
+            function flashSaved(msg) {
+                if (!savedMsg) return;
+                savedMsg.innerHTML = `<i class="fas fa-circle-check"></i> ${msg}`;
+                savedMsg.style.display = 'inline-flex';
+                clearTimeout(savedMsg._tid);
+                savedMsg._tid = setTimeout(() => { savedMsg.style.display = 'none'; }, 3500);
+            }
+
+            if (curSel) {
+                curSel.addEventListener('change', () => {
+                    if (typeof window.setInvestOPakCurrency === 'function') {
+                        window.setInvestOPakCurrency(curSel.value);
+                    }
+                    updateFxHint();
+                    flashSaved(`Currency switched to ${curSel.value === 'USD' ? 'USD ($)' : 'PKR (Rs)'} across all pages.`);
+                });
+            }
+
+            if (saveBtn) {
+                saveBtn.addEventListener('click', () => {
+                    try {
+                        if (bmSel) localStorage.setItem('investopak_benchmark', bmSel.value);
+                        if (refSel) localStorage.setItem('investopak_refresh_freq', refSel.value);
+                    } catch (_) {}
+                    if (curSel && typeof window.setInvestOPakCurrency === 'function') {
+                        window.setInvestOPakCurrency(curSel.value);
+                    }
+                    updateFxHint();
+                    flashSaved('General preferences saved!');
+                });
+            }
+
+            window.addEventListener('investopak:fxrate', updateFxHint);
+            window.addEventListener('investopak:currency', updateFxHint);
+        })();
     </script>
 </body>
 </html>

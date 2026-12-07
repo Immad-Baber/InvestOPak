@@ -6,7 +6,7 @@
     <title>InvestOPak | Research &amp; Market Insights</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261207_uimode7">
+    <link rel="stylesheet" href="css/style.css?v=20261207_uimode8">
     <style>
         .news-hero-wrap {
             display: flex;
@@ -325,8 +325,8 @@
         }
         .news-spotlight-visual {
             position: relative;
-            height: 220px;
-            padding: 1.2rem 1.35rem;
+            height: 265px;
+            padding: 1.15rem 1.3rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -340,6 +340,35 @@
         .news-spotlight-visual.tone-neu {
             background: linear-gradient(135deg, #27303a 0%, #475569 55%, #1e293b 100%);
         }
+        .news-spotlight-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            display: none;
+            transition: transform 0.35s ease;
+        }
+        .news-spotlight-card:hover .news-spotlight-photo {
+            transform: scale(1.03);
+        }
+        .news-spotlight-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(8, 15, 13, 0.58) 0%, rgba(8, 15, 13, 0.14) 45%, rgba(8, 15, 13, 0.78) 100%);
+            pointer-events: none;
+            display: none;
+        }
+        .news-spotlight-visual.has-photo .news-spotlight-photo,
+        .news-spotlight-visual.has-photo .news-spotlight-scrim {
+            display: block;
+        }
+        .news-spotlight-visual.has-photo .news-spotlight-art {
+            display: none;
+        }
         .news-spotlight-art {
             position: absolute;
             inset: 0;
@@ -350,7 +379,7 @@
         }
         .news-spotlight-top-meta {
             position: relative;
-            z-index: 2;
+            z-index: 3;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -363,8 +392,9 @@
             gap: 0.4rem;
             padding: 0.25rem 0.68rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(6px);
+            background: rgba(10, 18, 16, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
             font-size: 0.7rem;
             font-weight: 700;
             letter-spacing: 0.03em;
@@ -372,7 +402,7 @@
         }
         .news-spotlight-sector-hero {
             position: relative;
-            z-index: 2;
+            z-index: 3;
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
@@ -454,7 +484,7 @@
         }
         .news-story-row {
             display: grid;
-            grid-template-columns: 76px minmax(0, 1fr);
+            grid-template-columns: 104px minmax(0, 1fr);
             gap: 0.85rem;
             padding: 0.82rem 0.9rem;
             border-radius: 14px;
@@ -474,26 +504,43 @@
             box-shadow: 0 4px 14px rgba(27, 107, 82, 0.1);
         }
         .news-story-thumb {
-            width: 76px;
-            height: 76px;
-            border-radius: 12px;
+            width: 104px;
+            height: 78px;
+            border-radius: 11px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.25rem;
+            gap: 0.22rem;
             color: #ffffff;
             font-weight: 800;
             flex-shrink: 0;
             position: relative;
             overflow: hidden;
+            border: 1px solid var(--border-color);
         }
-        .news-story-thumb i { font-size: 1.25rem; }
+        .news-story-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .news-story-thumb-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.22rem;
+        }
+        .news-story-thumb i { font-size: 1.2rem; }
         .news-story-thumb span {
             font-size: 0.58rem;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            opacity: 0.9;
+            opacity: 0.92;
             text-align: center;
             padding: 0 4px;
         }
@@ -705,7 +752,7 @@
                         <option value="ALL">All Sources</option>
                         <option value="Business Recorder">Business Recorder</option>
                         <option value="Dawn">Dawn Business</option>
-                        <option value="Express Tribune">Express Tribune</option>
+                        <option value="The Express Tribune">Express Tribune</option>
                     </select>
                     <span id="news-story-counter" style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">Loading stories...</span>
                 </div>
@@ -716,6 +763,8 @@
                 <!-- Left Lead Spotlight -->
                 <article class="news-spotlight-card" id="news-spotlight">
                     <div class="news-spotlight-visual" id="sp-visual">
+                        <img id="sp-hero-img" class="news-spotlight-photo" src="" alt="" referrerpolicy="no-referrer">
+                        <div class="news-spotlight-scrim" aria-hidden="true"></div>
                         <svg class="news-spotlight-art" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
                             <path d="M0,170 L65,150 L125,162 L190,122 L255,134 L330,86 L405,104 L485,56 L555,70 L600,36 L600,220 L0,220 Z" fill="rgba(255,255,255,0.22)"/>
                             <path d="M0,170 L65,150 L125,162 L190,122 L255,134 L330,86 L405,104 L485,56 L555,70 L600,36" fill="none" stroke="#ffffff" stroke-width="3"/>
@@ -794,7 +843,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=20261207_uimode7"></script>
+    <script src="js/main.js?v=20261207_uimode8"></script>
     <script>
         (function initNewsHub() {
             const API_BASE = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
@@ -1038,6 +1087,20 @@
                 const meta = sectorStyle(sec);
 
                 vis.className = 'news-spotlight-visual' + (sent === 'BEARISH' ? ' tone-neg' : (sent === 'NEUTRAL' ? ' tone-neu' : ''));
+                const heroImg = document.getElementById('sp-hero-img');
+                const photoUrl = article.image_url || article.thumbnail_url || '';
+                if (heroImg) {
+                    if (photoUrl) {
+                        heroImg.onload = () => vis.classList.add('has-photo');
+                        heroImg.onerror = () => vis.classList.remove('has-photo');
+                        heroImg.src = photoUrl;
+                        heroImg.alt = cleanText(article.title);
+                        if (heroImg.complete && heroImg.naturalWidth > 0) vis.classList.add('has-photo');
+                    } else {
+                        heroImg.removeAttribute('src');
+                        vis.classList.remove('has-photo');
+                    }
+                }
                 srcEl.innerHTML = `<i class="fas fa-newspaper"></i> ${escapeHtml(article.source || 'PSX Feed')} &middot; ${escapeHtml(article.time_ago || 'Today')}`;
                 sentEl.innerHTML = `<i class="fas ${sent === 'BULLISH' ? 'fa-arrow-trend-up' : (sent === 'BEARISH' ? 'fa-arrow-trend-down' : 'fa-minus')}"></i> ${formatMoodLabel(sent)}`;
                 secKicker.textContent = (article.category || meta.short).toUpperCase();
@@ -1097,11 +1160,14 @@
                     const tickers = Array.isArray(a.stocks) && a.stocks.length ? a.stocks.slice(0, 4) : ['KSE100'];
                     const title = cleanText(a.title);
                     const summary = cleanText(a.summary || '');
+                    const thumbUrl = a.thumbnail_url || a.image_url || '';
+                    const thumbHtml = thumbUrl
+                        ? `<img class="news-story-img" src="${escapeHtml(thumbUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="news-story-thumb-fallback" style="display:none;"><i class="fas ${meta.icon}"></i><span>${escapeHtml(meta.short)}</span></div>`
+                        : `<div class="news-story-thumb-fallback"><i class="fas ${meta.icon}"></i><span>${escapeHtml(meta.short)}</span></div>`;
                     return `
                         <div class="news-story-row${isSel ? ' selected' : ''}" data-story-idx="${idx}">
                             <div class="news-story-thumb" style="background:${meta.grad};">
-                                <i class="fas ${meta.icon}"></i>
-                                <span>${escapeHtml(meta.short)}</span>
+                                ${thumbHtml}
                             </div>
                             <div style="min-width:0;">
                                 <div class="news-story-meta">

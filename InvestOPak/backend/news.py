@@ -402,13 +402,86 @@ def _get_time_ago(dt: datetime) -> str:
             return dt.strftime("%b %d, %Y")
 
 
+def _fetch_og_image(url: str) -> Optional[str]:
+    """Fetch og:image / twitter:image from article HTML head (first 36 KB, fast timeout)."""
+    if not url or not url.startswith("http"):
+        return None
+    from urllib.request import Request as _Request, urlopen as _urlopen
+    try:
+        req = _Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+        with _urlopen(req, timeout=3.5) as resp:
+            chunk = resp.read(36864).decode("utf-8", errors="ignore")
+        for pat in (
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+            r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+        ):
+            m = re.search(pat, chunk, re.I)
+            if m:
+                return m.group(1).strip()
+    except Exception:
+        return None
+    return None
+
+
+def _extract_entry_images(entry: Any, link: str, cached_article: Optional[Dict[str, Any]] = None) -> Tuple[Optional[str], Optional[str]]:
+    """Extract (image_url, thumbnail_url) from RSS media tags, HTML body, cache, or og:image."""
+    image_url: Optional[str] = None
+    thumb_url: Optional[str] = None
+
+    # 1. RSS media:content & media:thumbnail (Dawn & Business Recorder provide both)
+    for m in (entry.get("media_content") or []):
+        u = str(m.get("url") or "").strip()
+        if u.startswith("http"):
+            image_url = u
+            break
+    for m in (entry.get("media_thumbnail") or []):
+        u = str(m.get("url") or "").strip()
+        if u.startswith("http"):
+            thumb_url = u
+            break
+
+    # 2. RSS enclosures
+    if not image_url:
+        for enc in (entry.get("enclosures") or []):
+            u = str(enc.get("href") or enc.get("url") or "").strip()
+            if u.startswith("http") and ("image" in str(enc.get("type") or "").lower() or re.search(r"\.(jpg|jpeg|png|webp)(\?|$)", u, re.I)):
+                image_url = u
+                break
+
+    # 3. Embedded <img> tag inside RSS summary/content
+    if not image_url:
+        raw_html = (entry.get("summary") or "") + " " + " ".join(c.get("value", "") for c in (entry.get("content") or []))
+        m_img = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', raw_html, re.I)
+        if m_img:
+            image_url = m_img.group(1).strip()
+
+    # 4. Reuse cached image_url if present
+    if not image_url and cached_article and cached_article.get("image_url"):
+        image_url = str(cached_article["image_url"]).strip() or None
+    if not thumb_url and cached_article and cached_article.get("thumbnail_url"):
+        thumb_url = str(cached_article["thumbnail_url"]).strip() or None
+
+    # 5. Fast og:image lookup for sources without RSS media tags (e.g. Express Tribune)
+    if not image_url and link:
+        image_url = _fetch_og_image(link)
+
+    if not thumb_url:
+        thumb_url = image_url
+    if not image_url:
+        image_url = thumb_url
+
+    return image_url, thumb_url
+
+
 def fetch_live_news_rss() -> List[Dict[str, Any]]:
     """Fetch live news from configured Business Recorder, Tribune, and Dawn RSS feeds."""
     articles = []
     seen_urls = set()
-    # Reuse FinBERT scores already saved in the cache file, so a restart does not send every
-    # headline to Module 2 again (only genuinely new headlines are scored).
-    previous = {a.get("content_hash"): a for a in load_live_cache() if a.get("sentiment_method") == "finbert"}
+    # Reuse FinBERT scores & cached thumbnails already saved in the cache file
+    cached_list = load_live_cache()
+    previous_all = {a.get("content_hash"): a for a in cached_list if a.get("content_hash")}
+    previous = {k: v for k, v in previous_all.items() if v.get("sentiment_method") == "finbert"}
 
     for feed_info in LIVE_RSS_FEEDS:
         feed_url = feed_info["url"]
@@ -456,6 +529,7 @@ def fetch_live_news_rss() -> List[Dict[str, Any]]:
 
                 now_utc = datetime.now(timezone.utc)
                 minutes_offset = max(0, int((now_utc - pub_dt).total_seconds() / 60.0))
+                image_url, thumbnail_url = _extract_entry_images(entry, link, previous_all.get(content_hash))
 
                 article_obj = {
                     "source": source_name,
@@ -465,6 +539,8 @@ def fetch_live_news_rss() -> List[Dict[str, Any]]:
                     "title": title,
                     "summary": summary if summary else title,
                     "url": link,
+                    "image_url": image_url,
+                    "thumbnail_url": thumbnail_url,
                     "published_at": pub_dt.isoformat(),
                     "minutes_offset": minutes_offset,
                     "time_ago": _get_time_ago(pub_dt),
@@ -577,6 +653,8 @@ def sync_live_news_to_db() -> Dict[str, Any]:
                         "sentiment": art["sentiment"],
                         "confidence": art["confidence"],
                         "category": art["category"],
+                        "image_url": art.get("image_url"),
+                        "thumbnail_url": art.get("thumbnail_url"),
                     })
 
                     res = conn.execute(text("""
@@ -823,9 +901,11 @@ def _ticker_variants(ticker: str) -> set:
 def get_live_news(limit: int = 15, source: Optional[str] = None, sector: Optional[str] = None, ticker: Optional[str] = None) -> List[Dict[str, Any]]:
     """Return live news items filtered by limit, source, sector and (optionally) a single stock ticker."""
     articles = load_live_cache()
-    if not articles:
-        articles = fetch_live_news_rss()
-        save_live_cache(articles)
+    if not articles or not any(a.get("image_url") or a.get("thumbnail_url") for a in articles[:5]):
+        fresh = fetch_live_news_rss()
+        if fresh:
+            articles = fresh
+            save_live_cache(articles)
 
     filtered = articles
     if source:

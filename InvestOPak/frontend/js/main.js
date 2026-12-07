@@ -7,9 +7,208 @@
         document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
         const savedMode = localStorage.getItem('investopak_ui_mode');
         document.documentElement.setAttribute('data-ui-mode', savedMode === 'simple' ? 'simple' : 'advanced');
+        const savedCur = localStorage.getItem('investopak_currency');
+        document.documentElement.setAttribute('data-currency', savedCur === 'USD' ? 'USD' : 'PKR');
     } catch (_) {
         document.documentElement.setAttribute('data-ui-mode', 'advanced');
+        document.documentElement.setAttribute('data-currency', 'PKR');
     }
+})();
+
+// Global PKR <-> USD Reporting Currency Engine
+const DEFAULT_USD_PKR_RATE = 278.50;
+function getInvestOPakCurrency() {
+    try {
+        return localStorage.getItem('investopak_currency') === 'USD' ? 'USD' : 'PKR';
+    } catch (_) {
+        return 'PKR';
+    }
+}
+window.getInvestOPakCurrency = getInvestOPakCurrency;
+
+function getUsdPkrRate() {
+    try {
+        const raw = Number(localStorage.getItem('investopak_usd_pkr_rate'));
+        if (Number.isFinite(raw) && raw > 100 && raw < 1000) return raw;
+    } catch (_) {}
+    return DEFAULT_USD_PKR_RATE;
+}
+window.getUsdPkrRate = getUsdPkrRate;
+
+function formatInvestOPakMoney(pkrAmount, decimals) {
+    const val = Number(pkrAmount);
+    if (!Number.isFinite(val)) return '--';
+    const cur = getInvestOPakCurrency();
+    if (cur === 'USD') {
+        const usd = val / getUsdPkrRate();
+        const abs = Math.abs(usd);
+        const d = (decimals !== undefined) ? decimals : (abs > 0 && abs < 0.1 ? 3 : 2);
+        const sign = usd < 0 ? '-' : '';
+        return sign + '$' + abs.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    const d = (decimals !== undefined) ? decimals : 2;
+    const sign = val < 0 ? '-' : '';
+    return sign + 'Rs ' + Math.abs(val).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+window.formatInvestOPakMoney = formatInvestOPakMoney;
+
+(function initGlobalCurrencyConverter() {
+    const PKR_REGEX = /([+-]?\s*)(?:Rs\.?|PKR)\s*([+-]?\d{1,3}(?:,\d{3})*(?:\.\d+)?|[+-]?\d+(?:\.\d+)?)(?![A-Za-z])/g;
+    const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'CODE']);
+    const origTextMap = new WeakMap();
+    let isConverting = false;
+
+    function shouldSkipNode(node) {
+        let el = node && node.parentElement;
+        while (el) {
+            if (SKIP_TAGS.has(el.tagName)) return true;
+            if (el.hasAttribute && el.hasAttribute('data-no-currency-convert')) return true;
+            el = el.parentElement;
+        }
+        return false;
+    }
+
+    function convertStringToUsd(text, rate) {
+        return text.replace(PKR_REGEX, (match, preSignRaw, numRaw) => {
+            const preSign = (preSignRaw || '').trim();
+            const cleanNum = String(numRaw || '').replace(/,/g, '');
+            const parsed = Number(cleanNum);
+            if (!Number.isFinite(parsed)) return match;
+            const neg = (preSign === '-' || parsed < 0) && !(preSign === '-' && parsed < 0);
+            const plus = preSign === '+' || String(numRaw).startsWith('+');
+            const usdAbs = Math.abs(parsed) / rate;
+            const d = (usdAbs > 0 && usdAbs < 0.1) ? 3 : 2;
+            const formatted = usdAbs.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+            const signStr = neg ? '-' : (plus ? '+' : '');
+            const leadSpace = (preSignRaw && preSignRaw.startsWith(' ')) ? ' ' : '';
+            return leadSpace + signStr + '$' + formatted;
+        });
+    }
+
+    function processTextNode(node, mode, rate) {
+        if (!node || node.nodeType !== 3 || shouldSkipNode(node)) return;
+        const curVal = node.nodeValue || '';
+        if (mode === 'USD') {
+            if (PKR_REGEX.test(curVal)) {
+                PKR_REGEX.lastIndex = 0;
+                origTextMap.set(node, curVal);
+                const converted = convertStringToUsd(curVal, rate);
+                if (converted !== curVal) node.nodeValue = converted;
+            } else {
+                PKR_REGEX.lastIndex = 0;
+            }
+        } else if (origTextMap.has(node)) {
+            const orig = origTextMap.get(node);
+            if (orig !== curVal) node.nodeValue = orig;
+        }
+    }
+
+    function applyCurrencyToDom(root) {
+        if (!root || isConverting) return;
+        const mode = getInvestOPakCurrency();
+        const rate = getUsdPkrRate();
+        isConverting = true;
+        try {
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = walker.nextNode())) {
+                processTextNode(n, mode, rate);
+            }
+        } finally {
+            isConverting = false;
+        }
+    }
+
+    function syncCurrencyPill() {
+        const pill = document.getElementById('psx-currency-pill');
+        if (!pill) return;
+        const cur = getInvestOPakCurrency();
+        const rate = getUsdPkrRate();
+        if (cur === 'USD') {
+            pill.style.display = 'inline-flex';
+            pill.title = `Reporting in USD (1 USD = ${rate.toFixed(2)} PKR) — click to switch back to PKR in Settings`;
+        } else {
+            pill.style.display = 'none';
+        }
+    }
+
+    function setInvestOPakCurrency(currency) {
+        const clean = String(currency || '').toUpperCase() === 'USD' ? 'USD' : 'PKR';
+        document.documentElement.setAttribute('data-currency', clean);
+        try { localStorage.setItem('investopak_currency', clean); } catch (_) {}
+        syncCurrencyPill();
+        if (document.body) applyCurrencyToDom(document.body);
+        window.dispatchEvent(new CustomEvent('investopak:currency', { detail: { currency: clean, rate: getUsdPkrRate() } }));
+    }
+    window.setInvestOPakCurrency = setInvestOPakCurrency;
+
+    async function refreshUsdPkrRateIfStale() {
+        try {
+            const ts = Number(localStorage.getItem('investopak_usd_pkr_ts') || 0);
+            if (Date.now() - ts < 6 * 3600 * 1000 && localStorage.getItem('investopak_usd_pkr_rate')) return;
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), 3500);
+            const res = await fetch('https://open.er-api.com/v6/latest/USD', { signal: ctrl.signal });
+            clearTimeout(tid);
+            if (!res.ok) return;
+            const data = await res.json();
+            const pkr = Number(data?.rates?.PKR);
+            if (Number.isFinite(pkr) && pkr > 100 && pkr < 1000) {
+                localStorage.setItem('investopak_usd_pkr_rate', pkr.toFixed(2));
+                localStorage.setItem('investopak_usd_pkr_ts', String(Date.now()));
+                syncCurrencyPill();
+                if (getInvestOPakCurrency() === 'USD' && document.body) {
+                    // Re-apply with fresh rate using saved originals
+                    isConverting = true;
+                    try {
+                        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                        let n;
+                        while ((n = walker.nextNode())) {
+                            if (origTextMap.has(n)) {
+                                n.nodeValue = convertStringToUsd(origTextMap.get(n), pkr);
+                            }
+                        }
+                    } finally {
+                        isConverting = false;
+                    }
+                }
+                window.dispatchEvent(new CustomEvent('investopak:fxrate', { detail: { rate: pkr } }));
+            }
+        } catch (_) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        syncCurrencyPill();
+        refreshUsdPkrRateIfStale();
+        if (getInvestOPakCurrency() === 'USD') {
+            applyCurrencyToDom(document.body);
+        }
+        const obs = new MutationObserver((mutations) => {
+            if (isConverting || getInvestOPakCurrency() !== 'USD') return;
+            const rate = getUsdPkrRate();
+            isConverting = true;
+            try {
+                for (const m of mutations) {
+                    if (m.type === 'characterData') {
+                        processTextNode(m.target, 'USD', rate);
+                    } else if (m.type === 'childList') {
+                        m.addedNodes.forEach((node) => {
+                            if (node.nodeType === 3) {
+                                processTextNode(node, 'USD', rate);
+                            } else if (node.nodeType === 1) {
+                                const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+                                let t;
+                                while ((t = walker.nextNode())) processTextNode(t, 'USD', rate);
+                            }
+                        });
+                    }
+                }
+            } finally {
+                isConverting = false;
+            }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
 })();
 
 function setInvestOPakUiMode(mode) {
@@ -197,6 +396,7 @@ function buildModernAppShell() {
         '    </div>' +
         '  </nav>' +
         '  <div class="psx-nav-right">' +
+        `    <a href="settings.html" id="psx-currency-pill" class="psx-simple-pill" style="display:${getInvestOPakCurrency() === 'USD' ? 'inline-flex' : 'none'};" title="Reporting in USD (1 USD = ${getUsdPkrRate().toFixed(2)} PKR) — click to switch back to PKR in Settings"><i class="fas fa-dollar-sign"></i> USD</a>` +
         '    <a href="settings.html" class="psx-simple-pill simple-only" title="Simple Mode is active — click to switch back to Advanced in Settings"><i class="fas fa-wand-magic-sparkles"></i> Simple Mode</a>' +
         '    <button type="button" id="theme-toggle" class="psx-icon-circle" aria-label="Toggle Theme" title="Toggle Theme"><i class="fas fa-moon"></i></button>' +
         '    <a href="settings.html" class="psx-icon-circle" title="Settings" aria-label="Settings"><i class="fas fa-cog"></i></a>' +
