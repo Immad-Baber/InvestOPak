@@ -6,7 +6,7 @@
     <title>InvestOPak | Stock Analysis Details</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261206_emerald2" rel="stylesheet"/>
+    <link href="css/style.css?v=20261207_uimode7" rel="stylesheet"/>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
     <script src="js/chart-range.js?v=2"></script>
@@ -113,8 +113,8 @@
 
 
 
-            <!-- User-facing adaptive analysis; model implementation details stay in the backend. -->
-            <section class="widget-card" id="adaptive-analysis" style="margin-bottom:1.25rem;">
+            <!-- User-facing adaptive analysis (Advanced Mode) -->
+            <section class="widget-card adv-only" id="adaptive-analysis" style="margin-bottom:1.25rem;">
                 <div class="widget-header">
                     <h3><i class="fas fa-wave-square" style="color:var(--accent-color);"></i> Adaptive Technical Analysis</h3>
                     <span id="adaptive-api-status" class="badge">Connecting to analysis engine…</span>
@@ -153,8 +153,8 @@
                             <div id="ga-verdict" style="font-size:.82rem;color:var(--text-secondary);margin-top:.4rem;"></div>
                         </div>
                     </div>
-                    <hr style="border:0;border-top:1px solid var(--border-color);margin:1rem 0;">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;">
+                    <hr class="adv-only" style="border:0;border-top:1px solid var(--border-color);margin:1rem 0;">
+                    <div class="adv-only" style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;">
                         <div>
                             <h4 style="margin:0;">Customize Your Analysis</h4>
                             <p style="font-size:.82rem;color:var(--text-secondary);margin:.25rem 0 .75rem;">Choose indicators and adjust their settings to explore price trends and momentum. Price overlays appear on the chart, while other readings are summarized below. Any stock recommendation is shown separately with its supporting signals.</p>
@@ -169,22 +169,22 @@
                             <button type="button" id="reset-indicators-btn" class="tab-btn">Reset</button>
                         </div>
                     </div>
-                    <div id="indicator-config-list" style="display:grid;gap:.6rem;"></div>
-                    <div id="indicator-result-note" role="status" style="font-size:.82rem;color:var(--text-secondary);margin-top:.75rem;">Indicator values will appear when backend price data is available.</div>
+                    <div id="indicator-config-list" class="adv-only" style="display:grid;gap:.6rem;"></div>
+                    <div id="indicator-result-note" class="adv-only" role="status" style="font-size:.82rem;color:var(--text-secondary);margin-top:.75rem;">Indicator values will appear when backend price data is available.</div>
                 </div>
             </section>
 
             <!-- FYP1 Final: Investment Risk, Sector Context & Deterministic Recommendation -->
             <section class="widget-card" id="fyp1-stock-quant-card" style="margin-bottom:1.25rem;">
                 <div class="widget-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-                    <h3 style="margin:0;font-size:1.05rem;"><i class="fas fa-shield-halved" style="color:var(--accent-color);margin-right:6px;"></i> Investment Risk, Sector Context, Conflicts &amp; Recommendation</h3>
+                    <h3 style="margin:0;font-size:1.05rem;"><i class="fas fa-shield-halved" style="color:var(--accent-color);margin-right:6px;"></i> <span class="adv-only">Investment Risk, Sector Context, Conflicts &amp; Recommendation</span><span class="simple-only">Plain-English Stock Summary</span></h3>
                     <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                        <select id="sd-risk-tol" class="form-control" style="font-size:0.75rem;padding:2px 6px;" aria-label="Risk Tolerance">
+                        <select id="sd-risk-tol" class="form-control adv-only" style="font-size:0.75rem;padding:2px 6px;" aria-label="Risk Tolerance">
                             <option value="conservative">Conservative</option>
                             <option value="balanced" selected>Balanced</option>
                             <option value="aggressive">Aggressive</option>
                         </select>
-                        <label style="font-size:0.75rem;display:flex;align-items:center;gap:4px;cursor:pointer;">
+                        <label class="adv-only" style="font-size:0.75rem;display:flex;align-items:center;gap:4px;cursor:pointer;">
                             <input type="checkbox" id="sd-is-holding"> Holding
                         </label>
                         <span id="sd-rec-badge" class="badge" style="font-size:0.78rem;font-weight:700;">Loading…</span>
@@ -192,30 +192,30 @@
                 </div>
                 <div class="widget-body" style="padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
                     <div style="background:var(--bg-secondary);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
-                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;">Deterministic Decision (10D)</div>
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;"><span class="adv-only">Deterministic Decision (10D)</span><span class="simple-only">Plain-English Verdict (2-Week)</span></div>
                         <div id="sd-rec-action" style="font-size:1.1rem;font-weight:700;">--</div>
                         <div id="sd-rec-reason" style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;line-height:1.4;">--</div>
                     </div>
                     <div style="background:var(--bg-secondary);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
-                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;">Investment Risk Engine</div>
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;"><span class="adv-only">Investment Risk Engine</span><span class="simple-only">Risk &amp; Price Swing Level</span></div>
                         <div id="sd-risk-class" style="font-size:1.1rem;font-weight:700;">--</div>
                         <div id="sd-risk-metrics" style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;line-height:1.4;">--</div>
                     </div>
                     <div style="background:var(--bg-secondary);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
-                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;">Market &amp; Sector Context</div>
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;"><span class="adv-only">Market &amp; Sector Context</span><span class="simple-only">Industry &amp; Market Comparison</span></div>
                         <div id="sd-sector-name" style="font-size:1.1rem;font-weight:700;">--</div>
                         <div id="sd-sector-metrics" style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;line-height:1.4;">--</div>
                     </div>
                     <div style="background:var(--bg-secondary);padding:0.85rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
-                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;">Unified Multimodal Conflicts</div>
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:4px;"><span class="adv-only">Unified Multimodal Conflicts</span><span class="simple-only">Warning Signs &amp; Mixed Signals</span></div>
                         <div id="sd-conflicts-count" style="font-size:1.1rem;font-weight:700;">--</div>
                         <ul id="sd-conflicts-list" style="margin:6px 0 0;padding-left:1rem;font-size:0.76rem;color:var(--text-secondary);line-height:1.35;"></ul>
                     </div>
                 </div>
             </section>
 
-            <!-- Layer 3 & 4: Multi-Factor ML Forecast & SHAP Explainability -->
-            <section class="widget-card" id="ml-explainability-card" style="margin-bottom:1.25rem;">
+            <!-- Layer 3 & 4: Multi-Factor ML Forecast & SHAP Explainability (Advanced Mode) -->
+            <section class="widget-card adv-only" id="ml-explainability-card" style="margin-bottom:1.25rem;">
                 <div class="widget-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
                     <div style="display:flex;align-items:center;gap:0.6rem;">
                         <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:rgba(59,130,246,0.15);color:var(--accent-color);">
@@ -312,7 +312,7 @@
                     <!-- Plain Language AI Investment Narrative Box -->
                     <div id="ml-narrative-box" style="background:rgba(59,130,246,0.08);border-left:4px solid var(--accent-color);padding:0.95rem 1.15rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:1.25rem;">
                         <div style="font-weight:700;font-size:0.92rem;color:var(--text-primary);margin-bottom:5px;display:flex;align-items:center;gap:6px;">
-                            <i class="fas fa-sparkles" style="color:var(--accent-color);"></i>
+                            <i class="fas fa-wand-magic-sparkles" style="color:var(--accent-color);"></i>
                             <span id="ml-narrative-headline">Loading AI Investment Narrative…</span>
                         </div>
                         <div style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;" id="ml-narrative-body">Analyzing 65 technical and fundamental factors with SHAP attribution engine…</div>
@@ -377,50 +377,50 @@
             <!-- Point-in-Time Fundamental Health Analysis -->
             <section class="widget-card" id="stock-fundamentals" style="margin-bottom:1.25rem;">
                 <div class="widget-header" style="display:flex; justify-content:space-between; align-items:center;">
-                    <h3><i class="fas fa-file-invoice-dollar" style="color:#8b5cf6;"></i> Fundamental Health &amp; PIT Ratios</h3>
+                    <h3><i class="fas fa-file-invoice-dollar" style="color:#8b5cf6;"></i> <span class="adv-only">Fundamental Health &amp; PIT Ratios</span><span class="simple-only">Company Financial Health</span></h3>
                     <a id="btn-open-in-lab" href="forecasting-lab.html" class="btn btn-secondary btn-sm" style="font-size:0.75rem; text-decoration:none;">
-                        <i class="fas fa-flask"></i> Open in Forecasting Lab
+                        <i class="fas fa-flask"></i> <span class="adv-only">Open in Forecasting Lab</span><span class="simple-only">Open Stock Checkup</span>
                     </a>
                 </div>
                 <div class="widget-body" style="padding:1.15rem;" id="fund-card-body">
                     <div id="fund-card-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1rem;">
                         <div style="background:var(--bg-secondary); padding:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Fundamental Health</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;"><span class="adv-only">Fundamental Health</span><span class="simple-only">Company Health Score</span></div>
                             <div id="fund-card-score" style="font-size:1.45rem; font-weight:800; color:#8b5cf6; margin:4px 0;">--/100</div>
                             <div id="fund-card-rating" style="font-size:0.75rem; color:var(--text-secondary);">Calculating health...</div>
                         </div>
                         <div style="background:var(--bg-secondary); padding:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Valuation (P/E)</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;"><span class="adv-only">Valuation (P/E)</span><span class="simple-only">Price vs. Profit (P/E)</span></div>
                             <div id="fund-card-pe" style="font-size:1.45rem; font-weight:800; margin:4px 0;">--</div>
-                            <div id="fund-card-pe-sub" style="font-size:0.75rem; color:var(--text-secondary);">Price to Earnings</div>
+                            <div id="fund-card-pe-sub" style="font-size:0.75rem; color:var(--text-secondary);"><span class="adv-only">Price to Earnings</span><span class="simple-only">Lower often means better value</span></div>
                         </div>
                         <div style="background:var(--bg-secondary); padding:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Return on Equity (ROE)</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;"><span class="adv-only">Return on Equity (ROE)</span><span class="simple-only">Investor Return (ROE)</span></div>
                             <div id="fund-card-roe" style="font-size:1.45rem; font-weight:800; color:#10b981; margin:4px 0;">--</div>
-                            <div id="fund-card-roe-sub" style="font-size:0.75rem; color:var(--text-secondary);">Capital Efficiency</div>
+                            <div id="fund-card-roe-sub" style="font-size:0.75rem; color:var(--text-secondary);"><span class="adv-only">Capital Efficiency</span><span class="simple-only">Profit earned on investor money</span></div>
                         </div>
                         <div style="background:var(--bg-secondary); padding:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Debt-to-Equity</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;"><span class="adv-only">Debt-to-Equity</span><span class="simple-only">Company Debt Level</span></div>
                             <div id="fund-card-de" style="font-size:1.45rem; font-weight:800; margin:4px 0;">--</div>
-                            <div id="fund-card-de-sub" style="font-size:0.75rem; color:var(--text-secondary);">Solvency Ratio</div>
+                            <div id="fund-card-de-sub" style="font-size:0.75rem; color:var(--text-secondary);"><span class="adv-only">Solvency Ratio</span><span class="simple-only">Lower usually means safer debt</span></div>
                         </div>
                         <div style="background:var(--bg-secondary); padding:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Net Profit Margin</div>
+                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;"><span class="adv-only">Net Profit Margin</span><span class="simple-only">Profit Margin</span></div>
                             <div id="fund-card-npm" style="font-size:1.45rem; font-weight:800; margin:4px 0;">--</div>
-                            <div id="fund-card-npm-sub" style="font-size:0.75rem; color:var(--text-secondary);">Profitability</div>
+                            <div id="fund-card-npm-sub" style="font-size:0.75rem; color:var(--text-secondary);"><span class="adv-only">Profitability</span><span class="simple-only">Profit kept per Rs 100 sales</span></div>
                         </div>
                     </div>
                     <div id="fund-pillar-bars" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.75rem; margin-bottom:0.85rem;">
                         <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:0.5rem 0.65rem;">
-                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span>Profitability</span><span id="fp-prof-val">--/30</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span><span class="adv-only">Profitability</span><span class="simple-only">Profit Power</span></span><span id="fp-prof-val">--/30</span></div>
                             <div style="height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;"><div id="fp-prof-bar" style="height:100%; width:0%; background:#10b981; transition:width 0.45s ease;"></div></div>
                         </div>
                         <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:0.5rem 0.65rem;">
-                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span>Valuation</span><span id="fp-val-val">--/25</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span><span class="adv-only">Valuation</span><span class="simple-only">Price Fairness</span></span><span id="fp-val-val">--/25</span></div>
                             <div style="height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;"><div id="fp-val-bar" style="height:100%; width:0%; background:#1b6b52; transition:width 0.45s ease;"></div></div>
                         </div>
                         <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:0.5rem 0.65rem;">
-                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span>Solvency</span><span id="fp-solv-val">--/25</span></div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span><span class="adv-only">Solvency</span><span class="simple-only">Debt Safety</span></span><span id="fp-solv-val">--/25</span></div>
                             <div style="height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;"><div id="fp-solv-bar" style="height:100%; width:0%; background:#3b82f6; transition:width 0.45s ease;"></div></div>
                         </div>
                         <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:0.5rem 0.65rem;">
@@ -428,7 +428,7 @@
                             <div style="height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;"><div id="fp-grow-bar" style="height:100%; width:0%; background:#8b5cf6; transition:width 0.45s ease;"></div></div>
                         </div>
                     </div>
-                    <div id="fund-card-details" style="font-size:0.78rem; color:var(--text-secondary); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border-color);">
+                    <div id="fund-card-details" class="adv-only" style="font-size:0.78rem; color:var(--text-secondary); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border-color);">
                         <span id="fund-card-subscores">Sub-scores: P: -- | V: -- | S: -- | G: --</span>
                         <span id="fund-card-period">Reporting Period: --</span>
                     </div>
@@ -447,8 +447,8 @@
             <!-- Module 2: FinBERT Sentiment Summary (actual ML model, not lexicon) -->
             <section class="widget-card" id="stock-finbert-sentiment" style="margin-bottom:1.25rem;">
                 <div class="widget-header">
-                    <h3><i class="fas fa-brain" style="color:var(--accent-color);"></i> FinBERT Sentiment Analysis</h3>
-                    <span id="finbert-model-badge" style="font-size:0.68rem; color:var(--text-muted); font-weight:600;"></span>
+                    <h3><i class="fas fa-brain" style="color:var(--accent-color);"></i> <span class="adv-only">FinBERT Sentiment Analysis</span><span class="simple-only">Pakistan Business News Mood</span></h3>
+                    <span id="finbert-model-badge" class="adv-only" style="font-size:0.68rem; color:var(--text-muted); font-weight:600;"></span>
                 </div>
                 <div class="widget-body" style="padding:1rem;" id="finbert-sentiment-body">
                     <div style="text-align:center; padding:1rem; color:var(--text-muted); font-size:0.85rem;">
@@ -470,7 +470,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=20261206_emerald3"></script>
+    <script src="js/main.js?v=20261207_uimode7"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const urlParams = new URLSearchParams(window.location.search);
@@ -1149,7 +1149,7 @@
             }, 80);
         });
     </script>
-    <script src="js/main.js?v=20261206_emerald3"></script>
+    <script src="js/main.js?v=20261207_uimode7"></script>
     <script src="js/adaptive-analysis.js"></script>
     <script src="js/news.js?v=20261206_sectors1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>

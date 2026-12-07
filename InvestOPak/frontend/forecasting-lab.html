@@ -6,7 +6,7 @@
     <title>InvestOPak | Stock Forecasting Lab</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261206_emerald2" rel="stylesheet"/>
+    <link href="css/style.css?v=20261207_uimode7" rel="stylesheet"/>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
     <style>
@@ -413,17 +413,20 @@
             <!-- Header Title -->
             <div class="welcome-header" style="margin-bottom: 1rem; align-items: flex-start; justify-content: space-between;">
                 <div>
-                    <h1 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Multi-Horizon Forecasting & Backtesting Lab</h1>
-                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 0;">
+                    <h1 style="font-size: 1.5rem; margin-bottom: 0.25rem;"><span class="adv-only">Multi-Horizon Forecasting &amp; Backtesting Lab</span><span class="simple-only">Stock Checkup &amp; Plain-English Report</span></h1>
+                    <p class="adv-only" style="color: var(--text-secondary); font-size: 0.85rem; margin: 0;">
                         Institutional Point-in-Time Inference Engine · Early Fusion Checkpoints · Automated Realized Outcome Verification
+                    </p>
+                    <p class="simple-only" style="color: var(--text-secondary); font-size: 0.85rem; margin: 0;">
+                        Pick any Pakistan Stock Exchange company to see its plain-English verdict, recent price path, company health, risk level, and news mood.
                     </p>
                 </div>
                 <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-                    <button class="btn btn-secondary btn-sm" id="btn-supervisor-demo" title="Quick-load OGDC on November 11, 2026">
+                    <button class="btn btn-secondary btn-sm adv-only" id="btn-supervisor-demo" title="Quick-load OGDC on November 11, 2026">
                         <i class="fas fa-play" style="color: #6366f1;"></i> Benchmark Demo (Nov 11, 2026)
                     </button>
                     <button class="btn btn-secondary btn-sm" id="btn-export-pdf">
-                        <i class="fas fa-file-pdf" style="color: #ef4444;"></i> Export PDF Dossier
+                        <i class="fas fa-file-pdf" style="color: #ef4444;"></i> <span class="adv-only">Export PDF Dossier</span><span class="simple-only">Save PDF Report</span>
                     </button>
                 </div>
             </div>
@@ -433,8 +436,8 @@
                 <div class="lab-controls-group">
                     <!-- Ticker Select -->
                     <div class="lab-control-item">
-                        <label class="lab-control-label" for="lab-ticker-select"><i class="fas fa-building"></i> Stock Symbol</label>
-                        <select id="lab-ticker-select" class="lab-select" style="min-width: 170px;">
+                        <label class="lab-control-label" for="lab-ticker-select"><i class="fas fa-building"></i> <span class="adv-only">Stock Symbol</span><span class="simple-only">Choose a Company</span></label>
+                        <select id="lab-ticker-select" class="lab-select" style="min-width: 210px;">
                             <option value="OGDC" selected>OGDC — Oil & Gas Dev</option>
                             <option value="PPL">PPL — Pak Petroleum</option>
                             <option value="MARI">MARI — Mari Petroleum</option>
@@ -459,13 +462,13 @@
                     </div>
 
                     <!-- Cutoff Date Input -->
-                    <div class="lab-control-item">
+                    <div class="lab-control-item adv-only">
                         <label class="lab-control-label" for="lab-cutoff-date"><i class="fas fa-calendar-alt"></i> Point-in-Time Cutoff Date</label>
                         <input type="date" id="lab-cutoff-date" class="lab-input" value="2026-11-11" min="2020-01-01" max="2026-11-20"/>
                     </div>
 
                     <!-- Horizon Filter -->
-                    <div class="lab-control-item">
+                    <div class="lab-control-item adv-only">
                         <label class="lab-control-label" for="lab-horizon-filter"><i class="fas fa-layer-group"></i> Horizon View</label>
                         <select id="lab-horizon-filter" class="lab-select">
                             <option value="all" selected>All Horizons (5D, 10D)</option>
@@ -476,17 +479,17 @@
 
                     <!-- Quick buttons -->
                     <div style="display: flex; gap: 0.5rem; align-self: flex-end;">
-                        <button class="btn btn-secondary btn-sm" id="btn-latest-date" title="Set to latest available PSX session" style="height: 38px;">
+                        <button class="btn btn-secondary btn-sm adv-only" id="btn-latest-date" title="Set to latest available PSX session" style="height: 38px;">
                             <i class="fas fa-clock-rotate-left"></i> Latest Date
                         </button>
                         <button class="btn btn-primary btn-sm" id="btn-run-forecast" style="height: 38px; min-width: 140px;">
-                            <i class="fas fa-play"></i> Run Forecast
+                            <i class="fas fa-play"></i> <span class="adv-only">Run Forecast</span><span class="simple-only">Check Stock</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Feed Badge & Mode indicator -->
-                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div class="adv-only" style="display: flex; align-items: center; gap: 0.75rem;">
                     <div class="feed-badge eod-verified" id="feed-status-badge" title="Daily Verified EOD Archive — Real-Time WebSocket stream is suspended for historical backtest verification">
                         <i class="fas fa-database"></i> <span id="feed-badge-text">Cached End-of-Day (PSX CSV)</span>
                     </div>
@@ -497,7 +500,7 @@
             </div>
 
             <!-- Non-trading date alignment alert banner -->
-            <div id="non-trading-warning" class="alert-banner warning" style="display: none;">
+            <div id="non-trading-warning" class="alert-banner warning adv-only" style="display: none;">
                 <i class="fas fa-circle-exclamation" style="font-size: 1.1rem;"></i>
                 <div id="non-trading-warning-text">
                     Notice: Selected date was a non-trading session (weekend/holiday). Point-in-time state aligned to the nearest prior trading day.
@@ -508,18 +511,118 @@
             <div style="display: flex; gap: 1.5rem; background: var(--bg-secondary); padding: 0.85rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-secondary); border: 1px solid var(--border-color); align-items: center; flex-wrap: wrap;">
                 <div><strong>Company:</strong> <span id="strip-company-name" style="color: var(--text-primary); font-weight: 600;">Oil & Gas Development Company Limited</span></div>
                 <div><strong>Sector:</strong> <span id="strip-sector" style="color: var(--text-primary); font-weight: 500;">Oil & Gas Exploration</span></div>
-                <div><strong>As-of Price:</strong> <span id="strip-as-of-price" style="color: var(--text-primary); font-weight: 700; font-size: 0.95rem;">Rs 316.09</span></div>
-                <div><strong>Latest Daily Move:</strong> <span id="strip-change" class="bullish" style="font-weight: 600;">+0.00 (+0.00%)</span></div>
-                <div><strong>Volume:</strong> <span id="strip-volume" style="color: var(--text-primary); font-weight: 500;">4,120,500</span></div>
+                <div><strong><span class="adv-only">As-of Price:</span><span class="simple-only">Share Price:</span></strong> <span id="strip-as-of-price" style="color: var(--text-primary); font-weight: 700; font-size: 0.95rem;">Rs 316.09</span></div>
+                <div><strong><span class="adv-only">Latest Daily Move:</span><span class="simple-only">Today's Move:</span></strong> <span id="strip-change" class="bullish" style="font-weight: 600;">+0.00 (+0.00%)</span></div>
+                <div class="adv-only"><strong>Volume:</strong> <span id="strip-volume" style="color: var(--text-primary); font-weight: 500;">4,120,500</span></div>
                 <div style="margin-left: auto;">
                     <a id="link-to-stock-details" href="stock-details.html?ticker=OGDC" class="btn btn-secondary btn-sm" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">
-                        <i class="fas fa-arrow-up-right-from-square"></i> Full Stock View
+                        <i class="fas fa-arrow-up-right-from-square"></i> <span class="adv-only">Full Stock View</span><span class="simple-only">Company Profile</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Interactive Candlestick Chart -->
-            <div class="widget-card" style="margin-bottom: 1.5rem;">
+            <!-- Simple Mode: Live 4-Step Stock Process & Plain-English Verdict Walkthrough -->
+            <section class="simple-verdict-card simple-only" id="simple-verdict-card" aria-label="Plain-English Stock Walkthrough">
+                <div class="simple-verdict-top">
+                    <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+                        <span class="simple-verdict-pill wait" id="sv-action-pill">
+                            <i class="fas fa-compass"></i> <span id="sv-action-label">Analyzing stock...</span>
+                        </span>
+                        <div>
+                            <div style="font-size:0.95rem; font-weight:800; color:var(--text-primary);" id="sv-headline">Building your plain-English walkthrough...</div>
+                            <div style="font-size:0.79rem; color:var(--text-secondary); margin-top:2px;" id="sv-meaning">We combine short-term price trend, company health, market mood, risk, and conflict warnings.</div>
+                        </div>
+                    </div>
+                    <a href="settings.html" class="btn btn-secondary btn-sm" style="font-size:0.74rem; text-decoration:none;"><i class="fas fa-sliders"></i> Switch to Advanced</a>
+                </div>
+                <div class="simple-verdict-grid">
+                    <div class="simple-steps-walk" id="sv-steps-walk">
+                        <div class="simple-walk-item"><span class="simple-step-num">1</span><div><strong>Price Outlook (1–2 Weeks):</strong> Loading 5-day and 10-day trend...</div></div>
+                        <div class="simple-walk-item"><span class="simple-step-num">2</span><div><strong>Company Health &amp; Market Mood:</strong> Checking financial score and KSE-100 trend...</div></div>
+                        <div class="simple-walk-item"><span class="simple-step-num">3</span><div><strong>Risk &amp; Warning Check:</strong> Scanning for price swings and mixed signals...</div></div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                        <div class="simple-meter-row">
+                            <div class="simple-meter-head">
+                                <span>Company Financial Health <span class="simple-glossary-tip" title="0 to 100 health score from verified PSX company earnings, debt, and profit margins.">?</span></span>
+                                <span id="sv-meter-health-txt" style="color:var(--text-primary);">--</span>
+                            </div>
+                            <div class="simple-meter-track"><div class="simple-meter-fill" id="sv-meter-health-bar" style="width:0%;"></div></div>
+                        </div>
+                        <div class="simple-meter-row">
+                            <div class="simple-meter-head">
+                                <span>Risk &amp; Price Swing Level <span class="simple-glossary-tip" title="Shows how sharply this stock moves up and down. Lower risk means steadier price behavior.">?</span></span>
+                                <span id="sv-meter-risk-txt" style="color:var(--text-primary);">--</span>
+                            </div>
+                            <div class="simple-meter-track"><div class="simple-meter-fill" id="sv-meter-risk-bar" style="width:0%;"></div></div>
+                        </div>
+                        <div class="simple-meter-row">
+                            <div class="simple-meter-head">
+                                <span>Recent News Mood <span class="simple-glossary-tip" title="Overall tone of recent Pakistan business news related to this stock or market.">?</span></span>
+                                <span id="sv-meter-news-txt" style="color:var(--text-primary);">--</span>
+                            </div>
+                            <div class="simple-meter-track"><div class="simple-meter-fill" id="sv-meter-news-bar" style="width:50%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simple Mode: Clean Price Line Chart + 1-Week & 2-Week Plain Outlook -->
+            <section class="widget-card simple-only" id="simple-price-outlook-card" style="margin-bottom: 1.5rem;">
+                <div class="widget-header">
+                    <div>
+                        <h3 style="margin:0;"><i class="fas fa-chart-area" style="color: var(--accent-color); margin-right: 6px;"></i> Simple Price History &amp; Short-Term Outlook</h3>
+                        <div style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px;">Clean closing price line over the last 6 months — no confusing technical indicators</div>
+                    </div>
+                    <span id="sv-6m-delta-badge" class="badge badge-blue" style="font-size:0.74rem;">6-Month Trend</span>
+                </div>
+                <div class="widget-body" style="padding: 1.2rem 1.35rem;">
+                    <div style="display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch;">
+                        <div style="background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 14px; padding: 1rem 1.1rem; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem; font-size:0.78rem; color:var(--text-secondary);">
+                                <span id="sv-chart-range-label" style="font-weight:700; color:var(--text-primary);">Last 6 Months Share Price</span>
+                                <span id="sv-chart-minmax" style="font-variant-numeric:tabular-nums;">Low -- · High --</span>
+                            </div>
+                            <svg id="sv-price-line-svg" viewBox="0 0 560 175" width="100%" height="175" preserveAspectRatio="none" style="display:block; overflow:visible;">
+                                <defs>
+                                    <linearGradient id="svPriceGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#1b6b52" stop-opacity="0.28"/>
+                                        <stop offset="100%" stop-color="#1b6b52" stop-opacity="0.02"/>
+                                    </linearGradient>
+                                </defs>
+                                <path id="sv-price-area" d="" fill="url(#svPriceGrad)"/>
+                                <path id="sv-price-path" d="" fill="none" stroke="#1b6b52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle id="sv-price-dot" cx="0" cy="0" r="4.5" fill="#1b6b52" style="display:none;"/>
+                            </svg>
+                            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:0.5rem;">
+                                <span id="sv-chart-start-date">--</span>
+                                <span id="sv-chart-end-date">Latest Close</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:0.8rem; justify-content:space-between;">
+                            <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:14px; padding:0.9rem 1rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                                    <span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Next 1 Week (5 Trading Days)</span>
+                                    <span id="sv-1w-badge" class="badge neutral-badge">Checking...</span>
+                                </div>
+                                <div id="sv-1w-desc" style="font-size:0.8rem; color:var(--text-primary); line-height:1.4; margin-bottom:0.5rem;">Checking short-term price direction...</div>
+                                <div class="simple-meter-track"><div class="simple-meter-fill" id="sv-1w-bar" style="width:50%;"></div></div>
+                            </div>
+                            <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:14px; padding:0.9rem 1rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                                    <span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Next 2 Weeks (10 Trading Days)</span>
+                                    <span id="sv-2w-badge" class="badge neutral-badge">Checking...</span>
+                                </div>
+                                <div id="sv-2w-desc" style="font-size:0.8rem; color:var(--text-primary); line-height:1.4; margin-bottom:0.5rem;">Checking 2-week trend...</div>
+                                <div class="simple-meter-track"><div class="simple-meter-fill" id="sv-2w-bar" style="width:50%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Candlestick Chart (Advanced Mode) -->
+            <div class="widget-card adv-only" style="margin-bottom: 1.5rem;">
                 <div class="widget-header" style="flex-wrap: wrap; gap: 0.75rem;">
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
                         <h3><i class="fas fa-chart-column" style="color: var(--accent-color);"></i> Point-in-Time Candlestick Chart</h3>
@@ -572,8 +675,8 @@
                 </div>
             </div>
 
-            <!-- Three Forecast Cards -->
-            <div class="forecast-grid" id="forecast-cards-container">
+            <!-- Three Forecast Cards (Advanced Mode) -->
+            <div class="forecast-grid adv-only" id="forecast-cards-container">
                 <!-- 5-Day Card -->
                 <div class="forecast-card" id="card-5d">
                     <div class="forecast-card-header">
@@ -697,8 +800,8 @@
                 <ul id="conflicts-list" style="margin: 0; padding-left: 1.5rem; font-size: 0.82rem; line-height: 1.4;"></ul>
             </div>
 
-            <!-- FYP1 Final: Quantitative Decision, Risk & Sector Context -->
-            <div class="widget-card" id="fyp1-quant-decision-card" style="margin-bottom: 1.5rem;">
+            <!-- FYP1 Final: Quantitative Decision, Risk & Sector Context (Advanced Mode) -->
+            <div class="widget-card adv-only" id="fyp1-quant-decision-card" style="margin-bottom: 1.5rem;">
                 <div class="widget-header">
                     <h3><i class="fas fa-shield-halved" style="color: var(--accent-color);"></i> Quantitative Decision, Investment Risk &amp; Sector Context</h3>
                     <span class="badge" id="rec-action-badge" style="background: var(--bg-tertiary); color: var(--text-primary); font-weight: 700; font-size: 0.78rem;">HOLD</span>
@@ -796,7 +899,7 @@
             </div>
 
             <!-- Explainable Analysis Section -->
-            <div class="widget-card" style="margin-bottom: 1.5rem;">
+            <div class="widget-card adv-only" style="margin-bottom: 1.5rem;">
                 <div class="widget-header">
                     <h3><i class="fas fa-brain" style="color: var(--accent-color);"></i> Explainable Analysis — Why Did InvestOPak Predict This?</h3>
                     <span class="badge" style="background: var(--bg-tertiary); color: var(--text-muted); font-size: 0.72rem;">Point-in-Time Verified</span>
@@ -922,7 +1025,7 @@
             </div>
 
             <!-- Approaches Comparison Table -->
-            <div class="widget-card" style="margin-bottom: 1.5rem;">
+            <div class="widget-card adv-only" style="margin-bottom: 1.5rem;">
                 <div class="widget-header">
                     <h3><i class="fas fa-table-list" style="color: var(--accent-color);"></i> Multi-Model Approaches Comparison Matrix</h3>
                     <span class="badge" style="background: var(--bg-tertiary); color: var(--text-muted); font-size: 0.72rem;">Model Diversity Ledger</span>
@@ -1055,7 +1158,7 @@
     </div>
 
     <!-- Core Scripts -->
-    <script src="js/main.js?v=20261206_emerald3"></script>
+    <script src="js/main.js?v=20261207_uimode7"></script>
     <script>
         // State variables
         let chart = null;
@@ -1509,6 +1612,7 @@
                 // Sort ascending by time
                 data.sort((a, b) => (a.time > b.time ? 1 : -1));
                 currentCandles = data;
+                if (typeof renderSimplePriceSvg === 'function') renderSimplePriceSvg();
 
                 // Format for Lightweight Charts
                 const formattedCandles = data.map(d => ({
@@ -1944,6 +2048,190 @@
 
             // 7. Update Chart Markers
             updateChartMarkers(data.actual_as_of_date, forecasts);
+
+            // 8. Populate Simple Mode Step-by-Step Walkthrough Card
+            renderSimpleWalkthrough(data);
+        }
+
+        function renderSimpleWalkthrough(data) {
+            const pill = document.getElementById('sv-action-pill');
+            const headEl = document.getElementById('sv-headline');
+            const meanEl = document.getElementById('sv-meaning');
+            const walkEl = document.getElementById('sv-steps-walk');
+            if (!pill || !walkEl) return;
+
+            const rec = data.recommendation || {};
+            const rsk = data.risk_assessment || {};
+            const exp = data.explainability || {};
+            const fnd = exp.point_in_time_fundamentals || {};
+            const nws = exp.news_sentiment || {};
+            const reg = exp.hmm_regime || {};
+            const fc5 = (data.forecasts || {})['5d'] || {};
+            const fc10 = (data.forecasts || {})['10d'] || {};
+            const uConf = (data.unified_conflicts && data.unified_conflicts.conflicts) || [];
+            const action = String(rec.action || 'WAIT').toUpperCase();
+            const company = (data.market_snapshot && data.market_snapshot.company_name) || data.ticker || 'This stock';
+
+            const map = {
+                BUY: { cls: 'buy', text: 'Consider Buying', icon: 'fa-circle-check', meaning: 'Short-term price signals lean upward with manageable risk. Still review any warnings before investing.' },
+                AVOID: { cls: 'avoid', text: 'Avoid / Stay Cautious', icon: 'fa-circle-xmark', meaning: 'Downward trends or warning signs outweigh upside right now.' },
+                SELL: { cls: 'avoid', text: 'Caution / Consider Reducing', icon: 'fa-arrow-trend-down', meaning: 'Price direction and risk signals lean negative for this stock.' },
+                ABSTAIN: { cls: 'wait', text: 'Too Uncertain — Skip for Now', icon: 'fa-pause-circle', meaning: 'Signals disagree or the stock barely trades. InvestOPak refuses to guess when evidence is weak.' }
+            };
+            const m = map[action] || { cls: 'wait', text: 'Wait / Hold Off', icon: 'fa-hourglass-half', meaning: 'Signals are mixed or conviction is modest — safer to wait for a clearer trend.' };
+
+            pill.className = `simple-verdict-pill ${m.cls}`;
+            pill.innerHTML = `<i class="fas ${m.icon}"></i> <span id="sv-action-label">${m.text}</span>`;
+            if (headEl) headEl.textContent = `${company} (${data.ticker || ''}) — ${m.text}`;
+            if (meanEl) meanEl.textContent = m.meaning;
+
+            const plainDir = (cls) => {
+                if (!cls) return 'Unclear';
+                const c = String(cls).toLowerCase();
+                if (c.includes('bull') || c === 'up') return 'Looking Up';
+                if (c.includes('bear') || c === 'down') return 'Caution / Falling';
+                return 'Calm / Sideways';
+            };
+
+            const s5 = fc5.predicted_class ? `1-week outlook is <strong>${plainDir(fc5.predicted_class)}</strong>` : '';
+            const s10 = fc10.predicted_class ? `2-week outlook is <strong>${plainDir(fc10.predicted_class)}</strong>` : '';
+            const step1 = [s5, s10].filter(Boolean).join(' &middot; ') || 'Short-term price pattern checked.';
+
+            const fScore = Number(fnd.fundamental_score);
+            const hasFund = Number.isFinite(fScore) && fnd.fundamental_score !== 'N/A' && fnd.fundamental_score !== null;
+            const mood = reg.regime_label ? plainDir(reg.regime_label) : 'Balanced';
+            const step2 = hasFund
+                ? `Company financial health is <strong>${fScore >= 70 ? 'Strong' : (fScore >= 45 ? 'Fair' : 'Weak')} (${Math.round(fScore)}/100)</strong> and overall PSX market mood is <strong>${mood}</strong>.`
+                : `No recent company filings on file yet; overall Pakistan stock market mood is <strong>${mood}</strong>.`;
+
+            const rScore = Number(rsk.heuristic_risk_score);
+            const rLabel = Number.isFinite(rScore) ? (rScore >= 65 ? 'High Price Swings' : (rScore >= 35 ? 'Moderate Swings' : 'Steady / Low Swings')) : 'Moderate Swings';
+            const confText = uConf.length > 0
+                ? `<strong>${uConf.length} caution note(s)</strong> where price trend and company checks disagree.`
+                : 'No major warning flags found across price, risk, and news.';
+            const step3 = `Price safety: <strong>${rLabel}</strong>. ${confText}`;
+
+            walkEl.innerHTML = `
+                <div class="simple-walk-item"><span class="simple-step-num">1</span><div><strong>Short-Term Price Trend:</strong> ${step1}</div></div>
+                <div class="simple-walk-item"><span class="simple-step-num">2</span><div><strong>Company Health &amp; Market Mood:</strong> ${step2}</div></div>
+                <div class="simple-walk-item"><span class="simple-step-num">3</span><div><strong>Safety &amp; Warning Check:</strong> ${step3}</div></div>
+            `;
+
+            // Populate Simple 1-Week & 2-Week Outlook Cards
+            const fillHorizonCard = (fc, badgeId, descId, barId, horizonName) => {
+                const bEl = document.getElementById(badgeId);
+                const dEl = document.getElementById(descId);
+                const bar = document.getElementById(barId);
+                if (!bEl || !dEl || !bar) return;
+                const c = String(fc.predicted_class || '').toLowerCase();
+                const conf = Math.max(20, Math.min(98, Math.round(Number(fc.confidence_pct || 50))));
+                if (c.includes('bull') || c === 'up') {
+                    bEl.className = 'badge bullish-badge';
+                    bEl.textContent = 'Looking Up';
+                    dEl.textContent = `Recent price pattern leans upward over the ${horizonName} (${conf}% model conviction).`;
+                    bar.style.background = '#1b6b52';
+                } else if (c.includes('bear') || c === 'down') {
+                    bEl.className = 'badge bearish-badge';
+                    bEl.textContent = 'Caution / Down';
+                    dEl.textContent = `Recent price pattern shows downward pressure over the ${horizonName} (${conf}% conviction).`;
+                    bar.style.background = '#dc2626';
+                } else {
+                    bEl.className = 'badge neutral-badge';
+                    bEl.textContent = 'Calm / Flat';
+                    dEl.textContent = `Price looks range-bound without a strong push either way over the ${horizonName}.`;
+                    bar.style.background = '#d97706';
+                }
+                bar.style.width = `${conf}%`;
+            };
+            fillHorizonCard(fc5, 'sv-1w-badge', 'sv-1w-desc', 'sv-1w-bar', 'next 1 week');
+            fillHorizonCard(fc10, 'sv-2w-badge', 'sv-2w-desc', 'sv-2w-bar', 'next 2 weeks');
+
+            // Render Clean 6-Month Simple Closing Price Line SVG (zero candlesticks)
+            renderSimplePriceSvg();
+
+            const hTxt = document.getElementById('sv-meter-health-txt');
+            const hBar = document.getElementById('sv-meter-health-bar');
+            if (hTxt && hBar) {
+                if (hasFund) {
+                    hTxt.textContent = `${fScore >= 70 ? 'Strong' : (fScore >= 45 ? 'Fair' : 'Weak')} (${Math.round(fScore)}/100)`;
+                    hBar.style.width = `${Math.max(5, Math.min(100, fScore))}%`;
+                    hBar.style.background = fScore >= 70 ? '#1b6b52' : (fScore >= 45 ? '#d97706' : '#dc2626');
+                } else {
+                    hTxt.textContent = 'No verified filings';
+                    hBar.style.width = '0%';
+                }
+            }
+
+            const rTxt = document.getElementById('sv-meter-risk-txt');
+            const rBar = document.getElementById('sv-meter-risk-bar');
+            if (rTxt && rBar) {
+                if (Number.isFinite(rScore)) {
+                    rTxt.textContent = `${rLabel} (${Math.round(rScore)}/100)`;
+                    rBar.style.width = `${Math.max(5, Math.min(100, rScore))}%`;
+                    rBar.style.background = rScore >= 65 ? '#dc2626' : (rScore >= 35 ? '#d97706' : '#1b6b52');
+                } else {
+                    rTxt.textContent = 'Unavailable';
+                    rBar.style.width = '0%';
+                }
+            }
+
+            const nTxt = document.getElementById('sv-meter-news-txt');
+            const nBar = document.getElementById('sv-meter-news-bar');
+            const nScore = Number(nws.company_sentiment_7d ?? nws.market_sentiment_7d ?? 0);
+            if (nTxt && nBar) {
+                const nWord = nScore > 0.12 ? 'Mostly Positive' : (nScore < -0.12 ? 'Mostly Negative' : 'Neutral / Balanced');
+                nTxt.textContent = nWord;
+                nBar.style.width = `${Math.max(10, Math.min(95, Math.round((nScore + 1) * 50)))}%`;
+                nBar.style.background = nScore > 0.12 ? '#1b6b52' : (nScore < -0.12 ? '#dc2626' : '#d97706');
+            }
+        }
+
+        function renderSimplePriceSvg() {
+            const pathEl = document.getElementById('sv-price-path');
+            const areaEl = document.getElementById('sv-price-area');
+            const dotEl = document.getElementById('sv-price-dot');
+            const minMaxEl = document.getElementById('sv-chart-minmax');
+            const startEl = document.getElementById('sv-chart-start-date');
+            const endEl = document.getElementById('sv-chart-end-date');
+            const deltaEl = document.getElementById('sv-6m-delta-badge');
+            if (pathEl && Array.isArray(currentCandles) && currentCandles.length >= 2) {
+                const slice = currentCandles.slice(-126);
+                const closes = slice.map(c => Number(c.close)).filter(v => Number.isFinite(v) && v > 0);
+                if (closes.length >= 2) {
+                    const mn = Math.min(...closes);
+                    const mx = Math.max(...closes);
+                    const span = Math.max(mx - mn, 0.01);
+                    const W = 560, H = 175, padY = 14;
+                    const pts = closes.map((v, idx) => {
+                        const x = (idx / (closes.length - 1)) * W;
+                        const y = padY + (1 - (v - mn) / span) * (H - padY * 2);
+                        return [x, y];
+                    });
+                    const dLine = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+                    const dArea = `${dLine} L${W},${H} L0,${H} Z`;
+                    const firstP = closes[0];
+                    const lastP = closes[closes.length - 1];
+                    const pct = firstP ? ((lastP - firstP) / firstP) * 100 : 0;
+                    const strokeClr = pct >= 0 ? '#1b6b52' : '#dc2626';
+                    pathEl.setAttribute('d', dLine);
+                    pathEl.setAttribute('stroke', strokeClr);
+                    if (areaEl) areaEl.setAttribute('d', dArea);
+                    if (dotEl) {
+                        const lp = pts[pts.length - 1];
+                        dotEl.setAttribute('cx', lp[0].toFixed(1));
+                        dotEl.setAttribute('cy', lp[1].toFixed(1));
+                        dotEl.setAttribute('fill', strokeClr);
+                        dotEl.style.display = 'block';
+                    }
+                    if (minMaxEl) minMaxEl.textContent = `6M Low Rs ${mn.toFixed(2)} · 6M High Rs ${mx.toFixed(2)}`;
+                    if (startEl) startEl.textContent = slice[0].time || '6 months ago';
+                    if (endEl) endEl.textContent = `Latest: Rs ${lastP.toFixed(2)} (${slice[slice.length - 1].time || ''})`;
+                    if (deltaEl) {
+                        deltaEl.className = `badge ${pct >= 0 ? 'bullish-badge' : 'bearish-badge'}`;
+                        deltaEl.textContent = `6-Month Move: ${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+                    }
+                }
+            }
         }
 
         // Fetch Analysis from API

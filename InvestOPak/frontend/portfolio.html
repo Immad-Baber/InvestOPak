@@ -6,7 +6,7 @@
     <title>InvestOPak | Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261206_emerald2">
+    <link rel="stylesheet" href="css/style.css?v=20261207_uimode7">
 </head>
 <body class="dashboard-body">
 
@@ -69,43 +69,53 @@
                 </div>
             </div>
 
+            <!-- Simple Mode Portfolio Guide -->
+            <section class="simple-process-card simple-only" style="padding:0.9rem 1.15rem;" aria-label="Simple Portfolio Explanation">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+                    <div style="font-size:0.83rem; color:var(--text-primary); line-height:1.45;">
+                        <strong><i class="fas fa-briefcase" style="color:var(--accent-color); margin-right:5px;"></i> Your Portfolio Explained Simply:</strong> See your total value, today's gain or loss, how your money is split across industries (the donut chart), and which stocks are performing best or worst below.
+                    </div>
+                    <a href="settings.html" class="btn btn-secondary btn-sm" style="font-size:0.72rem; text-decoration:none;">Switch to Advanced</a>
+                </div>
+            </section>
+
             <!-- Top Portfolio Financial Metrics -->
             <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 1.25rem;">
                 <div class="metric-card">
-                    <span class="metric-label">Portfolio Value</span>
+                    <span class="metric-label"><span class="adv-only">Portfolio Value</span><span class="simple-only">Total Value</span></span>
                     <div class="metric-value" id="port-total-value">Loading...</div>
                     <div class="metric-sub" id="port-total-sub">Computing live valuation...</div>
                 </div>
 
                 <div class="metric-card">
-                    <span class="metric-label">Today's P&amp;L</span>
+                    <span class="metric-label"><span class="adv-only">Today's P&amp;L</span><span class="simple-only">Today's Gain / Loss</span></span>
                     <div class="metric-value" id="port-today-pnl">Loading...</div>
                     <div class="metric-sub" id="port-today-sub">vs previous close</div>
                 </div>
 
                 <div class="metric-card">
-                    <span class="metric-label">Total Unrealized Gain</span>
+                    <span class="metric-label"><span class="adv-only">Total Unrealized Gain</span><span class="simple-only">Total Profit / Loss</span></span>
                     <div class="metric-value" id="port-unrealized">Loading...</div>
-                    <div class="metric-sub">ROI across active positions</div>
+                    <div class="metric-sub"><span class="adv-only">ROI across active positions</span><span class="simple-only">Overall gain on your holdings</span></div>
                 </div>
 
                 <div class="metric-card">
-                    <span class="metric-label">Invested Capital</span>
+                    <span class="metric-label"><span class="adv-only">Invested Capital</span><span class="simple-only">Money Put In</span></span>
                     <div class="metric-value" id="port-invested">Loading...</div>
-                    <div class="metric-sub">Cost basis across 5 holdings</div>
+                    <div class="metric-sub"><span class="adv-only">Cost basis across 5 holdings</span><span class="simple-only">Original amount invested</span></div>
                 </div>
 
                 <div class="metric-card">
-                    <span class="metric-label">Available Cash</span>
+                    <span class="metric-label"><span class="adv-only">Available Cash</span><span class="simple-only">Cash Ready</span></span>
                     <div class="metric-value" id="port-cash">Loading...</div>
-                    <div class="metric-sub">Settled purchasing power</div>
+                    <div class="metric-sub"><span class="adv-only">Settled purchasing power</span><span class="simple-only">Free cash available</span></div>
                 </div>
             </div>
 
             <!-- Asset Allocation & Risk Summary Bar -->
             <div class="widget-card" style="margin-bottom: 1.25rem;">
                 <div class="widget-header">
-                    <h3><i class="fas fa-pie-chart" style="color: var(--accent-color);"></i> Sector Allocation &amp; Regime Exposure</h3>
+                    <h3><i class="fas fa-pie-chart" style="color: var(--accent-color);"></i> <span class="adv-only">Sector Allocation &amp; Regime Exposure</span><span class="simple-only">Where Your Money Is Invested</span></h3>
                     <span style="font-size: 0.75rem; color: var(--text-muted);" id="port-pos-count">5 Active Positions</span>
                 </div>
                 <div class="widget-body">
@@ -125,7 +135,7 @@
                         </div>
                         <div>
                             <div style="font-size:0.74rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.55rem;">
-                                <i class="fas fa-chart-bar" style="color:var(--accent-color); margin-right:5px;"></i> Unrealized Return by Holding (%)
+                                <i class="fas fa-chart-bar" style="color:var(--accent-color); margin-right:5px;"></i> <span class="adv-only">Unrealized Return by Holding (%)</span><span class="simple-only">How Each Company Is Performing (%)</span>
                             </div>
                             <div id="port-holding-bars" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
                         </div>
@@ -147,13 +157,13 @@
                                     <th>Symbol</th>
                                     <th>Company</th>
                                     <th class="text-right">Shares</th>
-                                    <th class="text-right">Avg Cost</th>
+                                    <th class="text-right"><span class="adv-only">Avg Cost</span><span class="simple-only">Buy Price</span></th>
                                     <th class="text-right">Current Price</th>
-                                    <th class="text-right">Market Value</th>
-                                    <th class="text-right">Today's P&amp;L</th>
-                                    <th class="text-right">Total P&amp;L</th>
-                                    <th class="text-center">AI Regime Status</th>
-                                    <th class="text-right">Confidence</th>
+                                    <th class="text-right"><span class="adv-only">Market Value</span><span class="simple-only">Total Worth</span></th>
+                                    <th class="text-right"><span class="adv-only">Today's P&amp;L</span><span class="simple-only">Today</span></th>
+                                    <th class="text-right"><span class="adv-only">Total P&amp;L</span><span class="simple-only">Total Gain</span></th>
+                                    <th class="text-center"><span class="adv-only">AI Regime Status</span><span class="simple-only">Trend</span></th>
+                                    <th class="text-right"><span class="adv-only">Confidence</span><span class="simple-only">Clarity</span></th>
                                     <th class="text-right">Actions</th>
                                 </tr>
                             </thead>
@@ -168,7 +178,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=20261206_emerald3"></script>
+    <script src="js/main.js?v=20261207_uimode7"></script>
     <script>
         (async function loadLivePortfolioPage() {
             const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';

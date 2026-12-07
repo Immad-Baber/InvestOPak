@@ -6,7 +6,7 @@
     <title>InvestOPak | Platform Settings</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261206_emerald2">
+    <link rel="stylesheet" href="css/style.css?v=20261207_uimode7">
     <style>
         .settings-nav {
             list-style: none;
@@ -116,6 +116,46 @@
                             <h3><i class="fas fa-sliders" style="color: var(--accent-color);"></i> General Preferences</h3>
                         </div>
                         <div class="widget-body">
+                            <!-- Experience Level Toggle (Simple vs. Advanced) -->
+                            <div class="form-group" style="padding-bottom: 1.15rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border-color);">
+                                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                                    <label style="margin:0; font-size:0.9rem; font-weight:700; color:var(--text-primary);">
+                                        <i class="fas fa-graduation-cap" style="color:var(--accent-color); margin-right:5px;"></i> Interface Experience Mode
+                                    </label>
+                                    <span id="ui-mode-status-badge" class="badge badge-blue" style="font-size:0.7rem;">Advanced Active</span>
+                                </div>
+                                <p style="font-size:0.78rem; color:var(--text-secondary); margin:0.3rem 0 0.5rem;">
+                                    Choose how InvestOPak presents stock analysis across all pages. Your choice is saved automatically.
+                                </p>
+                                <div class="mode-choice-grid" role="radiogroup" aria-label="Interface Experience Mode">
+                                    <button type="button" class="mode-choice-card" id="mode-card-simple" onclick="selectUiMode('simple')">
+                                        <div class="mode-choice-head">
+                                            <span><i class="fas fa-wand-magic-sparkles" style="color:var(--accent-color); margin-right:5px;"></i> Simple (Beginner)</span>
+                                            <span class="badge bullish-badge" style="font-size:0.65rem;">Plain English</span>
+                                        </div>
+                                        <div class="mode-choice-desc">
+                                            Designed for people new to stocks. Explains our 4-step process, replaces financial jargon with everyday language, shows clear Buy / Wait / Avoid walkthroughs, and hides dense technical tables.
+                                        </div>
+                                    </button>
+                                    <button type="button" class="mode-choice-card active" id="mode-card-advanced" onclick="selectUiMode('advanced')">
+                                        <div class="mode-choice-head">
+                                            <span><i class="fas fa-chart-line" style="color:var(--accent-color); margin-right:5px;"></i> Advanced (Default)</span>
+                                            <span class="badge badge-neutral" style="font-size:0.65rem;">Full Quantitative</span>
+                                        </div>
+                                        <div class="mode-choice-desc">
+                                            Full analytical dashboard with candlestick overlays, 14 technical indicators, SHAP drivers, calibrated probability bars, Sharpe/VaR risk metrics, and walk-forward accuracy tables.
+                                        </div>
+                                    </button>
+                                </div>
+                                <div id="ui-mode-saved-note" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; padding:0.55rem 0.8rem; border-radius:10px; background:var(--accent-light); border:1px solid var(--accent-border); font-size:0.78rem; color:var(--accent-color); font-weight:600;">
+                                    <span id="ui-mode-saved-text">Updated experience mode.</span>
+                                    <div style="display:inline-flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                                        <button type="button" class="btn btn-secondary btn-sm simple-only" style="padding:0.25rem 0.7rem; font-size:0.74rem;" onclick="window.openSimpleTutorial && window.openSimpleTutorial(true)"><i class="fas fa-circle-play"></i> Replay Tutorial</button>
+                                        <a href="dashboard.html" class="btn btn-primary btn-sm" style="padding:0.25rem 0.7rem; font-size:0.74rem; text-decoration:none;">Open Dashboard &rarr;</a>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="form-group">
                                 <label>Default Benchmark Market</label>
                                 <select>
@@ -261,7 +301,7 @@
         </main>
     </div>
 
-    <script src="js/main.js?v=20261206_emerald3"></script>
+    <script src="js/main.js?v=20261207_uimode7"></script>
     <script>
         (async function hydrateSettingsFeedStatus() {
             const statusEl = document.getElementById('settings-feed-status');
@@ -299,6 +339,42 @@
                 icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
             }
         }
+
+        function syncUiModeCards(showBanner) {
+            const current = (document.documentElement.getAttribute('data-ui-mode') === 'simple') ? 'simple' : 'advanced';
+            const cSimple = document.getElementById('mode-card-simple');
+            const cAdv = document.getElementById('mode-card-advanced');
+            const badge = document.getElementById('ui-mode-status-badge');
+            const note = document.getElementById('ui-mode-saved-note');
+            const noteTxt = document.getElementById('ui-mode-saved-text');
+            if (cSimple) cSimple.classList.toggle('active', current === 'simple');
+            if (cAdv) cAdv.classList.toggle('active', current === 'advanced');
+            if (badge) badge.textContent = current === 'simple' ? 'Simple Mode Active' : 'Advanced Active';
+            if (showBanner && note && noteTxt) {
+                noteTxt.textContent = current === 'simple'
+                    ? 'Simple Mode enabled across all pages — plain English, guided steps, and zero jargon.'
+                    : 'Advanced Mode enabled — full quantitative charts, indicators, and model metrics restored.';
+                note.style.display = 'flex';
+            }
+        }
+
+        function selectUiMode(mode) {
+            const wasSimple = document.documentElement.getAttribute('data-ui-mode') === 'simple';
+            if (typeof window.setInvestOPakUiMode === 'function') {
+                window.setInvestOPakUiMode(mode);
+            } else {
+                const clean = mode === 'simple' ? 'simple' : 'advanced';
+                document.documentElement.setAttribute('data-ui-mode', clean);
+                try { localStorage.setItem('investopak_ui_mode', clean); } catch (_) {}
+            }
+            syncUiModeCards(true);
+            if (mode === 'simple' && !wasSimple && typeof window.openSimpleTutorial === 'function') {
+                try { localStorage.removeItem('investopak_simple_tour_seen'); } catch (_) {}
+                window.openSimpleTutorial(true);
+            }
+        }
+
+        syncUiModeCards(false);
     </script>
 </body>
 </html>

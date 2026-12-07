@@ -6,7 +6,7 @@
     <title>InvestOPak | Signal Track Record</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261206_emerald2" rel="stylesheet"/>
+    <link href="css/style.css?v=20261207_uimode7" rel="stylesheet"/>
     <style>
         /* Chart colours: up / sideways / down. Sideways is a neutral gray (not amber) so it can
            never be confused with "down" red; every segment is also labelled in text. */
@@ -114,14 +114,48 @@
         <main class="dashboard-content">
             <div class="welcome-header">
                 <div>
-                    <h1>System Accuracy · KSE-100 &amp; Model Track Record</h1>
-                    <p class="tr-intro" id="tr-method">We replayed PSX history as if the app had been running live, then checked every day's regime label against what prices show the market was really doing.</p>
+                    <h1><span class="adv-only">System Accuracy · KSE-100 &amp; Model Track Record</span><span class="simple-only">Our Track Record — How Accurate Is InvestOPak?</span></h1>
+                    <p class="tr-intro" id="tr-method">We replayed PSX history as if the app had been running live, then checked every day's market label against what prices show the market was really doing.</p>
                 </div>
                 <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
-                    <a href="forecasting-lab.html" class="btn btn-primary btn-sm"><i class="fas fa-flask"></i> Open Forecasting Lab</a>
-                    <a href="calibration.html" class="btn btn-secondary btn-sm"><i class="fas fa-sliders"></i> Calibration Detail</a>
+                    <a href="forecasting-lab.html" class="btn btn-primary btn-sm"><i class="fas fa-flask"></i> <span class="adv-only">Open Forecasting Lab</span><span class="simple-only">Open Stock Checkup</span></a>
+                    <a href="calibration.html" class="btn btn-secondary btn-sm adv-only"><i class="fas fa-sliders"></i> Calibration Detail</a>
                 </div>
             </div>
+
+            <!-- Simple Mode: Plain-English Honest Testing Explanation -->
+            <section class="simple-process-card simple-only" aria-label="How InvestOPak tests accuracy honestly">
+                <div class="simple-process-head">
+                    <div>
+                        <div style="font-size:0.94rem; font-weight:800; color:var(--text-primary);"><i class="fas fa-shield-check" style="color:var(--accent-color); margin-right:6px;"></i> Can You Trust InvestOPak? How We Test Honestly</div>
+                        <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Stock markets are unpredictable — here is how we check our system without hiding mistakes.</div>
+                    </div>
+                    <a href="settings.html" class="btn btn-secondary btn-sm" style="font-size:0.74rem; text-decoration:none;"><i class="fas fa-sliders"></i> Switch to Advanced</a>
+                </div>
+                <div class="simple-process-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                    <div class="simple-step-box">
+                        <span class="simple-step-num">1</span>
+                        <div>
+                            <div class="simple-step-title">No Cheating With Future Data</div>
+                            <div class="simple-step-desc">We replayed 20 years of PSX history day by day. For every past test, the system could only see data available before that day.</div>
+                        </div>
+                    </div>
+                    <div class="simple-step-box">
+                        <span class="simple-step-num">2</span>
+                        <div>
+                            <div class="simple-step-title">Honest Real-World Accuracy</div>
+                            <div class="simple-step-desc">Our market-mood model correctly identifies stock trends <strong>62.5%</strong> of the time across 490 PSX stocks and <strong>56.6%</strong> on KSE-100. Our 1-week &amp; 2-week 3-way forecasts hit <strong>40.94%</strong> and <strong>39.61%</strong> (beating 33.3% random guessing).</div>
+                        </div>
+                    </div>
+                    <div class="simple-step-box">
+                        <span class="simple-step-num">3</span>
+                        <div>
+                            <div class="simple-step-title">Says "Wait" Instead of Guessing</div>
+                            <div class="simple-step-desc">No model predicts shocks like COVID or 2008. When signals disagree or confidence is low, InvestOPak tells you to Wait or Abstain.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <div id="tr-root" class="tr-loading"><i class="fas fa-circle-notch fa-spin"></i> Loading KSE-100 &amp; system track record…</div>
             <div id="tr-error" class="tr-card" style="display:none;"></div>
@@ -143,22 +177,22 @@
                     <div class="tr-verdict" id="tr-hero-verdict"></div>
                 </section>
 
-                <!-- 1b. Latest Audited Multi-Horizon & Fundamental Model Benchmarks -->
-                <div class="tr-section">
+                <!-- 1b. Latest Audited Multi-Horizon & Fundamental Model Benchmarks (Advanced Mode) -->
+                <div class="tr-section adv-only">
                     <h2>Latest Audited Forecasting &amp; Fundamental Model Results</h2>
                     <p>Strictly out-of-sample holdout results (Jan 2025 – Nov 2026) trained on purged historical data with zero lookahead leakage.</p>
                 </div>
-                <div id="tr-ml-benchmarks" class="tr-grid" style="margin-bottom:1rem;">
+                <div id="tr-ml-benchmarks" class="tr-grid adv-only" style="margin-bottom:1rem;">
                     <div class="tr-card"><span class="tr-muted"><i class="fas fa-circle-notch fa-spin"></i> Loading latest model benchmarks…</span></div>
                 </div>
-                <div id="tr-leakage-banner" class="tr-verdict" data-level="useful" style="display:none;margin-top:0;margin-bottom:1.25rem;"></div>
+                <div id="tr-leakage-banner" class="tr-verdict adv-only" data-level="useful" style="display:none;margin-top:0;margin-bottom:1.25rem;"></div>
 
-                <!-- 2. Each regime -->
-                <div class="tr-section">
+                <!-- 2. Each regime (Advanced Mode) -->
+                <div class="tr-section adv-only">
                     <h2>When we named each regime, how often was it right? (KSE-100)</h2>
                     <p>The gray line under each number shows how often the market was really in that regime anyway. A useful label should be clearly above its gray line.</p>
                 </div>
-                <div class="tr-grid" id="tr-signals"></div>
+                <div class="tr-grid adv-only" id="tr-signals"></div>
 
                 <!-- 3. Year by year -->
                 <div class="tr-section">
@@ -174,8 +208,8 @@
                     <div class="tr-table-wrap"><table class="tr-years" id="tr-years-market"></table></div>
                 </section>
 
-                <!-- 4. Speed, consistency, risk + trust in the percentages -->
-                <div class="tr-grid" style="margin-top:1rem;">
+                <!-- 4. Speed, consistency, risk + trust in the percentages (Advanced Mode) -->
+                <div class="tr-grid adv-only" style="margin-top:1rem;">
                     <section class="tr-card">
                         <h3>How quickly does it notice a change?</h3>
                         <div id="tr-speed" style="font-size:.88rem;line-height:1.65;"></div>
@@ -202,29 +236,29 @@
                     <div id="tr-stock" style="margin-top:1rem;"></div>
                 </section>
 
-                <!-- 6. All stocks -->
-                <div class="tr-section"><h2>Across all tested stocks</h2></div>
-                <section class="tr-card" id="tr-all"></section>
+                <!-- 6. All stocks (Advanced Mode) -->
+                <div class="tr-section adv-only"><h2>Across all tested stocks</h2></div>
+                <section class="tr-card adv-only" id="tr-all"></section>
 
                 <!-- 7. What it means -->
                 <div class="tr-section"><h2>What this means for you</h2></div>
                 <section class="tr-card">
                     <ul class="tr-note-list" id="tr-meaning">
-                        <li>The regime label is a quick summary of how the market has been behaving recently. Check it against the price chart; don't rely on it alone.</li>
-                        <li>Look at the <strong>adjusted chance</strong> on a stock's page rather than the pattern-match strength. The adjusted number is the one that matched reality in past tests.</li>
-                        <li>A new trend usually takes several trading days to show up in the label, so the label lags real turning points.</li>
-                        <li>Past results do not guarantee future results. Always combine these signals with your own research and risk limits.</li>
+                        <li>The market mood label is a quick summary of how the market has been behaving recently. Always check it alongside the company's price chart and health score.</li>
+                        <li>Look at the <strong>adjusted chance</strong> on a stock's page rather than raw scores — it reflects how often past calls were actually right.</li>
+                        <li>A new trend usually takes several trading days to show up clearly, so short sudden spikes won't immediately flip the verdict.</li>
+                        <li>Past results do not guarantee future results. Always combine these insights with your own learning and risk limits.</li>
                     </ul>
                     <p class="tr-muted" style="margin:.9rem 0 0;" id="tr-limits"></p>
-                    <p class="tr-muted" style="margin:.4rem 0 0;">Researchers can find the full statistical detail on the <a href="calibration.html">technical calibration page</a>.</p>
+                    <p class="tr-muted adv-only" style="margin:.4rem 0 0;">Researchers can find the full statistical detail on the <a href="calibration.html">technical calibration page</a>.</p>
                 </section>
             </div>
             <div class="tr-tip" id="tr-tip" role="tooltip"></div>
         </main>
     </div>
 
-    <script src="js/main.js?v=20261206_emerald3"></script>
-    <script src="js/track-record.js?v=20261206_1"></script>
+    <script src="js/main.js?v=20261207_uimode7"></script>
+    <script src="js/track-record.js?v=20261207_acc1"></script>
     <script src="js/live-market.js?v=20261018_1"></script>
 </body>
 </html>

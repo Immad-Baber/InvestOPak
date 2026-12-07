@@ -1,16 +1,47 @@
 // InvestOPak Core JavaScript - Warm-Emerald Topbar Shell, Global PSX Search, Theme & Auth Hydration
 
 (function () {
-    // Immediate theme paint to avoid flash
+    // Immediate theme & Simple/Advanced experience mode paint to avoid flash
     try {
         const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
-            document.documentElement.setAttribute('data-theme', 'light');
-        }
-    } catch (_) {}
+        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+        const savedMode = localStorage.getItem('investopak_ui_mode');
+        document.documentElement.setAttribute('data-ui-mode', savedMode === 'simple' ? 'simple' : 'advanced');
+    } catch (_) {
+        document.documentElement.setAttribute('data-ui-mode', 'advanced');
+    }
 })();
+
+function setInvestOPakUiMode(mode) {
+    const clean = mode === 'simple' ? 'simple' : 'advanced';
+    document.documentElement.setAttribute('data-ui-mode', clean);
+    try { localStorage.setItem('investopak_ui_mode', clean); } catch (_) {}
+    window.dispatchEvent(new CustomEvent('investopak:uimode', { detail: { mode: clean } }));
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 120);
+}
+window.setInvestOPakUiMode = setInvestOPakUiMode;
+
+function isSimpleUiMode() {
+    return document.documentElement.getAttribute('data-ui-mode') === 'simple';
+}
+window.isSimpleUiMode = isSimpleUiMode;
+
+function toSimpleLabel(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return '';
+    const lower = text.toLowerCase();
+    if (lower.includes('trending bullish') || lower === 'strong bullish') return 'Rising Trend';
+    if (lower.includes('trending bearish') || lower === 'strong bearish') return 'Falling Trend';
+    if (lower.includes('sideways') || lower.includes('range-bound')) return 'Calm / Flat';
+    if (lower.includes('high volatility') || lower.includes('volatile')) return 'Bumpy / High Risk';
+    if (lower === 'bullish' || lower === 'up') return 'Looking Up';
+    if (lower === 'bearish' || lower === 'down') return 'Caution';
+    if (lower === 'neutral' || lower === 'hold' || lower === 'wait') return 'Wait / Unclear';
+    if (lower.includes('buy') || lower.includes('favorable') || lower.includes('accumulate')) return 'Buy / Favorable';
+    if (lower.includes('avoid') || lower.includes('sell') || lower.includes('reduce')) return 'Avoid / Caution';
+    return text;
+}
+window.toSimpleLabel = toSimpleLabel;
 
 function toggleSidebar() {
     // Legacy compatibility no-op when topbar shell is active
@@ -68,21 +99,23 @@ function buildModernAppShell() {
 
     const page = getCurrentPageName();
     const primaryLinks = [
-        { href: 'dashboard.html', icon: 'fa-chart-pie', label: 'Dashboard', match: ['dashboard.html'] },
-        { href: 'screener-demo.html', icon: 'fa-sliders', label: 'AI Screener', match: ['screener-demo.html', 'screener.html'] },
-        { href: 'forecasting-lab.html', icon: 'fa-chart-line', label: 'Forecasting', match: ['forecasting-lab.html', 'stock-details.html', 'stock-report.html'] },
-        { href: 'portfolio.html', icon: 'fa-briefcase', label: 'Portfolio', match: ['portfolio.html', 'watchlist.html'] },
+        { href: 'dashboard.html', icon: 'fa-chart-pie', label: 'Dashboard', simpleLabel: 'Home', match: ['dashboard.html'] },
+        { href: 'screener-demo.html', icon: 'fa-sliders', label: 'AI Screener', simpleLabel: 'Find Stocks', match: ['screener-demo.html', 'screener.html'] },
+        { href: 'market-overview.html', icon: 'fa-globe', label: 'Market Overview', simpleLabel: 'Market Overview', match: ['market-overview.html'] },
+        { href: 'portfolio.html', icon: 'fa-briefcase', label: 'Portfolio', simpleLabel: 'My Portfolio', match: ['portfolio.html', 'watchlist.html'] },
+        { href: 'news.html', icon: 'fa-newspaper', label: 'News', simpleLabel: 'News', match: ['news.html'] },
     ];
     const moreLinks = [
-        { href: 'market-overview.html', icon: 'fa-globe', label: 'Market Overview' },
-        { href: 'pattern-terminal.html', icon: 'fa-wand-magic-sparkles', label: 'Pattern Terminal' },
-        { href: 'all-stocks.html', icon: 'fa-layer-group', label: 'All PSX Stocks' },
-        { href: 'track-record.html', icon: 'fa-tachometer-alt', label: 'System Accuracy' },
-        { href: 'calibration.html', icon: 'fa-bullseye', label: 'Confidence Calibration' },
-        { href: 'watchlist.html', icon: 'fa-star', label: 'Watchlist' },
-        { href: 'compare.html', icon: 'fa-code-compare', label: 'Compare Stocks' },
-        { href: 'how-it-works.html', icon: 'fa-circle-info', label: 'How It Works' },
-        { href: 'settings.html', icon: 'fa-cog', label: 'Settings' },
+        { href: 'forecasting-lab.html', icon: 'fa-chart-line', label: 'Forecasting', simpleLabel: 'Stock Checkup' },
+        { href: 'pattern-terminal.html', icon: 'fa-wand-magic-sparkles', label: 'Pattern Terminal', advOnly: true },
+        { href: 'all-stocks.html', icon: 'fa-layer-group', label: 'All PSX Stocks', simpleLabel: 'Browse All Companies' },
+        { href: 'track-record.html', icon: 'fa-tachometer-alt', label: 'System Accuracy', simpleLabel: 'Our Track Record' },
+        { href: 'calibration.html', icon: 'fa-bullseye', label: 'Confidence Calibration', advOnly: true },
+        { href: 'watchlist.html', icon: 'fa-star', label: 'Watchlist', simpleLabel: 'Saved Stocks' },
+        { href: 'compare.html', icon: 'fa-code-compare', label: 'Compare Stocks', advOnly: true },
+        { href: 'how-it-works.html', icon: 'fa-circle-info', label: 'How It Works', simpleLabel: 'How InvestOPak Works' },
+        { href: 'glossary.html', icon: 'fa-book-open', label: 'Glossary', simpleLabel: 'Stock Words Explained', simpleOnly: true },
+        { href: 'settings.html', icon: 'fa-cog', label: 'Settings', simpleLabel: 'Settings' },
     ];
 
     const isMoreActive = moreLinks.some((m) => m.href === page);
@@ -123,12 +156,22 @@ function buildModernAppShell() {
     // 2. Rebuild .top-nav into Floating Pill Navigation
     const navLinksHtml = primaryLinks.map((item) => {
         const active = item.match.includes(page) ? ' active' : '';
-        return `<a href="${item.href}" class="psx-pill-link${active}"><i class="fas ${item.icon}"></i><span>${item.label}</span></a>`;
+        const lbl = item.simpleLabel
+            ? `<span class="adv-only">${item.label}</span><span class="simple-only">${item.simpleLabel}</span>`
+            : `<span>${item.label}</span>`;
+        return `<a href="${item.href}" class="psx-pill-link${active}"><i class="fas ${item.icon}"></i>${lbl}</a>`;
     }).join('');
 
     const moreLinksHtml = moreLinks.map((item) => {
-        const active = item.href === page ? ' class="active"' : '';
-        return `<a href="${item.href}"${active}><i class="fas ${item.icon}"></i><span>${item.label}</span></a>`;
+        const classes = [];
+        if (item.href === page) classes.push('active');
+        if (item.advOnly) classes.push('adv-only');
+        if (item.simpleOnly) classes.push('simple-only');
+        const clsAttr = classes.length ? ` class="${classes.join(' ')}"` : '';
+        const lbl = item.simpleLabel && item.simpleLabel !== item.label
+            ? `<span class="adv-only">${item.label}</span><span class="simple-only">${item.simpleLabel}</span>`
+            : `<span>${item.label}</span>`;
+        return `<a href="${item.href}"${clsAttr}><i class="fas ${item.icon}"></i>${lbl}</a>`;
     }).join('');
 
     oldTopNav.innerHTML =
@@ -154,6 +197,7 @@ function buildModernAppShell() {
         '    </div>' +
         '  </nav>' +
         '  <div class="psx-nav-right">' +
+        '    <a href="settings.html" class="psx-simple-pill simple-only" title="Simple Mode is active — click to switch back to Advanced in Settings"><i class="fas fa-wand-magic-sparkles"></i> Simple Mode</a>' +
         '    <button type="button" id="theme-toggle" class="psx-icon-circle" aria-label="Toggle Theme" title="Toggle Theme"><i class="fas fa-moon"></i></button>' +
         '    <a href="settings.html" class="psx-icon-circle" title="Settings" aria-label="Settings"><i class="fas fa-cog"></i></a>' +
         '    <a class="user-profile" href="profile.html">' +
@@ -177,7 +221,8 @@ function buildModernAppShell() {
             '<div class="psx-notice-inner">' +
             '  <div class="psx-notice-text">' +
             '    <i class="fas fa-circle-info"></i>' +
-            '    <span><strong>Research &amp; Diagnostic Notice:</strong> Indicators, pattern detections, calibrated forecasts, and conflict checks are quantitative decision-support tools — never guaranteed buy/sell signals or financial advice.</span>' +
+            '    <span class="adv-only"><strong>Research &amp; Diagnostic Notice:</strong> Indicators, pattern detections, calibrated forecasts, and conflict checks are quantitative decision-support tools — never guaranteed buy/sell signals or financial advice.</span>' +
+            '    <span class="simple-only"><strong>Beginner Note:</strong> InvestOPak helps you understand Pakistan Stock Exchange companies using real market data — always learn before investing real money.</span>' +
             '  </div>' +
             '  <button type="button" class="psx-notice-close" id="psx-notice-close" aria-label="Dismiss notice"><i class="fas fa-times"></i></button>' +
             '</div>';
@@ -647,5 +692,256 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderAuthUI(user);
         })();
+    }
+
+    // =========================================================================
+    // SIMPLE MODE INTERACTIVE 4-STEP WELCOME TUTORIAL
+    // Explains the InvestOPak system in plain English when Simple Mode is active
+    // =========================================================================
+    function wrapTourDemo(clipLabel, stageHtml) {
+        return (
+            '<div class="tour-demo-player">' +
+            '  <div class="tour-demo-chrome">' +
+            '    <div class="tour-demo-dots"><span></span><span></span><span></span></div>' +
+            '    <span class="tour-demo-live-tag"><span class="tour-demo-live-dot"></span> ' + clipLabel + '</span>' +
+            '    <span style="width:36px;" aria-hidden="true"></span>' +
+            '  </div>' +
+            '  <div class="tour-demo-stage">' + stageHtml + '</div>' +
+            '  <div class="tour-demo-progress"><div class="tour-demo-progress-fill"></div></div>' +
+            '</div>'
+        );
+    }
+
+    const SIMPLE_TOUR_KEY = 'investopak_simple_tour_seen';
+    const SIMPLE_TOUR_SLIDES = [
+        {
+            badge: 'Step 1 of 4 · Welcome',
+            icon: 'fa-wand-magic-sparkles',
+            title: 'Welcome to InvestOPak',
+            lead: 'New to the Pakistan Stock Exchange (PSX)? You do not need a finance background. InvestOPak reads daily prices, real company financial reports, and Pakistani business news — then turns them into a clear summary.',
+            bodyHtml:
+                wrapTourDemo('PREVIEW · HOW INVESTOPAK WORKS',
+                    '<div class="tour-s1">' +
+                    '  <div class="tour-s1-inputs">' +
+                    '    <div class="tour-s1-pill"><i class="fas fa-chart-line"></i> Daily PSX Prices</div>' +
+                    '    <div class="tour-s1-pill"><i class="fas fa-building-columns"></i> Company Profits</div>' +
+                    '    <div class="tour-s1-pill"><i class="fas fa-newspaper"></i> Pakistan News</div>' +
+                    '  </div>' +
+                    '  <div class="tour-s1-track"><span class="tour-s1-packet"></span><span class="tour-s1-packet delay"></span></div>' +
+                    '  <div class="tour-s1-hub"><i class="fas fa-microchip"></i><strong>InvestOPak AI</strong><span>4 Safety Checks</span></div>' +
+                    '  <div class="tour-s1-track"><span class="tour-s1-packet"></span></div>' +
+                    '  <div class="tour-s1-verdict">' +
+                    '    <span class="tour-s1-vbadge">Clear Verdict</span>' +
+                    '    <strong>Buy · Wait · Avoid</strong>' +
+                    '    <span>Plain English</span>' +
+                    '  </div>' +
+                    '</div>'
+                ) +
+                '<div class="simple-tour-tip"><i class="fas fa-shield-halved"></i><span><strong>Built for clarity:</strong> Complex trading charts and financial jargon stay out of your way. You can always enable deeper technical tools anytime in Settings.</span></div>'
+        },
+        {
+            badge: 'Step 2 of 4 · Start Here',
+            icon: 'fa-compass',
+            title: 'First Check Market Mood, Then Pick a Company',
+            lead: 'On your Home screen, check whether the overall PSX market (KSE-100) is rising or calm today — then click Check Stock on any Top 10 company or use Find Stocks.',
+            bodyHtml:
+                wrapTourDemo('PREVIEW · HOME SCREEN FLOW',
+                    '<div class="tour-s2">' +
+                    '  <div class="tour-s2-panel">' +
+                    '    <div class="tour-s2-head"><span>Market Mood</span><span class="badge bullish-badge" style="font-size:0.62rem;padding:1px 6px;">Rising</span></div>' +
+                    '    <svg viewBox="0 0 180 54" width="100%" height="54" style="display:block;overflow:visible;">' +
+                    '      <path class="tour-s2-line" d="M4,46 L28,40 L52,43 L78,30 L106,33 L134,18 L156,21 L176,8" fill="none" stroke="#1b6b52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+                    '    </svg>' +
+                    '    <div style="font-size:0.65rem;color:var(--text-secondary);">KSE-100 · Last 30 days</div>' +
+                    '  </div>' +
+                    '  <div class="tour-s2-panel">' +
+                    '    <div class="tour-s2-head"><span>Top Stocks Today</span><span style="font-size:0.63rem;color:var(--accent-color);">PSX Live</span></div>' +
+                    '    <div class="tour-s2-row target"><strong>1. OGDC</strong><span style="color:#15803d;font-weight:700;">Looking Up</span><span class="tour-s2-btn">Check Stock &rarr;</span></div>' +
+                    '    <div class="tour-s2-row"><strong>2. LUCK</strong><span style="color:#15803d;font-weight:700;">Looking Up</span><span class="tour-s2-btn">Check Stock &rarr;</span></div>' +
+                    '    <div class="tour-s2-row"><strong>3. MCB</strong><span style="color:#b45309;font-weight:700;">Calm</span><span class="tour-s2-btn">Check Stock &rarr;</span></div>' +
+                    '  </div>' +
+                    '  <i class="fas fa-arrow-pointer tour-s2-cursor" aria-hidden="true"></i>' +
+                    '</div>'
+                ) +
+                '<div class="simple-tour-tip"><i class="fas fa-magnifying-glass"></i><span><strong>Tip:</strong> You can also type any PSX company name in the top search bar, or open <strong>Find Stocks</strong> to answer quick goal questions.</span></div>'
+        },
+        {
+            badge: 'Step 3 of 4 · Our 4 Checks',
+            icon: 'fa-microscope',
+            title: 'How Stock Checkup Inspects Every Company',
+            lead: 'Instead of guessing from one chart, Stock Checkup runs 4 independent checks on every company — price trend, real profits, price bumpiness, and Pakistan business news.',
+            bodyHtml:
+                wrapTourDemo('PREVIEW · LIVE 4-CHECK SCANNER',
+                    '<div class="tour-s3">' +
+                    '  <div class="tour-s3-beam"></div>' +
+                    '  <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.71rem;font-weight:800;color:var(--text-primary);padding-bottom:0.2rem;border-bottom:1px solid var(--border-subtle);">' +
+                    '    <span><i class="fas fa-building" style="color:var(--accent-color);margin-right:5px;"></i> OGDC · Oil &amp; Gas Dev</span>' +
+                    '    <span style="color:var(--accent-color);">Running 4 Checks...</span>' +
+                    '  </div>' +
+                    '  <div class="tour-s3-item"><span class="tour-s3-lbl"><i class="fas fa-arrow-trend-up"></i> 1–2 Week Trend</span><div class="tour-s3-track"><div class="tour-s3-fill f1"></div></div><span class="tour-s3-val" style="color:#15803d;">Looking Up</span></div>' +
+                    '  <div class="tour-s3-item"><span class="tour-s3-lbl"><i class="fas fa-heart-pulse"></i> Company Health</span><div class="tour-s3-track"><div class="tour-s3-fill f2"></div></div><span class="tour-s3-val" style="color:#15803d;">Strong 84/100</span></div>' +
+                    '  <div class="tour-s3-item"><span class="tour-s3-lbl"><i class="fas fa-wave-square"></i> Price Swings</span><div class="tour-s3-track"><div class="tour-s3-fill f3"></div></div><span class="tour-s3-val" style="color:#b45309;">Moderate</span></div>' +
+                    '  <div class="tour-s3-item"><span class="tour-s3-lbl"><i class="fas fa-newspaper"></i> Pakistan News</span><div class="tour-s3-track"><div class="tour-s3-fill f4"></div></div><span class="tour-s3-val" style="color:#15803d;">Positive</span></div>' +
+                    '</div>'
+                ) +
+                '<div class="simple-tour-tip"><i class="fas fa-chart-area"></i><span><strong>Simple graphs only:</strong> Stock Checkup shows a clean 6-month closing price line and plain 1-week &amp; 2-week direction cards.</span></div>'
+        },
+        {
+            badge: 'Step 4 of 4 · Honest Verdicts',
+            icon: 'fa-circle-check',
+            title: 'Clear Verdicts — And Why "Wait" Protects You',
+            lead: 'Watch how InvestOPak reacts to different situations: when signals agree it highlights Favorable, and when signals clash it tells you to Wait instead of guessing.',
+            bodyHtml:
+                wrapTourDemo('PREVIEW · LIVE VERDICT SCENARIOS',
+                    '<div class="tour-s4">' +
+                    '  <div class="tour-s4-slide sc-buy">' +
+                    '    <div style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);">Scenario 1 · Signals Agree Positively</div>' +
+                    '    <div class="tour-s4-chips"><span class="tour-s4-chip good"><i class="fas fa-check"></i> Trend Rising</span><span class="tour-s4-chip good"><i class="fas fa-check"></i> Strong Profits</span><span class="tour-s4-chip good"><i class="fas fa-check"></i> Positive News</span></div>' +
+                    '    <div class="tour-s4-result"><span class="simple-verdict-pill buy" style="padding:0.25rem 0.75rem;font-size:0.8rem;"><i class="fas fa-circle-arrow-up"></i> Consider Buying</span><span style="font-size:0.72rem;color:var(--text-secondary);">Multiple checks point upward</span></div>' +
+                    '  </div>' +
+                    '  <div class="tour-s4-slide sc-wait">' +
+                    '    <div style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);">Scenario 2 · Mixed or Conflicting Signals</div>' +
+                    '    <div class="tour-s4-chips"><span class="tour-s4-chip good"><i class="fas fa-check"></i> Trend Rising</span><span class="tour-s4-chip bad"><i class="fas fa-xmark"></i> High Debt</span><span class="tour-s4-chip warn"><i class="fas fa-exclamation"></i> Mixed News</span></div>' +
+                    '    <div class="tour-s4-result"><span class="simple-verdict-pill wait" style="padding:0.25rem 0.75rem;font-size:0.8rem;"><i class="fas fa-pause-circle"></i> Wait / Hold Off</span><span style="font-size:0.72rem;color:var(--text-secondary);">Refuses to guess when unsure</span></div>' +
+                    '  </div>' +
+                    '  <div class="tour-s4-slide sc-avoid">' +
+                    '    <div style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);">Scenario 3 · Downward Pressure &amp; High Risk</div>' +
+                    '    <div class="tour-s4-chips"><span class="tour-s4-chip bad"><i class="fas fa-xmark"></i> Trend Falling</span><span class="tour-s4-chip bad"><i class="fas fa-xmark"></i> Sharp Price Swings</span><span class="tour-s4-chip bad"><i class="fas fa-xmark"></i> Negative News</span></div>' +
+                    '    <div class="tour-s4-result"><span class="simple-verdict-pill avoid" style="padding:0.25rem 0.75rem;font-size:0.8rem;"><i class="fas fa-triangle-exclamation"></i> Avoid / Stay Cautious</span><span style="font-size:0.72rem;color:var(--text-secondary);">Warns you away from risky setups</span></div>' +
+                    '  </div>' +
+                    '</div>'
+                ) +
+                '<div class="simple-tour-tip"><i class="fas fa-circle-info"></i><span><strong>Reminder:</strong> InvestOPak is an educational PSX research tool, not financial advice. Open <strong>Our Track Record</strong> anytime to see our real past accuracy.</span></div>'
+        }
+    ];
+
+    function openSimpleTutorial(forceOpen) {
+        const isSimple = document.documentElement.getAttribute('data-ui-mode') === 'simple';
+        if (!forceOpen && !isSimple) return;
+        if (!forceOpen) {
+            try { if (localStorage.getItem(SIMPLE_TOUR_KEY) === '1') return; } catch (_) {}
+        }
+
+        const existing = document.getElementById('investopak-simple-tour');
+        if (existing) existing.remove();
+
+        let stepIdx = 0;
+
+        const backdrop = document.createElement('div');
+        backdrop.id = 'investopak-simple-tour';
+        backdrop.className = 'simple-tour-backdrop';
+        backdrop.setAttribute('role', 'dialog');
+        backdrop.setAttribute('aria-modal', 'true');
+        backdrop.setAttribute('aria-label', 'InvestOPak Simple Mode Tutorial');
+
+        backdrop.innerHTML =
+            '<div class="simple-tour-modal">' +
+            '  <div class="simple-tour-header">' +
+            '    <span class="simple-tour-step-pill" id="simple-tour-badge"></span>' +
+            '    <button type="button" class="simple-tour-close" id="simple-tour-close" aria-label="Close tutorial"><i class="fas fa-xmark"></i></button>' +
+            '  </div>' +
+            '  <div class="simple-tour-body">' +
+            '    <h2 class="simple-tour-title" id="simple-tour-title"></h2>' +
+            '    <p class="simple-tour-lead" id="simple-tour-lead"></p>' +
+            '    <div id="simple-tour-content"></div>' +
+            '  </div>' +
+            '  <div class="simple-tour-footer">' +
+            '    <div class="simple-tour-dots" id="simple-tour-dots"></div>' +
+            '    <div class="simple-tour-actions">' +
+            '      <button type="button" class="btn btn-secondary btn-sm" id="simple-tour-prev">Back</button>' +
+            '      <button type="button" class="btn btn-primary btn-sm" id="simple-tour-next">Next <i class="fas fa-arrow-right"></i></button>' +
+            '    </div>' +
+            '  </div>' +
+            '</div>';
+
+        document.body.appendChild(backdrop);
+
+        const badgeEl = backdrop.querySelector('#simple-tour-badge');
+        const titleEl = backdrop.querySelector('#simple-tour-title');
+        const leadEl = backdrop.querySelector('#simple-tour-lead');
+        const contentEl = backdrop.querySelector('#simple-tour-content');
+        const dotsEl = backdrop.querySelector('#simple-tour-dots');
+        const prevBtn = backdrop.querySelector('#simple-tour-prev');
+        const nextBtn = backdrop.querySelector('#simple-tour-next');
+        const closeBtn = backdrop.querySelector('#simple-tour-close');
+
+        function closeTour(goToDashboard) {
+            try { localStorage.setItem(SIMPLE_TOUR_KEY, '1'); } catch (_) {}
+            document.removeEventListener('keydown', onKey);
+            backdrop.remove();
+            if (goToDashboard && getCurrentPageName() !== 'dashboard.html') {
+                window.location.href = 'dashboard.html';
+            }
+        }
+
+        function renderSlide() {
+            const slide = SIMPLE_TOUR_SLIDES[stepIdx];
+            badgeEl.innerHTML = '<i class="fas ' + slide.icon + '"></i> ' + slide.badge;
+            titleEl.textContent = slide.title;
+            leadEl.textContent = slide.lead;
+            contentEl.innerHTML = slide.bodyHtml;
+
+            dotsEl.innerHTML = SIMPLE_TOUR_SLIDES.map((_, i) =>
+                '<button type="button" class="simple-tour-dot' + (i === stepIdx ? ' active' : '') + '" data-idx="' + i + '" aria-label="Go to step ' + (i + 1) + '"></button>'
+            ).join('');
+            dotsEl.querySelectorAll('.simple-tour-dot').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    stepIdx = Number(btn.getAttribute('data-idx')) || 0;
+                    renderSlide();
+                });
+            });
+
+            prevBtn.style.visibility = stepIdx === 0 ? 'hidden' : 'visible';
+            if (stepIdx === SIMPLE_TOUR_SLIDES.length - 1) {
+                const onDash = getCurrentPageName() === 'dashboard.html';
+                nextBtn.innerHTML = onDash
+                    ? '<i class="fas fa-check"></i> Got It, Let\'s Start'
+                    : 'Explore Dashboard <i class="fas fa-arrow-right"></i>';
+            } else {
+                nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+            }
+        }
+
+        function onKey(e) {
+            if (e.key === 'Escape') {
+                closeTour(false);
+            } else if (e.key === 'ArrowRight') {
+                if (stepIdx < SIMPLE_TOUR_SLIDES.length - 1) { stepIdx++; renderSlide(); }
+                else closeTour(true);
+            } else if (e.key === 'ArrowLeft') {
+                if (stepIdx > 0) { stepIdx--; renderSlide(); }
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (stepIdx > 0) { stepIdx--; renderSlide(); }
+        });
+        nextBtn.addEventListener('click', () => {
+            if (stepIdx < SIMPLE_TOUR_SLIDES.length - 1) {
+                stepIdx++;
+                renderSlide();
+            } else {
+                closeTour(true);
+            }
+        });
+        closeBtn.addEventListener('click', () => closeTour(false));
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeTour(false);
+        });
+        document.addEventListener('keydown', onKey);
+
+        renderSlide();
+    }
+    window.openSimpleTutorial = openSimpleTutorial;
+
+    // Auto-show the tutorial once on first entry in Simple Mode on app pages
+    const curPage = getCurrentPageName();
+    const skipAutoPages = ['login.html', 'signup.html', 'forgot-password.html', 'privacy.html', 'terms.html', 'disclaimer.html'];
+    if (document.documentElement.getAttribute('data-ui-mode') === 'simple' && !skipAutoPages.includes(curPage)) {
+        try {
+            if (localStorage.getItem(SIMPLE_TOUR_KEY) !== '1') {
+                setTimeout(() => openSimpleTutorial(false), 260);
+            }
+        } catch (_) {}
     }
 });

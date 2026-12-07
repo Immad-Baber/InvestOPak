@@ -426,6 +426,46 @@ def get_system_benchmarks():
 
     return {
         "status": "ok",
+        "frozen_technical_only": {
+            "5d": {
+                "model_id": "V3_H5_PURGED_T",
+                "artifact_file": "candidate_5d_t.joblib",
+                "modality": "Technical Only (52 feats)",
+                "target": "3-Class (±2.0%)",
+                "model_acc": 0.4094,
+                "model_acc_95ci": [0.4046, 0.4142],
+                "majority_baseline": 0.4065,
+                "uniform_baseline": 0.3333,
+                "model_log_loss": 1.0846,
+                "uniform_log_loss": 1.0986,
+                "ece": 0.0128,
+                "features_used": 52,
+                "status": "ACTIVE_PRODUCTION",
+            },
+            "10d": {
+                "model_id": "V3_H10_PURGED_T",
+                "artifact_file": "candidate_10d_t.joblib",
+                "modality": "Technical Only (52 feats)",
+                "target": "3-Class (±2.5%)",
+                "model_acc": 0.3961,
+                "model_acc_95ci": [0.3913, 0.4009],
+                "majority_baseline": 0.3594,
+                "uniform_baseline": 0.3333,
+                "model_log_loss": 1.0913,
+                "uniform_log_loss": 1.0986,
+                "ece": 0.0120,
+                "features_used": 52,
+                "status": "ACTIVE_PRODUCTION",
+            },
+            "20d": {
+                "model_id": "V3_H20_RETIRED",
+                "tech_only_binary_acc": 0.4930,
+                "tfn_binary_acc": 0.5481,
+                "always_up_baseline": 0.5412,
+                "status": "RETIRED_EXCLUDED_FROM_DECISIONS",
+                "reason": "Excluded from live decisions: 20D Technical-Only binary accuracy (49.30%) was below chance and early-fusion T+F+N showed high variance across regime shifts.",
+            },
+        },
         "candidate_baselines_and_cis": benchmarks.get("candidate_baselines_and_cis", {}),
         "production_full_universe_oos": benchmarks.get("production_full_universe_oos", {}),
         "fundamental_v2_1": {
@@ -443,7 +483,7 @@ def get_system_benchmarks():
             "zero_future_features": True,
             "hmmlearn_gaussian_hmm_active": bool(leakage.get("hmmlearn_gaussian_hmm_active", True)),
             "synthetic_positive_control_detected": bool(leakage.get("synthetic_positive_control_detected", True)),
-            "summary": "Zero future-leaking features across all 4 active models, Stage 4 technical/fundamental/news pipelines, and per-ticker purged split boundaries.",
+            "summary": "Zero future-leaking features across the frozen 5D & 10D Technical-Only models, HMM Regime stacker, PIT Fundamental v2.1 model, and per-ticker purged split boundaries.",
         },
     }
 

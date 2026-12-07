@@ -181,6 +181,10 @@ function trApiBase() {
     const banner = $('tr-leakage-banner');
     if (!grid) return;
 
+    const ft = b.frozen_technical_only || {};
+    const ft5 = ft['5d'] || {};
+    const ft10 = ft['10d'] || {};
+    const ft20 = ft['20d'] || {};
     const c = b.candidate_baselines_and_cis || {};
     const p = b.production_full_universe_oos || {};
     const f = b.fundamental_v2_1 || {};
@@ -189,51 +193,29 @@ function trApiBase() {
 
     const cards = [
       {
-        title: '5-Day Forecast (Technical-Only)',
-        pill: '3-Class (±2%)',
-        acc: fmtPct(0.4094),
+        title: '5-Day Forecast (Technical-Only · Active)',
+        pill: '3-Class (±2.0%)',
+        acc: fmtPct(ft5.model_acc ?? 0.4094),
         accent: 'var(--tr-up)',
         lines: [
-          `95% CI: ${fmtCi([0.4046, 0.4142])}`,
-          `LogLoss: 1.0846 (vs 1.0986 uniform)`,
-          `52 Active Features · ECE 0.0128`,
+          `95% CI: ${fmtCi(ft5.model_acc_95ci || [0.4046, 0.4142])} · Majority: ${fmtPct(ft5.majority_baseline ?? 0.4065)}`,
+          `LogLoss: ${ft5.model_log_loss ?? 1.0846} (vs 1.0986 uniform · 33.33% chance)`,
+          `${ft5.features_used ?? 52} Active Features · ECE ${ft5.ece ?? 0.0128} · candidate_5d_t.joblib`,
         ],
       },
       {
-        title: '10-Day Forecast (Technical-Only)',
+        title: '10-Day Forecast (Technical-Only · Active)',
         pill: '3-Class (±2.5%)',
-        acc: fmtPct(0.3961),
+        acc: fmtPct(ft10.model_acc ?? 0.3961),
         accent: 'var(--tr-up)',
         lines: [
-          `95% CI: ${fmtCi([0.3913, 0.4009])}`,
-          `LogLoss: 1.0913 (beats uniform & prior)`,
-          `52 Active Features · ECE 0.0120`,
+          `95% CI: ${fmtCi(ft10.model_acc_95ci || [0.3913, 0.4009])} · Majority: ${fmtPct(ft10.majority_baseline ?? 0.3594)}`,
+          `LogLoss: ${ft10.model_log_loss ?? 1.0913} (beats uniform & prior · 33.33% chance)`,
+          `${ft10.features_used ?? 52} Active Features · ECE ${ft10.ece ?? 0.0120} · candidate_10d_t.joblib`,
         ],
       },
       {
-        title: '20-Day Forecast (T+F+N · Purged V3)',
-        pill: 'Binary (Up / Down)',
-        acc: fmtPct(c['20d']?.model_acc ?? 0.5481),
-        accent: 'var(--accent-color)',
-        lines: [
-          `95% CI: ${fmtCi(c['20d']?.model_acc_95ci || [0.5333, 0.5631])}`,
-          `Always-Up Baseline: 54.12% · LogLoss ${c['20d']?.model_log_loss ?? 0.6928}`,
-          `OOS Evaluations: ${(c['20d']?.n_eval ?? 41357).toLocaleString()} · ECE 0.0494`,
-        ],
-      },
-      {
-        title: `Production 20D (${p.eligible_stocks_count ?? 508} Equities)`,
-        pill: '3-Class OOS',
-        acc: fmtPct(p.accuracy ?? 0.3847),
-        accent: 'var(--accent-color)',
-        lines: [
-          `Balanced Acc: ${fmtPct(p.balanced_accuracy ?? 0.3758)} · ${p.features_used ?? 65} features`,
-          `Deployment Samples: ${(p.deployment_total_samples ?? 1159893).toLocaleString()}`,
-          `Eval Window: ${esc(p.eval_period || '2025-01-01 to 2026-11-03')}`,
-        ],
-      },
-      {
-        title: 'Fundamental-Only v2.1 (120D)',
+        title: 'Fundamental-Only v2.1 (120D · Active)',
         pill: 'KSE-100 Excess',
         acc: fmtPct(f.test_accuracy_pct ?? 39.52),
         accent: 'var(--tr-up)',
@@ -241,6 +223,28 @@ function trApiBase() {
           `3-Yr Walk-Forward Mean: ${fmtPct(f.walk_forward_3yr_mean_pct ?? 40.14)}`,
           `Majority Baseline: ${fmtPct(f.majority_baseline_pct ?? 35.43)} · ${f.features_used ?? 25} PIT features`,
           `Filing-Weighted HistGBDT · Zero Lookahead`,
+        ],
+      },
+      {
+        title: `Production 20D Reference (${p.eligible_stocks_count ?? 508} Equities)`,
+        pill: '3-Class OOS',
+        acc: fmtPct(p.accuracy ?? 0.3847),
+        accent: 'var(--accent-color)',
+        lines: [
+          `Balanced Acc: ${fmtPct(p.balanced_accuracy ?? 0.3758)} · ${p.features_used ?? 65} features (vs 33.33% chance)`,
+          `OOS Evaluations: ${(p.n_eval ?? 228467).toLocaleString()} (${(p.deployment_total_samples ?? 1159893).toLocaleString()} total)`,
+          `Eval Window: ${esc(p.eval_period || '2025-01-01 to 2026-11-03')}`,
+        ],
+      },
+      {
+        title: '20-Day Horizon (Retired / Excluded)',
+        pill: 'Not Used in Decisions',
+        acc: fmtPct(ft20.tech_only_binary_acc ?? 0.4930),
+        accent: 'var(--tr-side)',
+        lines: [
+          `Tech-Only Binary: ${fmtPct(ft20.tech_only_binary_acc ?? 0.4930)} (below 50% — excluded from live UI)`,
+          `Legacy T+F+N Research: ${fmtPct(c['20d']?.model_acc ?? ft20.tfn_binary_acc ?? 0.5481)} vs ${fmtPct(ft20.always_up_baseline ?? 0.5412)} always-up`,
+          `Fundamentals & News are fused at the decision layer instead`,
         ],
       },
     ];

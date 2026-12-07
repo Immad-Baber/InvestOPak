@@ -6,7 +6,7 @@
     <title>InvestOPak | PSX Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261206_emerald2" rel="stylesheet"/>
+    <link href="css/style.css?v=20261207_uimode7" rel="stylesheet"/>
     <style>
         .psx-page-hero {
             display: flex;
@@ -245,50 +245,99 @@
                         <h1>Pakistan Stock Exchange (PSX) Today</h1>
                         <span class="psx-feed-pill"><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Live PSX Feed</span>
                     </div>
-                    <p class="psx-page-hero-sub">Model-ranked PSX opportunities, KSE-100 HMM + stacker regime, top movers, and FinBERT sector news.</p>
+                    <p class="psx-page-hero-sub adv-only">Model-ranked PSX opportunities, KSE-100 HMM + stacker regime, top movers, and FinBERT sector news.</p>
+                    <p class="psx-page-hero-sub simple-only">Understand today's Pakistan stock market in plain English: market mood, top 10 stocks, and business news.</p>
                 </div>
                 <div class="psx-hero-actions">
                     <button class="btn btn-secondary" type="button" onclick="window.location.reload()"><i class="fas fa-rotate-right"></i> Refresh</button>
-                    <button class="btn btn-primary" type="button" onclick="window.location.href='screener-demo.html'"><i class="fas fa-sliders"></i> Open Screener</button>
+                    <button class="btn btn-primary" type="button" onclick="window.location.href='screener-demo.html'"><i class="fas fa-sliders"></i> <span class="adv-only">Open Screener</span><span class="simple-only">Guided Stock Finder</span></button>
                 </div>
             </div>
+
+            <!-- Simple Mode: 4-Step How InvestOPak Works Walkthrough -->
+            <section class="simple-process-card simple-only" aria-label="How InvestOPak works in 4 steps">
+                <div class="simple-process-head">
+                    <div>
+                        <div style="font-size:0.95rem; font-weight:800; color:var(--text-primary);"><i class="fas fa-compass" style="color:var(--accent-color); margin-right:6px;"></i> New to Stocks? How InvestOPak Guides You in 4 Steps</div>
+                        <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">No finance background needed — we turn daily PSX market data into plain-English insights.</div>
+                    </div>
+                    <div style="display:inline-flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary btn-sm" style="font-size:0.74rem;" onclick="window.openSimpleTutorial && window.openSimpleTutorial(true)"><i class="fas fa-circle-play"></i> Quick Tutorial</button>
+                        <a href="settings.html" class="btn btn-secondary btn-sm" style="font-size:0.74rem; text-decoration:none;"><i class="fas fa-sliders"></i> Switch to Advanced</a>
+                    </div>
+                </div>
+                <div class="simple-process-grid">
+                    <div class="simple-step-box">
+                        <span class="simple-step-num">1</span>
+                        <div>
+                            <div class="simple-step-title">Check Market Mood</div>
+                            <div class="simple-step-desc">See if the overall PSX market (KSE-100) is mostly rising, falling, or calm today.</div>
+                        </div>
+                    </div>
+                    <div class="simple-step-box">
+                        <span class="simple-step-num">2</span>
+                        <div>
+                            <div class="simple-step-title">Pick a Company</div>
+                            <div class="simple-step-desc">Click any stock from the Top 10 list below, or search any company name in the top bar.</div>
+                        </div>
+                    </div>
+                    <div class="simple-step-box">
+                        <span class="simple-step-num">3</span>
+                        <div>
+                            <div class="simple-step-title">Review Health &amp; Warnings</div>
+                            <div class="simple-step-desc">We check short-term price trends, real company profits, risk swings, and Pakistan news mood.</div>
+                        </div>
+                    </div>
+                    <div class="simple-step-box">
+                        <span class="simple-step-num">4</span>
+                        <div>
+                            <div class="simple-step-title">Read the Clear Verdict</div>
+                            <div class="simple-step-desc">Get a plain Buy, Wait, or Avoid summary — we say Wait when signals are unclear instead of guessing.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- 4 Live Metric Cards -->
             <div class="metrics-grid">
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Portfolio Value <span class="badge badge-blue" style="font-size: 0.6rem;">LIVE PSX</span></span>
+                        <span class="metric-label"><span class="adv-only">Portfolio Value <span class="badge badge-blue" style="font-size: 0.6rem;">LIVE PSX</span></span><span class="simple-only">My Portfolio</span></span>
                         <span class="badge bullish-badge" id="dash-total-ret-badge">--</span>
                     </div>
                     <div class="metric-value" id="dash-portfolio-value">Loading...</div>
-                    <div class="metric-sub" id="dash-portfolio-sub">Computing from PSX close bars...</div>
+                    <div class="metric-sub adv-only" id="dash-portfolio-sub">Computing from PSX close bars...</div>
+                    <div class="metric-sub simple-only">Total value of your saved holdings</div>
                 </div>
 
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Today's P&amp;L <span class="badge badge-blue" style="font-size: 0.6rem;">SYNCED</span></span>
+                        <span class="metric-label"><span class="adv-only">Today's P&amp;L <span class="badge badge-blue" style="font-size: 0.6rem;">SYNCED</span></span><span class="simple-only">Today's Gain / Loss</span></span>
                         <span class="badge bullish-badge" id="dash-today-pct-badge">--</span>
                     </div>
                     <div class="metric-value" id="dash-today-pnl">Loading...</div>
-                    <div class="metric-sub" id="dash-today-sub">Across open portfolio holdings</div>
+                    <div class="metric-sub adv-only" id="dash-today-sub">Across open portfolio holdings</div>
+                    <div class="metric-sub simple-only">How much your portfolio moved today</div>
                 </div>
 
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Regime Confidence</span>
-                        <span class="badge badge-blue">HMM + Stacker</span>
+                        <span class="metric-label"><span class="adv-only">Regime Confidence</span><span class="simple-only">Market Mood <span class="simple-glossary-tip" title="Shows how clear the overall Pakistan stock market (KSE-100) direction is today.">?</span></span></span>
+                        <span class="badge badge-blue"><span class="adv-only">HMM + Stacker</span><span class="simple-only">PSX Weather</span></span>
                     </div>
                     <div class="metric-value" id="dash-ai-conf">--%</div>
-                    <div class="metric-sub" id="dash-ai-sub">KSE-100 Macro Market State</div>
+                    <div class="metric-sub adv-only" id="dash-ai-sub">KSE-100 Macro Market State</div>
+                    <div class="metric-sub simple-only">How clear the overall PSX trend is</div>
                 </div>
 
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label">Monitored Stocks</span>
+                        <span class="metric-label"><span class="adv-only">Monitored Stocks</span><span class="simple-only">Saved Stocks</span></span>
                         <span class="badge badge-neutral" id="watchlist-count">5 Active</span>
                     </div>
                     <div class="metric-value" id="dash-monitored-count">5</div>
-                    <div class="metric-sub">Live HMM regime &amp; OHLCV tracking</div>
+                    <div class="metric-sub adv-only">Live HMM regime &amp; OHLCV tracking</div>
+                    <div class="metric-sub simple-only">Companies tracked on your watchlist</div>
                 </div>
             </div>
 
@@ -300,8 +349,9 @@
                             <div class="kse-title-wrap">
                                 <span class="kse-circle-badge"><i class="fas fa-ranking-star"></i></span>
                                 <div>
-                                    <h2>Top 10 Model-Ranked PSX Opportunities</h2>
-                                    <div style="font-size: 0.76rem; color: var(--text-secondary);">Ranked by cross-sectional directional edge: P(Bullish) &minus; P(Bearish)</div>
+                                    <h2><span class="adv-only">Top 10 Model-Ranked PSX Opportunities</span><span class="simple-only">Top 10 Stocks Looking Strong Today</span></h2>
+                                    <div class="adv-only" style="font-size: 0.76rem; color: var(--text-secondary);">Ranked by cross-sectional directional edge: P(Bullish) &minus; P(Bearish)</div>
+                                    <div class="simple-only" style="font-size: 0.76rem; color: var(--text-secondary);">Companies with the clearest upward momentum today &middot; Click <strong>Check Stock</strong> for a plain-English report</div>
                                 </div>
                             </div>
                             <span class="kse-tag" id="top10-asof-badge"><i class="far fa-calendar"></i> Loading session...</span>
@@ -312,11 +362,11 @@
                             <thead>
                                 <tr>
                                     <th style="width: 44px;">#</th>
-                                    <th>Ticker</th>
+                                    <th><span class="adv-only">Ticker</span><span class="simple-only">Company</span></th>
                                     <th>Outlook</th>
-                                    <th class="text-right">P(Bullish)</th>
-                                    <th class="text-right">P(Bearish)</th>
-                                    <th class="text-right">Net Edge</th>
+                                    <th class="text-right adv-only">P(Bullish)</th>
+                                    <th class="text-right adv-only">P(Bearish)</th>
+                                    <th class="text-right"><span class="adv-only">Net Edge</span><span class="simple-only">Trend Strength <span class="simple-glossary-tip" title="Shows how strongly recent price momentum tilts upward.">?</span></span></th>
                                     <th class="text-right">Action</th>
                                 </tr>
                             </thead>
@@ -330,8 +380,9 @@
                         </table>
                     </div>
                     <div class="top10-foot">
-                        <span><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 0.3rem;"></i> Top Quintile probabilistic ranking for research &amp; decision support (not guaranteed profit).</span>
-                        <a href="forecasting-lab.html" style="font-weight: 700; color: var(--accent-color);">Open Full Forecasting Lab &rarr;</a>
+                        <span class="adv-only"><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 0.3rem;"></i> Top Quintile probabilistic ranking for research &amp; decision support (not guaranteed profit).</span>
+                        <span class="simple-only"><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 0.3rem;"></i> Always open a company's full Stock Checkup (health, risk &amp; news) before making any decision.</span>
+                        <a href="forecasting-lab.html" style="font-weight: 700; color: var(--accent-color);"><span class="adv-only">Open Full Forecasting Lab &rarr;</span><span class="simple-only">Open Stock Checkup &rarr;</span></a>
                     </div>
                 </div>
 
@@ -340,7 +391,7 @@
                         <div class="kse-title-wrap">
                             <span class="kse-circle-badge"><i class="fas fa-gauge-high"></i></span>
                             <div>
-                                <h2 style="font-size: 1.04rem; margin: 0;">KSE-100 Index Stats</h2>
+                                <h2 style="font-size: 1.04rem; margin: 0;"><span class="adv-only">KSE-100 Index Stats</span><span class="simple-only">Overall Market Mood (KSE-100)</span></h2>
                                 <div class="kse-session-meta" id="kse-session-date">Loading latest PSX session...</div>
                             </div>
                         </div>
@@ -355,33 +406,33 @@
                     </div>
                     <div class="kse-stats-body">
                         <div class="kse-stat-row">
-                            <span class="kse-stat-label">Latest Close</span>
+                            <span class="kse-stat-label"><span class="adv-only">Latest Close</span><span class="simple-only">Market Level Today</span></span>
                             <span class="kse-stat-val" id="kse-stat-close">--</span>
                         </div>
-                        <div class="kse-stat-row">
+                        <div class="kse-stat-row adv-only">
                             <span class="kse-stat-label">Previous Close</span>
                             <span class="kse-stat-val" id="kse-stat-prev">--</span>
                         </div>
                         <div class="kse-stat-row">
-                            <span class="kse-stat-label">Session Change</span>
+                            <span class="kse-stat-label"><span class="adv-only">Session Change</span><span class="simple-only">Today's Move</span></span>
                             <span class="kse-stat-val" id="kse-stat-change">--</span>
                         </div>
-                        <div class="kse-stat-row">
+                        <div class="kse-stat-row adv-only">
                             <span class="kse-stat-label">Day Range</span>
                             <span class="kse-stat-val" id="kse-stat-range">--</span>
                         </div>
-                        <div class="kse-stat-row">
+                        <div class="kse-stat-row adv-only">
                             <span class="kse-stat-label">52-Week Range</span>
                             <span class="kse-stat-val" id="kse-stat-52w">--</span>
                         </div>
-                        <div class="kse-stat-row">
+                        <div class="kse-stat-row adv-only">
                             <span class="kse-stat-label">Trading Volume</span>
                             <span class="kse-stat-val" id="kse-stat-vol">--</span>
                         </div>
                         <!-- Visual 1: 52-Week Position Meter + 30-Session KSE-100 Sparkline -->
                         <div style="margin-top: 0.75rem; padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--border-color);">
                             <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.35rem;">
-                                <span><i class="fas fa-wave-square" style="color:var(--accent-color); margin-right:4px;"></i> 30-Session KSE-100 Trend</span>
+                                <span><i class="fas fa-wave-square" style="color:var(--accent-color); margin-right:4px;"></i> <span class="adv-only">30-Session KSE-100 Trend</span><span class="simple-only">Last 30 Days Market Path</span></span>
                                 <span id="kse-spark-delta" style="font-variant-numeric:tabular-nums;">--</span>
                             </div>
                             <svg id="kse-sparkline-svg" viewBox="0 0 260 66" width="100%" height="66" preserveAspectRatio="none" style="display:block; overflow:visible;">
@@ -397,9 +448,9 @@
                             </svg>
                             <div style="margin-top:0.55rem;">
                                 <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); margin-bottom:4px;">
-                                    <span>52W Low</span>
+                                    <span><span class="adv-only">52W Low</span><span class="simple-only">1-Year Low</span></span>
                                     <span id="kse-52w-pos-label" style="font-weight:700; color:var(--text-primary);">52-Week Position</span>
-                                    <span>52W High</span>
+                                    <span><span class="adv-only">52W High</span><span class="simple-only">1-Year High</span></span>
                                 </div>
                                 <div style="position:relative; height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:visible;">
                                     <div id="kse-52w-bar" style="height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, #dc2626 0%, #d97706 45%, #1b6b52 100%); transition:width 0.5s ease;"></div>
@@ -407,16 +458,19 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="simple-only" style="margin-top: 0.75rem; padding: 0.65rem 0.8rem; border-radius: 10px; background: var(--accent-light); border: 1px solid var(--accent-border); font-size: 0.76rem; color: var(--text-secondary); line-height: 1.45;">
+                            <strong style="color:var(--accent-color);"><i class="fas fa-lightbulb" style="margin-right:4px;"></i> Beginner Tip:</strong> The KSE-100 tracks Pakistan's 100 largest companies. When the line trends up, most PSX stocks have a tailwind.
+                        </div>
                         <div style="margin-top: auto; padding-top: 0.9rem; display: flex; gap: 0.55rem;">
-                            <a href="forecasting-lab.html" class="btn btn-primary" style="flex: 1; justify-content: center; font-size: 0.82rem;">Forecasting <i class="fas fa-arrow-right"></i></a>
-                            <a href="track-record.html" class="btn btn-secondary" style="font-size: 0.82rem;">Accuracy</a>
+                            <a href="forecasting-lab.html" class="btn btn-primary" style="flex: 1; justify-content: center; font-size: 0.82rem;"><span class="adv-only">Forecasting</span><span class="simple-only">Check a Stock</span> <i class="fas fa-arrow-right"></i></a>
+                            <a href="track-record.html" class="btn btn-secondary" style="font-size: 0.82rem;"><span class="adv-only">Accuracy</span><span class="simple-only">Track Record</span></a>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- Institutional Briefing -->
-            <div class="dashboard-brief">
+            <div class="dashboard-brief adv-only">
                 <div class="brief-content">
                     <span class="brief-label"><i class="fas fa-shield-alt"></i> Intelligence Briefing</span>
                     <h2 id="dash-brief-title">Loading Live PSX Portfolio &amp; Regime Briefing...</h2>
@@ -425,8 +479,8 @@
                 <button class="btn btn-primary" onclick="window.location.href='stock-details.html?ticker=OGDC'">Inspect OGDC <i class="fas fa-arrow-right"></i></button>
             </div>
 
-            <!-- Content Grid: Sentiment, Watchlist & Top Movers -->
-            <div class="dashboard-grid-2col" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+            <!-- Content Grid: Sentiment, Watchlist & Top Movers (Advanced Mode) -->
+            <div class="dashboard-grid-2col adv-only" style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.25rem; margin-bottom: 1.25rem;">
                 <div style="display: flex; flex-direction: column; gap: 1.25rem;">
                     <!-- Market Sentiment Card -->
                     <div class="widget-card sentiment-card" id="market-sentiment-card" style="margin-bottom: 0;">
@@ -575,23 +629,12 @@
                 </div>
             </div>
 
-            <!-- Market & Sector News -->
-            <div class="widget-card" id="dashboard-news" style="margin-bottom: 1.25rem;">
-                <div class="widget-header">
-                    <h3><i class="fas fa-newspaper" style="color: var(--accent-color); font-size: 0.85rem;"></i> Market &amp; Sector News</h3>
-                    <span class="badge badge-blue">Organized by PSX Sector · Dawn · Business Recorder · Tribune</span>
-                </div>
-                <div class="widget-body" style="padding: 1rem 1.25rem;">
-                    <div data-news data-tabs="1" data-limit="36"></div>
-                </div>
-            </div>
         </main>
     </div>
 
-    <script src="js/main.js?v=20261206_emerald3"></script>
+    <script src="js/main.js?v=20261207_uimode7"></script>
     <script src="js/chart-range.js?v=2"></script>
     <script src="js/dashboard_data.js?v=20261017_3"></script>
-    <script src="js/news.js?v=20261206_sectors1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
     <script>
         // 1. Load Top 10 Model-Ranked Stocks from real /api/rankings?view=top&limit=10
@@ -628,6 +671,9 @@
                     const edgeColor = edge >= 0 ? 'var(--bullish)' : 'var(--bearish)';
                     const barW = Math.max(8, Math.min(100, Math.round(pBull)));
 
+                    const simpleOutlook = label === 'Bullish' ? 'Looking Up' : (label === 'Bearish' ? 'Caution' : 'Calm');
+                    const simpleStrength = edge >= 0.2 ? 'Strong Up' : (edge >= 0.08 ? 'Mild Up' : 'Steady');
+
                     return `
                         <tr>
                             <td><span class="top10-rank-pill ${rank <= 3 ? 'top3' : ''}">${rank}</span></td>
@@ -636,17 +682,25 @@
                                     ${ticker}
                                 </a>
                             </td>
-                            <td><span class="badge ${badgeCls}">${label}</span></td>
-                            <td class="text-right">
+                            <td><span class="badge ${badgeCls}"><span class="adv-only">${label}</span><span class="simple-only">${simpleOutlook}</span></span></td>
+                            <td class="text-right adv-only">
                                 <div class="prob-bar-wrap">
                                     <div class="prob-bar-track"><div class="prob-bar-fill" style="width:${barW}%;"></div></div>
                                     <strong style="color:var(--bullish);">${pBull.toFixed(1)}%</strong>
                                 </div>
                             </td>
-                            <td class="text-right" style="color:var(--text-secondary);">${pBear.toFixed(1)}%</td>
-                            <td class="text-right" style="font-weight:700;color:${edgeColor};">${edge >= 0 ? '+' : ''}${(edge * 100).toFixed(1)} pts</td>
+                            <td class="text-right adv-only" style="color:var(--text-secondary);">${pBear.toFixed(1)}%</td>
+                            <td class="text-right" style="font-weight:700;color:${edgeColor};">
+                                <span class="adv-only">${edge >= 0 ? '+' : ''}${(edge * 100).toFixed(1)} pts</span>
+                                <span class="simple-only">
+                                    <span class="prob-bar-wrap">
+                                        <span class="prob-bar-track"><span class="prob-bar-fill" style="width:${barW}%;display:block;"></span></span>
+                                        <span>${simpleStrength}</span>
+                                    </span>
+                                </span>
+                            </td>
                             <td class="text-right">
-                                <a href="forecasting-lab.html?ticker=${encodeURIComponent(ticker)}" class="btn btn-secondary btn-sm" style="padding:0.25rem 0.6rem;font-size:0.74rem;">Forecast &rarr;</a>
+                                <a href="forecasting-lab.html?ticker=${encodeURIComponent(ticker)}" class="btn btn-secondary btn-sm" style="padding:0.25rem 0.6rem;font-size:0.74rem;"><span class="adv-only">Forecast &rarr;</span><span class="simple-only">Check Stock &rarr;</span></a>
                             </td>
                         </tr>
                     `;

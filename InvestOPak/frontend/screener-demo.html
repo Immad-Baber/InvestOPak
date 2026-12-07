@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
-<link href="css/style.css?v=20261206_emerald2" rel="stylesheet"/>
+<link href="css/style.css?v=20261207_uimode7" rel="stylesheet"/>
 <style>
         /* =============================================
            SCREENER DEMO — PREMIUM UI (Portfolio360 Style)
@@ -802,14 +802,19 @@
       <div id="stockChartContainer" style="width:100%; height:100%;"></div>
     </div>
     
-    <!-- Oscillators Container -->
-    <div id="oscillators-container" style="display:flex; flex-direction:column; width:100%; flex-shrink: 0;"></div>
+    <!-- Oscillators Container (Advanced Mode) -->
+    <div id="oscillators-container" class="adv-only" style="display:flex; flex-direction:column; width:100%; flex-shrink: 0;"></div>
 
     <!-- Body sections -->
   <div class="canvas-body">
 
+    <!-- Simple Mode Beginner Guide Strip -->
+    <div class="simple-only" style="background:var(--accent-light); border:1px solid var(--accent-border); border-radius:12px; padding:0.8rem 1rem; font-size:0.8rem; color:var(--text-primary); line-height:1.45;">
+      <strong><i class="fas fa-wand-magic-sparkles" style="color:var(--accent-color); margin-right:5px;"></i> Simple Stock Finder:</strong> Answer the short goal questions on the left — InvestOPak automatically picks matching PSX companies and plots their price trends without making you configure technical indicators. <a href="settings.html" style="color:var(--accent-color); font-weight:700;">Switch to Advanced</a> to inspect all 14 technical indicators.
+    </div>
+
     <!-- Indicators (All 14 ML-Engine Technical Indicators) -->
-    <div class="indicators-box">
+    <div class="indicators-box adv-only">
       <p class="section-label">Active Indicators <span style="font-weight:500;color:var(--text-muted);text-transform:none;letter-spacing:0;">(14 ML Model Features)</span></p>
       <div class="chips-row">
         <div class="chip" id="chip-rsi"      onclick="toggleIndicator(this)" data-tip="<strong>RSI (14)</strong><br>Relative Strength Index: Measures momentum to spot overbought (&gt;70) or oversold (&lt;30) conditions.">RSI</div>
@@ -829,8 +834,8 @@
       </div>
     </div>
 
-      <!-- Signal Heatmap -->
-      <div class="heatmap-box">
+      <!-- Signal Heatmap (Advanced Mode) -->
+      <div class="heatmap-box adv-only">
         <h4 class="heatmap-header"><i class="fas fa-fire-alt" style="color:#ef4444;"></i> <span id="heatmap-stock-title">Live</span> Signal Heatmap</h4>
         <div id="heatmap-container">
             <!-- Rows will be injected by JS -->
@@ -840,17 +845,18 @@
       <!-- Confidence Score -->
     <div class="confidence-box">
       <div class="conf-header">
-        <h4>AI Confidence Score</h4>
+        <h4><span class="adv-only">AI Confidence Score</span><span class="simple-only">Trend Clarity Score</span></h4>
         <span class="conf-pct" id="conf-val">0%</span>
       </div>
       <div class="conf-bar-track">
         <div class="conf-bar-fill" id="conf-meter"></div>
       </div>
-      <p class="conf-sub">Regime-detection confidence (HMM ensemble agreement). View full out-of-sample Brier/ECE calibration metrics on the <a href="track-record.html">System Accuracy</a> page.</p>
+      <p class="conf-sub adv-only">Regime-detection confidence (HMM ensemble agreement). View full out-of-sample Brier/ECE calibration metrics on the <a href="track-record.html">System Accuracy</a> page.</p>
+      <p class="conf-sub simple-only">Shows how clearly this company's price fits its current trend. See how often our system was right on real past data on <a href="track-record.html">Our Track Record</a>.</p>
     </div>
 
-    <!-- Under the Hood Panel (Engine Diagnostics) -->
-    <div class="confidence-box" id="under-the-hood-panel" style="margin-top: 14px;">
+    <!-- Under the Hood Panel (Engine Diagnostics — Advanced Mode) -->
+    <div class="confidence-box adv-only" id="under-the-hood-panel" style="margin-top: 14px;">
       <div style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;" onclick="toggleUnderTheHood()">
         <h4 style="margin:0; font-size: 0.82rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
           <i class="fas fa-microchip" style="color: var(--accent-color);"></i> Under the Hood (Engine Diagnostics)
@@ -945,7 +951,7 @@
 </main>
 </div>
 <!-- Include main js to enable theme toggle across pages -->
-<script src="js/main.js?v=20261206_emerald3"></script>
+<script src="js/main.js?v=20261207_uimode7"></script>
 <script>
         // State Machine & Logic
         const chat = document.getElementById('chat');
@@ -3103,6 +3109,6 @@
             }
         })();
     </script>
-    <script src="js/main.js?v=20261206_emerald3"></script>
+    <script src="js/main.js?v=20261207_uimode7"></script>
 </body>
 </html>
