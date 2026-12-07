@@ -456,11 +456,15 @@ def get_forecasting_lab_analysis(
             is_exact_session = False
             sub_prior = sub_full[sub_full["trading_date"] <= requested_dt]
             if len(sub_prior) == 0:
-                raise HTTPException(status_code=400, detail=f"Requested date {as_of_date} precedes available history for {ticker_clean}.")
-            aligned_row = sub_prior.iloc[[-1]]
-            actual_date_str = str(aligned_row["trading_date"].iloc[0])[:10]
-            date_warning = f"Selected date ({as_of_date}) was a non-trading day (weekend/holiday). Aligned to nearest eligible trading session ({actual_date_str})."
-            sub_asof = sub_prior
+                aligned_row = sub_full.iloc[[0]]
+                actual_date_str = str(aligned_row["trading_date"].iloc[0])[:10]
+                date_warning = f"Requested date ({as_of_date}) precedes available history for {ticker_clean}. Aligned to earliest available session ({actual_date_str})."
+                sub_asof = aligned_row
+            else:
+                aligned_row = sub_prior.iloc[[-1]]
+                actual_date_str = str(aligned_row["trading_date"].iloc[0])[:10]
+                date_warning = f"Selected date ({as_of_date}) was a non-trading day or after last session. Aligned to nearest eligible trading session ({actual_date_str})."
+                sub_asof = sub_prior
         else:
             sub_asof = sub_full[sub_full["trading_date"] <= requested_dt]
             actual_date_str = str(sub_asof.iloc[-1]["trading_date"])[:10]

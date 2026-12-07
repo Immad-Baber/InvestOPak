@@ -94,7 +94,7 @@
         }
         .forecast-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 1.25rem;
             margin-bottom: 1.5rem;
         }
@@ -468,10 +468,9 @@
                     <div class="lab-control-item">
                         <label class="lab-control-label" for="lab-horizon-filter"><i class="fas fa-layer-group"></i> Horizon View</label>
                         <select id="lab-horizon-filter" class="lab-select">
-                            <option value="all" selected>All Horizons (5D, 10D, 20D)</option>
+                            <option value="all" selected>All Horizons (5D, 10D)</option>
                             <option value="5">5-Day Short Momentum</option>
                             <option value="10">10-Day Swing Forecast</option>
-                            <option value="20">20-Day Position Direction</option>
                         </select>
                     </div>
 
@@ -685,63 +684,6 @@
                         <div class="outcome-resolved-strip outcome-pending" id="outcome-strip-10d">
                             <span id="outcome-desc-10d"><i class="fas fa-hourglass-half"></i> Future Outcome Pending</span>
                             <span id="outcome-ret-10d">10 sessions left</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 20-Day Card -->
-                <div class="forecast-card" id="card-20d">
-                    <div class="forecast-card-header">
-                        <div>
-                            <div class="horizon-badge">20-Day Position Direction</div>
-                            <div style="font-size: 0.75rem; color: var(--text-muted);">Task: Binary Directional (R20 > 0%)</div>
-                        </div>
-                        <span class="model-tag" id="tag-20d">candidate_20d_tfn.joblib</span>
-                    </div>
-
-                    <div style="font-size: 0.72rem; color: var(--text-muted);">
-                        Features: 75 Active (Tech + PIT Fund + News PIT) · Chance: 50.00%
-                    </div>
-
-                    <div class="pred-verdict-box bullish" id="verdict-box-20d">
-                        <div>
-                            <div style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; opacity: 0.8;">Predicted Signal</div>
-                            <div style="font-size: 1.25rem; font-weight: 800;" id="pred-class-20d">Up</div>
-                        </div>
-                        <div style="text-align: right;">
-                            <div style="font-size: 0.72rem; opacity: 0.8;">Confidence</div>
-                            <div style="font-size: 1.25rem; font-weight: 800;" id="conf-val-20d">76.8%</div>
-                        </div>
-                    </div>
-
-                    <!-- Probability Bars -->
-                    <div class="prob-bar-container">
-                        <div class="prob-bar-row">
-                            <span class="prob-bar-label">Down</span>
-                            <div class="prob-bar-track"><div class="prob-bar-fill bearish" id="prob-bar-bear-20d" style="width: 23.2%;"></div></div>
-                            <span class="prob-bar-val" id="prob-txt-bear-20d">23.2%</span>
-                        </div>
-                        <div class="prob-bar-row">
-                            <span class="prob-bar-label">Up</span>
-                            <div class="prob-bar-track"><div class="prob-bar-fill bullish" id="prob-bar-bull-20d" style="width: 76.8%;"></div></div>
-                            <span class="prob-bar-val" id="prob-txt-bull-20d">76.8%</span>
-                        </div>
-                        <div class="prob-bar-row" style="opacity: 0.4;">
-                            <span class="prob-bar-label">Neutral</span>
-                            <div class="prob-bar-track"><div class="prob-bar-fill neutral" style="width: 0%;"></div></div>
-                            <span class="prob-bar-val">N/A (Binary)</span>
-                        </div>
-                    </div>
-
-                    <!-- Outcome Box -->
-                    <div class="outcome-box">
-                        <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.75rem; color: var(--text-muted);">
-                            <span>Realized Outcome (T+20)</span>
-                            <span id="outcome-date-20d">2026-12-09 (Est.)</span>
-                        </div>
-                        <div class="outcome-resolved-strip outcome-pending" id="outcome-strip-20d">
-                            <span id="outcome-desc-20d"><i class="fas fa-hourglass-half"></i> Future Outcome Pending</span>
-                            <span id="outcome-ret-20d">20 sessions left</span>
                         </div>
                     </div>
                 </div>
@@ -1001,17 +943,6 @@
                                 <td>35.94% (Majority)</td>
                             </tr>
                             <tr>
-                                <td><strong>20-Day Directional Fusion (TFN)</strong><br><small style="color: var(--text-muted);">candidate_20d_tfn.joblib</small></td>
-                                <td>Tech + Fund + News</td>
-                                <td>20 Days</td>
-                                <td>Binary (R20 > 0%)</td>
-                                <td><span class="status-pill live-ready">Live Inference</span></td>
-                                <td><strong id="mat-sig-20d">--</strong></td>
-                                <td id="mat-conf-20d">--</td>
-                                <td><strong>54.81%</strong></td>
-                                <td>54.12% (Up) / 46.93% (Mom)</td>
-                            </tr>
-                            <tr>
                                 <td><strong>20-Day Production Baseline</strong><br><small style="color: var(--text-muted);">investopak_production_models.pkl</small></td>
                                 <td>Tech + Fundamental (65 feats)</td>
                                 <td>20 Days</td>
@@ -1075,7 +1006,7 @@
                     <div style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
                         Retrospective post-selection evaluation across common trading sessions from January 1, 2025 to October 1, 2026. Models were trained strictly on purged data through December 31, 2023, temperature-calibrated strictly out-of-sample on purged 2024, and verified with zero per-ticker label-end-date leakage.
                     </div>
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
                         <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
                             <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">5-Day Technical Only (T)</div>
                             <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">40.94% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
@@ -1091,14 +1022,6 @@
                             <div style="font-size: 0.78rem; color: var(--text-secondary);">LogLoss: 1.0913 (Uniform: 1.0986)</div>
                             <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Date-Block CI: [39.13%, 40.09%]</div>
                             <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE (OOS Calib): 0.0120</div>
-                        </div>
-                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
-                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">20-Day Directional (TFN)</div>
-                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">54.81% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(Binary R20 &gt; 0%)</span></div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Always-Up: 54.12% · Momentum: 46.93%</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">LogLoss: 0.6928 (Uniform: 0.6931)</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Date-Block CI: [53.33%, 56.31%]</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE: 0.0494 · AUROC: 0.5703</div>
                         </div>
                     </div>
                 </div>
@@ -1619,8 +1542,8 @@
             }
 
             // 2. Target markers for resolved/pending horizons
-            const horizonColors = { '5d': '#3b82f6', '10d': '#8b5cf6', '20d': '#ec4899' };
-            ['5d', '10d', '20d'].forEach(h => {
+            const horizonColors = { '5d': '#3b82f6', '10d': '#8b5cf6' };
+            ['5d', '10d'].forEach(h => {
                 const fc = (forecasts || {})[h];
                 if (!fc || !fc.realized_outcome) return;
                 const ro = fc.realized_outcome;
@@ -1733,9 +1656,9 @@
                 warnBanner.style.display = 'none';
             }
 
-            // 3. Render 3 Horizon Forecast Cards
+            // 3. Render 5D & 10D Horizon Forecast Cards
             const forecasts = data.forecasts || {};
-            ['5d', '10d', '20d'].forEach(h => {
+            ['5d', '10d'].forEach(h => {
                 const fc = forecasts[h];
                 if (!fc) return;
 
@@ -1760,17 +1683,9 @@
                     box.classList.add('neutral');
                 }
 
-                // Probability Bars
+                // Probability Bars (3-class)
                 const probs = fc.probabilities || {};
-                if (h === '20d') {
-                    // Binary
-                    const downPct = ((probs['Down'] || 0) * 100).toFixed(1);
-                    const upPct = ((probs['Up'] || 0) * 100).toFixed(1);
-                    document.getElementById('prob-bar-bear-20d').style.width = `${downPct}%`;
-                    document.getElementById('prob-txt-bear-20d').textContent = `${downPct}%`;
-                    document.getElementById('prob-bar-bull-20d').style.width = `${upPct}%`;
-                    document.getElementById('prob-txt-bull-20d').textContent = `${upPct}%`;
-                } else {
+                {
                     // 3-class
                     const bearPct = ((probs['Bearish'] || 0) * 100).toFixed(1);
                     const neutPct = ((probs['Neutral'] || 0) * 100).toFixed(1);
@@ -1974,10 +1889,6 @@
                 document.getElementById('mat-sig-10d').textContent = forecasts['10d'].predicted_class;
                 document.getElementById('mat-conf-10d').textContent = `${Number(forecasts['10d'].confidence_pct).toFixed(1)}%`;
             }
-            if (forecasts['20d']) {
-                document.getElementById('mat-sig-20d').textContent = forecasts['20d'].predicted_class;
-                document.getElementById('mat-conf-20d').textContent = `${Number(forecasts['20d'].confidence_pct).toFixed(1)}%`;
-            }
 
             // 7. Update Chart Markers
             updateChartMarkers(data.actual_as_of_date, forecasts);
@@ -2003,10 +1914,7 @@
                 const data = await res.json();
                 renderAnalysis(data);
 
-                // Update date picker value if server aligned it
-                if (data.actual_as_of_date) {
-                    document.getElementById('lab-cutoff-date').value = data.actual_as_of_date;
-                }
+                // Keep user's selected cutoff date (do not overwrite with a delisted stock's earlier max date)
 
                 // Filter horizon cards if selected
                 applyHorizonFilter(horizon);
@@ -2023,24 +1931,16 @@
         function applyHorizonFilter(horizon) {
             const c5 = document.getElementById('card-5d');
             const c10 = document.getElementById('card-10d');
-            const c20 = document.getElementById('card-20d');
 
             if (horizon === '5') {
                 c5.style.display = 'flex';
                 c10.style.display = 'none';
-                c20.style.display = 'none';
             } else if (horizon === '10') {
                 c5.style.display = 'none';
                 c10.style.display = 'flex';
-                c20.style.display = 'none';
-            } else if (horizon === '20') {
-                c5.style.display = 'none';
-                c10.style.display = 'none';
-                c20.style.display = 'flex';
             } else {
                 c5.style.display = 'flex';
                 c10.style.display = 'flex';
-                c20.style.display = 'flex';
             }
         }
 
