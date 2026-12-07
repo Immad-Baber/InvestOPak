@@ -1,12 +1,12 @@
-import pathlib
-import tempfile
 import uuid
 from unittest.mock import patch
 import numpy as np
 import pandas as pd
+import pytest
 from fastapi.testclient import TestClient
 
 from backend import calibration, config, data_loader, regime, storage
+from backend.db.database import is_postgres_available
 from backend.main import app
 
 client = TestClient(app)
@@ -86,7 +86,11 @@ def test_api_analysis_success(monkeypatch=None, tmp_path=None):
     }
     with patch.object(data_loader, "load_stock", return_value=df):
         with patch.object(regime, "detect", return_value=mock_reg):
-            res = client.get("/api/stocks/LUCK/analysis?goal=Long-term%20Growth&risk=Balanced")
+            if not is_postgres_available():
+                with patch.object(storage, "log_prediction", return_value=None):
+                    res = client.get("/api/stocks/LUCK/analysis?goal=Long-term%20Growth&risk=Balanced")
+            else:
+                res = client.get("/api/stocks/LUCK/analysis?goal=Long-term%20Growth&risk=Balanced")
             assert res.status_code == 200
             data = res.json()
             assert data["ticker"] == "LUCK"
@@ -104,6 +108,7 @@ def test_api_analysis_success(monkeypatch=None, tmp_path=None):
             assert "candles" in data
 
 
+@pytest.mark.skipif(not is_postgres_available(), reason="PostgreSQL offline")
 def test_api_decisions_post_and_get(tmp_path=None, monkeypatch=None):
     session_id = f"test-session-{uuid.uuid4().hex[:8]}"
 

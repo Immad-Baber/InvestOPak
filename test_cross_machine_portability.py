@@ -272,7 +272,7 @@ def test_req10_assessment_and_pdf():
     resp = export_forecasting_lab_pdf("OGDC")
     pdf_bytes = resp.body if hasattr(resp, "body") else b""
     pdf_ok = len(pdf_bytes) > 2000 and pdf_bytes.startswith(b"%PDF")
-    record_result(10, "Institutional PDF Export and Assessment SQLite Persistence", ass_ok and pdf_ok,
+    record_result(10, "Institutional PDF Export and Assessment PostgreSQL Persistence", ass_ok and pdf_ok,
                   f"PDF generated: {len(pdf_bytes)} bytes with valid %PDF header.")
 
 
