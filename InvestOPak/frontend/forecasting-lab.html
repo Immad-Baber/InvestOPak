@@ -762,6 +762,14 @@
                     <span class="badge" id="rec-action-badge" style="background: var(--bg-tertiary); color: var(--text-primary); font-weight: 700; font-size: 0.78rem;">HOLD</span>
                 </div>
                 <div class="widget-body" style="padding: 1.25rem;">
+                    <!-- Plain-English Layman Decision Summary -->
+                    <div id="rec-layman-banner" style="display: none; margin-bottom: 1.1rem; padding: 1rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-tertiary);">
+                        <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.55rem; flex-wrap: wrap;">
+                            <span id="rec-layman-pill" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.75rem; border-radius: 999px; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.03em;">--</span>
+                            <span id="rec-layman-headline" style="font-size: 0.96rem; font-weight: 700; color: var(--text-primary);">--</span>
+                        </div>
+                        <ul id="rec-layman-bullets" style="margin: 0.35rem 0 0 0; padding-left: 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.4rem 1.25rem; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45;"></ul>
+                    </div>
                     <div class="explain-grid">
                         <div class="explain-card">
                             <h4><i class="fas fa-scale-balanced" style="color: #10b981;"></i> Deterministic Recommendation</h4>
@@ -828,6 +836,14 @@
                     <span class="badge" style="background: var(--bg-tertiary); color: var(--text-muted); font-size: 0.72rem;">Point-in-Time Verified</span>
                 </div>
                 <div class="widget-body" style="padding: 1.25rem;">
+                    <!-- Plain-English Layman Decision Summary -->
+                    <div id="rec-layman-banner" style="display: none; margin-bottom: 1.1rem; padding: 1rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-tertiary);">
+                        <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.55rem; flex-wrap: wrap;">
+                            <span id="rec-layman-pill" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.75rem; border-radius: 999px; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.03em;">--</span>
+                            <span id="rec-layman-headline" style="font-size: 0.96rem; font-weight: 700; color: var(--text-primary);">--</span>
+                        </div>
+                        <ul id="rec-layman-bullets" style="margin: 0.35rem 0 0 0; padding-left: 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.4rem 1.25rem; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45;"></ul>
+                    </div>
                     <div class="explain-grid">
                         <!-- Technical Indicators -->
                         <div class="explain-card">
@@ -1827,6 +1843,69 @@
             document.getElementById('rec-composite-score').textContent = rec.composite_score !== null && rec.composite_score !== undefined ? `${rec.composite_score} pts` : 'N/A';
             document.getElementById('rec-horizon').textContent = (rec.horizon || '10d').toUpperCase();
             document.getElementById('rec-reasoning').textContent = (rec.reasoning && rec.reasoning.length) ? rec.reasoning.join(' ') : 'No additional decision notes.';
+
+            // Plain-English Layman Summary Banner
+            const laymanBanner = document.getElementById('rec-layman-banner');
+            const laymanPill = document.getElementById('rec-layman-pill');
+            const laymanHeadline = document.getElementById('rec-layman-headline');
+            const laymanBullets = document.getElementById('rec-layman-bullets');
+            if (laymanBanner && laymanPill && laymanHeadline && laymanBullets) {
+                const techInfo = (data.explainability || {}).technical_indicators || {};
+                const fundInfo = (data.explainability || {}).point_in_time_fundamentals || {};
+                const recHKey = (rec.horizon || '10d').toLowerCase();
+                const fRec = (data.forecasts || {})[recHKey] || (data.forecasts || {})['10d'] || {};
+                const probs = rec.forecast_probabilities || fRec.probabilities || {};
+                const pBull = probs.Bullish !== undefined ? (probs.Bullish * 100).toFixed(1) : null;
+                const pBear = probs.Bearish !== undefined ? (probs.Bearish * 100).toFixed(1) : null;
+
+                let pillBg = 'rgba(148,163,184,0.16)', pillColor = 'var(--text-primary)', borderClr = 'var(--border-color)', iconCls = 'fa-clock', headline = 'Signals are mixed — better to wait for a clearer direction before entering.';
+                if (actionStr === 'BUY') {
+                    pillBg = 'rgba(16,185,129,0.16)'; pillColor = '#10b981'; borderClr = 'rgba(16,185,129,0.4)'; iconCls = 'fa-arrow-trend-up';
+                    headline = 'Upside odds outweigh downside — trend and risk profile support considering a buy.';
+                } else if (actionStr === 'AVOID' || actionStr === 'SELL') {
+                    pillBg = 'rgba(239,68,68,0.16)'; pillColor = '#ef4444'; borderClr = 'rgba(239,68,68,0.4)'; iconCls = 'fa-shield-exclamation';
+                    headline = 'Downside pressure outweighs upside right now — best to stay out and protect capital.';
+                } else if (actionStr === 'ABSTAIN') {
+                    pillBg = 'rgba(245,158,11,0.16)'; pillColor = '#f59e0b'; borderClr = 'rgba(245,158,11,0.4)'; iconCls = 'fa-ban';
+                    headline = 'Conflicting signals or low trading activity — system recommends standing aside.';
+                }
+
+                laymanBanner.style.display = 'block';
+                laymanBanner.style.borderColor = borderClr;
+                laymanBanner.style.background = actionStr === 'BUY' ? 'rgba(16,185,129,0.06)' : (actionStr === 'AVOID' || actionStr === 'SELL' ? 'rgba(239,68,68,0.06)' : 'rgba(148,163,184,0.06)');
+                laymanPill.style.background = pillBg;
+                laymanPill.style.color = pillColor;
+                laymanPill.innerHTML = `<i class="fas ${iconCls}"></i> WHY ${actionStr}?`;
+                laymanHeadline.textContent = headline;
+
+                const bullets = [];
+                if (pBull !== null && pBear !== null) {
+                    const edgeWord = Number(pBull) > Number(pBear) ? 'higher chance of rising' : (Number(pBear) > Number(pBull) ? 'higher chance of falling' : 'balanced odds');
+                    bullets.push(`<strong>${recHKey.toUpperCase()} Outlook:</strong> ${edgeWord} (${pBull}% Bullish vs ${pBear}% Bearish).`);
+                }
+                if (techInfo.price_vs_ema20 || techInfo.rsi_14 !== undefined) {
+                    const aboveTrend = String(techInfo.price_vs_ema20 || '').includes('Above');
+                    const rsiVal = Number(techInfo.rsi_14 || 50);
+                    const rsiDesc = rsiVal > 70 ? 'overbought (stretched high)' : (rsiVal < 30 ? 'oversold (heavily discounted)' : 'healthy, not overheated');
+                    bullets.push(`<strong>Price &amp; Momentum:</strong> Trading ${aboveTrend ? 'above' : 'below'} its 20-day average; RSI (${rsiVal.toFixed(1)}) is ${rsiDesc}.`);
+                }
+                if (rsk.risk_classification) {
+                    const rScore = rsk.heuristic_risk_score ?? '--';
+                    const rNote = rsk.risk_classification === 'Low' || rsk.risk_classification === 'Moderate'
+                        ? 'price swings are manageable'
+                        : 'recent price swings are sharp, so extra caution applies';
+                    bullets.push(`<strong>Risk Check:</strong> ${rsk.risk_classification} risk (${rScore}/100) — ${rNote}.`);
+                }
+                const kseRel = (sec.stock_vs_kse100_excess_pct || {})['20d'];
+                if (kseRel !== null && kseRel !== undefined && !isNaN(kseRel)) {
+                    const beat = Number(kseRel) >= 0;
+                    bullets.push(`<strong>Market Strength:</strong> ${beat ? 'Outperforming' : 'Lagging'} the KSE-100 market by ${pctFmt(kseRel)} over the last 20 days.`);
+                }
+                if (fundInfo.is_pit_verified && fundInfo.fundamental_score !== 'N/A') {
+                    bullets.push(`<strong>Company Health:</strong> ${fundInfo.health_rating} (${fundInfo.fundamental_score}/100, ROE ${fundInfo.roe_pct}%, P/E ${fundInfo.pe_ratio}).`);
+                }
+                laymanBullets.innerHTML = bullets.map(b => `<li>${b}</li>`).join('');
+            }
 
             document.getElementById('risk-rating-val').textContent = rsk.risk_classification ? `${rsk.risk_classification} (${rsk.heuristic_risk_score ?? '--'}/100)` : 'Unavailable';
             document.getElementById('risk-vol-beta').textContent = `${rm.vol_60d_ann_pct !== undefined && rm.vol_60d_ann_pct !== null ? Number(rm.vol_60d_ann_pct).toFixed(1) + '%' : 'N/A'} / ${rm.market_beta_60d ?? 'N/A'}`;
