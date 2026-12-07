@@ -378,6 +378,35 @@
                             <span class="kse-stat-label">Trading Volume</span>
                             <span class="kse-stat-val" id="kse-stat-vol">--</span>
                         </div>
+                        <!-- Visual 1: 52-Week Position Meter + 30-Session KSE-100 Sparkline -->
+                        <div style="margin-top: 0.75rem; padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--border-color);">
+                            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.35rem;">
+                                <span><i class="fas fa-wave-square" style="color:var(--accent-color); margin-right:4px;"></i> 30-Session KSE-100 Trend</span>
+                                <span id="kse-spark-delta" style="font-variant-numeric:tabular-nums;">--</span>
+                            </div>
+                            <svg id="kse-sparkline-svg" viewBox="0 0 260 66" width="100%" height="66" preserveAspectRatio="none" style="display:block; overflow:visible;">
+                                <defs>
+                                    <linearGradient id="kseSparkGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#1b6b52" stop-opacity="0.28"/>
+                                        <stop offset="100%" stop-color="#1b6b52" stop-opacity="0.02"/>
+                                    </linearGradient>
+                                </defs>
+                                <path id="kse-spark-area" d="" fill="url(#kseSparkGrad)"/>
+                                <path id="kse-spark-line" d="" fill="none" stroke="#1b6b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle id="kse-spark-dot" cx="0" cy="0" r="3.5" fill="#1b6b52" style="display:none;"/>
+                            </svg>
+                            <div style="margin-top:0.55rem;">
+                                <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text-muted); margin-bottom:4px;">
+                                    <span>52W Low</span>
+                                    <span id="kse-52w-pos-label" style="font-weight:700; color:var(--text-primary);">52-Week Position</span>
+                                    <span>52W High</span>
+                                </div>
+                                <div style="position:relative; height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:visible;">
+                                    <div id="kse-52w-bar" style="height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, #dc2626 0%, #d97706 45%, #1b6b52 100%); transition:width 0.5s ease;"></div>
+                                    <span id="kse-52w-marker" style="position:absolute; top:-3px; left:0%; width:12px; height:12px; border-radius:999px; background:var(--accent-color); border:2px solid var(--bg-secondary); transform:translateX(-50%); box-shadow:0 1px 4px rgba(0,0,0,0.2); display:none;"></span>
+                                </div>
+                            </div>
+                        </div>
                         <div style="margin-top: auto; padding-top: 0.9rem; display: flex; gap: 0.55rem;">
                             <a href="forecasting-lab.html" class="btn btn-primary" style="flex: 1; justify-content: center; font-size: 0.82rem;">Forecasting <i class="fas fa-arrow-right"></i></a>
                             <a href="track-record.html" class="btn btn-secondary" style="font-size: 0.82rem;">Accuracy</a>
@@ -484,6 +513,63 @@
                                     </tr>
                                 </tbody>
                             </table>
+                        </div>
+                        <!-- Visual Fill: Top Movers Momentum Bars + PSX Market Breadth & Sector Pulse -->
+                        <div style="padding: 1.05rem 1.25rem 1.2rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 1.05rem;">
+                            <!-- 1. Diverging Top Movers Bar Chart -->
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
+                                    <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary);">
+                                        <i class="fas fa-chart-bar" style="color:var(--accent-color); margin-right:5px;"></i> Top Movers Session Move (%)
+                                    </span>
+                                    <span style="font-size:0.7rem; color:var(--text-muted);">Gainers vs. Decliners</span>
+                                </div>
+                                <div id="top-movers-diverging-bars" style="display:flex; flex-direction:column; gap:0.48rem;">
+                                    <div style="font-size:0.78rem; color:var(--text-muted);">Rendering momentum bars...</div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Market Breadth Bar -->
+                            <div style="padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                                    <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary);">
+                                        <i class="fas fa-arrows-left-right" style="color:var(--accent-color); margin-right:5px;"></i> PSX Market Breadth
+                                    </span>
+                                    <span id="breadth-total-stocks" style="font-size:0.7rem; color:var(--text-muted);">-- Equities</span>
+                                </div>
+                                <div style="display:flex; height:10px; border-radius:999px; overflow:hidden; background:var(--bg-tertiary); margin-bottom:0.5rem;">
+                                    <div id="breadth-bar-adv" style="width:33%; background:#1b6b52; transition:width 0.5s ease;"></div>
+                                    <div id="breadth-bar-flat" style="width:34%; background:#d97706; transition:width 0.5s ease;"></div>
+                                    <div id="breadth-bar-dec" style="width:33%; background:#dc2626; transition:width 0.5s ease;"></div>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.5rem; font-size:0.74rem;">
+                                    <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:9px; padding:0.45rem 0.65rem; display:flex; justify-content:space-between; align-items:center;">
+                                        <span style="color:var(--text-secondary);"><span style="display:inline-block;width:7px;height:7px;border-radius:999px;background:#1b6b52;margin-right:5px;"></span>Advancing</span>
+                                        <strong id="breadth-cnt-adv" style="color:#1b6b52;">--</strong>
+                                    </div>
+                                    <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:9px; padding:0.45rem 0.65rem; display:flex; justify-content:space-between; align-items:center;">
+                                        <span style="color:var(--text-secondary);"><span style="display:inline-block;width:7px;height:7px;border-radius:999px;background:#d97706;margin-right:5px;"></span>Unchanged</span>
+                                        <strong id="breadth-cnt-flat" style="color:#d97706;">--</strong>
+                                    </div>
+                                    <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:9px; padding:0.45rem 0.65rem; display:flex; justify-content:space-between; align-items:center;">
+                                        <span style="color:var(--text-secondary);"><span style="display:inline-block;width:7px;height:7px;border-radius:999px;background:#dc2626;margin-right:5px;"></span>Declining</span>
+                                        <strong id="breadth-cnt-dec" style="color:#dc2626;">--</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. Sector Pulse Heatmap Strip -->
+                            <div style="padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                                    <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary);">
+                                        <i class="fas fa-th-large" style="color:var(--accent-color); margin-right:5px;"></i> PSX Sector Pulse
+                                    </span>
+                                    <a href="all-stocks.html" style="font-size:0.72rem; font-weight:700; color:var(--accent-color); text-decoration:none;">Explore All Sectors &rarr;</a>
+                                </div>
+                                <div id="dashboard-sector-pulse" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.5rem;">
+                                    <div style="font-size:0.76rem; color:var(--text-muted);">Loading sector heatmap...</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -611,6 +697,51 @@
                 document.getElementById('kse-stat-range').textContent = `${fmtNum(last.low)} - ${fmtNum(last.high)}`;
                 document.getElementById('kse-stat-52w').textContent = `${fmtNum(lo52)} - ${fmtNum(hi52)}`;
                 document.getElementById('kse-stat-vol').textContent = last.volume > 0 ? `${fmtVol(last.volume)} shares` : 'Index composite';
+
+                // Render 30-session KSE-100 SVG area sparkline & 52-week range position marker
+                const recent = normalized.slice(-30);
+                if (recent.length >= 2) {
+                    const closes = recent.map((b) => b.close);
+                    const minC = Math.min(...closes);
+                    const maxC = Math.max(...closes);
+                    const spanC = Math.max(maxC - minC, 1);
+                    const W = 260, H = 62, padY = 6;
+                    const pts = closes.map((c, idx) => {
+                        const x = (idx / (closes.length - 1)) * W;
+                        const y = padY + (1 - (c - minC) / spanC) * (H - padY * 2);
+                        return [x, y];
+                    });
+                    const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+                    const areaD = `${lineD} L${W},${H} L0,${H} Z`;
+                    const firstC = closes[0];
+                    const delta30 = firstC ? ((last.close - firstC) / firstC) * 100 : 0;
+                    const strokeCol = delta30 >= 0 ? '#1b6b52' : '#dc2626';
+
+                    const lineEl = document.getElementById('kse-spark-line');
+                    const areaEl = document.getElementById('kse-spark-area');
+                    const dotEl = document.getElementById('kse-spark-dot');
+                    const dEl = document.getElementById('kse-spark-delta');
+                    if (lineEl) { lineEl.setAttribute('d', lineD); lineEl.setAttribute('stroke', strokeCol); }
+                    if (areaEl) areaEl.setAttribute('d', areaD);
+                    if (dotEl) {
+                        const lp = pts[pts.length - 1];
+                        dotEl.setAttribute('cx', lp[0].toFixed(1));
+                        dotEl.setAttribute('cy', lp[1].toFixed(1));
+                        dotEl.setAttribute('fill', strokeCol);
+                        dotEl.style.display = 'block';
+                    }
+                    if (dEl) {
+                        dEl.textContent = `${delta30 >= 0 ? '+' : ''}${delta30.toFixed(2)}% (30D)`;
+                        dEl.style.color = strokeCol;
+                    }
+                }
+                const pos52 = hi52 > lo52 ? Math.max(0, Math.min(100, ((last.close - lo52) / (hi52 - lo52)) * 100)) : 50;
+                const bar52 = document.getElementById('kse-52w-bar');
+                const mk52 = document.getElementById('kse-52w-marker');
+                const lbl52 = document.getElementById('kse-52w-pos-label');
+                if (bar52) bar52.style.width = `${pos52.toFixed(1)}%`;
+                if (mk52) { mk52.style.left = `${pos52.toFixed(1)}%`; mk52.style.display = 'block'; }
+                if (lbl52) lbl52.textContent = `${pos52.toFixed(0)}% of 52W Range`;
             } catch (e) { console.warn('KSE-100 stats unavailable:', e); }
         })();
 
@@ -665,6 +796,102 @@
                     bDesc.innerHTML = `Live valuation as of <strong>${p.as_of_session}</strong> across ${nHold} PSX holdings. Total Unrealized P&amp;L: <strong>${fmtSignedRs(p.total_unrealized_pnl)}</strong>.`;
                 }
             } catch (e) { console.warn('Live portfolio summary unavailable:', e); }
+        })();
+
+        // 4. Visual Panels Below Today's Top Movers (Diverging Bars + Market Breadth + Sector Pulse)
+        (async function loadTopMoversVisuals() {
+            try {
+                const res = await fetch('data/market_data.json', { cache: 'no-cache' });
+                if (!res.ok) return;
+                const d = await res.json();
+                const top5 = Array.isArray(d.top_5) ? d.top_5 : [];
+                const allStocks = Array.isArray(d.all_stocks) ? d.all_stocks : [];
+
+                // 4a. Diverging Horizontal Bar Chart for Top Movers
+                const barsEl = document.getElementById('top-movers-diverging-bars');
+                if (barsEl && top5.length) {
+                    const maxAbs = Math.max(5, ...top5.map((s) => Math.abs(Number(s.change) || 0)));
+                    barsEl.innerHTML = top5.map((s) => {
+                        const chg = Number(s.change) || 0;
+                        const pctW = Math.max(6, Math.min(100, (Math.abs(chg) / maxAbs) * 100));
+                        const isPos = chg >= 0;
+                        const col = isPos ? '#1b6b52' : '#dc2626';
+                        return `
+                            <div style="display:grid; grid-template-columns:62px 1fr 1px 1fr 64px; gap:0.45rem; align-items:center; font-size:0.76rem;">
+                                <a href="stock-details.html?ticker=${encodeURIComponent(s.ticker)}" style="font-weight:700; color:var(--text-primary); text-decoration:none;">${s.ticker}</a>
+                                <div style="display:flex; justify-content:flex-end; height:9px; background:var(--bg-tertiary); border-radius:999px 0 0 999px; overflow:hidden;">
+                                    ${!isPos ? `<div style="width:${pctW.toFixed(1)}%; height:100%; background:${col}; border-radius:999px 0 0 999px;"></div>` : ''}
+                                </div>
+                                <div style="height:14px; background:var(--border-strong);"></div>
+                                <div style="display:flex; justify-content:flex-start; height:9px; background:var(--bg-tertiary); border-radius:0 999px 999px 0; overflow:hidden;">
+                                    ${isPos ? `<div style="width:${pctW.toFixed(1)}%; height:100%; background:${col}; border-radius:0 999px 999px 0;"></div>` : ''}
+                                </div>
+                                <span style="text-align:right; font-weight:700; color:${col}; font-variant-numeric:tabular-nums;">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>
+                            </div>`;
+                    }).join('');
+                }
+
+                // 4b. Market Breadth Stacked Bar
+                let adv = 0, flat = 0, dec = 0;
+                const sectorMap = {};
+                allStocks.forEach((s) => {
+                    const chg = Number(s.change) || 0;
+                    if (chg > 0) adv++;
+                    else if (chg < 0) dec++;
+                    else flat++;
+                    const sec = (s.sector || '').trim();
+                    if (sec && sec.toLowerCase() !== 'unknown') {
+                        if (!sectorMap[sec]) sectorMap[sec] = { sum: 0, count: 0 };
+                        sectorMap[sec].sum += chg;
+                        sectorMap[sec].count += 1;
+                    }
+                });
+                const tot = Math.max(1, adv + flat + dec);
+                const pAdv = (adv / tot) * 100;
+                const pFlat = (flat / tot) * 100;
+                const pDec = Math.max(0, 100 - pAdv - pFlat);
+                const elTot = document.getElementById('breadth-total-stocks');
+                if (elTot) elTot.textContent = `${allStocks.length} PSX Equities`;
+                const bA = document.getElementById('breadth-bar-adv');
+                const bF = document.getElementById('breadth-bar-flat');
+                const bD = document.getElementById('breadth-bar-dec');
+                if (bA) bA.style.width = `${pAdv.toFixed(1)}%`;
+                if (bF) bF.style.width = `${pFlat.toFixed(1)}%`;
+                if (bD) bD.style.width = `${pDec.toFixed(1)}%`;
+                const cA = document.getElementById('breadth-cnt-adv');
+                const cF = document.getElementById('breadth-cnt-flat');
+                const cD = document.getElementById('breadth-cnt-dec');
+                if (cA) cA.textContent = `${adv} (${Math.round(pAdv)}%)`;
+                if (cF) cF.textContent = `${flat} (${Math.round(pFlat)}%)`;
+                if (cD) cD.textContent = `${dec} (${Math.round(pDec)}%)`;
+
+                // 4c. Sector Pulse Heatmap Tiles (Top 6 largest PSX sectors)
+                const pulseEl = document.getElementById('dashboard-sector-pulse');
+                if (pulseEl) {
+                    const sectors = Object.entries(sectorMap)
+                        .map(([name, info]) => ({ name, avg: info.sum / info.count, count: info.count }))
+                        .sort((a, b) => b.count - a.count)
+                        .slice(0, 6);
+                    if (sectors.length) {
+                        pulseEl.innerHTML = sectors.map((sec) => {
+                            const isPos = sec.avg > 0.05;
+                            const isNeg = sec.avg < -0.05;
+                            const bg = isPos ? 'rgba(27, 107, 82, 0.10)' : (isNeg ? 'rgba(220, 38, 38, 0.09)' : 'var(--bg-primary)');
+                            const bdr = isPos ? 'rgba(27, 107, 82, 0.28)' : (isNeg ? 'rgba(220, 38, 38, 0.25)' : 'var(--border-color)');
+                            const col = isPos ? '#1b6b52' : (isNeg ? '#dc2626' : '#d97706');
+                            const shortName = sec.name.length > 18 ? sec.name.slice(0, 17) + '…' : sec.name;
+                            return `
+                                <div style="background:${bg}; border:1px solid ${bdr}; border-radius:10px; padding:0.55rem 0.65rem;" title="${sec.name} (${sec.count} stocks)">
+                                    <div style="font-size:0.71rem; font-weight:700; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${shortName}</div>
+                                    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:3px;">
+                                        <span style="font-size:0.8rem; font-weight:800; color:${col}; font-variant-numeric:tabular-nums;">${sec.avg >= 0 ? '+' : ''}${sec.avg.toFixed(2)}%</span>
+                                        <span style="font-size:0.65rem; color:var(--text-muted);">${sec.count} stocks</span>
+                                    </div>
+                                </div>`;
+                        }).join('');
+                    }
+                }
+            } catch (e) { console.warn('Top movers visuals unavailable:', e); }
         })();
     </script>
 </body>

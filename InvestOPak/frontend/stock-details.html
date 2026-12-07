@@ -354,6 +354,21 @@
                                     </div>
                                 </div>
                             </div>
+                            <!-- Visual Force Balance Bar (fills lower whitespace of Drivers card) -->
+                            <div id="ml-driver-balance-wrap" style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-color);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:700; color:var(--text-secondary); margin-bottom:0.4rem;">
+                                    <span><i class="fas fa-scale-balanced" style="color:var(--accent-color); margin-right:4px;"></i> Upside vs. Downside Force Balance</span>
+                                    <span id="ml-driver-balance-net" style="font-variant-numeric:tabular-nums;">--</span>
+                                </div>
+                                <div style="display:flex; height:10px; border-radius:999px; overflow:hidden; background:var(--bg-tertiary);">
+                                    <div id="ml-driver-pos-share" style="width:50%; background:#10b981; transition:width 0.45s ease;"></div>
+                                    <div id="ml-driver-neg-share" style="width:50%; background:#ef4444; transition:width 0.45s ease;"></div>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-size:0.7rem; margin-top:0.35rem; color:var(--text-muted);">
+                                    <span id="ml-driver-pos-lbl" style="color:#10b981; font-weight:600;">Catalysts: --</span>
+                                    <span id="ml-driver-neg-lbl" style="color:#ef4444; font-weight:600;">Headwinds: --</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -393,6 +408,24 @@
                             <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Net Profit Margin</div>
                             <div id="fund-card-npm" style="font-size:1.45rem; font-weight:800; margin:4px 0;">--</div>
                             <div id="fund-card-npm-sub" style="font-size:0.75rem; color:var(--text-secondary);">Profitability</div>
+                        </div>
+                    </div>
+                    <div id="fund-pillar-bars" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.75rem; margin-bottom:0.85rem;">
+                        <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:0.5rem 0.65rem;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span>Profitability</span><span id="fp-prof-val">--/30</span></div>
+                            <div style="height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;"><div id="fp-prof-bar" style="height:100%; width:0%; background:#10b981; transition:width 0.45s ease;"></div></div>
+                        </div>
+                        <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:0.5rem 0.65rem;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span>Valuation</span><span id="fp-val-val">--/25</span></div>
+                            <div style="height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;"><div id="fp-val-bar" style="height:100%; width:0%; background:#1b6b52; transition:width 0.45s ease;"></div></div>
+                        </div>
+                        <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:0.5rem 0.65rem;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span>Solvency</span><span id="fp-solv-val">--/25</span></div>
+                            <div style="height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;"><div id="fp-solv-bar" style="height:100%; width:0%; background:#3b82f6; transition:width 0.45s ease;"></div></div>
+                        </div>
+                        <div style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:8px; padding:0.5rem 0.65rem;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.7rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;"><span>Growth</span><span id="fp-grow-val">--/20</span></div>
+                            <div style="height:6px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;"><div id="fp-grow-bar" style="height:100%; width:0%; background:#8b5cf6; transition:width 0.45s ease;"></div></div>
                         </div>
                     </div>
                     <div id="fund-card-details" style="font-size:0.78rem; color:var(--text-secondary); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border-color);">
@@ -904,6 +937,29 @@
                                     `;
                                 }).join('');
                             }
+
+                            // 9b. Visual Driver Force Balance Bar
+                            const sumPosD = (exp.top_positive_drivers || []).reduce((acc, p) => acc + Math.max(0, Number(p.return_impact_pct || 0)), 0);
+                            const sumNegD = (exp.top_negative_drivers || []).reduce((acc, n) => acc + Math.abs(Number(n.return_impact_pct || 0)), 0);
+                            const totForce = sumPosD + sumNegD;
+                            const posPct = totForce > 0 ? Math.round((sumPosD / totForce) * 100) : 50;
+                            const negPct = 100 - posPct;
+                            const posBarEl = document.getElementById('ml-driver-pos-share');
+                            const negBarEl = document.getElementById('ml-driver-neg-share');
+                            const netEl = document.getElementById('ml-driver-balance-net');
+                            const posLbl = document.getElementById('ml-driver-pos-lbl');
+                            const negLbl = document.getElementById('ml-driver-neg-lbl');
+                            if (posBarEl && negBarEl) {
+                                posBarEl.style.width = `${posPct}%`;
+                                negBarEl.style.width = `${negPct}%`;
+                            }
+                            if (netEl) {
+                                const netDiff = sumPosD - sumNegD;
+                                netEl.textContent = `Net ${netDiff >= 0 ? '+' : ''}${netDiff.toFixed(2)}%`;
+                                netEl.style.color = netDiff >= 0 ? '#10b981' : '#ef4444';
+                            }
+                            if (posLbl) posLbl.textContent = `Catalysts: +${sumPosD.toFixed(2)}% (${posPct}%)`;
+                            if (negLbl) negLbl.textContent = `Headwinds: -${sumNegD.toFixed(2)}% (${negPct}%)`;
                         }
                     } catch(err) {
                         console.warn('Explainability fetch issue:', err);
@@ -940,6 +996,7 @@
                         const periodEl = document.getElementById('fund-card-period');
 
                         const gridEl = document.getElementById('fund-card-grid');
+                        const pillarBarsEl = document.getElementById('fund-pillar-bars');
                         const detailsEl = document.getElementById('fund-card-details');
                         const emptyEl = document.getElementById('fund-card-empty');
                         const emptyTitle = document.getElementById('fund-empty-title');
@@ -949,6 +1006,7 @@
 
                         if (isMissing) {
                             if (gridEl) gridEl.style.display = 'none';
+                            if (pillarBarsEl) pillarBarsEl.style.display = 'none';
                             if (detailsEl) detailsEl.style.display = 'none';
                             if (emptyTitle) emptyTitle.textContent = `No Verified Point-in-Time Financial Filings for ${cleanTicker}`;
                             if (emptyEl) emptyEl.style.display = 'block';
@@ -956,8 +1014,22 @@
                         }
 
                         if (gridEl) gridEl.style.display = 'grid';
+                        if (pillarBarsEl) pillarBarsEl.style.display = 'grid';
                         if (detailsEl) detailsEl.style.display = 'flex';
                         if (emptyEl) emptyEl.style.display = 'none';
+
+                        const pSubs = fundData.subscores || {};
+                        const setPillar = (valId, barId, v, maxV) => {
+                            const num = Number(v);
+                            const vEl = document.getElementById(valId);
+                            const bEl = document.getElementById(barId);
+                            if (vEl) vEl.textContent = Number.isFinite(num) ? `${Math.round(num)}/${maxV}` : `--/${maxV}`;
+                            if (bEl) bEl.style.width = Number.isFinite(num) ? `${Math.max(4, Math.min(100, (num / maxV) * 100))}%` : '0%';
+                        };
+                        setPillar('fp-prof-val', 'fp-prof-bar', pSubs.profitability, 30);
+                        setPillar('fp-val-val', 'fp-val-bar', pSubs.valuation, 25);
+                        setPillar('fp-solv-val', 'fp-solv-bar', pSubs.solvency, 25);
+                        setPillar('fp-grow-val', 'fp-grow-bar', pSubs.growth, 20);
 
                         const healthRating = fundData.rating || fundData.health_rating || 'Evaluated';
                         scoreEl.textContent = `${Number(totalScore).toFixed(0)}/100`;

@@ -110,7 +110,26 @@
                 </div>
                 <div class="widget-body">
                     <div id="port-alloc-bar" style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 0.75rem; background: var(--border-color);"></div>
-                    <div id="port-alloc-legend" style="display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.78rem;"></div>
+                    <div id="port-alloc-legend" style="display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.78rem; margin-bottom: 1.15rem;"></div>
+                    <!-- Visual Charts Grid: Sector Donut + Holdings Return Comparison Bars -->
+                    <div style="display: grid; grid-template-columns: minmax(220px, 0.9fr) minmax(280px, 1.5fr); gap: 1.25rem; align-items: center; padding-top: 0.9rem; border-top: 1px solid var(--border-color);">
+                        <div style="display:flex; align-items:center; gap:1rem; justify-content:center; flex-wrap:wrap;">
+                            <div style="position:relative; width:136px; height:136px; flex-shrink:0;">
+                                <svg id="port-donut-svg" viewBox="0 0 120 120" width="136" height="136" style="transform:rotate(-90deg);"></svg>
+                                <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none;">
+                                    <span style="font-size:0.65rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Holdings</span>
+                                    <span id="port-donut-center" style="font-size:0.95rem; font-weight:800; color:var(--text-primary);">5</span>
+                                </div>
+                            </div>
+                            <div id="port-donut-notes" style="font-size:0.76rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:0.32rem;"></div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.74rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.55rem;">
+                                <i class="fas fa-chart-bar" style="color:var(--accent-color); margin-right:5px;"></i> Unrealized Return by Holding (%)
+                            </div>
+                            <div id="port-holding-bars" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -177,16 +196,49 @@
                 document.getElementById('port-invested').textContent = fmtRs(p.invested_capital);
                 document.getElementById('port-cash').textContent = fmtRs(p.cash_balance);
 
-                const colors = ['#2563eb', '#10b981', '#8b5cf6', '#f59e0b', '#06b6d4', '#64748b'];
+                const colors = ['#1b6b52', '#2563eb', '#8b5cf6', '#d97706', '#06b6d4', '#64748b'];
                 const bar = document.getElementById('port-alloc-bar');
                 const leg = document.getElementById('port-alloc-legend');
+                const donutSvg = document.getElementById('port-donut-svg');
+                const donutNotes = document.getElementById('port-donut-notes');
+                const donutCenter = document.getElementById('port-donut-center');
+                const holdBars = document.getElementById('port-holding-bars');
                 bar.innerHTML = '';
                 leg.innerHTML = '';
+                const C = 2 * Math.PI * 44;
+                let offset = 0;
+                let svgParts = `<circle cx="60" cy="60" r="44" fill="none" stroke="var(--bg-tertiary)" stroke-width="14"/>`;
+                let notesHtml = '';
                 (p.sector_weights || []).forEach((sw, idx) => {
                     const c = colors[idx % colors.length];
-                    bar.innerHTML += `<div style="width: ${sw.pct}%; background: ${c};" title="${sw.sector}: ${sw.pct}%"></div>`;
-                    leg.innerHTML += `<span style="display: flex; align-items: center; gap: 5px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: ${c};"></span> ${sw.sector} (${sw.pct}%)</span>`;
+                    const pct = Number(sw.pct || 0);
+                    bar.innerHTML += `<div style="width: ${pct}%; background: ${c};" title="${sw.sector}: ${pct}%"></div>`;
+                    leg.innerHTML += `<span style="display: flex; align-items: center; gap: 5px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: ${c};"></span> ${sw.sector} (${pct}%)</span>`;
+                    const seg = (pct / 100) * C;
+                    svgParts += `<circle cx="60" cy="60" r="44" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${seg.toFixed(2)} ${(C - seg).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"/>`;
+                    offset += seg;
+                    notesHtml += `<div style="display:flex; align-items:center; gap:6px;"><span style="width:8px; height:8px; border-radius:999px; background:${c}; flex-shrink:0;"></span><strong style="color:var(--text-primary);">${pct}%</strong> <span>${sw.sector}</span></div>`;
                 });
+                if (donutSvg) donutSvg.innerHTML = svgParts;
+                if (donutNotes) donutNotes.innerHTML = notesHtml;
+                if (donutCenter) donutCenter.textContent = `${(p.holdings || []).length} Stocks`;
+
+                if (holdBars && (p.holdings || []).length) {
+                    const maxAbs = Math.max(5, ...p.holdings.map((h) => Math.abs(Number(h.total_pct || 0))));
+                    holdBars.innerHTML = p.holdings.map((h) => {
+                        const pct = Number(h.total_pct || 0);
+                        const w = Math.max(6, Math.min(100, (Math.abs(pct) / maxAbs) * 100));
+                        const col = pct >= 0 ? '#1b6b52' : '#dc2626';
+                        return `
+                            <div style="display:grid; grid-template-columns:56px 1fr 68px; gap:0.65rem; align-items:center; font-size:0.78rem;">
+                                <strong style="color:var(--text-primary);">${h.ticker}</strong>
+                                <div style="height:8px; border-radius:999px; background:var(--bg-tertiary); overflow:hidden;">
+                                    <div style="height:100%; width:${w.toFixed(1)}%; background:${col}; border-radius:999px; transition:width 0.45s ease;"></div>
+                                </div>
+                                <span style="text-align:right; font-weight:700; color:${col}; font-variant-numeric:tabular-nums;">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</span>
+                            </div>`;
+                    }).join('');
+                }
 
                 const tbody = document.getElementById('portfolio-holdings-body');
                 tbody.innerHTML = '';
