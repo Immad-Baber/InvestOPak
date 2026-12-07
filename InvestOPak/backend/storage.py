@@ -19,11 +19,16 @@ except ImportError:
 from .db.database import engine, is_postgres_available
 
 logger = logging.getLogger("investopak.storage")
+_tables_verified = False
 
 
 def _require_postgres() -> None:
+    global _tables_verified
     if not is_postgres_available() or engine is None or text is None:
         raise RuntimeError("PostgreSQL database is unavailable; SQLite fallback has been removed.")
+    if not _tables_verified:
+        _ensure_tables_exist()
+        _tables_verified = True
 
 
 def _ensure_tables_exist() -> None:
