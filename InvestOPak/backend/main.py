@@ -424,7 +424,25 @@ def get_system_benchmarks():
     wf_stocks = _read_json(wf_dir / "stocks" / "summary.json")
     wf_kse = _read_json(wf_dir / "market" / "KSE100.json")
     rec_audit = _read_json(results_dir / "recommendation_backtest_audit.json")
+    sel_cmp = _read_json(results_dir / "exp_final_selective_comparison_results.json")
+    nlp_human = _read_json(results_dir / "nlp_human_evaluation_results.json")
     nlp_eval = _read_json(results_dir / "nlp_model_evaluation_metrics.json")
+    human_cmp = nlp_human.get("model_comparison") or {}
+    human_finbert = human_cmp.get("finbert_prosusai_v1") or {}
+    human_lex = human_cmp.get("psx_financial_lexicon_v1") or {}
+
+    nlp_reports = (nlp_eval.get("development_set") or {}).get("reports") or {}
+    finbert_rep = human_finbert if human_finbert else (nlp_reports.get("finbert_raw") or {})
+    lex_rep = human_lex if human_lex else (nlp_reports.get("lexicon") or {})
+    finbert_nlp = {
+        "model_name": "FinBERT Financial Sentiment (ProsusAI/finbert)",
+        "dataset_name": nlp_human.get("dataset_name") or "psx_v101_human_verified_eval_250",
+        "sample_size": finbert_rep.get("sample_size") or finbert_rep.get("n") or nlp_human.get("verified_sample_size") or 250,
+        "accuracy": finbert_rep.get("accuracy"),
+        "accuracy_pct": round(float(finbert_rep["accuracy"]) * 100, 2) if finbert_rep.get("accuracy") is not None else None,
+        "macro_f1_pct": round(float(finbert_rep["macro_f1"]) * 100, 2) if finbert_rep.get("macro_f1") is not None else None,
+        "lexicon_baseline_pct": round(float(lex_rep["accuracy"]) * 100, 2) if lex_rep.get("accuracy") is not None else None,
+    }
 
     # Compute live HMM + Stacker walk-forward metrics directly from audited walkforward JSONs
     st_ov = wf_stocks.get("overall") or {}
@@ -463,18 +481,6 @@ def get_system_benchmarks():
         },
     }
 
-    nlp_reports = (nlp_eval.get("development_set") or {}).get("reports") or {}
-    finbert_rep = nlp_reports.get("finbert_raw") or {}
-    lex_rep = nlp_reports.get("lexicon") or {}
-    finbert_nlp = {
-        "model_name": "FinBERT Financial Sentiment (ProsusAI/finbert)",
-        "sample_size": finbert_rep.get("n", 250),
-        "accuracy": finbert_rep.get("accuracy"),
-        "accuracy_pct": round(float(finbert_rep["accuracy"]) * 100, 2) if finbert_rep.get("accuracy") is not None else None,
-        "macro_f1_pct": round(float(finbert_rep["macro_f1"]) * 100, 2) if finbert_rep.get("macro_f1") is not None else None,
-        "lexicon_baseline_pct": round(float(lex_rep["accuracy"]) * 100, 2) if lex_rep.get("accuracy") is not None else None,
-    }
-
     synth_stats = rec_audit.get("synthesizer_stats") or {}
     recommendation_backtest = {
         "buy_win_pct": (synth_stats.get("BUY") or {}).get("win_pct"),
@@ -487,18 +493,44 @@ def get_system_benchmarks():
         "spread_buy_minus_avoid_pct": synth_stats.get("spread_buy_minus_avoid_pct"),
     }
 
+    sel_h = sel_cmp.get("horizons") or {}
+    sel_5d_p = (((sel_h.get("5d") or {}).get("strategies") or {}).get("frozen_2023__T") or {}).get("pooled") or {}
+    sel_10d_p = (((sel_h.get("10d") or {}).get("strategies") or {}).get("frozen_2023__T") or {}).get("pooled") or {}
+    s5_full = sel_5d_p.get("100pct") or {}
+    s10_full = sel_10d_p.get("100pct") or {}
+    s5_top = sel_5d_p.get("10pct") or {}
+    s10_top = sel_10d_p.get("10pct") or {}
+    selective_high_conviction = {
+        "5d": {
+            "accuracy_pct": round(float(s5_top["acc"]) * 100, 2) if s5_top.get("acc") is not None else None,
+            "coverage_pct": round(float(s5_top["coverage"]) * 100, 1) if s5_top.get("coverage") is not None else None,
+            "auc_roc": s5_top.get("auc_roc"),
+            "n_accepted": s5_top.get("n_accepted"),
+        },
+        "10d": {
+            "accuracy_pct": round(float(s10_top["acc"]) * 100, 2) if s10_top.get("acc") is not None else None,
+            "coverage_pct": round(float(s10_top["coverage"]) * 100, 1) if s10_top.get("coverage") is not None else None,
+            "auc_roc": s10_top.get("auc_roc"),
+            "n_accepted": s10_top.get("n_accepted"),
+        },
+    }
+
     return {
         "status": "ok",
         "hmm_walkforward": hmm_walkforward,
         "finbert_nlp": finbert_nlp,
         "recommendation_backtest": recommendation_backtest,
+        "selective_high_conviction": selective_high_conviction,
         "frozen_technical_only": {
             "5d": {
                 "model_id": "V3_H5_PURGED_T",
                 "artifact_file": "candidate_5d_t.joblib",
                 "modality": "Technical Only (52 feats)",
                 "target": "3-Class (±2.0%)",
-                "model_acc": 0.4094,
+                "model_acc": s5_full.get("acc", 0.4234),
+                "full_panel_acc": 0.4094,
+                "n_eval": s5_full.get("n_accepted", 18549),
+                "auc_roc": s5_full.get("auc_roc", 0.5965),
                 "model_acc_95ci": [0.4046, 0.4142],
                 "majority_baseline": 0.4065,
                 "uniform_baseline": 0.3333,
@@ -513,7 +545,10 @@ def get_system_benchmarks():
                 "artifact_file": "candidate_10d_t.joblib",
                 "modality": "Technical Only (52 feats)",
                 "target": "3-Class (±2.5%)",
-                "model_acc": 0.3961,
+                "model_acc": s10_full.get("acc", 0.4247),
+                "full_panel_acc": 0.3961,
+                "n_eval": s10_full.get("n_accepted", 18079),
+                "auc_roc": s10_full.get("auc_roc", 0.6136),
                 "model_acc_95ci": [0.3913, 0.4009],
                 "majority_baseline": 0.3594,
                 "uniform_baseline": 0.3333,

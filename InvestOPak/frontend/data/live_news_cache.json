@@ -4,14 +4,106 @@
     "category": "PSX Equities & Bourses",
     "market_domain": "PSX Equities & Bourses",
     "relevance_score": 0.95,
+    "title": "US stocks rise as some AI names advance",
+    "summary": "NEW YORK: Wall Street stocks rose early Tuesday, bouncing after two straight down sessions ahead of a Federal Reserve meeting expected to produce another interest rate hike. Nvidia and Oracle were among the artificial intelligence-focused equities that moved higher in the early going, reversing recent weakness. \u201cThere\u2019s some optimism that we may have a tradable bottom here and investors are at least nibbling around the edges this morning,\u201d said Art Hogan of B. Riley Wealth Management. About 15 minutes into trading, the Dow Jones Industrial Average was up 0.3 percent at 50,563.11. The broad-based S P 500 climbed 0.5 percent to 7,261.02, while the tech-rich Nasdaq Composite Index gained 0.8 percent to 24,018.15. While markets expect the Fed to lift interest rates on Wednesday, investors are less sure about the central bank\u2019s preliminary plans for additional rate hikes in 2027. Data released Tuesday showed the US trade deficit expanded to its highest level in 19 months in October, with imports of goods related to the AI boom driving the gap. The trade gap in the world\u2019s largest economy increased by 15 percent to $120.3 billion, according to Commerce Department data.",
+    "url": "https://www.brecorder.com/news/40452652/us-stocks-rise-as-some-ai-names-advance",
+    "image_url": "https://i.brecorder.com/large/2021/11/6183e85501f42.jpg",
+    "thumbnail_url": "https://i.brecorder.com/thumbnail/2021/11/6183e85501f42.jpg",
+    "published_at": "2026-12-08T21:10:50+05:00",
+    "minutes_offset": 32,
+    "time_ago": "32 mins ago",
+    "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers",
+    "sector_list": [
+      "Commercial Banks & Financials",
+      "Technology & Telecom",
+      "Automobile Assemblers"
+    ],
+    "stocks": [
+      "KSE100"
+    ],
+    "sentiment": "BEARISH",
+    "sentiment_score": -0.5,
+    "confidence": 86,
+    "sentiment_method": "keyword_lexicon",
+    "content_hash": "0c0c1ea18f9873d5091ecb40d7637481bfbf997ccb47852b5883be17cb43c0b5",
+    "is_live": true
+  },
+  {
+    "source": "Business Recorder",
+    "category": "Global Oil & Macro",
+    "market_domain": "Global Oil & Macro",
+    "relevance_score": 0.75,
+    "title": "Bessent threatens 'devastating' US response if Iran attacks its forces, allies",
+    "summary": "WASHINGTON: US Treasury Secretary Scott Bessent on Tuesday threatened a \u201cdevastating response\u201d if Iran attacks Washington\u2019s forces or regional allies in response to his country\u2019s tightening web of sanctions on Tehran. \u201cMake no mistake: a rabid, cornered, and badly wounded animal is dangerous. If the Iranians want to lash out at our US forces or our allies, that will be met with a devastating response,\u201d Bessent told reporters in Washington as he announced a raft of new sanctions. Tuesday\u2019s sanctions targeted what the US Treasury termed a major transnational network run by a Russian national that was allegedly facilitating the export of Iranian oil. The new sanctions target a network of front companies and shipping facilitators linked to Viktor Baranskyi, a former Ukrainian member of parliament, the Treasury Department said in a statement. The network, also involving two of Baranskyi\u2019s family members who hold Moldovan nationality, allegedly facilitated oil shipments linked to Iran\u2019s Islamic Revolutionary Guards Corps (IRGC). Since August, the United States has tightened sanctions on Iran as part of the war it launched in February, aiming to squeeze economic lifelines for the country\u2019s government, including its key energy export sector. Responding to a question, Bessent said on Tuesday that China had been a \u201ca very good partner\u201d in Washington\u2019s campaign to economically isolate Iran. \u201cMany things are best done quietly, and the Chinese have been very good partners, both in their banking system and in many other things,\u201d the US Treasury secretary said. Qatar says tanker targeted The United States and Israel launched the war on Iran in late February, plunging the region into violence as Tehran\u2019s retaliatory action targeted Washington\u2019s Gulf allies and blockaded a key energy trade waterway, the Strait of Hormuz. The initial fighting saw Iran\u2019s long-time supreme leader Aytollah Ali Khamenei and other key figures killed, but the government has remained in power and continued to fight back. While fighting has eased in recent months, hostilities continue, with the Strait remaining a contested space and Tehran continuing to target key US and other facilities in regional allies such as the United Arab Emirates and Bahrain. US ally Qatar on Tuesday said Iran had targeted one of its liquefied natural gas tankers in a \u201cdangerous escalation,\u201d days after Iranian Foreign Minister Abbas Araghchi met his Qatari counterpart in Doha. Iran declared Wednesday a public holiday in order to conserve energy, as officials warned of substantial natural gas shortfalls due in part to the war with the United States and Israel. Despite being a major gas producer, Iran has long suffered shortages of natural gas, and has called on businesses to close in previous winters to reduce heating demand. The gas shortage has been exacerbated by the war that began in February, which saw US-Israeli strikes hit key infrastructure, including natural gas facilities. Oil network The so-called \u201cBaranskyi Network\u201d sanctioned on Tuesday is said to operate through a host of Russian and \u201cRussian-aligned\u201d Ukrainian nationals, the Treasury said in a statement. The network includes companies based in Moldova, Hong Kong, and at least eight in the United Kingdom. \u201cWith its shadow fleet decimated, its economic lifelines cut off, and a successful Department of War blockade at its doorstep, Iran is running out of options,\u201d Bessent said in a statement. \u201cUnder Operation Economic Outcast, we will continue to map the regime\u2019s networks to ensure it cannot sell a single drop of oil.\u201d",
+    "url": "https://www.brecorder.com/news/40452651/bessent-threatens-devastating-us-response-if-iran-attacks-its-forces-allies",
+    "image_url": "https://i.brecorder.com/large/2026/08/21012827c46d41d.webp",
+    "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/08/21012827c46d41d.webp",
+    "published_at": "2026-12-08T21:04:53+05:00",
+    "minutes_offset": 38,
+    "time_ago": "38 mins ago",
+    "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Textile & Exports, Geopolitics & Macro Economy",
+    "sector_list": [
+      "Commercial Banks & Financials",
+      "Oil & Gas / Energy",
+      "Cement & Construction",
+      "Technology & Telecom",
+      "Textile & Exports",
+      "Geopolitics & Macro Economy"
+    ],
+    "stocks": [
+      "KSE100"
+    ],
+    "sentiment": "BEARISH",
+    "sentiment_score": -1.0,
+    "confidence": 95,
+    "sentiment_method": "keyword_lexicon",
+    "content_hash": "21f83fbb06afd24a2800190a2084882120406aca6f8ea2b8481beb356ebaf3ce",
+    "is_live": true
+  },
+  {
+    "source": "Business Recorder",
+    "category": "Macro, SBP & Forex",
+    "market_domain": "Macro, SBP & Forex",
+    "relevance_score": 0.88,
+    "title": "US Fed opens two-day meeting with rate hike expected",
+    "summary": "WASHINGTON: US Federal Reserve policymakers opened a two-day meeting on Tuesday, with markets expecting a 25-basis-point interest rate hike to combat stubbornly high inflation. The decision by the 12 voting members of the Federal Open Market Committee (FOMC) will be announced at 2:00 pm local time (1900 GMT) on Wednesday, with a press conference by Fed Chair Kevin Warsh to follow. At their last meeting in October, the FOMC voted to hold rates steady after raising them for the first time in three years in September. The Fed has missed its long-term two-percent target for inflation for almost six years, with price increases fuelled by the Iran war, US President Donald Trump\u2019s tariffs and an AI boom quickening in recent months. The Fed\u2019s preferred gauge for inflation hit a three-year peak of 3.8 percent in October, and analysts warn that the effects of high energy prices linked to the Iran war are broadening into other goods. Service sector inflation in the United States has also proved sticky in recent months. Interest rates currently stand at a target range between 3.75 and 4.00 percent, with CME\u2019s FedWatch tool showing markets assigning a 95 percent probability to a 25-basis-point hike at this week\u2019s meeting. Further hikes are expected, with most analysts seeing at least two more moves required if the Fed is to meaningfully slow demand-side inflation. Speaking in November, key Fed policymaker Chris Waller suggested that December\u2019s meeting could see a 50-basis-point hike to signal that the Fed was serious in taking on rising prices. US households and businesses have been battered by the years of inflation since the pandemic, with consumer prices up by more than 30 percent since February 2020, according to official data.",
+    "url": "https://www.brecorder.com/news/40452650/us-fed-opens-two-day-meeting-with-rate-hike-expected",
+    "image_url": "https://i.brecorder.com/large/2025/10/141957504261ad2.webp",
+    "thumbnail_url": "https://i.brecorder.com/thumbnail/2025/10/141957504261ad2.webp",
+    "published_at": "2026-12-08T21:00:34+05:00",
+    "minutes_offset": 42,
+    "time_ago": "42 mins ago",
+    "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Power & Utilities, Geopolitics & Macro Economy",
+    "sector_list": [
+      "Commercial Banks & Financials",
+      "Oil & Gas / Energy",
+      "Technology & Telecom",
+      "Power & Utilities",
+      "Geopolitics & Macro Economy"
+    ],
+    "stocks": [
+      "KSE100"
+    ],
+    "sentiment": "BEARISH",
+    "sentiment_score": -1.0,
+    "confidence": 86,
+    "sentiment_method": "keyword_lexicon",
+    "content_hash": "59965925b20c4abe94a8bb2f57853cf92df527343713a79c89fa50bb3182e304",
+    "is_live": true
+  },
+  {
+    "source": "Business Recorder",
+    "category": "PSX Equities & Bourses",
+    "market_domain": "PSX Equities & Bourses",
+    "relevance_score": 0.95,
     "title": "Rupee records gain against US dollar",
     "summary": "The Pakistani rupee gained against the US dollar in the inter-bank market on Tuesday. The local unit closed the day at 276.31, a gain of Re0.01 against the greenback. On Monday , the local unit closed at 276.32 against the greenback. Globally, the US dollar edged up on \u200bTuesday, remaining close to its 21-month high as investors stuck to safe-haven assets while bracing for the Federal Reserve\u2019s \u200cpolicy decision later this week. The greenback tends to find support from safe-haven demand during equity selloffs, and investor sentiment remained cautious on Tuesday as Nasdaq futures climbed 0.8% following a 1.7% slide the day before. The US dollar index, the most widely followed measure of the dollar\u2019s value against a basket of major \u200bcurrencies, was 0.05% higher at 104.80 . It reached 105.31 last Friday, its highest level since March 2025. Investors are now awaiting \u200bclues on the Fed\u2019s policy path beyond a widely expected rate hike at the central bank\u2019s two-day \u2060meeting, which concludes on December 9 (today). Fed funds futures are pricing about a 65% chance of a new hike in January, according to CME Group\u2019s FedWatch tool. The euro dropped 0.10% to $1.0861, with \u200binvestors still focused on divergent rate outlooks. Oil prices , a key indicator of currency parity, held steady on Tuesday as signs of improving supply outweighed concern about disruptions to shipping in the Strait of Hormuz. Brent crude futures were up 20 cents, or 0.22%, to $90.09 a barrel at 1002 GMT, while US West Texas Intermediate crude futures were up 34 cents, or 0.42%, to $81.93 a barrel. Brent and WTI both traded at their lowest in two weeks earlier in the session. Inter-bank market rates for dollar on Tuesday BID Rs 276.31 OFFER Rs 276.51 Open-market movement In the open market, the PKR gained 4 paise for buying and 9 paise for selling against USD, closing at 277.47 and 278.65, respectively. Against Euro, the PKR lost 66 paise for buying and 63 paise for selling, closing at 301.88 and 304.73, respectively. Against UAE Dirham, the PKR lost 2 paise for buying and 1 paisa for selling, closing at 75.79 and 76.36, respectively. Against Saudi Riyal, the PKR lost 3 paise for buying and 5 paise for selling, closing at 74.22 and 74.72, respectively. Open-market rates for dollar on Tuesday BID Rs 277.47 OFFER Rs 278.65",
     "url": "https://www.brecorder.com/news/40452632/intra-day-update-rupee-records-gain-against-us-dollar",
     "image_url": "https://i.brecorder.com/large/2026/12/07160318923deec.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/07160318923deec.webp",
     "published_at": "2026-12-08T20:22:50+05:00",
-    "minutes_offset": 35,
-    "time_ago": "35 mins ago",
+    "minutes_offset": 80,
+    "time_ago": "1 hr ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -39,8 +131,8 @@
     "image_url": "https://i.dawn.com/large/2026/12/0813094134b101f.webp",
     "thumbnail_url": "https://i.dawn.com/thumbnail/2026/12/0813094134b101f.webp",
     "published_at": "2026-12-08T20:14:42+05:00",
-    "minutes_offset": 44,
-    "time_ago": "44 mins ago",
+    "minutes_offset": 88,
+    "time_ago": "1 hr ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Fertilizer & Agriculture, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -71,8 +163,8 @@
     "image_url": "https://i.brecorder.com/large/2026/12/07073834ba5c7ae.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/07073834ba5c7ae.webp",
     "published_at": "2026-12-08T19:59:02+05:00",
-    "minutes_offset": 59,
-    "time_ago": "59 mins ago",
+    "minutes_offset": 104,
+    "time_ago": "1 hr ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -101,7 +193,7 @@
     "image_url": "https://i.brecorder.com/large/2026/12/08193802fcef0c4.jpg",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/08193802fcef0c4.webp",
     "published_at": "2026-12-08T19:45:32+05:00",
-    "minutes_offset": 73,
+    "minutes_offset": 117,
     "time_ago": "1 hr ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
@@ -132,8 +224,8 @@
     "image_url": "https://i.brecorder.com/large/2026/02/191917377cf423d.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/02/191917377cf423d.webp",
     "published_at": "2026-12-08T19:11:51+05:00",
-    "minutes_offset": 106,
-    "time_ago": "1 hr ago",
+    "minutes_offset": 151,
+    "time_ago": "2 hrs ago",
     "sectors": "Oil & Gas / Energy, Technology & Telecom, Power & Utilities, Pharma & Healthcare, Textile & Exports",
     "sector_list": [
       "Oil & Gas / Energy",
@@ -163,7 +255,7 @@
     "image_url": "https://i.brecorder.com/large/2026/12/08184603c802e64.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/08184603c802e64.webp",
     "published_at": "2026-12-08T18:46:14+05:00",
-    "minutes_offset": 132,
+    "minutes_offset": 176,
     "time_ago": "2 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
@@ -193,8 +285,8 @@
     "image_url": "https://i.brecorder.com/large/2026/03/13122415aaf8783.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/03/13122415aaf8783.webp",
     "published_at": "2026-12-08T18:41:09+05:00",
-    "minutes_offset": 137,
-    "time_ago": "2 hrs ago",
+    "minutes_offset": 181,
+    "time_ago": "3 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -224,8 +316,8 @@
     "image_url": "https://i.brecorder.com/large/2026/10/0218483542d04e9.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/10/0218483542d04e9.webp",
     "published_at": "2026-12-08T18:36:20+05:00",
-    "minutes_offset": 142,
-    "time_ago": "2 hrs ago",
+    "minutes_offset": 186,
+    "time_ago": "3 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -252,8 +344,8 @@
     "image_url": "https://i.brecorder.com/large/2026/12/0811561137fcb31.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/0811561137fcb31.webp",
     "published_at": "2026-12-08T16:41:41+05:00",
-    "minutes_offset": 257,
-    "time_ago": "4 hrs ago",
+    "minutes_offset": 301,
+    "time_ago": "5 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Fertilizer & Agriculture, Cement & Construction, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -286,8 +378,8 @@
     "image_url": "https://i.brecorder.com/large/2026/10/291627080ec667d.jpg",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/10/291627080ec667d.webp",
     "published_at": "2026-12-08T16:16:29+05:00",
-    "minutes_offset": 282,
-    "time_ago": "4 hrs ago",
+    "minutes_offset": 326,
+    "time_ago": "5 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -315,8 +407,8 @@
     "image_url": "https://i.brecorder.com/large/2026/11/22165840e764778.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/11/22165840e764778.webp",
     "published_at": "2026-12-08T16:13:06+05:00",
-    "minutes_offset": 285,
-    "time_ago": "4 hrs ago",
+    "minutes_offset": 330,
+    "time_ago": "5 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -346,8 +438,8 @@
     "image_url": "https://i.brecorder.com/large/2026/09/23074917357c51e.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/09/23074917357c51e.webp",
     "published_at": "2026-12-08T16:03:53+05:00",
-    "minutes_offset": 294,
-    "time_ago": "4 hrs ago",
+    "minutes_offset": 339,
+    "time_ago": "5 hrs ago",
     "sectors": "Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Oil & Gas / Energy",
@@ -375,8 +467,8 @@
     "image_url": "https://i.brecorder.com/large/2024/10/66fde46e876a8.jpg",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2024/10/66fde46e876a8.jpg",
     "published_at": "2026-12-08T16:00:20+05:00",
-    "minutes_offset": 298,
-    "time_ago": "4 hrs ago",
+    "minutes_offset": 342,
+    "time_ago": "5 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -404,7 +496,7 @@
     "image_url": "https://i.brecorder.com/large/2026/12/081556201aceec8.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/081556201aceec8.webp",
     "published_at": "2026-12-08T15:56:40+05:00",
-    "minutes_offset": 302,
+    "minutes_offset": 346,
     "time_ago": "5 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Power & Utilities, Automobile Assemblers, Textile & Exports, Geopolitics & Macro Economy",
     "sector_list": [
@@ -436,8 +528,8 @@
     "image_url": "https://i.brecorder.com/large/2026/10/23073943b1eaca5.jpg",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/10/23073943b1eaca5.webp",
     "published_at": "2026-12-08T15:31:42+05:00",
-    "minutes_offset": 326,
-    "time_ago": "5 hrs ago",
+    "minutes_offset": 371,
+    "time_ago": "6 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -467,8 +559,8 @@
     "image_url": "https://i.brecorder.com/large/2026/11/04080610b68c2c9.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/11/04080610b68c2c9.webp",
     "published_at": "2026-12-08T15:09:37+05:00",
-    "minutes_offset": 349,
-    "time_ago": "5 hrs ago",
+    "minutes_offset": 393,
+    "time_ago": "6 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Textile & Exports, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -498,8 +590,8 @@
     "image_url": "https://i.dawn.com/large/2026/04/22072951eb7d30d.webp",
     "thumbnail_url": "https://i.dawn.com/thumbnail/2026/04/22072951eb7d30d.webp",
     "published_at": "2026-12-08T13:41:40+05:00",
-    "minutes_offset": 437,
-    "time_ago": "7 hrs ago",
+    "minutes_offset": 481,
+    "time_ago": "8 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -527,8 +619,8 @@
     "image_url": "https://i.brecorder.com/large/2026/12/08122314ac32587.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/08122314ac32587.webp",
     "published_at": "2026-12-08T12:25:07+05:00",
-    "minutes_offset": 513,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 558,
+    "time_ago": "9 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Textile & Exports, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -559,8 +651,8 @@
     "image_url": "https://i.brecorder.com/large/2026/12/0812144866df1a2.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/0812144866df1a2.webp",
     "published_at": "2026-12-08T12:17:10+05:00",
-    "minutes_offset": 521,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 565,
+    "time_ago": "9 hrs ago",
     "sectors": "Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Technology & Telecom",
@@ -588,8 +680,8 @@
     "image_url": "https://i.brecorder.com/large/2026/12/041234193d01ae0.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/041234193d01ae0.webp",
     "published_at": "2026-12-08T12:14:10+05:00",
-    "minutes_offset": 524,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 568,
+    "time_ago": "9 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -617,8 +709,8 @@
     "image_url": "https://i.brecorder.com/large/2026/04/151031358695b2c.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/04/151031358695b2c.webp",
     "published_at": "2026-12-08T12:06:08+05:00",
-    "minutes_offset": 532,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 576,
+    "time_ago": "9 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -647,8 +739,8 @@
     "image_url": "https://i.brecorder.com/large/2026/12/08120357d5bc065.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/08120357d5bc065.webp",
     "published_at": "2026-12-08T12:04:16+05:00",
-    "minutes_offset": 534,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 578,
+    "time_ago": "9 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -678,8 +770,8 @@
     "image_url": "https://i.brecorder.com/large/2026/11/30080412a9b53e7.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/11/30080412a9b53e7.webp",
     "published_at": "2026-12-08T12:01:58+05:00",
-    "minutes_offset": 536,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 581,
+    "time_ago": "9 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers, Pharma & Healthcare, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -709,8 +801,8 @@
     "image_url": "https://i.brecorder.com/large/2026/01/151045427d1257b.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/01/151045427d1257b.webp",
     "published_at": "2026-12-08T12:00:07+05:00",
-    "minutes_offset": 538,
-    "time_ago": "8 hrs ago",
+    "minutes_offset": 583,
+    "time_ago": "9 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Textile & Exports, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -739,7 +831,7 @@
     "image_url": "https://i.brecorder.com/large/2025/10/68eefe3c438ca.jpg",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2025/10/68eefe3c438ca.jpg",
     "published_at": "2026-12-08T11:58:36+05:00",
-    "minutes_offset": 540,
+    "minutes_offset": 584,
     "time_ago": "9 hrs ago",
     "sectors": "Technology & Telecom, Textile & Exports",
     "sector_list": [
@@ -767,7 +859,7 @@
     "image_url": "https://i.brecorder.com/large/2026/03/16103848f034b51.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/03/16103848f034b51.webp",
     "published_at": "2026-12-08T11:56:57+05:00",
-    "minutes_offset": 541,
+    "minutes_offset": 586,
     "time_ago": "9 hrs ago",
     "sectors": "Oil & Gas / Energy, Technology & Telecom, Textile & Exports",
     "sector_list": [
@@ -796,7 +888,7 @@
     "image_url": "https://i.brecorder.com/large/2026/11/270758541ca9304.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/11/270758541ca9304.webp",
     "published_at": "2026-12-08T11:46:50+05:00",
-    "minutes_offset": 551,
+    "minutes_offset": 596,
     "time_ago": "9 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
@@ -826,7 +918,7 @@
     "image_url": "https://i.brecorder.com/large/2026/01/141122550cc1d0c.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/01/141122550cc1d0c.webp",
     "published_at": "2026-12-08T11:45:29+05:00",
-    "minutes_offset": 553,
+    "minutes_offset": 597,
     "time_ago": "9 hrs ago",
     "sectors": "Technology & Telecom, Automobile Assemblers",
     "sector_list": [
@@ -854,7 +946,7 @@
     "image_url": "https://i.brecorder.com/large/2026/12/081143218e6514f.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/081143218e6514f.webp",
     "published_at": "2026-12-08T11:43:51+05:00",
-    "minutes_offset": 554,
+    "minutes_offset": 599,
     "time_ago": "9 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Textile & Exports, Geopolitics & Macro Economy",
     "sector_list": [
@@ -884,8 +976,8 @@
     "image_url": "https://i.brecorder.com/large/2026/12/07073834ba5c7ae.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/07073834ba5c7ae.webp",
     "published_at": "2026-12-08T11:41:20+05:00",
-    "minutes_offset": 557,
-    "time_ago": "9 hrs ago",
+    "minutes_offset": 601,
+    "time_ago": "10 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -913,8 +1005,8 @@
     "image_url": "https://i.brecorder.com/large/2026/05/19104147b3e6ce8.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/05/19104147b3e6ce8.webp",
     "published_at": "2026-12-08T11:37:41+05:00",
-    "minutes_offset": 561,
-    "time_ago": "9 hrs ago",
+    "minutes_offset": 605,
+    "time_ago": "10 hrs ago",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -933,37 +1025,6 @@
     "is_live": true
   },
   {
-    "source": "Business Recorder",
-    "category": "PSX Equities & Bourses",
-    "market_domain": "PSX Equities & Bourses",
-    "relevance_score": 0.95,
-    "title": "Asian shares edge higher as AI concerns weigh; oil, Aussie dollar fall",
-    "summary": "TOKYO: Asian shares and the US dollar edged higher on Tuesday as confidence in the AI sector remained shaky and focus centred on a slate of central bank meetings. The Aussie dollar weakened after the Reserve Bank of Australia held its policy rate unchanged, as widely expected. Oil prices dropped on expectations of surpluses despite continued attacks in the Middle East. Tech shares led a selloff on Wall Street overnight following the collapse of Tesla and SpaceX merger talks. AI bellwether Nvidia remains in focus after it delayed quarterly filings and its embattled chief executive faces more grilling in Washington this week. \u201cInvestors are uncertain about the growth trajectory for AI from here, with downside risks to the earnings outlook fuelling bearish momentum,\u201d Kyle Rodda, a senior market analyst at Capital.com , said in a note. MSCI\u2019s broadest index of Asia-Pacific shares outside Japan rose 0.4% after a two-day slide. Japan\u2019s Nikkei 225 edged up 0.2% while South Korea\u2019s tech-heavy Kospi gauge advanced 0.8%. The dollar index, which measures the greenback against a basket of currencies, rose 0.06% to 104.71, recovering part of its slide on Monday. The euro fell 0.07% to $1.0863, and the yen weakened 0.06% to 160.43 per dollar. Sterling lost 0.08% to $1.2984. The dollar reached a 21-month high last week on expectations of rate hikes by the Federal Reserve and capital flows into AI stocks in the US. The Fed begins a two-day meeting on Tuesday, with the policy decision and a press conference by Chair Kevin Warsh scheduled for Wednesday. The Fed is widely expected to raise rates by 25 basis points despite Friday\u2019s disappointing jobs data. Warsh risks raising the ire of US President Donald Trump, who told reporters that he would be unhappy if the Fed hiked rates. Trump also addressed the threat of a US government shutdown, saying it would lead to no money going to Ukraine, Japan, and South Korea. Central banks in Canada and New Zealand also meet on Wednesday and investors expect both to raise rates. The Bank of Japan is poised to raise rates at its December 17-18 meeting, according to four people familiar with its thinking. The RBA is the outlier, holding its key rate at 4.85% in a unanimous vote on Tuesday after taking rates to an 18-year high in November with its fifth hike of 2026. The Australian dollar weakened 0.27% versus the greenback to $0.6562. The kiwi strengthened 0.04% to $0.5401. On the US economic front, the Census Bureau is expected to report on Tuesday that the US trade deficit widened to $119.3 billion in October from $105 billion the previous month. On Thursday, the US Labor Department will release its latest consumer price index report, which could be key for future Fed decisions. Oil prices continued their decline after the International Energy Agency forecast the global oil market would return to a surplus this quarter. But violence in the Middle East continued, with Iran saying on Monday that four oil tankers struck naval mines and caught fire in the Strait of Hormuz, after earlier reporting that one tanker had hit a mine there. US crude fell 0.4% to $81.26 a barrel and Brent fell to $89.63 per barrel, down 0.29% on the day. Nvidia shares fell 5.7% overnight after the company delayed its 10-Q filing and disclosed material weaknesses in internal controls. Chief Executive Jensen Huang is due to testify in a closed-door session before the full US House Intelligence Committee on Thursday. US S P 500 E-minis were up 0.18% and Nasdaq 100 futures rose 0.54%. The pan-region Euro Stoxx 50 futures advanced 0.68%. In bond markets, the US 10-year Treasury yield fell 1.65 basis points (bps) to 4.988%. The 30-year Japanese government bond yield fell 6 bps to 3.92%, with an auction of the securities on Tuesday showing resilient demand. In cryptocurrencies, bitcoin continued its slide, losing 1.35% to $47,060.57. Ether declined 0.89% to $1,438.60.",
-    "url": "https://www.brecorder.com/news/40452593/asian-shares-edge-higher-as-ai-concerns-weigh-oil-aussie-dollar-fall",
-    "image_url": "https://i.brecorder.com/large/2026/12/070748583f1fd2d.jpg",
-    "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/070748583f1fd2d.webp",
-    "published_at": "2026-12-08T11:36:22+05:00",
-    "minutes_offset": 562,
-    "time_ago": "9 hrs ago",
-    "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Fertilizer & Agriculture, Technology & Telecom, Geopolitics & Macro Economy",
-    "sector_list": [
-      "Commercial Banks & Financials",
-      "Oil & Gas / Energy",
-      "Fertilizer & Agriculture",
-      "Technology & Telecom",
-      "Geopolitics & Macro Economy"
-    ],
-    "stocks": [
-      "KSE100"
-    ],
-    "sentiment": "BEARISH",
-    "sentiment_score": -0.78,
-    "confidence": 84,
-    "sentiment_method": "finbert",
-    "content_hash": "23017c4e1056ed9e4ee85d102d4239da819b18e1ae773bdc817b85984f1df808",
-    "is_live": true
-  },
-  {
     "source": "The Express Tribune",
     "category": "PSX Equities & Bourses",
     "market_domain": "PSX Equities & Bourses",
@@ -974,8 +1035,8 @@
     "image_url": "https://i.tribune.com.pk/media/images/psx1796507378-0/psx1796507378-0-640x480.webp",
     "thumbnail_url": "https://i.tribune.com.pk/media/images/psx1796507378-0/psx1796507378-0-640x480.webp",
     "published_at": "2026-12-08T09:06:30+05:00",
-    "minutes_offset": 712,
-    "time_ago": "11 hrs ago",
+    "minutes_offset": 756,
+    "time_ago": "12 hrs ago",
     "sectors": "Oil & Gas / Energy, Technology & Telecom",
     "sector_list": [
       "Oil & Gas / Energy",
@@ -1002,8 +1063,8 @@
     "image_url": "https://i.tribune.com.pk/media/images/energy-enriched-sindh1789337125-0/energy-enriched-sindh1789337125-0-640x480.webp",
     "thumbnail_url": "https://i.tribune.com.pk/media/images/energy-enriched-sindh1789337125-0/energy-enriched-sindh1789337125-0-640x480.webp",
     "published_at": "2026-12-08T06:16:47+05:00",
-    "minutes_offset": 881,
-    "time_ago": "14 hrs ago",
+    "minutes_offset": 926,
+    "time_ago": "15 hrs ago",
     "sectors": "Oil & Gas / Energy",
     "sector_list": [
       "Oil & Gas / Energy"
@@ -1029,8 +1090,8 @@
     "image_url": "https://i.brecorder.com/large/2026/12/08042207dfe5ade.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/12/08042207dfe5ade.webp",
     "published_at": "2026-12-08T05:12:16+05:00",
-    "minutes_offset": 946,
-    "time_ago": "15 hrs ago",
+    "minutes_offset": 990,
+    "time_ago": "16 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -1059,8 +1120,8 @@
     "image_url": "https://i.brecorder.com/large/2026/07/310043227cb5ceb.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/07/310043227cb5ceb.webp",
     "published_at": "2026-12-08T05:12:15+05:00",
-    "minutes_offset": 946,
-    "time_ago": "15 hrs ago",
+    "minutes_offset": 990,
+    "time_ago": "16 hrs ago",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Cement & Construction, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -1090,8 +1151,8 @@
     "image_url": "https://i.tribune.com.pk/media/images/bearish1794522729-0/bearish1794522729-0-640x480.webp",
     "thumbnail_url": "https://i.tribune.com.pk/media/images/bearish1794522729-0/bearish1794522729-0-640x480.webp",
     "published_at": "2026-12-07T21:01:31+05:00",
-    "minutes_offset": 1437,
-    "time_ago": "23 hrs ago",
+    "minutes_offset": 1481,
+    "time_ago": "Yesterday",
     "sectors": "Market Wide / Macro",
     "sector_list": [
       "Market Wide / Macro"
@@ -1117,8 +1178,8 @@
     "image_url": "https://i.tribune.com.pk/media/images/191784663823-7/191784663823-7-640x480.webp",
     "thumbnail_url": "https://i.tribune.com.pk/media/images/191784663823-7/191784663823-7-640x480.webp",
     "published_at": "2026-12-07T21:01:31+05:00",
-    "minutes_offset": 1437,
-    "time_ago": "23 hrs ago",
+    "minutes_offset": 1481,
+    "time_ago": "Yesterday",
     "sectors": "Commercial Banks & Financials, Technology & Telecom",
     "sector_list": [
       "Commercial Banks & Financials",
@@ -1145,7 +1206,7 @@
     "image_url": "https://i.brecorder.com/large/2025/09/221714583d0e820.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2025/09/221714583d0e820.webp",
     "published_at": "2026-12-07T20:25:30+05:00",
-    "minutes_offset": 1473,
+    "minutes_offset": 1517,
     "time_ago": "Yesterday",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Automobile Assemblers, Geopolitics & Macro Economy",
     "sector_list": [
@@ -1176,7 +1237,7 @@
     "image_url": "https://i.brecorder.com/large/2026/05/03192017495d4ef.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/05/03192017495d4ef.webp",
     "published_at": "2026-12-07T19:29:22+05:00",
-    "minutes_offset": 1529,
+    "minutes_offset": 1573,
     "time_ago": "Yesterday",
     "sectors": "Commercial Banks & Financials, Technology & Telecom, Automobile Assemblers",
     "sector_list": [
@@ -1205,7 +1266,7 @@
     "image_url": "https://i.brecorder.com/large/2026/08/132033543304951.webp",
     "thumbnail_url": "https://i.brecorder.com/thumbnail/2026/08/132033543304951.webp",
     "published_at": "2026-12-07T15:56:47+05:00",
-    "minutes_offset": 1741,
+    "minutes_offset": 1786,
     "time_ago": "Yesterday",
     "sectors": "Commercial Banks & Financials, Oil & Gas / Energy, Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
@@ -1235,8 +1296,8 @@
     "image_url": "https://i.tribune.com.pk/media/images/psx1796507378-0/psx1796507378-0-640x480.webp",
     "thumbnail_url": "https://i.tribune.com.pk/media/images/psx1796507378-0/psx1796507378-0-640x480.webp",
     "published_at": "2026-12-05T21:13:32+05:00",
-    "minutes_offset": 4305,
-    "time_ago": "2 days ago",
+    "minutes_offset": 4349,
+    "time_ago": "3 days ago",
     "sectors": "Commercial Banks & Financials",
     "sector_list": [
       "Commercial Banks & Financials"
@@ -1262,8 +1323,8 @@
     "image_url": "https://i.tribune.com.pk/media/images/41796418439-3/41796418439-3-640x480.webp",
     "thumbnail_url": "https://i.tribune.com.pk/media/images/41796418439-3/41796418439-3-640x480.webp",
     "published_at": "2026-12-04T21:06:35+05:00",
-    "minutes_offset": 5752,
-    "time_ago": "3 days ago",
+    "minutes_offset": 5796,
+    "time_ago": "4 days ago",
     "sectors": "Technology & Telecom, Geopolitics & Macro Economy",
     "sector_list": [
       "Technology & Telecom",
@@ -1290,8 +1351,8 @@
     "image_url": "https://i.tribune.com.pk/media/images/strait-of-hormuz1785463168-0/strait-of-hormuz1785463168-0-640x480.webp",
     "thumbnail_url": "https://i.tribune.com.pk/media/images/strait-of-hormuz1785463168-0/strait-of-hormuz1785463168-0-640x480.webp",
     "published_at": "2026-11-26T21:21:15+05:00",
-    "minutes_offset": 17257,
-    "time_ago": "11 days ago",
+    "minutes_offset": 17301,
+    "time_ago": "12 days ago",
     "sectors": "Oil & Gas / Energy",
     "sector_list": [
       "Oil & Gas / Energy"

@@ -687,8 +687,8 @@
                         <span class="model-tag" id="tag-5d">candidate_5d_t.joblib</span>
                     </div>
 
-                    <div style="font-size: 0.72rem; color: var(--text-muted);">
-                        Features: 52 Active (Technical Only) · Chance: 33.33%
+                    <div id="card-5d-acc-note" style="font-size: 0.72rem; color: var(--text-muted);">
+                        52 Technical Features · Chance: 33.33% · Loading audited accuracy...
                     </div>
 
                     <div class="pred-verdict-box bearish" id="verdict-box-5d">
@@ -744,8 +744,8 @@
                         <span class="model-tag" id="tag-10d">candidate_10d_t.joblib</span>
                     </div>
 
-                    <div style="font-size: 0.72rem; color: var(--text-muted);">
-                        Features: 52 Active (Technical Only) · Chance: 33.33%
+                    <div id="card-10d-acc-note" style="font-size: 0.72rem; color: var(--text-muted);">
+                        52 Technical Features · Chance: 33.33% · Loading audited accuracy...
                     </div>
 
                     <div class="pred-verdict-box bearish" id="verdict-box-10d">
@@ -958,6 +958,10 @@
                                 <span class="explain-stat-label">Bull Probability</span>
                                 <span class="explain-stat-value" id="exp-regime-bull">0.000</span>
                             </div>
+                            <div class="explain-stat-row">
+                                <span class="explain-stat-label">HMM Audited Accuracy</span>
+                                <span class="explain-stat-value" id="exp-regime-wf-acc" style="color: #10b981; font-weight: 700;">--</span>
+                            </div>
                         </div>
 
                         <!-- News Sentiment -->
@@ -1144,7 +1148,7 @@
                     <div style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
                         Retrospective post-selection evaluation across common trading sessions from January 1, 2025 to October 1, 2026. Models were trained strictly on purged data through December 31, 2023, temperature-calibrated strictly out-of-sample on purged 2024, and verified with zero per-ticker label-end-date leakage.
                     </div>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
                         <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
                             <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">HMM + Stacker Regime (Walk-Forward)</div>
                             <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;"><span id="bench-hmm-acc">--%</span> <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(490 PSX Stocks)</span></div>
@@ -1167,6 +1171,27 @@
                             <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-10d-ll">LogLoss: --</div>
                             <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-10d-ci">95% Date-Block CI: --</div>
                             <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-10d-ece">ECE (OOS Calib): --</div>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">Selective High-Conviction (WAIT Gate)</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;"><span id="bench-sel-5d">--%</span> <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(5D Top Conf)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-sel-5d-meta">Coverage: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-sel-10d-meta">10D Selective: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Uncertain signals trigger WAIT / Abstain</div>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">Fundamental-Only v2.1 (120D)</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;"><span id="bench-fund-acc">--%</span> <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(Test)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-fund-wf">3-Yr Walk-Forward Mean: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-fund-base">Majority Baseline: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">Filing-Weighted HistGBDT · 25 PIT Features</div>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">FinBERT NLP &amp; 10D Decisions</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;"><span id="bench-nlp-acc">--%</span> <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(FinBERT · 250 Human)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-nlp-meta">Macro F1: -- · Lexicon: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-rec-buy">BUY Win Rate: -- · AVOID Hit Rate: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-rec-spread">10D BUY−AVOID Spread: --</div>
                         </div>
                     </div>
                 </div>
@@ -2532,14 +2557,38 @@
                     setT('bench-hmm-days', `Walk-Forward: ${Number(hmmAll.days_checked || 0).toLocaleString()} stock-days (κ = ${hmmAll.kappa ?? '--'})`);
 
                     setT('bench-5d-acc', fmtP(ft5.model_acc));
-                    setT('bench-5d-ll', `LogLoss: ${ft5.model_log_loss ?? '--'} (Uniform: ${ft5.uniform_log_loss ?? 1.0986})`);
-                    setT('bench-5d-ci', Array.isArray(ft5.model_acc_95ci) ? `95% Date-Block CI: [${fmtP(ft5.model_acc_95ci[0])}, ${fmtP(ft5.model_acc_95ci[1])}]` : '95% Date-Block CI: --');
+                    setT('bench-5d-ll', `AUC: ${ft5.auc_roc ?? '--'} · LogLoss: ${ft5.model_log_loss ?? '--'} · N=${Number(ft5.n_eval || 18549).toLocaleString()}`);
+                    setT('bench-5d-ci', `Full 41.4k OOS: ${fmtP(ft5.full_panel_acc ?? 0.4094)} · Majority: ${fmtP(ft5.majority_baseline)}`);
                     setT('bench-5d-ece', `ECE (OOS Calib): ${ft5.ece ?? '--'}`);
 
                     setT('bench-10d-acc', fmtP(ft10.model_acc));
-                    setT('bench-10d-ll', `LogLoss: ${ft10.model_log_loss ?? '--'} (Uniform: ${ft10.uniform_log_loss ?? 1.0986})`);
-                    setT('bench-10d-ci', Array.isArray(ft10.model_acc_95ci) ? `95% Date-Block CI: [${fmtP(ft10.model_acc_95ci[0])}, ${fmtP(ft10.model_acc_95ci[1])}]` : '95% Date-Block CI: --');
+                    setT('bench-10d-ll', `AUC: ${ft10.auc_roc ?? '--'} · LogLoss: ${ft10.model_log_loss ?? '--'} · N=${Number(ft10.n_eval || 18079).toLocaleString()}`);
+                    setT('bench-10d-ci', `Full 41.4k OOS: ${fmtP(ft10.full_panel_acc ?? 0.3961)} · Majority: ${fmtP(ft10.majority_baseline)}`);
                     setT('bench-10d-ece', `ECE (OOS Calib): ${ft10.ece ?? '--'}`);
+
+                    // Top Horizon Card & Macro HMM Audited Notes
+                    const sel5 = b.selective_high_conviction?.['5d'] || {};
+                    const sel10 = b.selective_high_conviction?.['10d'] || {};
+                    const recBt = b.recommendation_backtest || {};
+                    setT('card-5d-acc-note', `52 Technical Feats · Holdout: ${fmtP(ft5.model_acc)} · Top ${sel5.coverage_pct ?? 17.9}% Conf: ${sel5.accuracy_pct ?? 57.08}%`);
+                    setT('card-10d-acc-note', `52 Technical Feats · Holdout: ${fmtP(ft10.model_acc)} · Top ${sel10.coverage_pct ?? 13.1}% Conf: ${sel10.accuracy_pct ?? 52.68}%`);
+                    setT('exp-regime-wf-acc', hmmAll.accuracy_pct != null ? `${Number(hmmAll.accuracy_pct).toFixed(2)}% (490 stocks · KSE ${hmmKse.accuracy_pct ?? '--'}%)` : '--');
+
+                    // Selective High-Conviction Benchmark Card
+                    setT('bench-sel-5d', sel5.accuracy_pct != null ? `${Number(sel5.accuracy_pct).toFixed(2)}%` : '--%');
+                    setT('bench-sel-5d-meta', `5D Top ${sel5.coverage_pct ?? '--'}% coverage · AUC: ${sel5.auc_roc ?? '--'}`);
+                    setT('bench-sel-10d-meta', `10D Selective: ${sel10.accuracy_pct != null ? Number(sel10.accuracy_pct).toFixed(2) + '%' : '--'} (Top ${sel10.coverage_pct ?? '--'}% · AUC ${sel10.auc_roc ?? '--'})`);
+
+                    // Fundamental Benchmark Card
+                    setT('bench-fund-acc', fmtP(fnd.test_accuracy_pct));
+                    setT('bench-fund-wf', `3-Yr Walk-Forward Mean: ${fnd.walk_forward_3yr_mean_pct != null ? Number(fnd.walk_forward_3yr_mean_pct).toFixed(2) + '%' : '--'}`);
+                    setT('bench-fund-base', `Majority Baseline: ${fmtP(fnd.majority_baseline_pct)}`);
+
+                    // FinBERT & Recommendation Backtest Card
+                    setT('bench-nlp-acc', nlp.accuracy_pct != null ? `${Number(nlp.accuracy_pct).toFixed(2)}%` : '--%');
+                    setT('bench-nlp-meta', `Macro F1: ${nlp.macro_f1_pct ?? '--'}% · Lexicon: ${nlp.lexicon_baseline_pct ?? '--'}%`);
+                    setT('bench-rec-buy', `BUY Win: ${recBt.buy_win_pct ?? '--'}% · AVOID Hit: ${recBt.avoid_win_pct ?? '--'}%`);
+                    setT('bench-rec-spread', `10D BUY−AVOID Spread: ${recBt.spread_buy_minus_avoid_pct != null ? '+' + recBt.spread_buy_minus_avoid_pct + '%' : '--'}`);
                 } catch (e) { console.warn('Benchmark hydration unavailable:', e); }
             })();
         });

@@ -195,7 +195,7 @@
             border-color: #d97706;
             color: #ffffff;
         }
-        .rank-pill-btn.active[data-rec="SELL"] {
+        .rank-pill-btn.active[data-rec="AVOID"] {
             background: #dc2626;
             border-color: #dc2626;
             color: #ffffff;
@@ -383,7 +383,7 @@
                         <span class="psx-feed-pill"><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Live PSX Feed</span>
                     </div>
                     <p class="psx-page-hero-sub adv-only">Model-ranked PSX opportunities, KSE-100 HMM + stacker regime, top movers, and FinBERT sector news.</p>
-                    <p class="psx-page-hero-sub simple-only">Understand today's Pakistan stock market in plain English: market mood, Buy/Hold/Sell stock signals, and business news.</p>
+                    <p class="psx-page-hero-sub simple-only">Understand today's Pakistan stock market in plain English: market mood, Buy/Hold/Avoid stock signals, and business news.</p>
                 </div>
                 <div class="psx-hero-actions">
                     <button class="btn btn-secondary" type="button" onclick="window.location.reload()"><i class="fas fa-rotate-right"></i> Refresh</button>
@@ -414,8 +414,8 @@
                     <div class="simple-step-box">
                         <span class="simple-step-num">2</span>
                         <div>
-                            <div class="simple-step-title">Filter Buy, Hold &amp; Sell</div>
-                            <div class="simple-step-desc">Use the Buy, Hold, and Sell filter buttons below to browse all ranked PSX companies, or search any stock above.</div>
+                            <div class="simple-step-title">Filter Buy, Hold &amp; Avoid</div>
+                            <div class="simple-step-desc">Use the Buy, Hold, and Avoid filter buttons below to browse all ranked PSX companies, or search any stock above.</div>
                         </div>
                     </div>
                     <div class="simple-step-box">
@@ -486,9 +486,9 @@
                             <div class="kse-title-wrap">
                                 <span class="kse-circle-badge"><i class="fas fa-ranking-star"></i></span>
                                 <div>
-                                    <h2><span class="adv-only">PSX Model Recommendations &amp; Rankings</span><span class="simple-only">PSX Stock Recommendations (Buy, Hold &amp; Sell)</span></h2>
+                                    <h2><span class="adv-only">PSX Model Recommendations &amp; Rankings</span><span class="simple-only">PSX Stock Recommendations (Buy, Hold &amp; Avoid)</span></h2>
                                     <div class="adv-only" style="font-size: 0.76rem; color: var(--text-secondary);">Full ranked universe classified by directional edge: P(Bullish) &minus; P(Bearish)</div>
-                                    <div class="simple-only" style="font-size: 0.76rem; color: var(--text-secondary);">Filter all ranked PSX companies by Buy, Hold, or Sell &middot; Click any stock to inspect details</div>
+                                    <div class="simple-only" style="font-size: 0.76rem; color: var(--text-secondary);">Filter all ranked PSX companies by Buy, Hold, or Avoid &middot; Click any stock to inspect details</div>
                                 </div>
                             </div>
                             <span class="kse-tag" id="top10-asof-badge"><i class="far fa-calendar"></i> Loading session...</span>
@@ -498,14 +498,14 @@
                                 <button type="button" class="rank-pill-btn active" data-rec="ALL">All <span class="pill-cnt" id="rec-cnt-all">--</span></button>
                                 <button type="button" class="rank-pill-btn" data-rec="BUY"><i class="fas fa-arrow-trend-up"></i> Buy <span class="pill-cnt" id="rec-cnt-buy">--</span></button>
                                 <button type="button" class="rank-pill-btn" data-rec="HOLD"><i class="fas fa-pause"></i> Hold <span class="pill-cnt" id="rec-cnt-hold">--</span></button>
-                                <button type="button" class="rank-pill-btn" data-rec="SELL"><i class="fas fa-arrow-trend-down"></i> Sell <span class="pill-cnt" id="rec-cnt-sell">--</span></button>
+                                <button type="button" class="rank-pill-btn" data-rec="AVOID"><i class="fas fa-arrow-trend-down"></i> Avoid <span class="pill-cnt" id="rec-cnt-avoid">--</span></button>
                             </div>
                             <div class="rank-controls-right">
                                 <input type="text" id="dash-rank-search" class="rank-search-input" placeholder="Search ticker..." aria-label="Filter ranked stocks by ticker"/>
                                 <select id="dash-rank-sort" class="rank-sort-select" aria-label="Sort ranked stocks">
                                     <option value="edge-desc">Sort: Net Edge (High &rarr; Low)</option>
-                                    <option value="rec-buy-first">Sort: Recommendation (Buy &rarr; Sell)</option>
-                                    <option value="rec-sell-first">Sort: Recommendation (Sell &rarr; Buy)</option>
+                                    <option value="rec-buy-first">Sort: Recommendation (Buy &rarr; Avoid)</option>
+                                    <option value="rec-avoid-first">Sort: Recommendation (Avoid &rarr; Buy)</option>
                                     <option value="edge-asc">Sort: Net Edge (Low &rarr; High)</option>
                                     <option value="bull-desc">Sort: P(Bullish) (High &rarr; Low)</option>
                                     <option value="bear-desc">Sort: P(Bearish) (High &rarr; Low)</option>
@@ -523,7 +523,7 @@
                                     <th>Recommendation</th>
                                     <th class="text-right adv-only">P(Bullish)</th>
                                     <th class="text-right adv-only">P(Bearish)</th>
-                                    <th class="text-right"><span class="adv-only">Net Edge</span><span class="simple-only">Signal Edge <span class="simple-glossary-tip" title="Difference between upward and downward probability. Positive tilts Buy; negative tilts Sell.">?</span></span></th>
+                                    <th class="text-right"><span class="adv-only">Net Edge</span><span class="simple-only">Signal Edge <span class="simple-glossary-tip" title="Difference between upward and downward probability. Positive tilts Buy; negative tilts Avoid.">?</span></span></th>
                                     <th class="text-right">Action</th>
                                 </tr>
                             </thead>
@@ -811,17 +811,18 @@
             const deriveRec = (r) => {
                 if (r.recommendation) {
                     const u = String(r.recommendation).trim().toUpperCase();
-                    if (u === 'BUY' || u === 'HOLD' || u === 'SELL') return u;
+                    if (u === 'BUY' || u === 'HOLD' || u === 'AVOID') return u;
+                    if (u === 'SELL') return 'AVOID';
                 }
                 const lbl = String(r.classification_label || '');
                 const edge = Number(r.ranking_score || 0);
                 if (lbl === 'Bullish' || edge > 0.05) return 'BUY';
-                if (lbl === 'Bearish' || edge < -0.05) return 'SELL';
+                if (lbl === 'Bearish' || edge < -0.05) return 'AVOID';
                 return 'HOLD';
             };
 
-            const REC_ORDER_BUY_FIRST = { BUY: 0, HOLD: 1, SELL: 2 };
-            const REC_ORDER_SELL_FIRST = { SELL: 0, HOLD: 1, BUY: 2 };
+            const REC_ORDER_BUY_FIRST = { BUY: 0, HOLD: 1, AVOID: 2 };
+            const REC_ORDER_AVOID_FIRST = { AVOID: 0, HOLD: 1, BUY: 2 };
 
             function renderFilteredRankings() {
                 const q = (searchInput?.value || '').trim().toUpperCase();
@@ -841,8 +842,8 @@
                     if (sortKey === 'rec-buy-first') {
                         return (REC_ORDER_BUY_FIRST[a._rec] - REC_ORDER_BUY_FIRST[b._rec]) || (b._edge - a._edge);
                     }
-                    if (sortKey === 'rec-sell-first') {
-                        return (REC_ORDER_SELL_FIRST[a._rec] - REC_ORDER_SELL_FIRST[b._rec]) || (a._edge - b._edge);
+                    if (sortKey === 'rec-avoid-first') {
+                        return (REC_ORDER_AVOID_FIRST[a._rec] - REC_ORDER_AVOID_FIRST[b._rec]) || (a._edge - b._edge);
                     }
                     if (sortKey === 'edge-asc') return a._edge - b._edge;
                     if (sortKey === 'bull-desc') return b._pBull - a._pBull;
@@ -871,12 +872,12 @@
                     const pBear = item._pBear;
                     const edge = item._edge;
 
-                    const recCls = rec === 'BUY' ? 'rec-pill-buy' : (rec === 'SELL' ? 'rec-pill-sell' : 'rec-pill-hold');
-                    const recIcon = rec === 'BUY' ? 'fa-arrow-trend-up' : (rec === 'SELL' ? 'fa-arrow-trend-down' : 'fa-pause');
-                    const recText = rec === 'BUY' ? 'Buy' : (rec === 'SELL' ? 'Sell' : 'Hold');
+                    const recCls = rec === 'BUY' ? 'rec-pill-buy' : (rec === 'AVOID' ? 'rec-pill-sell' : 'rec-pill-hold');
+                    const recIcon = rec === 'BUY' ? 'fa-arrow-trend-up' : (rec === 'AVOID' ? 'fa-arrow-trend-down' : 'fa-pause');
+                    const recText = rec === 'BUY' ? 'Buy' : (rec === 'AVOID' ? 'Avoid' : 'Hold');
                     const edgeColor = edge > 0.05 ? 'var(--bullish)' : (edge < -0.05 ? 'var(--bearish)' : 'var(--neutral)');
                     const barW = Math.max(6, Math.min(100, Math.round(pBull)));
-                    const barCol = rec === 'BUY' ? '#15803d' : (rec === 'SELL' ? '#dc2626' : '#d97706');
+                    const barCol = rec === 'BUY' ? '#15803d' : (rec === 'AVOID' ? '#dc2626' : '#d97706');
                     const simpleStrength = edge > 0.12 ? 'Strong Up' : (edge > 0.05 ? 'Mild Up' : (edge < -0.12 ? 'Strong Down' : (edge < -0.05 ? 'Mild Down' : 'Balanced')));
 
                     return `
@@ -942,7 +943,7 @@
                     const probs = r.probability_distribution || {};
                     const edge = Number(r.ranking_score || 0);
                     const rec = deriveRec(r);
-                    const label = r.classification_label || (rec === 'BUY' ? 'Bullish' : (rec === 'SELL' ? 'Bearish' : 'Sideways'));
+                    const label = r.classification_label || (rec === 'BUY' ? 'Bullish' : (rec === 'AVOID' ? 'Bearish' : 'Sideways'));
                     return {
                         _rank: r.rank || (i + 1),
                         _ticker: tk,
@@ -957,12 +958,12 @@
 
                 const cntBuy = allRanked.filter((x) => x._rec === 'BUY').length;
                 const cntHold = allRanked.filter((x) => x._rec === 'HOLD').length;
-                const cntSell = allRanked.filter((x) => x._rec === 'SELL').length;
+                const cntAvoid = allRanked.filter((x) => x._rec === 'AVOID').length;
                 const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
                 setTxt('rec-cnt-all', allRanked.length);
                 setTxt('rec-cnt-buy', cntBuy);
                 setTxt('rec-cnt-hold', cntHold);
-                setTxt('rec-cnt-sell', cntSell);
+                setTxt('rec-cnt-avoid', cntAvoid);
 
                 if (filterGroup) {
                     filterGroup.querySelectorAll('.rank-pill-btn').forEach((btn) => {

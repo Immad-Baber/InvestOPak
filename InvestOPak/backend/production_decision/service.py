@@ -128,7 +128,7 @@ class InferenceService:
             filtered_df = filtered_df.head(limit)
 
         records = []
-        rec_counts = {"Buy": 0, "Hold": 0, "Sell": 0}
+        rec_counts = {"Buy": 0, "Hold": 0, "Avoid": 0}
         for idx, row in filtered_df.iterrows():
             # Check missingness status
             missing_indicators = []
@@ -140,7 +140,7 @@ class InferenceService:
             has_missing = len(missing_indicators) > 3
             score_val = float(row["score"])
             cls_label = "Bullish" if score_val > 0.05 else ("Bearish" if score_val < -0.05 else "Sideways")
-            recommendation = "Buy" if cls_label == "Bullish" else ("Sell" if cls_label == "Bearish" else "Hold")
+            recommendation = "Buy" if cls_label == "Bullish" else ("Avoid" if cls_label == "Bearish" else "Hold")
             rec_counts[recommendation] += 1
 
             records.append({
