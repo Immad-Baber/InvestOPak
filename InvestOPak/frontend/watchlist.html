@@ -6,7 +6,7 @@
     <title>InvestOPak | Watchlist</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261207_uimode8" rel="stylesheet"/>
+    <link href="css/style.css?v=20261208_nav1" rel="stylesheet"/>
 </head>
 <body class="dashboard-body">
 
@@ -68,26 +68,26 @@
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.25rem;">
                 <div class="metric-card">
                     <span class="metric-label">Tracked Equities</span>
-                    <div class="metric-value">5</div>
-                    <div class="metric-sub">Across 4 major sectors</div>
+                    <div class="metric-value" id="wl-count">5</div>
+                    <div class="metric-sub" id="wl-sectors-sub">Loading live PSX watchlist...</div>
                 </div>
 
                 <div class="metric-card">
-                    <span class="metric-label">Bullish Setups</span>
-                    <div class="metric-value bullish">4</div>
-                    <div class="metric-sub">RSI &amp; MACD confirmation</div>
+                    <span class="metric-label">Positive Today</span>
+                    <div class="metric-value bullish" id="wl-pos-count">--</div>
+                    <div class="metric-sub">Latest PSX close bars</div>
                 </div>
 
                 <div class="metric-card">
-                    <span class="metric-label">Average AI Score</span>
-                    <div class="metric-value">85%</div>
-                    <div class="metric-sub">High regime alignment</div>
+                    <span class="metric-label">Avg HMM Accuracy</span>
+                    <div class="metric-value" id="wl-avg-hmm-acc">--%</div>
+                    <div class="metric-sub">Audited walk-forward across watchlist</div>
                 </div>
 
                 <div class="metric-card">
-                    <span class="metric-label">Disconfirmation Check</span>
-                    <div class="metric-value" style="color: var(--neutral);">1 Alert</div>
-                    <div class="metric-sub">OGDC historical analog warning</div>
+                    <span class="metric-label">Market HMM Accuracy</span>
+                    <div class="metric-value" id="wl-mkt-hmm-acc" style="color: var(--accent-color);">--%</div>
+                    <div class="metric-sub" id="wl-mkt-hmm-sub">Loading PSX walk-forward track record...</div>
                 </div>
             </div>
 
@@ -95,7 +95,7 @@
             <div class="widget-card" style="margin-bottom: 0;">
                 <div class="widget-header">
                     <h3><i class="fas fa-star" style="color: #f59e0b;"></i> Monitored Equities</h3>
-                    <span class="badge badge-blue">5 Tickers Active</span>
+                    <span class="badge badge-blue" id="wl-active-badge">5 Tickers Active</span>
                 </div>
                 <div class="widget-body" style="padding: 0;">
                     <div class="table-responsive">
@@ -107,76 +107,16 @@
                                     <th>Company Name</th>
                                     <th>Sector</th>
                                     <th class="text-right">Price</th>
-                                    <th class="text-right">24h Change</th>
+                                    <th class="text-right">Session Change</th>
                                     <th>HMM Regime</th>
-                                    <th class="text-right">AI Score</th>
+                                    <th class="text-right">HMM Accuracy</th>
                                     <th class="text-right">Action</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="watchlist-live-tbody">
                                 <tr>
-                                    <td class="text-center"><i class="fas fa-star" style="color: #f59e0b; cursor: pointer;"></i></td>
-                                    <td><strong><a href="stock-details.html?ticker=FFC" style="color: var(--accent-color); text-decoration: none;">FFC</a></strong></td>
-                                    <td>Fauji Fertilizer Company Ltd.</td>
-                                    <td><span class="badge badge-blue">Fertilizer</span></td>
-                                    <td class="text-right" style="font-weight: 600;">Rs 536.97</td>
-                                    <td class="text-right bullish">+0.10%</td>
-                                    <td><span class="badge bullish-badge"><i class="fas fa-arrow-trend-up"></i> Trending Bullish</span></td>
-                                    <td class="text-right bullish">88%</td>
-                                    <td class="text-right">
-                                        <a href="stock-details.html?ticker=FFC" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Details <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center"><i class="fas fa-star" style="color: #f59e0b; cursor: pointer;"></i></td>
-                                    <td><strong><a href="stock-details.html?ticker=ENGRO" style="color: var(--accent-color); text-decoration: none;">ENGRO</a></strong></td>
-                                    <td>Engro Corporation Ltd.</td>
-                                    <td><span class="badge badge-blue">Fertilizer</span></td>
-                                    <td class="text-right" style="font-weight: 600;">Rs 340.19</td>
-                                    <td class="text-right bullish">+0.75%</td>
-                                    <td><span class="badge bullish-badge"><i class="fas fa-arrow-trend-up"></i> Trending Bullish</span></td>
-                                    <td class="text-right bullish">89%</td>
-                                    <td class="text-right">
-                                        <a href="stock-details.html?ticker=ENGRO" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Details <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center"><i class="fas fa-star" style="color: #f59e0b; cursor: pointer;"></i></td>
-                                    <td><strong><a href="stock-details.html?ticker=LUCK" style="color: var(--accent-color); text-decoration: none;">LUCK</a></strong></td>
-                                    <td>Lucky Cement Limited</td>
-                                    <td><span class="badge badge-blue">Cement</span></td>
-                                    <td class="text-right" style="font-weight: 600;">Rs 406.97</td>
-                                    <td class="text-right bearish">-0.04%</td>
-                                    <td><span class="badge bearish-badge"><i class="fas fa-arrow-trend-down"></i> Trending Bearish</span></td>
-                                    <td class="text-right">70%</td>
-                                    <td class="text-right">
-                                        <a href="stock-details.html?ticker=LUCK" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Details <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center"><i class="fas fa-star" style="color: #f59e0b; cursor: pointer;"></i></td>
-                                    <td><strong><a href="stock-details.html?ticker=OGDC" style="color: var(--accent-color); text-decoration: none;">OGDC</a></strong></td>
-                                    <td>Oil &amp; Gas Development Co.</td>
-                                    <td><span class="badge badge-blue">Oil &amp; Gas</span></td>
-                                    <td class="text-right" style="font-weight: 600;">Rs 309.00</td>
-                                    <td class="text-right bullish">+0.11%</td>
-                                    <td><span class="badge bullish-badge"><i class="fas fa-arrow-trend-up"></i> Trending Bullish</span></td>
-                                    <td class="text-right bullish">76%</td>
-                                    <td class="text-right">
-                                        <a href="stock-details.html?ticker=OGDC" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Details <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="text-center"><i class="fas fa-star" style="color: #f59e0b; cursor: pointer;"></i></td>
-                                    <td><strong><a href="stock-details.html?ticker=SYS" style="color: var(--accent-color); text-decoration: none;">SYS</a></strong></td>
-                                    <td>Systems Limited</td>
-                                    <td><span class="badge badge-blue">Technology</span></td>
-                                    <td class="text-right" style="font-weight: 600;">Rs 115.87</td>
-                                    <td class="text-right bearish">-0.42%</td>
-                                    <td><span class="badge bearish-badge"><i class="fas fa-arrow-trend-down"></i> Sideways / Consolidation</span></td>
-                                    <td class="text-right sideways">68%</td>
-                                    <td class="text-right">
-                                        <a href="stock-details.html?ticker=SYS" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Details <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
+                                    <td colspan="9" class="text-center" style="padding: 2rem; color: var(--text-muted);">
+                                        <i class="fas fa-circle-notch fa-spin" style="margin-right: 6px;"></i> Loading live PSX prices &amp; audited HMM accuracy...
                                     </td>
                                 </tr>
                             </tbody>
@@ -187,6 +127,92 @@
 
         </main>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const DEFAULT_TICKERS = ['FFC', 'ENGRO', 'LUCK', 'OGDC', 'SYS'];
+            const tbody = document.getElementById('watchlist-live-tbody');
+            const apiBase = (location.protocol === 'file:' || (location.port && location.port !== '8000')) ? 'http://localhost:8000' : '';
+
+            let saved = DEFAULT_TICKERS;
+            try {
+                const raw = localStorage.getItem('investopak_watchlist');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length) saved = parsed.map(t => String(t).toUpperCase());
+                }
+            } catch {}
+
+            document.getElementById('wl-count').textContent = saved.length;
+            document.getElementById('wl-active-badge').textContent = `${saved.length} Tickers Active`;
+
+            // Load overall PSX HMM track record
+            fetch(`${apiBase}/api/track-record`).then(r => r.ok ? r.json() : null).then(tr => {
+                if (!tr) return;
+                const allAcc = tr?.all_stocks?.right_pct;
+                const kseAcc = tr?.market?.right_pct;
+                if (allAcc != null) document.getElementById('wl-mkt-hmm-acc').textContent = `${Number(allAcc).toFixed(1)}%`;
+                document.getElementById('wl-mkt-hmm-sub').textContent = `490 PSX stocks · KSE-100: ${kseAcc != null ? Number(kseAcc).toFixed(1) + '%' : '--'}`;
+            }).catch(() => {});
+
+            // Load live market metadata + per-ticker real track record & regime
+            let stockMap = {};
+            try {
+                const mRes = await fetch('data/market_data.json', { cache: 'no-cache' });
+                if (mRes.ok) {
+                    const m = await mRes.json();
+                    (m.all_stocks || []).forEach(s => { stockMap[String(s.ticker || '').toUpperCase()] = s; });
+                }
+            } catch {}
+
+            const rows = await Promise.all(saved.map(async (tk) => {
+                const meta = stockMap[tk] || {};
+                const [trRes, anRes] = await Promise.all([
+                    fetch(`${apiBase}/api/track-record/${encodeURIComponent(tk)}`).then(r => r.ok ? r.json() : null).catch(() => null),
+                    fetch(`${apiBase}/api/stocks/${encodeURIComponent(tk)}/analysis?days=1`).then(r => r.ok ? r.json() : null).catch(() => null),
+                ]);
+                return {
+                    ticker: tk,
+                    name: meta.name || tk,
+                    sector: meta.sector || 'Equities',
+                    price: anRes?.last_close ?? meta.price ?? null,
+                    change: anRes?.change_pct ?? meta.change ?? null,
+                    regime: anRes?.regime?.label || anRes?.regime?.code || 'Pending',
+                    regimeCode: anRes?.regime?.code || 'Sideways',
+                    hmmAcc: trRes?.available ? trRes.right_pct : null,
+                };
+            }));
+
+            const sectors = new Set(rows.map(r => r.sector).filter(Boolean));
+            document.getElementById('wl-sectors-sub').textContent = `Across ${sectors.size} PSX sector(s)`;
+            document.getElementById('wl-pos-count').textContent = rows.filter(r => r.change != null && r.change > 0).length;
+            const accVals = rows.map(r => r.hmmAcc).filter(v => v != null && Number.isFinite(Number(v))).map(Number);
+            document.getElementById('wl-avg-hmm-acc').textContent = accVals.length ? `${(accVals.reduce((a, b) => a + b, 0) / accVals.length).toFixed(1)}%` : 'N/A';
+
+            tbody.innerHTML = rows.map(r => {
+                const ch = r.change;
+                const chCls = ch == null ? '' : (ch > 0 ? 'bullish' : (ch < 0 ? 'bearish' : 'sideways'));
+                const chTxt = ch == null ? '--' : `${ch > 0 ? '+' : ''}${Number(ch).toFixed(2)}%`;
+                const regCls = r.regimeCode === 'Bullish' ? 'bullish-badge' : (r.regimeCode === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
+                const accTxt = r.hmmAcc != null ? `${Number(r.hmmAcc).toFixed(1)}%` : 'N/A';
+                const accCls = r.hmmAcc != null && r.hmmAcc >= 60 ? 'bullish' : '';
+                return `
+                    <tr>
+                        <td class="text-center"><i class="fas fa-star" style="color: #f59e0b;"></i></td>
+                        <td><strong><a href="stock-details.html?ticker=${encodeURIComponent(r.ticker)}" style="color: var(--accent-color); text-decoration: none;">${r.ticker}</a></strong></td>
+                        <td>${r.name}</td>
+                        <td><span class="badge badge-blue">${r.sector}</span></td>
+                        <td class="text-right" style="font-weight: 600;">${r.price != null ? 'Rs ' + Number(r.price).toFixed(2) : '--'}</td>
+                        <td class="text-right ${chCls}">${chTxt}</td>
+                        <td><span class="badge ${regCls}">${r.regime}</span></td>
+                        <td class="text-right ${accCls}" style="font-weight: 700;">${accTxt}</td>
+                        <td class="text-right">
+                            <a href="stock-details.html?ticker=${encodeURIComponent(r.ticker)}" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 0.72rem;">Details <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i></a>
+                        </td>
+                    </tr>`;
+            }).join('');
+        });
+    </script>
 
     <script src="js/main.js?v=20261207_uimode8"></script>
 </body>

@@ -6,7 +6,7 @@
     <title>InvestOPak | PSX Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261207_uimode8" rel="stylesheet"/>
+    <link href="css/style.css?v=20261208_nav1" rel="stylesheet"/>
     <style>
         .psx-page-hero {
             display: flex;
@@ -135,7 +135,144 @@
             color: var(--text-primary);
         }
 
-        /* Top-10 Model Table Polish */
+        /* Model Rankings Toolbar & Table Polish */
+        .rank-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 0.8rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .rank-filter-pills {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+        .rank-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem 0.72rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            font-family: inherit;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .rank-pill-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+        }
+        .rank-pill-btn .pill-cnt {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 0.05rem 0.38rem;
+            border-radius: 999px;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+        .rank-pill-btn.active[data-rec="ALL"] {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .rank-pill-btn.active[data-rec="BUY"] {
+            background: #15803d;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+        .rank-pill-btn.active[data-rec="HOLD"] {
+            background: #d97706;
+            border-color: #d97706;
+            color: #ffffff;
+        }
+        .rank-pill-btn.active[data-rec="SELL"] {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+        .rank-pill-btn.active .pill-cnt {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+        .rank-controls-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: nowrap;
+        }
+        .rank-search-input {
+            padding: 0.32rem 0.62rem;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.75rem;
+            width: 132px;
+            outline: none;
+        }
+        .rank-search-input:focus {
+            border-color: var(--accent-color);
+        }
+        .rank-sort-select {
+            padding: 0.32rem 0.5rem;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            max-width: 195px;
+        }
+        .rank-table-scroll {
+            flex: 1;
+            max-height: 440px;
+            overflow-y: auto;
+            overflow-x: auto;
+        }
+        .rank-table-scroll .data-table th,
+        .rank-table-scroll .data-table td {
+            padding: 0.62rem 0.65rem;
+            font-size: 0.81rem;
+        }
+        .rank-table-scroll thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--bg-secondary);
+            box-shadow: inset 0 -1px 0 var(--border-color);
+        }
+        .rec-pill-buy {
+            background: rgba(21, 128, 61, 0.14);
+            color: #15803d;
+            border: 1px solid rgba(21, 128, 61, 0.32);
+        }
+        .rec-pill-hold {
+            background: rgba(217, 119, 6, 0.14);
+            color: #b45309;
+            border: 1px solid rgba(217, 119, 6, 0.32);
+        }
+        .rec-pill-sell {
+            background: rgba(220, 38, 38, 0.13);
+            color: #dc2626;
+            border: 1px solid rgba(220, 38, 38, 0.30);
+        }
+        [data-theme="dark"] .rec-pill-buy { color: #4ade80; }
+        [data-theme="dark"] .rec-pill-hold { color: #fbbf24; }
+        [data-theme="dark"] .rec-pill-sell { color: #f87171; }
         .top10-rank-pill {
             display: inline-flex;
             align-items: center;
@@ -246,7 +383,7 @@
                         <span class="psx-feed-pill"><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Live PSX Feed</span>
                     </div>
                     <p class="psx-page-hero-sub adv-only">Model-ranked PSX opportunities, KSE-100 HMM + stacker regime, top movers, and FinBERT sector news.</p>
-                    <p class="psx-page-hero-sub simple-only">Understand today's Pakistan stock market in plain English: market mood, top 10 stocks, and business news.</p>
+                    <p class="psx-page-hero-sub simple-only">Understand today's Pakistan stock market in plain English: market mood, Buy/Hold/Sell stock signals, and business news.</p>
                 </div>
                 <div class="psx-hero-actions">
                     <button class="btn btn-secondary" type="button" onclick="window.location.reload()"><i class="fas fa-rotate-right"></i> Refresh</button>
@@ -277,8 +414,8 @@
                     <div class="simple-step-box">
                         <span class="simple-step-num">2</span>
                         <div>
-                            <div class="simple-step-title">Pick a Company</div>
-                            <div class="simple-step-desc">Click any stock from the Top 10 list below, or search any company name in the top bar.</div>
+                            <div class="simple-step-title">Filter Buy, Hold &amp; Sell</div>
+                            <div class="simple-step-desc">Use the Buy, Hold, and Sell filter buttons below to browse all ranked PSX companies, or search any stock above.</div>
                         </div>
                     </div>
                     <div class="simple-step-box">
@@ -322,12 +459,12 @@
 
                 <div class="metric-card">
                     <div class="metric-header">
-                        <span class="metric-label"><span class="adv-only">Regime Confidence</span><span class="simple-only">Market Mood <span class="simple-glossary-tip" title="Shows how clear the overall Pakistan stock market (KSE-100) direction is today.">?</span></span></span>
-                        <span class="badge badge-blue"><span class="adv-only">HMM + Stacker</span><span class="simple-only">PSX Weather</span></span>
+                        <span class="metric-label"><span class="adv-only">HMM Accuracy <span class="badge badge-blue" style="font-size: 0.6rem;">HMM + STACKER</span></span><span class="simple-only">Market Mood Accuracy <span class="simple-glossary-tip" title="How often our HMM regime detector matched real market trends in out-of-sample PSX tests (490 stocks).">?</span></span></span>
+                        <span class="badge bullish-badge" id="dash-hmm-kse-badge">Audited</span>
                     </div>
                     <div class="metric-value" id="dash-ai-conf">--%</div>
-                    <div class="metric-sub adv-only" id="dash-ai-sub">KSE-100 Macro Market State</div>
-                    <div class="metric-sub simple-only">How clear the overall PSX trend is</div>
+                    <div class="metric-sub adv-only" id="dash-ai-sub" style="display: block; line-height: 1.4;">Loading audited walk-forward track record...</div>
+                    <div class="metric-sub simple-only" id="dash-ai-sub-simple" style="display: block; line-height: 1.4;">Out-of-sample trend accuracy across PSX</div>
                 </div>
 
                 <div class="metric-card">
@@ -341,7 +478,7 @@
                 </div>
             </div>
 
-            <!-- Featured Top-10 Model-Ranked Stocks + KSE-100 Session Stats -->
+            <!-- Full-Universe Model-Ranked Stocks with Buy/Hold/Sell Filters + KSE-100 Session Stats -->
             <section class="kse-hero-grid">
                 <div class="kse-card">
                     <div class="kse-card-head">
@@ -349,39 +486,58 @@
                             <div class="kse-title-wrap">
                                 <span class="kse-circle-badge"><i class="fas fa-ranking-star"></i></span>
                                 <div>
-                                    <h2><span class="adv-only">Top 10 Model-Ranked PSX Opportunities</span><span class="simple-only">Top 10 Stocks Looking Strong Today</span></h2>
-                                    <div class="adv-only" style="font-size: 0.76rem; color: var(--text-secondary);">Ranked by cross-sectional directional edge: P(Bullish) &minus; P(Bearish)</div>
-                                    <div class="simple-only" style="font-size: 0.76rem; color: var(--text-secondary);">Companies with the clearest upward momentum today &middot; Click <strong>Check Stock</strong> for a plain-English report</div>
+                                    <h2><span class="adv-only">PSX Model Recommendations &amp; Rankings</span><span class="simple-only">PSX Stock Recommendations (Buy, Hold &amp; Sell)</span></h2>
+                                    <div class="adv-only" style="font-size: 0.76rem; color: var(--text-secondary);">Full ranked universe classified by directional edge: P(Bullish) &minus; P(Bearish)</div>
+                                    <div class="simple-only" style="font-size: 0.76rem; color: var(--text-secondary);">Filter all ranked PSX companies by Buy, Hold, or Sell &middot; Click any stock to inspect details</div>
                                 </div>
                             </div>
                             <span class="kse-tag" id="top10-asof-badge"><i class="far fa-calendar"></i> Loading session...</span>
                         </div>
+                        <div class="rank-toolbar">
+                            <div class="rank-filter-pills" id="dash-rec-filter-group" role="group" aria-label="Filter stocks by recommendation">
+                                <button type="button" class="rank-pill-btn active" data-rec="ALL">All <span class="pill-cnt" id="rec-cnt-all">--</span></button>
+                                <button type="button" class="rank-pill-btn" data-rec="BUY"><i class="fas fa-arrow-trend-up"></i> Buy <span class="pill-cnt" id="rec-cnt-buy">--</span></button>
+                                <button type="button" class="rank-pill-btn" data-rec="HOLD"><i class="fas fa-pause"></i> Hold <span class="pill-cnt" id="rec-cnt-hold">--</span></button>
+                                <button type="button" class="rank-pill-btn" data-rec="SELL"><i class="fas fa-arrow-trend-down"></i> Sell <span class="pill-cnt" id="rec-cnt-sell">--</span></button>
+                            </div>
+                            <div class="rank-controls-right">
+                                <input type="text" id="dash-rank-search" class="rank-search-input" placeholder="Search ticker..." aria-label="Filter ranked stocks by ticker"/>
+                                <select id="dash-rank-sort" class="rank-sort-select" aria-label="Sort ranked stocks">
+                                    <option value="edge-desc">Sort: Net Edge (High &rarr; Low)</option>
+                                    <option value="rec-buy-first">Sort: Recommendation (Buy &rarr; Sell)</option>
+                                    <option value="rec-sell-first">Sort: Recommendation (Sell &rarr; Buy)</option>
+                                    <option value="edge-asc">Sort: Net Edge (Low &rarr; High)</option>
+                                    <option value="bull-desc">Sort: P(Bullish) (High &rarr; Low)</option>
+                                    <option value="bear-desc">Sort: P(Bearish) (High &rarr; Low)</option>
+                                    <option value="ticker-asc">Sort: Ticker (A &rarr; Z)</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
-                    <div class="table-responsive" style="flex: 1;">
+                    <div class="table-responsive rank-table-scroll">
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th style="width: 44px;">#</th>
+                                    <th style="width: 38px;">#</th>
                                     <th><span class="adv-only">Ticker</span><span class="simple-only">Company</span></th>
-                                    <th>Outlook</th>
+                                    <th>Recommendation</th>
                                     <th class="text-right adv-only">P(Bullish)</th>
                                     <th class="text-right adv-only">P(Bearish)</th>
-                                    <th class="text-right"><span class="adv-only">Net Edge</span><span class="simple-only">Trend Strength <span class="simple-glossary-tip" title="Shows how strongly recent price momentum tilts upward.">?</span></span></th>
+                                    <th class="text-right"><span class="adv-only">Net Edge</span><span class="simple-only">Signal Edge <span class="simple-glossary-tip" title="Difference between upward and downward probability. Positive tilts Buy; negative tilts Sell.">?</span></span></th>
                                     <th class="text-right">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="dashboard-top10-rankings-body">
                                 <tr>
                                     <td colspan="7" class="text-center" style="color: var(--text-muted); padding: 2.25rem;">
-                                        <i class="fas fa-circle-notch fa-spin" style="margin-right: 0.4rem;"></i> Loading Top 10 model rankings...
+                                        <i class="fas fa-circle-notch fa-spin" style="margin-right: 0.4rem;"></i> Loading full PSX model rankings...
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                     <div class="top10-foot">
-                        <span class="adv-only"><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 0.3rem;"></i> Top Quintile probabilistic ranking for research &amp; decision support (not guaranteed profit).</span>
-                        <span class="simple-only"><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 0.3rem;"></i> Always open a company's full Stock Checkup (health, risk &amp; news) before making any decision.</span>
+                        <span id="dash-rank-showing-meta"><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 0.3rem;"></i> Loading ranked universe summary...</span>
                         <a href="forecasting-lab.html" style="font-weight: 700; color: var(--accent-color);"><span class="adv-only">Open Full Forecasting Lab &rarr;</span><span class="simple-only">Open Stock Checkup &rarr;</span></a>
                     </div>
                 </div>
@@ -637,78 +793,224 @@
     <script src="js/dashboard_data.js?v=20261017_3"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
     <script>
-        // 1. Load Top 10 Model-Ranked Stocks from real /api/rankings?view=top&limit=10
-        (async function loadTop10ModelRankings() {
+        // 1. Load Full Universe Model-Ranked Stocks from /api/rankings?view=all&limit=200 with Buy/Hold/Sell Filter & Sort
+        (async function loadModelRankingsWithFilters() {
             const tbody = document.getElementById('dashboard-top10-rankings-body');
             const asofBadge = document.getElementById('top10-asof-badge');
+            const metaEl = document.getElementById('dash-rank-showing-meta');
+            const filterGroup = document.getElementById('dash-rec-filter-group');
+            const sortSelect = document.getElementById('dash-rank-sort');
+            const searchInput = document.getElementById('dash-rank-search');
             if (!tbody) return;
 
             const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
-            try {
-                const res = await fetch(`${apiBase}/api/rankings?view=top&limit=10`);
-                if (!res.ok) throw new Error('Rankings HTTP ' + res.status);
-                const data = await res.json();
-                const items = Array.isArray(data.rankings) ? data.rankings.slice(0, 10) : [];
+            let allRanked = [];
+            let activeRec = 'ALL';
+            let companyLookup = {};
 
-                if (asofBadge && data.as_of_date) {
-                    asofBadge.innerHTML = `<i class="far fa-calendar"></i> Session: ${data.as_of_date}`;
+            const deriveRec = (r) => {
+                if (r.recommendation) {
+                    const u = String(r.recommendation).trim().toUpperCase();
+                    if (u === 'BUY' || u === 'HOLD' || u === 'SELL') return u;
+                }
+                const lbl = String(r.classification_label || '');
+                const edge = Number(r.ranking_score || 0);
+                if (lbl === 'Bullish' || edge > 0.05) return 'BUY';
+                if (lbl === 'Bearish' || edge < -0.05) return 'SELL';
+                return 'HOLD';
+            };
+
+            const REC_ORDER_BUY_FIRST = { BUY: 0, HOLD: 1, SELL: 2 };
+            const REC_ORDER_SELL_FIRST = { SELL: 0, HOLD: 1, BUY: 2 };
+
+            function renderFilteredRankings() {
+                const q = (searchInput?.value || '').trim().toUpperCase();
+                const sortKey = sortSelect?.value || 'edge-desc';
+
+                let rows = allRanked.filter((item) => {
+                    if (activeRec !== 'ALL' && item._rec !== activeRec) return false;
+                    if (q) {
+                        const hitTicker = item._ticker.includes(q);
+                        const hitName = (item._name || '').toUpperCase().includes(q);
+                        if (!hitTicker && !hitName) return false;
+                    }
+                    return true;
+                });
+
+                rows.sort((a, b) => {
+                    if (sortKey === 'rec-buy-first') {
+                        return (REC_ORDER_BUY_FIRST[a._rec] - REC_ORDER_BUY_FIRST[b._rec]) || (b._edge - a._edge);
+                    }
+                    if (sortKey === 'rec-sell-first') {
+                        return (REC_ORDER_SELL_FIRST[a._rec] - REC_ORDER_SELL_FIRST[b._rec]) || (a._edge - b._edge);
+                    }
+                    if (sortKey === 'edge-asc') return a._edge - b._edge;
+                    if (sortKey === 'bull-desc') return b._pBull - a._pBull;
+                    if (sortKey === 'bear-desc') return b._pBear - a._pBear;
+                    if (sortKey === 'ticker-asc') return a._ticker.localeCompare(b._ticker);
+                    return b._edge - a._edge; // edge-desc
+                });
+
+                if (metaEl) {
+                    const recLabel = activeRec === 'ALL' ? 'all recommendations' : `${activeRec} signals`;
+                    metaEl.innerHTML = `<i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 0.3rem;"></i> Showing <strong>${rows.length}</strong> of <strong>${allRanked.length}</strong> ranked PSX stocks (${recLabel}) &middot; Probabilistic decision support.`;
                 }
 
-                if (!items.length) {
-                    tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding:1.75rem;color:var(--text-muted);">No ranked predictions available for the latest session.</td></tr>';
+                if (!rows.length) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding:2rem;color:var(--text-muted);">No ranked stocks match the current filter or search query.</td></tr>';
                     return;
                 }
 
-                tbody.innerHTML = items.map((r, i) => {
-                    const rank = r.rank || (i + 1);
-                    const ticker = String(r.ticker || '').toUpperCase();
-                    const probs = r.probability_distribution || {};
-                    const pBull = Number(probs.bullish || 0) * 100;
-                    const pBear = Number(probs.bearish || 0) * 100;
-                    const edge = Number(r.ranking_score || 0);
-                    const label = r.classification_label || (edge > 0.05 ? 'Bullish' : 'Sideways');
-                    const badgeCls = label === 'Bullish' ? 'bullish-badge' : (label === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
-                    const edgeColor = edge >= 0 ? 'var(--bullish)' : 'var(--bearish)';
-                    const barW = Math.max(8, Math.min(100, Math.round(pBull)));
+                tbody.innerHTML = rows.map((item) => {
+                    const rank = item._rank;
+                    const ticker = item._ticker;
+                    const name = item._name;
+                    const rec = item._rec;
+                    const label = item._label;
+                    const pBull = item._pBull;
+                    const pBear = item._pBear;
+                    const edge = item._edge;
 
-                    const simpleOutlook = label === 'Bullish' ? 'Looking Up' : (label === 'Bearish' ? 'Caution' : 'Calm');
-                    const simpleStrength = edge >= 0.2 ? 'Strong Up' : (edge >= 0.08 ? 'Mild Up' : 'Steady');
+                    const recCls = rec === 'BUY' ? 'rec-pill-buy' : (rec === 'SELL' ? 'rec-pill-sell' : 'rec-pill-hold');
+                    const recIcon = rec === 'BUY' ? 'fa-arrow-trend-up' : (rec === 'SELL' ? 'fa-arrow-trend-down' : 'fa-pause');
+                    const recText = rec === 'BUY' ? 'Buy' : (rec === 'SELL' ? 'Sell' : 'Hold');
+                    const edgeColor = edge > 0.05 ? 'var(--bullish)' : (edge < -0.05 ? 'var(--bearish)' : 'var(--neutral)');
+                    const barW = Math.max(6, Math.min(100, Math.round(pBull)));
+                    const barCol = rec === 'BUY' ? '#15803d' : (rec === 'SELL' ? '#dc2626' : '#d97706');
+                    const simpleStrength = edge > 0.12 ? 'Strong Up' : (edge > 0.05 ? 'Mild Up' : (edge < -0.12 ? 'Strong Down' : (edge < -0.05 ? 'Mild Down' : 'Balanced')));
 
                     return `
                         <tr>
                             <td><span class="top10-rank-pill ${rank <= 3 ? 'top3' : ''}">${rank}</span></td>
                             <td>
-                                <a href="stock-details.html?ticker=${encodeURIComponent(ticker)}" style="font-weight:700;color:var(--text-primary);text-decoration:none;">
+                                <a href="stock-details.html?ticker=${encodeURIComponent(ticker)}" style="font-weight:700;color:var(--text-primary);text-decoration:none;display:block;line-height:1.25;">
                                     ${ticker}
                                 </a>
+                                ${name ? `<div style="font-size:0.68rem;color:var(--text-muted);max-width:125px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${name}">${name}</div>` : ''}
                             </td>
-                            <td><span class="badge ${badgeCls}"><span class="adv-only">${label}</span><span class="simple-only">${simpleOutlook}</span></span></td>
+                            <td title="Model Outlook: ${label}">
+                                <span class="badge ${recCls}" style="font-weight:700;"><i class="fas ${recIcon}" style="font-size:0.65rem;margin-right:3px;"></i>${recText}</span>
+                            </td>
                             <td class="text-right adv-only">
                                 <div class="prob-bar-wrap">
-                                    <div class="prob-bar-track"><div class="prob-bar-fill" style="width:${barW}%;"></div></div>
+                                    <div class="prob-bar-track" style="width:42px;"><div class="prob-bar-fill" style="width:${barW}%;background:${barCol};"></div></div>
                                     <strong style="color:var(--bullish);">${pBull.toFixed(1)}%</strong>
                                 </div>
                             </td>
                             <td class="text-right adv-only" style="color:var(--text-secondary);">${pBear.toFixed(1)}%</td>
-                            <td class="text-right" style="font-weight:700;color:${edgeColor};">
+                            <td class="text-right" style="font-weight:700;color:${edgeColor};font-variant-numeric:tabular-nums;white-space:nowrap;">
                                 <span class="adv-only">${edge >= 0 ? '+' : ''}${(edge * 100).toFixed(1)} pts</span>
                                 <span class="simple-only">
                                     <span class="prob-bar-wrap">
-                                        <span class="prob-bar-track"><span class="prob-bar-fill" style="width:${barW}%;display:block;"></span></span>
+                                        <span class="prob-bar-track" style="width:42px;"><span class="prob-bar-fill" style="width:${barW}%;background:${barCol};display:block;"></span></span>
                                         <span>${simpleStrength}</span>
                                     </span>
                                 </span>
                             </td>
-                            <td class="text-right">
-                                <a href="forecasting-lab.html?ticker=${encodeURIComponent(ticker)}" class="btn btn-secondary btn-sm" style="padding:0.25rem 0.6rem;font-size:0.74rem;"><span class="adv-only">Forecast &rarr;</span><span class="simple-only">Check Stock &rarr;</span></a>
+                            <td class="text-right" style="white-space:nowrap;">
+                                <a href="stock-details.html?ticker=${encodeURIComponent(ticker)}" class="btn btn-secondary btn-sm adv-only" style="padding:0.2rem 0.46rem;font-size:0.71rem;margin-right:3px;">Details</a>
+                                <a href="forecasting-lab.html?ticker=${encodeURIComponent(ticker)}" class="btn btn-secondary btn-sm" style="padding:0.2rem 0.48rem;font-size:0.71rem;"><span class="adv-only">Forecast &rarr;</span><span class="simple-only">Check &rarr;</span></a>
                             </td>
                         </tr>
                     `;
                 }).join('');
-            } catch (e) {
-                console.warn('Top-10 rankings unavailable:', e);
-                tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="padding:1.75rem;color:var(--text-muted);">Model rankings unavailable right now. <a href="forecasting-lab.html">Open Forecasting Lab</a>.</td></tr>';
             }
+
+            try {
+                const [rankRes, mktRes] = await Promise.all([
+                    fetch(`${apiBase}/api/rankings?view=all&limit=200`),
+                    fetch('data/market_data.json', { cache: 'no-cache' }).catch(() => null),
+                ]);
+                if (!rankRes.ok) throw new Error('Rankings HTTP ' + rankRes.status);
+                const data = await rankRes.json();
+
+                if (mktRes && mktRes.ok) {
+                    const mkt = await mktRes.json();
+                    (mkt.all_stocks || []).forEach((s) => {
+                        const tk = String(s.ticker || '').toUpperCase();
+                        if (tk) companyLookup[tk] = s.name || '';
+                    });
+                }
+
+                const items = Array.isArray(data.rankings) ? data.rankings : [];
+                if (asofBadge && data.as_of_date) {
+                    asofBadge.innerHTML = `<i class="far fa-calendar"></i> Session: ${data.as_of_date} &middot; ${items.length} Stocks`;
+                }
+
+                allRanked = items.map((r, i) => {
+                    const tk = String(r.ticker || '').toUpperCase();
+                    const probs = r.probability_distribution || {};
+                    const edge = Number(r.ranking_score || 0);
+                    const rec = deriveRec(r);
+                    const label = r.classification_label || (rec === 'BUY' ? 'Bullish' : (rec === 'SELL' ? 'Bearish' : 'Sideways'));
+                    return {
+                        _rank: r.rank || (i + 1),
+                        _ticker: tk,
+                        _name: companyLookup[tk] || '',
+                        _rec: rec,
+                        _label: label,
+                        _pBull: Number(probs.bullish || 0) * 100,
+                        _pBear: Number(probs.bearish || 0) * 100,
+                        _edge: edge,
+                    };
+                });
+
+                const cntBuy = allRanked.filter((x) => x._rec === 'BUY').length;
+                const cntHold = allRanked.filter((x) => x._rec === 'HOLD').length;
+                const cntSell = allRanked.filter((x) => x._rec === 'SELL').length;
+                const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                setTxt('rec-cnt-all', allRanked.length);
+                setTxt('rec-cnt-buy', cntBuy);
+                setTxt('rec-cnt-hold', cntHold);
+                setTxt('rec-cnt-sell', cntSell);
+
+                if (filterGroup) {
+                    filterGroup.querySelectorAll('.rank-pill-btn').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            activeRec = btn.dataset.rec || 'ALL';
+                            filterGroup.querySelectorAll('.rank-pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+                            renderFilteredRankings();
+                        });
+                    });
+                }
+                sortSelect?.addEventListener('change', renderFilteredRankings);
+                searchInput?.addEventListener('input', renderFilteredRankings);
+
+                renderFilteredRankings();
+            } catch (e) {
+                console.warn('Model rankings unavailable:', e);
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center" style="padding:1.75rem;color:var(--text-muted);">Model rankings unavailable right now. <a href="forecasting-lab.html">Open Forecasting Lab</a>.</td></tr>';
+            }
+        })();
+
+        // 1b. Load REAL Audited HMM Walk-Forward Accuracy for Dashboard KPI Card (no static/assumed values)
+        (async function loadRealDashboardHmmAccuracy() {
+            const apiBase = (location.protocol === 'file:' || location.port !== '8000') ? 'http://localhost:8000' : '';
+            try {
+                const res = await fetch(`${apiBase}/api/track-record`);
+                if (!res.ok) return;
+                const tr = await res.json();
+                const allAcc = tr?.all_stocks?.right_pct;
+                const kseAcc = tr?.market?.right_pct;
+                const nStocks = tr?.all_stocks?.stocks_tested;
+                const confEl = document.getElementById('dash-ai-conf');
+                const aiSub = document.getElementById('dash-ai-sub');
+                const aiSubSimple = document.getElementById('dash-ai-sub-simple');
+                const kseBadge = document.getElementById('dash-hmm-kse-badge');
+                if (confEl && allAcc != null) {
+                    confEl.textContent = `${Number(allAcc).toFixed(1)}%`;
+                    confEl.dataset.hmmRealAcc = '1';
+                }
+                if (kseBadge && kseAcc != null) {
+                    kseBadge.textContent = `KSE ${Number(kseAcc).toFixed(1)}%`;
+                }
+                if (aiSub && allAcc != null) {
+                    aiSub.innerHTML = `<span>Audited across <strong>${nStocks || 490} PSX stocks</strong> &middot; <a href="track-record.html" style="color:var(--accent-color);font-weight:600;text-decoration:none;">View Track Record &rarr;</a></span>`;
+                }
+                if (aiSubSimple && allAcc != null) {
+                    aiSubSimple.textContent = `Right ${Number(allAcc).toFixed(1)}% of days across ${nStocks || 490} PSX stocks`;
+                }
+            } catch (e) { console.warn('Track record accuracy unavailable:', e); }
         })();
 
         // 2. Load KSE-100 Session Stats (no chart, clean metrics only)
@@ -832,8 +1134,8 @@
 
                 const confEl = document.getElementById('dash-ai-conf');
                 const aiSub = document.getElementById('dash-ai-sub');
-                if (confEl) confEl.textContent = `${p.hmm_confidence_pct}%`;
-                if (aiSub) aiSub.textContent = `KSE-100 Macro State: ${p.hmm_label}`;
+                if (confEl && !confEl.dataset.hmmRealAcc) confEl.textContent = `${p.hmm_confidence_pct}%`;
+                if (aiSub && !confEl?.dataset?.hmmRealAcc) aiSub.textContent = `KSE-100 Macro State: ${p.hmm_label} (${p.hmm_confidence_pct}% posterior)`;
 
                 const monEl = document.getElementById('dash-monitored-count');
                 const wlBadge = document.getElementById('watchlist-count');

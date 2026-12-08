@@ -6,7 +6,7 @@
     <title>InvestOPak | Quantitative Model Calibration & POC Workbench</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261207_uimode8" rel="stylesheet"/>
+    <link href="css/style.css?v=20261208_nav1" rel="stylesheet"/>
     <style>
         .poc-tabs-wrapper {
             display: flex;
@@ -181,7 +181,44 @@
 
             <!-- Main Live Data Content Wrapper -->
             <div id="calibration-content" style="display: none;">
-                <!-- Hero Metadata Strip -->
+                <!-- LIVE AUDITED HMM WALK-FORWARD ACCURACY BANNER (Real 490-Stock & KSE-100 Metrics) -->
+                <div class="widget-card" style="margin-bottom: 1.5rem; border-left: 4px solid #10b981;">
+                    <div class="widget-header">
+                        <div>
+                            <h3><i class="fas fa-circle-check" style="color: #10b981;"></i> Audited HMM + Stacker Walk-Forward Accuracy (Live Track Record)</h3>
+                            <p style="font-size: 0.80rem; color: var(--text-secondary); margin: 0.2rem 0 0 0;">
+                                Out-of-sample yearly walk-forward regime evaluation across the full PSX universe &mdash; loaded dynamically from <code>/api/system/benchmarks</code> &amp; <code>/api/track-record</code>.
+                            </p>
+                        </div>
+                        <a href="track-record.html" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-up-right-from-square"></i> Full Track Record</a>
+                    </div>
+                    <div class="widget-body" style="padding: 1rem 1.25rem;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">HMM All-PSX Accuracy</div>
+                                <div id="wf-hmm-all-acc" style="font-size: 1.75rem; font-weight: 800; color: #10b981; margin: 4px 0;">--%</div>
+                                <div id="wf-hmm-all-meta" style="font-size: 0.74rem; color: var(--text-secondary);">Loading 490-stock walk-forward...</div>
+                            </div>
+                            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">HMM KSE-100 Index Accuracy</div>
+                                <div id="wf-hmm-kse-acc" style="font-size: 1.75rem; font-weight: 800; color: var(--accent-color); margin: 4px 0;">--%</div>
+                                <div id="wf-hmm-kse-meta" style="font-size: 0.74rem; color: var(--text-secondary);">Loading KSE-100 walk-forward...</div>
+                            </div>
+                            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Walk-Forward Calibration (All PSX)</div>
+                                <div id="wf-hmm-all-ece" style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary); margin: 4px 0;">--</div>
+                                <div id="wf-hmm-all-cal-meta" style="font-size: 0.74rem; color: var(--text-secondary);">Brier &middot; AUC-ROC &middot; Kappa</div>
+                            </div>
+                            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Forecasting &amp; NLP Models</div>
+                                <div id="wf-other-models-acc" style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin: 6px 0 4px;">Loading...</div>
+                                <div id="wf-other-models-meta" style="font-size: 0.74rem; color: var(--text-secondary);">5D / 10D Tech &middot; Fundamental v2.1 &middot; FinBERT</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Metadata Strip (20D Return Calibration Audit) -->
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 0.85rem 1.25rem; background: var(--bg-tertiary); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 1.5rem;">
                     <div>
                         <span style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Evaluation Sample</span>
@@ -213,9 +250,9 @@
                 <div class="widget-card" style="margin-bottom: 1.5rem;">
                     <div class="widget-header">
                         <div>
-                            <h3><i class="fas fa-table" style="color: var(--accent-color);"></i> Out-of-Sample Model Comparison</h3>
+                            <h3><i class="fas fa-table" style="color: var(--accent-color);"></i> Out-of-Sample 20-Day Forward Return Calibration Audit</h3>
                             <p style="font-size: 0.80rem; color: var(--text-secondary); margin: 0.2rem 0 0 0;">
-                                Rigorous chronological walk-forward evaluation on held-out predictions (strictly preventing lookahead and overlapping outcome leakage).
+                                Tests whether raw HMM regime posteriors predict subsequent 20-trading-day forward return hits (separate from the 866,146-day regime classification accuracy above).
                             </p>
                         </div>
                         <span class="badge bullish-badge"><i class="fas fa-bolt"></i> Live API Data</span>
@@ -335,16 +372,16 @@
                                 Raw HMM confidence (typically 85% to 99%) represents strictly the model's <em>posterior probability that market dynamics match a particular latent regime state</em>. It does <strong>not</strong> mean an 85%–99% probability of an investment making money.
                             </p>
                             <p style="margin: 0;">
-                                <strong style="color: var(--text-primary);"><i class="fas fa-check-circle" style="color: var(--bullish); margin-right: 4px;"></i> 2. ECE Improvement vs. Brier / Log Loss:</strong>
-                                Pooled Platt scaling substantially improves Expected Calibration Error (<strong>ECE reduced from 49.98% to 3.62%</strong>) relative to the naive historical baseline (<strong>7.17%</strong>). However, Platt scaling shrinks probabilities toward the empirical base rate (~38%) and <strong>does not improve Brier score (0.2399 vs 0.2396) or log loss (0.6731 vs 0.6725)</strong> beyond the constant base-rate benchmark.
+                                <strong style="color: var(--text-primary);"><i class="fas fa-check-circle" style="color: var(--bullish); margin-right: 4px;"></i> 2. ECE Improvement vs. Brier / Log Loss (20D Return Audit):</strong>
+                                Pooled Platt scaling substantially improves Expected Calibration Error (<strong id="calib-prose-ece">computed live from /api/calibration</strong>) relative to the naive historical baseline (<strong id="calib-prose-base-ece">--</strong>). However, Platt scaling shrinks probabilities toward the empirical 20D return hit rate (<strong id="calib-prose-hitrate">--</strong>) and <strong id="calib-prose-brier-ll">shows minimal Brier/Log-Loss gain</strong> beyond the constant base-rate benchmark.
                             </p>
                             <p style="margin: 0;">
-                                <strong style="color: var(--text-primary);"><i class="fas fa-triangle-exclamation" style="color: var(--neutral); margin-right: 4px;"></i> 3. Absence of Discriminative Discrimination (AUC-ROC):</strong>
-                                Out-of-sample AUC-ROC values across all 5 evaluation approaches range between <strong>0.4312 and 0.5277</strong>. Because an AUC near 0.50 denotes chance-level ranking, these results objectively demonstrate that the model cannot reliably discriminate winners from losers based on raw HMM confidence alone.
+                                <strong style="color: var(--text-primary);"><i class="fas fa-triangle-exclamation" style="color: var(--neutral); margin-right: 4px;"></i> 3. Regime Identification vs. 20D Forward Return Discrimination (AUC-ROC):</strong>
+                                While the HMM + Stacker achieves <strong id="calib-prose-wf-acc">--%</strong> walk-forward regime classification accuracy across <strong id="calib-prose-wf-stocks">--</strong> PSX equities (AUC <strong id="calib-prose-wf-auc">--</strong>), out-of-sample 20-day forward-return AUC-ROC across the 5 calibrators ranges between <strong id="calib-prose-auc-range">--</strong> &mdash; confirming why HMM is used for regime context rather than standalone 20-day return timing.
                             </p>
                             <p style="margin: 0;">
-                                <strong style="color: var(--text-primary);"><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 4px;"></i> 4. Nature of the Live Calibrated Fallback:</strong>
-                                The live fallback outcome probability (~38.04%) is a <strong>constant empirical benchmark</strong> calculated from historical walk-forward PSX realizations. It is not an asset-specific dynamic forecast or guaranteed directional hit rate.
+                                <strong style="color: var(--text-primary);"><i class="fas fa-info-circle" style="color: var(--accent-color); margin-right: 4px;"></i> 4. Nature of the Walk-Forward Calibrated Probability:</strong>
+                                Live stock pages use the full-history walk-forward Platt calibrator trained on <strong id="calib-prose-wf-days">--</strong> resolved PSX stock-days (base regime accuracy <strong id="calib-prose-wf-base">--%</strong>), falling back to the historical 20D empirical hit rate (<strong id="calib-prose-fallback">--%</strong>) only if walk-forward artifacts are absent.
                             </p>
                             <p style="margin: 0;">
                                 <strong style="color: var(--text-primary);"><i class="fas fa-clock" style="color: var(--text-secondary); margin-right: 4px;"></i> 5. Evaluation Methodology &amp; Limitations:</strong>
@@ -958,7 +995,7 @@
     <script src="js/main.js?v=20261207_uimode8"></script>
     <script src="js/poc_data.js?v=1"></script>
     <script src="js/calibration-poc.js?v=2"></script>
-    <script src="js/calibration-live.js?v=2"></script>
+    <script src="js/calibration-live.js?v=20261208_acc1"></script>
     <script src="js/live-market.js?v=20261018_1"></script>
 </body>
 </html>

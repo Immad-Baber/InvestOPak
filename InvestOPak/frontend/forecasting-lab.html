@@ -6,7 +6,7 @@
     <title>InvestOPak | Stock Forecasting Lab</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261207_uimode8" rel="stylesheet"/>
+    <link href="css/style.css?v=20261208_nav1" rel="stylesheet"/>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
     <style>
@@ -1046,7 +1046,18 @@
                             </tr>
                         </thead>
                         <tbody id="matrix-tbody">
-                            <!-- Populated dynamically -->
+                            <!-- Populated dynamically from /api/system/benchmarks + live inference -->
+                            <tr>
+                                <td><strong>HMM + Logistic Stacker</strong><br><small style="color: var(--text-muted);">5-Seed GaussianHMM + Stacker</small></td>
+                                <td>Market Regime (Trend/Vol)</td>
+                                <td>Daily Regime</td>
+                                <td>Three-State (Bull/Side/Bear)</td>
+                                <td><span class="status-pill live-ready">Live Inference</span></td>
+                                <td><strong id="mat-sig-hmm">--</strong></td>
+                                <td id="mat-conf-hmm">--</td>
+                                <td><strong id="mat-acc-hmm">--%</strong></td>
+                                <td id="mat-base-hmm">-- (Simple Rule)</td>
+                            </tr>
                             <tr>
                                 <td><strong>5-Day Technical Only (T)</strong><br><small style="color: var(--text-muted);">candidate_5d_t.joblib</small></td>
                                 <td>Technical Only (52 feats)</td>
@@ -1055,8 +1066,8 @@
                                 <td><span class="status-pill live-ready">Live Inference</span></td>
                                 <td><strong id="mat-sig-5d">--</strong></td>
                                 <td id="mat-conf-5d">--</td>
-                                <td><strong>40.94%</strong></td>
-                                <td>40.65% (Majority)</td>
+                                <td><strong id="mat-acc-5d">--%</strong></td>
+                                <td id="mat-base-5d">-- (Majority)</td>
                             </tr>
                             <tr>
                                 <td><strong>10-Day Technical Only (T)</strong><br><small style="color: var(--text-muted);">candidate_10d_t.joblib</small></td>
@@ -1066,8 +1077,8 @@
                                 <td><span class="status-pill live-ready">Live Inference</span></td>
                                 <td><strong id="mat-sig-10d">--</strong></td>
                                 <td id="mat-conf-10d">--</td>
-                                <td><strong>39.61%</strong></td>
-                                <td>35.94% (Majority)</td>
+                                <td><strong id="mat-acc-10d">--%</strong></td>
+                                <td id="mat-base-10d">-- (Majority)</td>
                             </tr>
                             <tr>
                                 <td><strong>20-Day Production Baseline</strong><br><small style="color: var(--text-muted);">investopak_production_models.pkl</small></td>
@@ -1075,9 +1086,9 @@
                                 <td>20 Days</td>
                                 <td>Three-Class + Cont. Return</td>
                                 <td><span class="status-pill live-ready">Active in Backend</span></td>
-                                <td>Active in Backend</td>
+                                <td>SHAP Reference</td>
                                 <td>--</td>
-                                <td>38.47% OOS (508 Equities)</td>
+                                <td id="mat-acc-prod">--</td>
                                 <td>33.33% (3-Class)</td>
                             </tr>
                             <tr>
@@ -1087,20 +1098,20 @@
                                 <td>Three-Class (KSE-100 Excess)</td>
                                 <td><span class="status-pill live-ready">Audited v2.1</span></td>
                                 <td>Pillar Score Active</td>
-                                <td>WF Mean 40.14%</td>
-                                <td><strong>39.52%</strong> Test Acc</td>
-                                <td>35.43% (Majority)</td>
+                                <td id="mat-wf-fund">--</td>
+                                <td><strong id="mat-acc-fund">--%</strong> Test Acc</td>
+                                <td id="mat-base-fund">-- (Majority)</td>
                             </tr>
                             <tr>
-                                <td><strong>Two-Stage Breakout System</strong><br><small style="color: var(--text-muted);">Module 1 Research Ledger</small></td>
-                                <td>Vol Gate + HistGBDT</td>
-                                <td>20 Days</td>
-                                <td>Conditional High Conviction</td>
-                                <td><span class="status-pill research-only">Historical Research</span></td>
-                                <td>Research Strategy</td>
-                                <td>Sharpe 0.87</td>
-                                <td>61.20% on Breakouts</td>
-                                <td>Sits in Cash 72%</td>
+                                <td><strong>FinBERT Financial Sentiment</strong><br><small style="color: var(--text-muted);">ProsusAI/finbert (Module 2)</small></td>
+                                <td>PSX News Headlines &amp; Text</td>
+                                <td>Event Context</td>
+                                <td>Three-Class Sentiment</td>
+                                <td><span class="status-pill live-ready">Live Context</span></td>
+                                <td>Live Feed Active</td>
+                                <td id="mat-f1-nlp">--</td>
+                                <td><strong id="mat-acc-nlp">--%</strong> (250 Human)</td>
+                                <td id="mat-base-nlp">-- (Lexicon)</td>
                             </tr>
                             <tr>
                                 <td><strong>Deep Learning LSTM / GRU</strong><br><small style="color: var(--text-muted);">Recurrent Sequence Architecture</small></td>
@@ -1133,22 +1144,29 @@
                     <div style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
                         Retrospective post-selection evaluation across common trading sessions from January 1, 2025 to October 1, 2026. Models were trained strictly on purged data through December 31, 2023, temperature-calibrated strictly out-of-sample on purged 2024, and verified with zero per-ticker label-end-date leakage.
                     </div>
-                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">HMM + Stacker Regime (Walk-Forward)</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;"><span id="bench-hmm-acc">--%</span> <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(490 PSX Stocks)</span></div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-hmm-kse">KSE-100 Index: --%</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-hmm-brier">Brier / ECE / AUC: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-hmm-days">Evaluated Stock-Days: --</div>
+                        </div>
                         <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
                             <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">5-Day Technical Only (T)</div>
-                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">40.94% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;"><span id="bench-5d-acc">--%</span> <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
                             <div style="font-size: 0.78rem; color: var(--text-secondary);">52 Active Technical Features · Chance: 33.33%</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">LogLoss: 1.0846 (Uniform: 1.0986)</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Date-Block CI: [40.46%, 41.42%]</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE (OOS Calib): 0.0128</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-5d-ll">LogLoss: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-5d-ci">95% Date-Block CI: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-5d-ece">ECE (OOS Calib): --</div>
                         </div>
                         <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
                             <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; color: var(--text-primary);">10-Day Technical Only (T)</div>
-                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">39.61% <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;"><span id="bench-10d-acc">--%</span> <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(3-Class)</span></div>
                             <div style="font-size: 0.78rem; color: var(--text-secondary);">52 Active Technical Features · Chance: 33.33%</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">LogLoss: 1.0913 (Uniform: 1.0986)</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">95% Date-Block CI: [39.13%, 40.09%]</div>
-                            <div style="font-size: 0.78rem; color: var(--text-secondary);">ECE (OOS Calib): 0.0120</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-10d-ll">LogLoss: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-10d-ci">95% Date-Block CI: --</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="bench-10d-ece">ECE (OOS Calib): --</div>
                         </div>
                     </div>
                 </div>
@@ -2468,6 +2486,62 @@
                 const url = `/api/v2/forecasting-lab/export-pdf/${encodeURIComponent(tick)}?as_of_date=${encodeURIComponent(dt)}`;
                 window.open(url, '_blank');
             });
+
+            // 13. Hydrate Multi-Model Comparison Matrix & Benchmark Panel LIVE from /api/system/benchmarks + /api/market/regime
+            (async function hydrateLabBenchmarksLive() {
+                const setT = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = v; };
+                const fmtP = (v) => (v != null && Number.isFinite(Number(v))) ? `${(Number(v) <= 1 ? Number(v) * 100 : Number(v)).toFixed(2)}%` : '--';
+                try {
+                    const [bRes, mRes] = await Promise.all([
+                        fetch('/api/system/benchmarks'),
+                        fetch('/api/market/regime').catch(() => null),
+                    ]);
+                    if (mRes && mRes.ok) {
+                        const mr = await mRes.json();
+                        setT('mat-sig-hmm', mr?.regime?.label || mr?.regime?.code || '--');
+                        setT('mat-conf-hmm', mr?.regime?.confidence != null ? `${mr.regime.confidence}% posterior` : '--');
+                    }
+                    if (!bRes.ok) return;
+                    const b = await bRes.json();
+                    const hmmAll = b.hmm_walkforward?.all_stocks || {};
+                    const hmmKse = b.hmm_walkforward?.kse100 || {};
+                    const ft5 = b.frozen_technical_only?.['5d'] || {};
+                    const ft10 = b.frozen_technical_only?.['10d'] || {};
+                    const prod = b.production_full_universe_oos || {};
+                    const fnd = b.fundamental_v2_1 || {};
+                    const nlp = b.finbert_nlp || {};
+
+                    setT('mat-acc-hmm', hmmAll.accuracy_pct != null ? `${Number(hmmAll.accuracy_pct).toFixed(2)}% (${hmmAll.stocks_tested || 490} stocks)` : '--');
+                    setT('mat-base-hmm', hmmAll.simple_rule_pct != null ? `${Number(hmmAll.simple_rule_pct).toFixed(2)}% (Simple Rule)` : '--');
+                    setT('mat-acc-5d', fmtP(ft5.model_acc));
+                    setT('mat-base-5d', `${fmtP(ft5.majority_baseline)} (Majority)`);
+                    setT('mat-acc-10d', fmtP(ft10.model_acc));
+                    setT('mat-base-10d', `${fmtP(ft10.majority_baseline)} (Majority)`);
+                    setT('mat-acc-prod', prod.accuracy != null ? `${fmtP(prod.accuracy)} OOS (${prod.eligible_stocks_count || 508} Equities)` : '--');
+                    setT('mat-acc-fund', fmtP(fnd.test_accuracy_pct));
+                    setT('mat-wf-fund', fnd.walk_forward_3yr_mean_pct != null ? `WF Mean ${Number(fnd.walk_forward_3yr_mean_pct).toFixed(2)}%` : '--');
+                    setT('mat-base-fund', `${fmtP(fnd.majority_baseline_pct)} (Majority)`);
+                    setT('mat-acc-nlp', nlp.accuracy_pct != null ? `${Number(nlp.accuracy_pct).toFixed(2)}%` : '--');
+                    setT('mat-f1-nlp', nlp.macro_f1_pct != null ? `Macro F1 ${Number(nlp.macro_f1_pct).toFixed(2)}%` : '--');
+                    setT('mat-base-nlp', nlp.lexicon_baseline_pct != null ? `${Number(nlp.lexicon_baseline_pct).toFixed(2)}% (Lexicon)` : '--');
+
+                    // Benchmark cards
+                    setT('bench-hmm-acc', hmmAll.accuracy_pct != null ? `${Number(hmmAll.accuracy_pct).toFixed(2)}%` : '--%');
+                    setT('bench-hmm-kse', `KSE-100 Index: ${hmmKse.accuracy_pct != null ? Number(hmmKse.accuracy_pct).toFixed(2) + '%' : '--'} (κ = ${hmmKse.kappa ?? '--'})`);
+                    setT('bench-hmm-brier', `Brier: ${hmmAll.brier ?? '--'} · ECE: ${hmmAll.ece != null ? (Number(hmmAll.ece)*100).toFixed(2)+'%' : '--'} · AUC: ${hmmAll.auc_roc ?? '--'}`);
+                    setT('bench-hmm-days', `Walk-Forward: ${Number(hmmAll.days_checked || 0).toLocaleString()} stock-days (κ = ${hmmAll.kappa ?? '--'})`);
+
+                    setT('bench-5d-acc', fmtP(ft5.model_acc));
+                    setT('bench-5d-ll', `LogLoss: ${ft5.model_log_loss ?? '--'} (Uniform: ${ft5.uniform_log_loss ?? 1.0986})`);
+                    setT('bench-5d-ci', Array.isArray(ft5.model_acc_95ci) ? `95% Date-Block CI: [${fmtP(ft5.model_acc_95ci[0])}, ${fmtP(ft5.model_acc_95ci[1])}]` : '95% Date-Block CI: --');
+                    setT('bench-5d-ece', `ECE (OOS Calib): ${ft5.ece ?? '--'}`);
+
+                    setT('bench-10d-acc', fmtP(ft10.model_acc));
+                    setT('bench-10d-ll', `LogLoss: ${ft10.model_log_loss ?? '--'} (Uniform: ${ft10.uniform_log_loss ?? 1.0986})`);
+                    setT('bench-10d-ci', Array.isArray(ft10.model_acc_95ci) ? `95% Date-Block CI: [${fmtP(ft10.model_acc_95ci[0])}, ${fmtP(ft10.model_acc_95ci[1])}]` : '95% Date-Block CI: --');
+                    setT('bench-10d-ece', `ECE (OOS Calib): ${ft10.ece ?? '--'}`);
+                } catch (e) { console.warn('Benchmark hydration unavailable:', e); }
+            })();
         });
     </script>
 </body>

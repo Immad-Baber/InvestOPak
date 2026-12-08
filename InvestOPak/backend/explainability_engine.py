@@ -472,20 +472,36 @@ def _generate_investment_narrative(
         f"with an expected 20-day return of {pred_return:+.2f}% (vs market baseline {base_return:+.2f}%)."
     )
 
+    def _fmt_driver_val(v: Any) -> str:
+        if v is None:
+            return ""
+        try:
+            fv = float(v)
+            if abs(fv) >= 100:
+                return f" ({fv:.1f})"
+            return f" ({fv:.2f})"
+        except (TypeError, ValueError):
+            return f" ({v})"
+
     pos_text_parts = []
     for p in positive_drivers[:3]:
-        val_str = f" ({p['value']})" if p['value'] is not None else ""
+        val_str = _fmt_driver_val(p.get("value"))
         pos_text_parts.append(f"{p['display_name']}{val_str} contributing {p['return_impact_pct']:+.2f}%")
     pos_summary = "; ".join(pos_text_parts) if pos_text_parts else "No dominant positive catalysts."
 
     neg_text_parts = []
     for n in negative_drivers[:3]:
-        val_str = f" ({n['value']})" if n['value'] is not None else ""
+        val_str = _fmt_driver_val(n.get("value"))
         neg_text_parts.append(f"{n['display_name']}{val_str} exerting {n['return_impact_pct']:+.2f}% drag")
     neg_summary = "; ".join(neg_text_parts) if neg_text_parts else "Minimal downside drag detected."
 
+    driver_phrase = (
+        "Primary upside conviction"
+        if pred_dir == "Bullish"
+        else ("Primary downside pressure" if pred_dir == "Bearish" else "Primary directional driver")
+    )
     synthesis = (
-        f"Primary upside conviction is driven by {top_cat['category']} factors ({top_cat['bias']} bias). "
+        f"{driver_phrase} is shaped by {top_cat['category']} factors ({top_cat['bias']} bias). "
         f"Catalysts: {pos_summary}. "
         f"Headwinds: {neg_summary}."
     )

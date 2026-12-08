@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
 <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
-<link href="css/style.css?v=20261207_uimode8" rel="stylesheet"/>
+<link href="css/style.css?v=20261208_nav1" rel="stylesheet"/>
 <style>
         /* =============================================
            SCREENER DEMO — PREMIUM UI (Portfolio360 Style)
@@ -728,7 +728,7 @@
 <li><a href="pattern-terminal.html"><i class="fas fa-wand-magic-sparkles"></i> Pattern Terminal</a></li>
 <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
 <li><a href="all-stocks.html"><i class="fas fa-list"></i> All Stocks</a></li>
-<li><a href="calibration.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
+<li><a href="track-record.html"><i class="fas fa-tachometer-alt"></i> System Accuracy</a></li>
 <li><a href="watchlist.html"><i class="fas fa-star"></i> Watchlist</a></li>
 </ul>
 <div class="sidebar-footer">
@@ -2936,7 +2936,12 @@
             } else if (trigger === 'finalize') {
                 const bar  = document.getElementById('conf-meter');
                 const val  = document.getElementById('conf-val');
-                const target = analysis ? analysis.regime.confidence : 82;
+                const target = (analysis && analysis.regime && analysis.regime.confidence != null) ? Number(analysis.regime.confidence) : null;
+                if (target === null || !Number.isFinite(target)) {
+                    bar.style.width = '0%';
+                    val.innerText = 'N/A';
+                    return;
+                }
                 let conf = 0;
 
                 // Animate the horizontal bar

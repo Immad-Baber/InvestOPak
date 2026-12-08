@@ -97,13 +97,15 @@
       }
       const s = t.signals?.[code];
       const label = {good:'Reliable', fair:'Partly reliable', weak:'Weak', none:'Not reliable', not_enough_data:'Not enough data'}[t.verdict?.level] || '';
-      const line = s
-        ? `When we said “${safe(s.name)}” for ${safe(ticker)} (${t.tested_from}–${t.tested_to}), it was right <strong>${fmt(s.right_when_said_pct,0)}%</strong> of the time`
-          + (s.share_actual_pct != null ? ` (this regime happened on ${fmt(s.share_actual_pct,0)}% of days anyway).` : '.')
-        : `Overall the regime label was right on ${fmt(t.right_pct,0)}% of tested days (${t.tested_from}–${t.tested_to}).`;
-      el.innerHTML = `<div style="background:var(--bg-secondary);padding:.5rem .65rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
-          <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;margin-bottom:2px;">Past accuracy · ${safe(label)}</div>
-          ${line} <a href="track-record.html?ticker=${encodeURIComponent(ticker)}">Year by year →</a></div>`;
+      const overallLine = `Overall HMM walk-forward accuracy for ${safe(ticker)} (${t.tested_from}–${t.tested_to}, ${Number(t.days_checked || 0).toLocaleString()} days): <strong>${fmt(t.right_pct,1)}%</strong>`
+        + (t.simple_rule_right_pct != null ? ` (vs ${fmt(t.simple_rule_right_pct,1)}% simple trend rule).` : '.');
+      const regimeLine = s
+        ? ` When calling “${safe(s.name)}”, it was right <strong>${fmt(s.right_when_said_pct,1)}%</strong> of the time`
+          + (s.share_actual_pct != null ? ` (base frequency ${fmt(s.share_actual_pct,1)}%).` : '.')
+        : '';
+      el.innerHTML = `<div style="background:var(--bg-secondary);padding:.55rem .7rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+          <div style="font-size:0.70rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;margin-bottom:2px;">Walk-Forward HMM Accuracy · ${safe(label)}</div>
+          ${overallLine}${regimeLine} <a href="track-record.html?ticker=${encodeURIComponent(ticker)}">Year by year →</a></div>`;
     } catch (e) { el.textContent = ''; }
   }
   async function loadPanel() {

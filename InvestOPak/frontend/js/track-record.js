@@ -188,62 +188,107 @@ function trApiBase() {
     const c = b.candidate_baselines_and_cis || {};
     const p = b.production_full_universe_oos || {};
     const f = b.fundamental_v2_1 || {};
+    const hmmAll = b.hmm_walkforward?.all_stocks || {};
+    const hmmKse = b.hmm_walkforward?.kse100 || {};
+    const nlp = b.finbert_nlp || {};
+    const recBt = b.recommendation_backtest || {};
     const fmtPct = (v) => num(v) ? `${(Number(v) <= 1 ? Number(v) * 100 : Number(v)).toFixed(2)}%` : '—';
     const fmtCi = (ci) => Array.isArray(ci) && ci.length === 2 ? `[${fmtPct(ci[0])}, ${fmtPct(ci[1])}]` : '—';
 
+    // Update Simple Mode summary spans dynamically (zero hardcoded values)
+    const setEl = (id, v) => { const el = $(id); if (el && v) el.textContent = v; };
+    if (num(hmmAll.accuracy_pct)) setEl('tr-simple-hmm-all', `${Number(hmmAll.accuracy_pct).toFixed(1)}%`);
+    if (hmmAll.stocks_tested) setEl('tr-simple-hmm-stocks', `${hmmAll.stocks_tested} PSX`);
+    if (num(hmmKse.accuracy_pct)) setEl('tr-simple-hmm-kse', `${Number(hmmKse.accuracy_pct).toFixed(1)}%`);
+    if (num(ft5.model_acc)) setEl('tr-simple-5d', fmtPct(ft5.model_acc));
+    if (num(ft10.model_acc)) setEl('tr-simple-10d', fmtPct(ft10.model_acc));
+
     const cards = [
+      {
+        title: `HMM + Stacker Regime (${hmmAll.stocks_tested ?? 'PSX'} Stocks · Active)`,
+        pill: 'Walk-Forward',
+        acc: num(hmmAll.accuracy_pct) ? `${Number(hmmAll.accuracy_pct).toFixed(2)}%` : '—',
+        accent: 'var(--tr-up)',
+        lines: [
+          `KSE-100 Index: ${num(hmmKse.accuracy_pct) ? Number(hmmKse.accuracy_pct).toFixed(2) + '%' : '—'} (κ = ${hmmKse.kappa ?? '—'}) · All-PSX κ = ${hmmAll.kappa ?? '—'}`,
+          `Beats Simple Rule (${hmmAll.simple_rule_pct ?? '—'}%) & Majority (${hmmAll.majority_pct ?? '—'}%)`,
+          `Brier ${hmmAll.brier ?? '—'} · ECE ${num(hmmAll.ece) ? (Number(hmmAll.ece) * 100).toFixed(2) + '%' : '—'} · ${Number(hmmAll.days_checked || 0).toLocaleString()} stock-days`,
+        ],
+      },
       {
         title: '5-Day Forecast (Technical-Only · Active)',
         pill: '3-Class (±2.0%)',
-        acc: fmtPct(ft5.model_acc ?? 0.4094),
+        acc: fmtPct(ft5.model_acc),
         accent: 'var(--tr-up)',
         lines: [
-          `95% CI: ${fmtCi(ft5.model_acc_95ci || [0.4046, 0.4142])} · Majority: ${fmtPct(ft5.majority_baseline ?? 0.4065)}`,
-          `LogLoss: ${ft5.model_log_loss ?? 1.0846} (vs 1.0986 uniform · 33.33% chance)`,
-          `${ft5.features_used ?? 52} Active Features · ECE ${ft5.ece ?? 0.0128} · candidate_5d_t.joblib`,
+          `95% CI: ${fmtCi(ft5.model_acc_95ci)} · Majority: ${fmtPct(ft5.majority_baseline)}`,
+          `LogLoss: ${ft5.model_log_loss ?? '—'} (vs ${ft5.uniform_log_loss ?? 1.0986} uniform · 33.33% chance)`,
+          `${ft5.features_used ?? 52} Active Features · ECE ${ft5.ece ?? '—'} · ${ft5.artifact_file ?? 'candidate_5d_t.joblib'}`,
         ],
       },
       {
         title: '10-Day Forecast (Technical-Only · Active)',
         pill: '3-Class (±2.5%)',
-        acc: fmtPct(ft10.model_acc ?? 0.3961),
+        acc: fmtPct(ft10.model_acc),
         accent: 'var(--tr-up)',
         lines: [
-          `95% CI: ${fmtCi(ft10.model_acc_95ci || [0.3913, 0.4009])} · Majority: ${fmtPct(ft10.majority_baseline ?? 0.3594)}`,
-          `LogLoss: ${ft10.model_log_loss ?? 1.0913} (beats uniform & prior · 33.33% chance)`,
-          `${ft10.features_used ?? 52} Active Features · ECE ${ft10.ece ?? 0.0120} · candidate_10d_t.joblib`,
+          `95% CI: ${fmtCi(ft10.model_acc_95ci)} · Majority: ${fmtPct(ft10.majority_baseline)}`,
+          `LogLoss: ${ft10.model_log_loss ?? '—'} (beats uniform & prior · 33.33% chance)`,
+          `${ft10.features_used ?? 52} Active Features · ECE ${ft10.ece ?? '—'} · ${ft10.artifact_file ?? 'candidate_10d_t.joblib'}`,
         ],
       },
       {
         title: 'Fundamental-Only v2.1 (120D · Active)',
         pill: 'KSE-100 Excess',
-        acc: fmtPct(f.test_accuracy_pct ?? 39.52),
+        acc: fmtPct(f.test_accuracy_pct),
         accent: 'var(--tr-up)',
         lines: [
-          `3-Yr Walk-Forward Mean: ${fmtPct(f.walk_forward_3yr_mean_pct ?? 40.14)}`,
-          `Majority Baseline: ${fmtPct(f.majority_baseline_pct ?? 35.43)} · ${f.features_used ?? 25} PIT features`,
+          `3-Yr Walk-Forward Mean: ${fmtPct(f.walk_forward_3yr_mean_pct)}`,
+          `Majority Baseline: ${fmtPct(f.majority_baseline_pct)} · ${f.features_used ?? 25} PIT features`,
           `Filing-Weighted HistGBDT · Zero Lookahead`,
+        ],
+      },
+      {
+        title: 'FinBERT Financial Sentiment (Active)',
+        pill: `${nlp.sample_size ?? 250} Human-Verified`,
+        acc: num(nlp.accuracy_pct) ? `${Number(nlp.accuracy_pct).toFixed(2)}%` : '—',
+        accent: 'var(--tr-up)',
+        lines: [
+          `Macro F1: ${num(nlp.macro_f1_pct) ? Number(nlp.macro_f1_pct).toFixed(2) + '%' : '—'} on human-adjudicated PSX news`,
+          `Beats Lexicon Baseline (${num(nlp.lexicon_baseline_pct) ? Number(nlp.lexicon_baseline_pct).toFixed(2) + '%' : '—'})`,
+          `ProsusAI/finbert · Decoupled Decision Context`,
+        ],
+      },
+      {
+        title: 'Recommendation Backtest (2025–2026)',
+        pill: '10D Decisions',
+        acc: num(recBt.buy_win_pct) ? `${Number(recBt.buy_win_pct).toFixed(2)}%` : '—',
+        accent: 'var(--accent-color)',
+        lines: [
+          `BUY Win Rate: ${recBt.buy_win_pct ?? '—'}% (${recBt.buy_count ?? '—'} calls, avg ${recBt.buy_mean_ret_pct >= 0 ? '+' : ''}${recBt.buy_mean_ret_pct ?? '—'}%)`,
+          `AVOID Hit Rate: ${recBt.avoid_win_pct ?? '—'}% (${recBt.avoid_count ?? '—'} calls, avg ${recBt.avoid_mean_ret_pct ?? '—'}%)`,
+          `BUY − AVOID Spread: ${recBt.spread_buy_minus_avoid_pct >= 0 ? '+' : ''}${recBt.spread_buy_minus_avoid_pct ?? '—'}% per 10D`,
         ],
       },
       {
         title: `Production 20D Reference (${p.eligible_stocks_count ?? 508} Equities)`,
         pill: '3-Class OOS',
-        acc: fmtPct(p.accuracy ?? 0.3847),
+        acc: fmtPct(p.accuracy),
         accent: 'var(--accent-color)',
         lines: [
-          `Balanced Acc: ${fmtPct(p.balanced_accuracy ?? 0.3758)} · ${p.features_used ?? 65} features (vs 33.33% chance)`,
-          `OOS Evaluations: ${(p.n_eval ?? 228467).toLocaleString()} (${(p.deployment_total_samples ?? 1159893).toLocaleString()} total)`,
+          `Balanced Acc: ${fmtPct(p.balanced_accuracy)} · ${p.features_used ?? 65} features (vs 33.33% chance)`,
+          `OOS Evaluations: ${(p.n_eval ?? 0).toLocaleString()} (${(p.deployment_total_samples ?? 0).toLocaleString()} total)`,
           `Eval Window: ${esc(p.eval_period || '2025-01-01 to 2026-11-03')}`,
         ],
       },
       {
         title: '20-Day Horizon (Retired / Excluded)',
         pill: 'Not Used in Decisions',
-        acc: fmtPct(ft20.tech_only_binary_acc ?? 0.4930),
+        acc: fmtPct(ft20.tech_only_binary_acc),
         accent: 'var(--tr-side)',
         lines: [
-          `Tech-Only Binary: ${fmtPct(ft20.tech_only_binary_acc ?? 0.4930)} (below 50% — excluded from live UI)`,
-          `Legacy T+F+N Research: ${fmtPct(c['20d']?.model_acc ?? ft20.tfn_binary_acc ?? 0.5481)} vs ${fmtPct(ft20.always_up_baseline ?? 0.5412)} always-up`,
+          `Tech-Only Binary: ${fmtPct(ft20.tech_only_binary_acc)} (below 50% — excluded from live UI)`,
+          `Legacy T+F+N Research: ${fmtPct(c['20d']?.model_acc ?? ft20.tfn_binary_acc)} vs ${fmtPct(ft20.always_up_baseline)} always-up`,
           `Fundamentals & News are fused at the decision layer instead`,
         ],
       },

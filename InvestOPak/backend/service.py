@@ -156,7 +156,11 @@ def _compute_analysis(ticker: str, goal: Optional[str], risk: Optional[str], day
         }
 
     last, prev = float(df["close"].iloc[-1]), float(df["close"].iloc[-2])
-    storage.log_prediction(ticker, df.index[-1].strftime("%Y-%m-%d"), info["code"], info["confidence"] / 100)
+    try:
+        storage.log_prediction(ticker, df.index[-1].strftime("%Y-%m-%d"), info["code"], info["confidence"] / 100)
+    except Exception:
+        # Never block live stock analysis if optional PostgreSQL logging is unavailable locally.
+        pass
 
     market_info = None
     if ticker != "KSE100":
