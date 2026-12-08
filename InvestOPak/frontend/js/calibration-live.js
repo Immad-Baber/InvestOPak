@@ -34,18 +34,22 @@
             const base = (location.protocol === 'file:' || (location.port && location.port !== '8000')) ? 'http://localhost:8000' : '';
             const apiLink = document.querySelector('a[href="/api/calibration"]');
             if (apiLink) apiLink.href = base + '/api/calibration';
-            const res = await fetch(base + '/api/calibration?bins=10');
+            const [res, benchRes] = await Promise.all([
+                fetch(base + '/api/calibration?bins=10'),
+                fetch(base + '/api/system/benchmarks').catch(() => null),
+            ]);
             if (!res.ok) {
                 const errData = await res.json().catch(() => ({}));
                 throw new Error(errData.detail || `Calibration API error (HTTP ${res.status})`);
             }
             const data = await res.json();
+            const bench = (benchRes && benchRes.ok) ? await benchRes.json().catch(() => null) : null;
             calibrationData = data;
 
             if (loadingEl) loadingEl.style.display = 'none';
             if (contentEl) contentEl.style.display = 'block';
 
-            renderLiveDashboard(data);
+            renderLiveDashboard(data, bench);
         } catch (err) {
             console.error('Failed to load calibration data:', err);
             if (loadingEl) loadingEl.style.display = 'none';
@@ -59,11 +63,68 @@
         }
     }
 
-    function renderLiveDashboard(data) {
+    function renderLiveDashboard(data, bench) {
         const oos = data.out_of_sample_comparison || {};
         const models = oos.models || {};
         const period = oos.evaluation_period || 'Historical Walk-Forward';
         const heldOutN = oos.held_out_count || data.resolved_count || 0;
+
+        // 0. Populate Real Audited HMM Walk-Forward Accuracy & Multi-Model Banner (Zero Static Values)
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        const wfAll = bench?.hmm_walkforward?.all_stocks || {};
+        const wfKse = bench?.hmm_walkforward?.kse100 || {};
+        const ft5 = bench?.frozen_technical_only?.['5d'] || {};
+        const ft10 = bench?.frozen_technical_only?.['10d'] || {};
+        const fnd = bench?.fundamental_v2_1 || {};
+        const nlp = bench?.finbert_nlp || {};
+
+        if (wfAll.accuracy_pct != null) {
+            setTxt('wf-hmm-all-acc', `${Number(wfAll.accuracy_pct).toFixed(2)}%`);
+            setTxt('wf-hmm-all-meta', `${wfAll.stocks_tested || '--'} PSX stocks · ${Number(wfAll.days_checked || 0).toLocaleString()} stock-days · Simple rule: ${wfAll.simple_rule_pct ?? '--'}%`);
+        }
+        if (wfKse.accuracy_pct != null) {
+            setTxt('wf-hmm-kse-acc', `${Number(wfKse.accuracy_pct).toFixed(2)}%`);
+            setTxt('wf-hmm-kse-meta', `${Number(wfKse.days_checked || 0).toLocaleString()} trading days · Kappa: ${wfKse.kappa != null ? Number(wfKse.kappa).toFixed(4) : '--'} · Simple rule: ${wfKse.simple_rule_pct ?? '--'}%`);
+        }
+        if (wfAll.ece != null) {
+            setTxt('wf-hmm-all-ece', `ECE ${(Number(wfAll.ece) * 100).toFixed(2)}%`);
+            setTxt('wf-hmm-all-cal-meta', `Brier ${wfAll.brier != null ? Number(wfAll.brier).toFixed(4) : '--'} · AUC ${wfAll.auc_roc != null ? Number(wfAll.auc_roc).toFixed(4) : '--'} · κ ${wfAll.kappa != null ? Number(wfAll.kappa).toFixed(4) : '--'}`);
+        }
+        const p5 = ft5.model_acc != null ? `${(Number(ft5.model_acc) * 100).toFixed(2)}%` : '--';
+        const p10 = ft10.model_acc != null ? `${(Number(ft10.model_acc) * 100).toFixed(2)}%` : '--';
+        const pFnd = fnd.test_accuracy_pct != null ? `${Number(fnd.test_accuracy_pct).toFixed(2)}%` : '--';
+        const pNlp = nlp.accuracy_pct != null ? `${Number(nlp.accuracy_pct).toFixed(1)}%` : '--';
+        setTxt('wf-other-models-acc', `5D ${p5} · 10D ${p10}`);
+        setTxt('wf-other-models-meta', `Fundamental 120D: ${pFnd} · FinBERT NLP: ${pNlp}`);
+
+        // 0b. Populate Dynamic Prose Spans in Section 4 (Zero Hardcoded Percentages)
+        const rawM = models.raw_hmm || {};
+        const plattM = models.pooled_scalar || {};
+        const baseM = models.base_rate || {};
+        if (rawM.ece != null && plattM.ece != null) {
+            setTxt('calib-prose-ece', `ECE reduced from ${(Number(rawM.ece) * 100).toFixed(2)}% to ${(Number(plattM.ece) * 100).toFixed(2)}%`);
+        }
+        if (baseM.ece != null) {
+            setTxt('calib-prose-base-ece', `${(Number(baseM.ece) * 100).toFixed(2)}%`);
+        }
+        if (data.hit_rate_pct != null) {
+            setTxt('calib-prose-hitrate', `${Number(data.hit_rate_pct).toFixed(2)}%`);
+            setTxt('calib-prose-fallback', `${Number(data.hit_rate_pct).toFixed(2)}%`);
+        }
+        if (plattM.brier_score != null && baseM.brier_score != null && plattM.log_loss != null && baseM.log_loss != null) {
+            setTxt('calib-prose-brier-ll', `does not materially beat Brier (${Number(plattM.brier_score).toFixed(4)} vs ${Number(baseM.brier_score).toFixed(4)}) or Log Loss (${Number(plattM.log_loss).toFixed(4)} vs ${Number(baseM.log_loss).toFixed(4)})`);
+        }
+        const aucs = Object.values(models).map(m => m?.auc_roc).filter(v => v != null && Number.isFinite(Number(v))).map(Number);
+        if (aucs.length) {
+            setTxt('calib-prose-auc-range', `${Math.min(...aucs).toFixed(4)} and ${Math.max(...aucs).toFixed(4)}`);
+        }
+        if (wfAll.accuracy_pct != null) {
+            setTxt('calib-prose-wf-acc', `${Number(wfAll.accuracy_pct).toFixed(2)}%`);
+            setTxt('calib-prose-wf-base', `${Number(wfAll.accuracy_pct).toFixed(2)}%`);
+        }
+        if (wfAll.stocks_tested != null) setTxt('calib-prose-wf-stocks', String(wfAll.stocks_tested));
+        if (wfAll.auc_roc != null) setTxt('calib-prose-wf-auc', Number(wfAll.auc_roc).toFixed(4));
+        if (wfAll.days_checked != null) setTxt('calib-prose-wf-days', Number(wfAll.days_checked).toLocaleString());
 
         // 1. Update Hero Metadata Strip
         const periodEl = document.getElementById('live-eval-period');

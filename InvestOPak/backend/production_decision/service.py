@@ -128,6 +128,7 @@ class InferenceService:
             filtered_df = filtered_df.head(limit)
 
         records = []
+        rec_counts = {"Buy": 0, "Hold": 0, "Sell": 0}
         for idx, row in filtered_df.iterrows():
             # Check missingness status
             missing_indicators = []
@@ -137,13 +138,18 @@ class InferenceService:
                     missing_indicators.append(feat)
 
             has_missing = len(missing_indicators) > 3
+            score_val = float(row["score"])
+            cls_label = "Bullish" if score_val > 0.05 else ("Bearish" if score_val < -0.05 else "Sideways")
+            recommendation = "Buy" if cls_label == "Bullish" else ("Sell" if cls_label == "Bearish" else "Hold")
+            rec_counts[recommendation] += 1
 
             records.append({
                 "rank": int(idx + 1),
                 "ticker": str(row["effective_ticker"]),
-                "ranking_score": round(float(row["score"]), 4),
+                "ranking_score": round(score_val, 4),
                 "quintile": int(row["quintile"]),
-                "classification_label": "Bullish" if row["score"] > 0.05 else ("Bearish" if row["score"] < -0.05 else "Sideways"),
+                "classification_label": cls_label,
+                "recommendation": recommendation,
                 "probability_distribution": {
                     "bearish": round(float(row["p_bearish"]), 4),
                     "sideways": round(float(row["p_sideways"]), 4),
@@ -163,6 +169,7 @@ class InferenceService:
             "view": view,
             "total_universe_count": N,
             "returned_count": len(records),
+            "recommendation_counts": rec_counts,
             "top_quintile_threshold_score": round(float(ranked_df.iloc[q_size - 1]["score"]), 4) if N > 0 else 0.0,
             "bottom_quintile_threshold_score": round(float(ranked_df.iloc[N - q_size]["score"]), 4) if N > 0 else 0.0,
             "rankings": records,

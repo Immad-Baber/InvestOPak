@@ -404,28 +404,94 @@ def get_track_record_ticker(ticker: str):
 
 @app.get("/api/system/benchmarks")
 def get_system_benchmarks():
-    """Return latest canonical audited model benchmarks (purged_v3, 508-equity prod, Fundamental v2.1, leakage audit)."""
+    """Return latest canonical audited model benchmarks directly from audited result files (zero static assumptions)."""
     import json
 
-    reports_dir = _REPO_DIR / "docs" / "reports"
-    cand_path = reports_dir / "CANDIDATE_AND_PROD_BENCHMARKS.json"
-    leak_path = reports_dir / "GENUINE_LEAKAGE_AUDIT_RESULTS.json"
+    def _read_json(path: Path) -> Dict[str, Any]:
+        if path.is_file():
+            try:
+                return json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                return {}
+        return {}
 
-    benchmarks: Dict[str, Any] = {}
-    leakage: Dict[str, Any] = {}
-    if cand_path.is_file():
-        try:
-            benchmarks = json.loads(cand_path.read_text(encoding="utf-8"))
-        except Exception:
-            benchmarks = {}
-    if leak_path.is_file():
-        try:
-            leakage = json.loads(leak_path.read_text(encoding="utf-8"))
-        except Exception:
-            leakage = {}
+    reports_dir = _REPO_DIR / "docs" / "reports"
+    results_dir = _REPO_DIR / "results"
+    wf_dir = _REPO_DIR / "docs" / "walkforward"
+
+    benchmarks = _read_json(reports_dir / "CANDIDATE_AND_PROD_BENCHMARKS.json") or _read_json(results_dir / "candidate_and_prod_benchmarks.json")
+    leakage = _read_json(reports_dir / "GENUINE_LEAKAGE_AUDIT_RESULTS.json") or _read_json(results_dir / "genuine_leakage_audit_results.json")
+    wf_stocks = _read_json(wf_dir / "stocks" / "summary.json")
+    wf_kse = _read_json(wf_dir / "market" / "KSE100.json")
+    rec_audit = _read_json(results_dir / "recommendation_backtest_audit.json")
+    nlp_eval = _read_json(results_dir / "nlp_model_evaluation_metrics.json")
+
+    # Compute live HMM + Stacker walk-forward metrics directly from audited walkforward JSONs
+    st_ov = wf_stocks.get("overall") or {}
+    st_acc = st_ov.get("accuracy") or {}
+    st_kap = st_ov.get("kappa") or {}
+    st_cal = (st_ov.get("calibration_comparison") or {}).get("raw_hmm") or {}
+    kse_ov = wf_kse.get("overall") or {}
+    kse_acc = kse_ov.get("accuracy") or {}
+    kse_kap = kse_ov.get("kappa") or {}
+
+    hmm_walkforward = {
+        "model_name": "HMM + Logistic Stacker Regime Detector",
+        "all_stocks": {
+            "accuracy": st_acc.get("hmm"),
+            "accuracy_pct": round(float(st_acc["hmm"]) * 100, 2) if st_acc.get("hmm") is not None else None,
+            "simple_rule_pct": round(float(st_acc["simple_trend_rule"]) * 100, 2) if st_acc.get("simple_trend_rule") is not None else None,
+            "majority_pct": round(float(st_acc["always_most_common_regime"]) * 100, 2) if st_acc.get("always_most_common_regime") is not None else None,
+            "kappa": st_kap.get("hmm"),
+            "stocks_tested": len(wf_stocks.get("tickers") or []),
+            "days_checked": st_ov.get("resolved"),
+            "period": st_ov.get("period"),
+            "brier": st_cal.get("brier"),
+            "ece": st_cal.get("ece"),
+            "auc_roc": st_cal.get("auc"),
+            "log_loss": st_cal.get("log_loss"),
+            "per_regime": st_ov.get("per_regime") or {},
+        },
+        "kse100": {
+            "accuracy": kse_acc.get("hmm"),
+            "accuracy_pct": round(float(kse_acc["hmm"]) * 100, 2) if kse_acc.get("hmm") is not None else None,
+            "simple_rule_pct": round(float(kse_acc["simple_trend_rule"]) * 100, 2) if kse_acc.get("simple_trend_rule") is not None else None,
+            "majority_pct": round(float(kse_acc["always_most_common_regime"]) * 100, 2) if kse_acc.get("always_most_common_regime") is not None else None,
+            "kappa": kse_kap.get("hmm"),
+            "days_checked": kse_ov.get("resolved"),
+            "period": kse_ov.get("period"),
+        },
+    }
+
+    nlp_reports = (nlp_eval.get("development_set") or {}).get("reports") or {}
+    finbert_rep = nlp_reports.get("finbert_raw") or {}
+    lex_rep = nlp_reports.get("lexicon") or {}
+    finbert_nlp = {
+        "model_name": "FinBERT Financial Sentiment (ProsusAI/finbert)",
+        "sample_size": finbert_rep.get("n", 250),
+        "accuracy": finbert_rep.get("accuracy"),
+        "accuracy_pct": round(float(finbert_rep["accuracy"]) * 100, 2) if finbert_rep.get("accuracy") is not None else None,
+        "macro_f1_pct": round(float(finbert_rep["macro_f1"]) * 100, 2) if finbert_rep.get("macro_f1") is not None else None,
+        "lexicon_baseline_pct": round(float(lex_rep["accuracy"]) * 100, 2) if lex_rep.get("accuracy") is not None else None,
+    }
+
+    synth_stats = rec_audit.get("synthesizer_stats") or {}
+    recommendation_backtest = {
+        "buy_win_pct": (synth_stats.get("BUY") or {}).get("win_pct"),
+        "buy_mean_ret_pct": (synth_stats.get("BUY") or {}).get("mean_ret_pct"),
+        "buy_count": (synth_stats.get("BUY") or {}).get("count"),
+        "avoid_win_pct": (synth_stats.get("AVOID") or {}).get("win_pct"),
+        "avoid_mean_ret_pct": (synth_stats.get("AVOID") or {}).get("mean_ret_pct"),
+        "avoid_count": (synth_stats.get("AVOID") or {}).get("count"),
+        "wait_count": (synth_stats.get("WAIT") or {}).get("count"),
+        "spread_buy_minus_avoid_pct": synth_stats.get("spread_buy_minus_avoid_pct"),
+    }
 
     return {
         "status": "ok",
+        "hmm_walkforward": hmm_walkforward,
+        "finbert_nlp": finbert_nlp,
+        "recommendation_backtest": recommendation_backtest,
         "frozen_technical_only": {
             "5d": {
                 "model_id": "V3_H5_PURGED_T",

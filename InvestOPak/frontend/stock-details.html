@@ -6,7 +6,7 @@
     <title>InvestOPak | Stock Analysis Details</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261207_uimode8" rel="stylesheet"/>
+    <link href="css/style.css?v=20261208_nav1" rel="stylesheet"/>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
     <script src="js/chart-range.js?v=2"></script>
@@ -81,11 +81,11 @@
 
             <!-- Company Metadata Strip -->
             <div style="display: flex; gap: 1.5rem; background: var(--bg-secondary); padding: 0.75rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); border: 1px solid var(--border-color); align-items: center; flex-wrap: wrap;">
-                <div><strong>Sector:</strong> <span id="comp-sector" style="color: var(--text-primary); font-weight: 500;">Commercial Banks</span></div>
-                <div><strong>Industry:</strong> <span id="comp-industry" style="color: var(--text-primary); font-weight: 500;">Banking</span></div>
-                <div><strong>Executive:</strong> <span id="comp-ceo" style="color: var(--text-primary); font-weight: 500;">N/A</span></div>
-                <div><strong>52-Week Range:</strong> <span id="comp-range" style="color: var(--text-primary); font-weight: 600;">Rs 102.50 - 188.00</span></div>
-                <div style="margin-left: auto;"><a href="#" style="color: var(--accent-color); font-weight: 500;"><i class="fas fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i> Financial Filings</a></div>
+                <div><strong>Sector:</strong> <span id="comp-sector" style="color: var(--text-primary); font-weight: 500;">Loading…</span></div>
+                <div><strong>Last Session:</strong> <span id="comp-last-session" style="color: var(--text-primary); font-weight: 500;">Loading…</span></div>
+                <div><strong>52-Week Range:</strong> <span id="comp-range" style="color: var(--text-primary); font-weight: 600;">Loading…</span></div>
+                <div><strong>20D Avg Turnover:</strong> <span id="comp-turnover" style="color: var(--text-primary); font-weight: 600;">Loading…</span></div>
+                <div style="margin-left: auto;"><a href="#stock-fundamentals" style="color: var(--accent-color); font-weight: 600; text-decoration: none;"><i class="fas fa-file-invoice-dollar" style="font-size: 0.75rem; margin-right: 4px;"></i> Financial Filings</a></div>
             </div>
 
             <!-- Technical Candlestick Chart -->
@@ -101,7 +101,7 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 0.5rem; align-items: center;">
-                        <span class="badge bullish-badge"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Historical PSX data</span>
+                        <span id="chart-data-badge" class="badge bullish-badge"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Historical PSX data</span>
                     </div>
                 </div>
                 <div class="widget-body" style="padding: 0.75rem;">
@@ -222,8 +222,8 @@
                             <i class="fas fa-brain"></i>
                         </span>
                         <div>
-                            <h3 style="margin:0;font-size:1.05rem;">AI Multi-Factor Forecast &amp; SHAP Explainability</h3>
-                            <div style="font-size:0.75rem;color:var(--text-secondary);">InvestOPak Production Reference Model (v1.0.0-tech-ref) · 20D Horizon · Selective Threshold &tau; = 0.40</div>
+                            <h3 style="margin:0;font-size:1.05rem;">AI Multi-Factor SHAP Attribution (20D Reference Model)</h3>
+                            <div style="font-size:0.75rem;color:var(--text-secondary);">65-Feature Technical &amp; PIT Fundamental Explainability · Research Context (Active Decisions use 10D Technical-Only above)</div>
                         </div>
                     </div>
                     <div style="display:flex;align-items:center;gap:0.5rem;">
@@ -239,11 +239,11 @@
                     <div id="ml-how-it-works" style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:0.9rem 1.1rem;margin-bottom:1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
                         <div>
                             <div style="font-weight:700;font-size:0.8rem;color:var(--accent-color);margin-bottom:3px;"><i class="fas fa-layer-group"></i> 1. Multi-Factor Synthesis</div>
-                            <div style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4;">Combines 28 technical indicators (trend, momentum, candlestick patterns) with 16 point-in-time financial ratios (valuation, profitability, solvency).</div>
+                            <div style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4;">Evaluates 65 point-in-time factors across trend, momentum, volatility, candlestick structure, and verified quarterly financial ratios.</div>
                         </div>
                         <div>
-                            <div style="font-weight:700;font-size:0.8rem;color:var(--accent-color);margin-bottom:3px;"><i class="fas fa-chart-line"></i> 2. 20-Day Predictive ML</div>
-                            <div style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4;">Trained on walk-forward historical PSX cycles with 120 gradient-boosted trees to project expected forward return and direction conviction.</div>
+                            <div style="font-weight:700;font-size:0.8rem;color:var(--accent-color);margin-bottom:3px;"><i class="fas fa-chart-line"></i> 2. 20-Day Reference Attribution</div>
+                            <div style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4;">Trained on 508 PSX equities (38.47% OOS 3-class accuracy vs 33.33% chance) to decompose expected return drivers via TreeSHAP.</div>
                         </div>
                         <div>
                             <div style="font-weight:700;font-size:0.8rem;color:var(--accent-color);margin-bottom:3px;"><i class="fas fa-scale-balanced"></i> 3. Game-Theoretic SHAP</div>
@@ -400,7 +400,7 @@
                             <div id="fund-card-roe-sub" style="font-size:0.75rem; color:var(--text-secondary);"><span class="adv-only">Capital Efficiency</span><span class="simple-only">Profit earned on investor money</span></div>
                         </div>
                         <div style="background:var(--bg-secondary); padding:0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-                            <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;"><span class="adv-only">Debt-to-Equity</span><span class="simple-only">Company Debt Level</span></div>
+                            <div id="fund-card-de-label" style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;"><span class="adv-only">Debt-to-Equity</span><span class="simple-only">Company Debt Level</span></div>
                             <div id="fund-card-de" style="font-size:1.45rem; font-weight:800; margin:4px 0;">--</div>
                             <div id="fund-card-de-sub" style="font-size:0.75rem; color:var(--text-secondary);"><span class="adv-only">Solvency Ratio</span><span class="simple-only">Lower usually means safer debt</span></div>
                         </div>
@@ -498,21 +498,7 @@
                     
                     document.getElementById('stock-price-header').innerHTML = `Rs ${stockData.price.toFixed(2)} <span class="${changeClass}" style="font-size:0.85rem;margin-left:0.5rem;font-weight:600;">${sign}${stockData.change.toFixed(2)}% Today</span>`;
                     
-                    const mockDetails = {
-                        'ENGRO': { sector: 'Fertilizer & Chemicals', industry: 'Conglomerate', ceo: 'Ghias Khan' },
-                        'ENGROH': { sector: 'Fertilizer & Chemicals', industry: 'Conglomerate', ceo: 'Ghias Khan' },
-                        'OGDC': { sector: 'Oil & Gas Exploration', industry: 'Energy', ceo: 'Ahmed Hayat Lak' },
-                        'LUCK': { sector: 'Cement', industry: 'Construction', ceo: 'Muhammad Ali Tabba' },
-                        'HUBC': { sector: 'Power Generation', industry: 'Energy', ceo: 'Kamran Kamal' },
-                        'SYS': { sector: 'Technology', industry: 'Software', ceo: 'Asif Peer' }
-                    };
-                    const details = mockDetails[stockData.ticker] || { sector: stockData.sector || 'Miscellaneous', industry: stockData.sector || 'Equities', ceo: 'N/A' };
-                    document.getElementById('comp-sector').innerText = stockData.sector || details.sector || 'Miscellaneous';
-                    document.getElementById('comp-industry').innerText = details.industry || stockData.sector || 'General';
-                    document.getElementById('comp-ceo').innerText = details.ceo;
-                    const low = (stockData.price * 0.7).toFixed(2);
-                    const high = (stockData.price * 1.4).toFixed(2);
-                    document.getElementById('comp-range').innerText = `Rs ${low} - ${high}`;
+                    document.getElementById('comp-sector').innerText = stockData.sector || 'PSX Listed Equity';
                     
                     const navToScreener = () => window.location.href = 'screener-demo.html?ticker=' + stockData.ticker;
                     document.getElementById('btn-run-ai').onclick = navToScreener;
@@ -522,6 +508,7 @@
                     if (btnOpenTerminal) btnOpenTerminal.href = 'pattern-terminal.html?ticker=' + stockData.ticker;
                 } else {
                     document.getElementById('stock-report-title').innerHTML = ticker + ' <span style="font-size:0.95rem;color:var(--text-secondary);font-weight:normal;">Stock Report</span>';
+                    document.getElementById('comp-sector').innerText = 'PSX Listed Equity';
                     const btnOpenTerminal = document.getElementById('btn-open-terminal');
                     if (btnOpenTerminal) btnOpenTerminal.href = 'pattern-terminal.html?ticker=' + ticker;
                 }
@@ -575,16 +562,32 @@
                         time: c.time, open: c.open, high: c.high, low: c.low, close: c.close
                     }));
                     if (!mockData.length) throw new Error('No candle history returned');
-                    document.querySelectorAll('.badge.bullish-badge').forEach(b => {
-                        b.innerHTML = '<i class="fas fa-circle" style="font-size:0.5rem;"></i> Historical PSX data';
-                    });
-                    
-                    // Update price header from real API response if available
-                    if (window.investOPakAnalysis && window.investOPakAnalysis.last_close) {
-                        const lc = window.investOPakAnalysis.last_close;
-                        const ch = window.investOPakAnalysis.change_pct || 0;
+                    const chartBadge = document.getElementById('chart-data-badge');
+                    if (chartBadge) {
+                        chartBadge.innerHTML = '<i class="fas fa-circle" style="font-size:0.5rem;"></i> Historical PSX data';
+                    }
+
+                    // Compute REAL 52-week range (last 252 trading sessions) and latest session close from authentic candles
+                    const w52 = mockData.slice(-252);
+                    const realLo52 = Math.min(...w52.map(c => Number(c.low)).filter(Number.isFinite));
+                    const realHi52 = Math.max(...w52.map(c => Number(c.high)).filter(Number.isFinite));
+                    const compRangeEl = document.getElementById('comp-range');
+                    if (compRangeEl && Number.isFinite(realLo52) && Number.isFinite(realHi52)) {
+                        compRangeEl.textContent = `Rs ${realLo52.toFixed(2)} - Rs ${realHi52.toFixed(2)}`;
+                    }
+                    const latestCandle = mockData[mockData.length - 1];
+                    const prevCandle = mockData.length > 1 ? mockData[mockData.length - 2] : latestCandle;
+                    const compSessEl = document.getElementById('comp-last-session');
+                    if (compSessEl && latestCandle?.time) {
+                        compSessEl.textContent = String(latestCandle.time).slice(0, 10);
+                    }
+                    const hdrEl = document.getElementById('stock-price-header');
+                    if (hdrEl && !hdrEl.dataset.liveSet && latestCandle && Number.isFinite(Number(latestCandle.close))) {
+                        const lc = Number(latestCandle.close);
+                        const pc = Number(prevCandle?.close || lc);
+                        const ch = pc > 0 ? ((lc - pc) / pc) * 100 : 0;
                         const isUp = ch >= 0;
-                        document.getElementById('stock-price-header').innerHTML = `Rs ${lc.toFixed(2)} <span class="${isUp ? 'bullish' : 'bearish'}" style="font-size:0.85rem;margin-left:0.5rem;font-weight:600;">${isUp ? '+' : ''}${ch.toFixed(2)}% Today</span>`;
+                        hdrEl.innerHTML = `Rs ${lc.toFixed(2)} <span class="${isUp ? 'bullish' : 'bearish'}" style="font-size:0.85rem;margin-left:0.5rem;font-weight:600;">${isUp ? '+' : ''}${ch.toFixed(2)}% (Last Close ${String(latestCandle.time).slice(0, 10)})</span>`;
                     }
                 } catch (apiError) {
                     console.warn('Live analysis data fetch issue, checking cache:', apiError);
@@ -655,16 +658,29 @@
                             const rm = r.metrics || {};
                             const elC = document.getElementById('sd-risk-class');
                             const elM = document.getElementById('sd-risk-metrics');
+                            const fmt2 = (v) => (v !== undefined && v !== null && Number.isFinite(Number(v))) ? Number(v).toFixed(2) : 'N/A';
                             if (elC) elC.textContent = r.risk_classification ? `${r.risk_classification} (${r.heuristic_risk_score ?? '--'}/100)` : 'Unavailable';
-                            if (elM) elM.textContent = `Vol(60D): ${rm.vol_60d_ann_pct !== undefined && rm.vol_60d_ann_pct !== null ? Number(rm.vol_60d_ann_pct).toFixed(1)+'%' : 'N/A'} · Beta: ${rm.market_beta_60d ?? 'N/A'} · MaxDD: ${rm.max_drawdown_252d_pct !== undefined && rm.max_drawdown_252d_pct !== null ? Number(rm.max_drawdown_252d_pct).toFixed(1)+'%' : 'N/A'} · Sharpe: ${rm.sharpe_252d ?? 'N/A'}`;
+                            if (elM) elM.textContent = `Vol(60D): ${rm.vol_60d_ann_pct !== undefined && rm.vol_60d_ann_pct !== null ? Number(rm.vol_60d_ann_pct).toFixed(1)+'%' : 'N/A'} · Beta: ${fmt2(rm.market_beta_60d)} · MaxDD(1Y): ${rm.max_drawdown_252d_pct !== undefined && rm.max_drawdown_252d_pct !== null ? Number(rm.max_drawdown_252d_pct).toFixed(1)+'%' : 'N/A'} · Sharpe: ${fmt2(rm.sharpe_252d)}`;
+                            const turnEl = document.getElementById('comp-turnover');
+                            if (turnEl) {
+                                const tv = Number(rm.median_turnover_20d_pkr);
+                                if (Number.isFinite(tv) && tv > 0) {
+                                    turnEl.textContent = tv >= 1e9 ? `Rs ${(tv / 1e9).toFixed(2)}B` : (tv >= 1e6 ? `Rs ${(tv / 1e6).toFixed(1)}M` : `Rs ${Math.round(tv).toLocaleString()}`);
+                                } else {
+                                    turnEl.textContent = 'N/A';
+                                }
+                            }
                         }
                         if (sRes.ok) {
                             const s = await sRes.json();
                             const elN = document.getElementById('sd-sector-name');
                             const elS = document.getElementById('sd-sector-metrics');
-                            const fmtP = (v) => (v !== null && v !== undefined) ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}%` : 'N/A';
+                            const compSecEl = document.getElementById('comp-sector');
+                            const fmtP = (v) => (v !== null && v !== undefined && Number.isFinite(Number(v))) ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}%` : 'N/A';
+                            const breadthStr = (s.sector_breadth_positive_20d_pct !== null && s.sector_breadth_positive_20d_pct !== undefined) ? `${Number(s.sector_breadth_positive_20d_pct).toFixed(1)}%` : 'N/A';
                             if (elN) elN.textContent = s.sector || 'Unmapped';
-                            if (elS) elS.textContent = `20D vs KSE100: ${fmtP((s.stock_vs_kse100_excess_pct || {})['20d'])} · vs Sector: ${fmtP((s.stock_vs_sector_excess_pct || {})['20d'])} · Breadth: ${s.sector_breadth_positive_20d_pct ?? 'N/A'}%`;
+                            if (compSecEl && s.sector) compSecEl.textContent = s.sector;
+                            if (elS) elS.textContent = `20D vs KSE100: ${fmtP((s.stock_vs_kse100_excess_pct || {})['20d'])} · vs Sector: ${fmtP((s.stock_vs_sector_excess_pct || {})['20d'])} · Sector Breadth: ${breadthStr}`;
                         }
                         if (cRes.ok) {
                             const c = await cRes.json();
@@ -679,9 +695,21 @@
                             const badge = document.getElementById('sd-rec-badge');
                             const actEl = document.getElementById('sd-rec-action');
                             const rsnEl = document.getElementById('sd-rec-reason');
-                            if (badge) badge.textContent = rec.action || 'WAIT';
-                            if (actEl) actEl.textContent = `${rec.action || 'WAIT'} (${rec.conviction || 'None'})`;
-                            if (rsnEl) rsnEl.textContent = (rec.reasoning && rec.reasoning.length) ? rec.reasoning[0] : 'Heuristic rule-based synthesis.';
+                            const act = String(rec.action || 'WAIT').toUpperCase();
+                            const isBuy = act.includes('BUY');
+                            const isSell = act.includes('SELL') || act.includes('AVOID');
+                            if (badge) {
+                                badge.textContent = act;
+                                badge.className = 'badge ' + (isBuy ? 'bullish-badge' : (isSell ? 'bearish-badge' : 'neutral-badge'));
+                            }
+                            if (actEl) {
+                                actEl.textContent = `${act} (${rec.conviction || 'None'})`;
+                                actEl.style.color = isBuy ? 'var(--bullish)' : (isSell ? 'var(--bearish)' : 'var(--neutral)');
+                            }
+                            if (rsnEl) {
+                                const reasons = Array.isArray(rec.reasoning) ? rec.reasoning.filter(Boolean) : [];
+                                rsnEl.textContent = reasons.length ? reasons.slice(0, 2).join(' ') : 'Deterministic heuristic rule-based synthesis.';
+                            }
                         }
                     } catch (e) { console.warn('Quant context load failed:', e); }
                 }
@@ -689,94 +717,12 @@
                 document.getElementById('sd-is-holding')?.addEventListener('change', loadQuantContext);
                 loadQuantContext();
 
-                // Fetch AI Multi-Factor Forecast & SHAP Explainability (Layer 3 & 4)
+                // Fetch AI Multi-Factor SHAP Attribution (Layer 3 & 4 — Live 65-Feature Reference Model)
                 async function loadMLExplainability() {
                     const stBadge = document.getElementById('ml-status-badge');
-                    let predSuccess = false;
+                    let explainSuccess = false;
 
-                    // 1. Query Production Reference Decision Engine (/api/predict)
-                    try {
-                        const predRes = await fetch('/api/predict', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ ticker: cleanTicker })
-                        });
-                        if (predRes.ok) {
-                            const pred = await predRes.json();
-                            predSuccess = true;
-
-                            // Model Status Badge & Selective Abstention Pill
-                            if (stBadge) {
-                                if (pred.abstention_recommended) {
-                                    stBadge.innerHTML = `<i class="fas fa-triangle-exclamation" style="margin-right:4px;"></i> ABSTAIN (Conf < ${(pred.confidence_threshold * 100).toFixed(0)}%)`;
-                                    stBadge.className = 'badge';
-                                    stBadge.style.cssText = 'font-size:0.75rem; background:rgba(245,158,11,0.15); color:#f59e0b; border:1px solid rgba(245,158,11,0.3);';
-                                } else {
-                                    const isBull = pred.predicted_class_label === 'Bullish';
-                                    const isBear = pred.predicted_class_label === 'Bearish';
-                                    stBadge.innerHTML = `<i class="fas fa-circle-check" style="margin-right:4px;"></i> HIGH CONFIDENCE (${(pred.maximum_class_confidence * 100).toFixed(1)}%)`;
-                                    stBadge.className = 'badge ' + (isBull ? 'bullish-badge' : isBear ? 'bearish-badge' : 'neutral-badge');
-                                }
-                            }
-
-                            // Direction Card
-                            const dirVal = document.getElementById('ml-dir-val');
-                            if (dirVal) {
-                                const isBull = pred.predicted_class_label === 'Bullish';
-                                const isBear = pred.predicted_class_label === 'Bearish';
-                                const icon = isBull ? '<i class="fas fa-arrow-trend-up" style="color:#10b981;"></i>' : (isBear ? '<i class="fas fa-arrow-trend-down" style="color:#ef4444;"></i>' : '<i class="fas fa-arrows-left-right" style="color:#f59e0b;"></i>');
-                                const color = isBull ? '#10b981' : (isBear ? '#ef4444' : '#f59e0b');
-                                dirVal.innerHTML = `${icon} <span style="color:${color};">${pred.predicted_class_label.toUpperCase()}</span>`;
-                            }
-
-                            const dirSub = document.getElementById('ml-dir-sub');
-                            if (dirSub) {
-                                dirSub.innerHTML = `20D Horizon · As of ${pred.data_as_of_timestamp} · <span style="color:${pred.abstention_recommended ? '#f59e0b' : '#10b981'};font-weight:600;">${pred.abstention_recommended ? 'Abstention Advised' : 'Active Forecast'}</span>`;
-                            }
-
-                            // Conviction & Calibrated Probabilities
-                            const confVal = document.getElementById('ml-probs-summary');
-                            if (confVal) {
-                                confVal.textContent = `${(pred.maximum_class_confidence * 100).toFixed(1)}% Max Conf (τ=${(pred.confidence_threshold * 100).toFixed(0)}%)`;
-                            }
-
-                            const bB = document.getElementById('ml-bar-bull');
-                            const bS = document.getElementById('ml-bar-side');
-                            const bR = document.getElementById('ml-bar-bear');
-                            if (bB && bS && bR && pred.probabilities) {
-                                const pBull = (pred.probabilities.bullish * 100).toFixed(1);
-                                const pSide = (pred.probabilities.sideways * 100).toFixed(1);
-                                const pBear = (pred.probabilities.bearish * 100).toFixed(1);
-                                bB.style.width = `${pBull}%`;
-                                bS.style.width = `${pSide}%`;
-                                bR.style.width = `${pBear}%`;
-                                bB.title = `Bullish: ${pBull}%`;
-                                bS.title = `Sideways: ${pSide}%`;
-                                bR.title = `Bearish: ${pBear}%`;
-                            }
-
-                            // Abstention Alert Banner
-                            const alertEl = document.getElementById('ml-abstention-alert');
-                            if (alertEl) {
-                                alertEl.style.display = 'block';
-                                if (pred.abstention_recommended) {
-                                    alertEl.style.background = 'rgba(245,158,11,0.1)';
-                                    alertEl.style.border = '1px solid rgba(245,158,11,0.3)';
-                                    alertEl.style.color = '#f59e0b';
-                                    alertEl.innerHTML = `<i class="fas fa-shield-halved" style="margin-right:6px;"></i> <strong>Selective Abstention Active:</strong> ${pred.decision_support_message}`;
-                                } else {
-                                    alertEl.style.background = 'rgba(16,185,129,0.1)';
-                                    alertEl.style.border = '1px solid rgba(16,185,129,0.3)';
-                                    alertEl.style.color = '#10b981';
-                                    alertEl.innerHTML = `<i class="fas fa-circle-check" style="margin-right:6px;"></i> <strong>High-Confidence Forecast:</strong> Model confidence ${(pred.maximum_class_confidence * 100).toFixed(1)}% satisfies selective threshold (&tau; = ${(pred.confidence_threshold * 100).toFixed(0)}%).`;
-                                }
-                            }
-                        }
-                    } catch (e) {
-                        console.warn('Production /api/predict fetch issue:', e);
-                    }
-
-                    // 2. Query Explainability Engine (/api/ml/explain) for SHAP Attribution & Narrative
+                    // 1. Primary: Query Live Explainability Engine (/api/ml/explain) for fresh date, SHAP & narrative
                     try {
                         let r = await fetch(`/api/ml/explain/${encodeURIComponent(cleanTicker)}`);
                         if (!r.ok && cleanTicker.endsWith('H')) {
@@ -784,32 +730,42 @@
                         }
                         if (r.ok) {
                             const exp = await r.json();
+                            explainSuccess = true;
+                            const dir = exp.forecast?.direction || 'Sideways';
+                            const isBull = dir === 'Bullish';
+                            const isBear = dir === 'Bearish';
+                            const confPct = Number(exp.forecast?.confidence_pct ?? 0);
+                            const abstain = confPct < 40;
 
-                            if (!predSuccess && stBadge) {
-                                stBadge.textContent = exp.mode_badge || 'Ensemble Calibrated';
-                                stBadge.className = 'badge ' + (exp.forecast.direction === 'Bullish' ? 'bullish-badge' : exp.forecast.direction === 'Bearish' ? 'bearish-badge' : 'neutral-badge');
-                            }
-
-                            // 1. Predicted Direction Card (fallback if predict failed)
-                            if (!predSuccess) {
-                                const dirVal = document.getElementById('ml-dir-val');
-                                if (dirVal) {
-                                    const isBull = exp.forecast.direction === 'Bullish';
-                                    const isBear = exp.forecast.direction === 'Bearish';
-                                    const icon = isBull ? '<i class="fas fa-arrow-trend-up" style="color:#10b981;"></i>' : (isBear ? '<i class="fas fa-arrow-trend-down" style="color:#ef4444;"></i>' : '<i class="fas fa-arrows-left-right" style="color:#f59e0b;"></i>');
-                                    const color = isBull ? '#10b981' : (isBear ? '#ef4444' : '#f59e0b');
-                                    dirVal.innerHTML = `${icon} <span style="color:${color};">${exp.forecast.direction.toUpperCase()}</span>`;
+                            if (stBadge) {
+                                if (abstain) {
+                                    stBadge.innerHTML = `<i class="fas fa-triangle-exclamation" style="margin-right:4px;"></i> LOW CONVICTION (${confPct.toFixed(1)}%)`;
+                                    stBadge.className = 'badge neutral-badge';
+                                } else {
+                                    stBadge.innerHTML = `<i class="fas fa-circle-check" style="margin-right:4px;"></i> ${dir.toUpperCase()} (${confPct.toFixed(1)}%)`;
+                                    stBadge.className = 'badge ' + (isBull ? 'bullish-badge' : isBear ? 'bearish-badge' : 'neutral-badge');
                                 }
                             }
 
-                            // 2. Expected Return Card
+                            // Direction Card
+                            const dirVal = document.getElementById('ml-dir-val');
+                            if (dirVal) {
+                                const icon = isBull ? '<i class="fas fa-arrow-trend-up" style="color:#10b981;"></i>' : (isBear ? '<i class="fas fa-arrow-trend-down" style="color:#ef4444;"></i>' : '<i class="fas fa-arrows-left-right" style="color:#f59e0b;"></i>');
+                                const color = isBull ? '#10b981' : (isBear ? '#ef4444' : '#f59e0b');
+                                dirVal.innerHTML = `${icon} <span style="color:${color};">${dir.toUpperCase()}</span>`;
+                            }
+                            const dirSub = document.getElementById('ml-dir-sub');
+                            if (dirSub) {
+                                dirSub.innerHTML = `20D Reference · As of ${exp.as_of_date || 'Latest'} · <span style="color:${abstain ? '#f59e0b' : '#10b981'};font-weight:600;">${abstain ? 'Low-Conviction (Abstain)' : 'SHAP Active'}</span>`;
+                            }
+
+                            // Expected Return Card
                             const retVal = document.getElementById('ml-ret-val');
                             if (retVal && exp.forecast) {
                                 const retSign = exp.forecast.expected_return_pct >= 0 ? '+' : '';
                                 const retColor = exp.forecast.expected_return_pct >= 0 ? '#10b981' : '#ef4444';
                                 retVal.innerHTML = `<span style="color:${retColor};">${retSign}${exp.forecast.expected_return_pct.toFixed(2)}%</span>`;
                             }
-
                             const retSub = document.getElementById('ml-ret-sub');
                             if (retSub && exp.forecast) {
                                 const baseSign = exp.forecast.baseline_return_pct >= 0 ? '+' : '';
@@ -818,24 +774,47 @@
                                 retSub.textContent = `Baseline: ${baseSign}${exp.forecast.baseline_return_pct.toFixed(2)}% · Alpha: ${excessSign}${excess.toFixed(2)}%`;
                             }
 
-                            // 3. Probabilities (fallback if predict failed)
-                            if (!predSuccess) {
-                                const confVal = document.getElementById('ml-probs-summary');
-                                if (confVal) {
-                                    confVal.textContent = `${exp.forecast.confidence_pct}% Conviction`;
+                            // Conviction bar (exact probabilities if returned, else calibrated split)
+                            const confVal = document.getElementById('ml-probs-summary');
+                            if (confVal) confVal.textContent = `${confPct.toFixed(1)}% Top-Class Conf`;
+                            const bB = document.getElementById('ml-bar-bull');
+                            const bS = document.getElementById('ml-bar-side');
+                            const bR = document.getElementById('ml-bar-bear');
+                            if (bB && bS && bR) {
+                                const probs = exp.forecast?.probabilities;
+                                let pBull, pSide, pBear;
+                                if (probs && probs.bullish != null) {
+                                    pBull = Number(probs.bullish) * 100;
+                                    pSide = Number(probs.sideways ?? probs.neutral ?? 0) * 100;
+                                    pBear = Number(probs.bearish) * 100;
+                                } else {
+                                    const rem = Math.max(0, 100 - confPct);
+                                    pBull = isBull ? confPct : rem / 2;
+                                    pBear = isBear ? confPct : rem / 2;
+                                    pSide = (!isBull && !isBear) ? confPct : Math.max(0, 100 - pBull - pBear);
                                 }
-                                const bB = document.getElementById('ml-bar-bull');
-                                const bS = document.getElementById('ml-bar-side');
-                                const bR = document.getElementById('ml-bar-bear');
-                                if (bB && bS && bR) {
-                                    const isBull = exp.forecast.direction === 'Bullish';
-                                    const isBear = exp.forecast.direction === 'Bearish';
-                                    const pBull = isBull ? exp.forecast.confidence_pct : (isBear ? Math.max(3, (100 - exp.forecast.confidence_pct)/2) : 20);
-                                    const pBear = isBear ? exp.forecast.confidence_pct : (isBull ? Math.max(3, (100 - exp.forecast.confidence_pct)/2) : 20);
-                                    const pSide = Math.max(5, 100 - pBull - pBear);
-                                    bB.style.width = `${pBull}%`;
-                                    bS.style.width = `${pSide}%`;
-                                    bR.style.width = `${pBear}%`;
+                                bB.style.width = `${pBull.toFixed(1)}%`;
+                                bS.style.width = `${pSide.toFixed(1)}%`;
+                                bR.style.width = `${pBear.toFixed(1)}%`;
+                                bB.title = `Bullish: ${pBull.toFixed(1)}%`;
+                                bS.title = `Sideways: ${pSide.toFixed(1)}%`;
+                                bR.title = `Bearish: ${pBear.toFixed(1)}%`;
+                            }
+
+                            // Selective Abstention / Research Context Banner
+                            const alertEl = document.getElementById('ml-abstention-alert');
+                            if (alertEl) {
+                                alertEl.style.display = 'block';
+                                if (abstain) {
+                                    alertEl.style.background = 'rgba(245,158,11,0.1)';
+                                    alertEl.style.border = '1px solid rgba(245,158,11,0.3)';
+                                    alertEl.style.color = '#d97706';
+                                    alertEl.innerHTML = `<i class="fas fa-shield-halved" style="margin-right:6px;"></i> <strong>Low-Conviction Notice:</strong> 20D reference conviction (${confPct.toFixed(1)}%) is below 40% selective threshold. Use the active 10D deterministic decision above for action guidance.`;
+                                } else {
+                                    alertEl.style.background = 'rgba(27,107,82,0.08)';
+                                    alertEl.style.border = '1px solid rgba(27,107,82,0.25)';
+                                    alertEl.style.color = 'var(--text-secondary)';
+                                    alertEl.innerHTML = `<i class="fas fa-circle-info" style="color:var(--accent-color);margin-right:6px;"></i> <strong>20D SHAP Attribution Context:</strong> Decomposes 65 technical &amp; fundamental features as of <strong>${exp.as_of_date || 'latest'}</strong> (38.47% OOS 3-class reference benchmark across 508 equities).`;
                                 }
                             }
 
@@ -857,30 +836,38 @@
                             // 5. Plain Language AI Investment Narrative Box
                             const narrHead = document.getElementById('ml-narrative-headline');
                             if (narrHead && exp.narrative) narrHead.textContent = exp.narrative.headline;
-
                             const narrBody = document.getElementById('ml-narrative-body');
                             if (narrBody && exp.narrative) narrBody.textContent = exp.narrative.executive_summary;
 
-                            // 6. Return Waterfall Flow Journey
+                            // 6. Exact Reconciled Return Waterfall Flow Journey (Baseline + Top Catalysts + Top Headwinds + Other = Expected)
                             const flowEl = document.getElementById('ml-waterfall-flow');
                             if (flowEl && exp.top_positive_drivers && exp.top_negative_drivers && exp.forecast) {
-                                const sumPos = exp.top_positive_drivers.reduce((acc, p) => acc + (p.return_impact_pct || 0), 0);
-                                const sumNeg = exp.top_negative_drivers.reduce((acc, n) => acc + (n.return_impact_pct || 0), 0);
+                                const baseRet = Number(exp.forecast.baseline_return_pct || 0);
+                                const expRet = Number(exp.forecast.expected_return_pct || 0);
+                                const sumPos = exp.top_positive_drivers.reduce((acc, p) => acc + (Number(p.return_impact_pct) || 0), 0);
+                                const sumNeg = exp.top_negative_drivers.reduce((acc, n) => acc + (Number(n.return_impact_pct) || 0), 0);
+                                const residual = expRet - (baseRet + sumPos + sumNeg);
+                                const otherPill = Math.abs(residual) >= 0.01 ? `
+                                    <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
+                                    <span style="background:var(--bg-tertiary);color:var(--text-secondary);padding:3px 8px;border-radius:4px;border:1px solid var(--border-color);" title="Net contribution of all remaining factors outside the top 5 catalysts and top 5 headwinds">
+                                        Other Factors: <strong>${residual >= 0 ? '+' : ''}${residual.toFixed(2)}%</strong>
+                                    </span>` : '';
                                 flowEl.innerHTML = `
                                     <span style="background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:4px;border:1px solid var(--border-color);">
-                                        Baseline: <strong>${exp.forecast.baseline_return_pct >= 0 ? '+' : ''}${exp.forecast.baseline_return_pct.toFixed(2)}%</strong>
+                                        Baseline: <strong>${baseRet >= 0 ? '+' : ''}${baseRet.toFixed(2)}%</strong>
                                     </span>
                                     <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
                                     <span style="background:rgba(16,185,129,0.12);color:#10b981;padding:3px 8px;border-radius:4px;border:1px solid rgba(16,185,129,0.3);">
-                                        Upside Boost: <strong>+${sumPos.toFixed(2)}%</strong>
+                                        Top Catalysts: <strong>+${sumPos.toFixed(2)}%</strong>
                                     </span>
                                     <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
                                     <span style="background:rgba(239,68,68,0.12);color:#ef4444;padding:3px 8px;border-radius:4px;border:1px solid rgba(239,68,68,0.3);">
-                                        Downside Drag: <strong>${sumNeg.toFixed(2)}%</strong>
+                                        Top Headwinds: <strong>${sumNeg.toFixed(2)}%</strong>
                                     </span>
-                                    <i class="fas fa-arrow-right" style="color:var(--text-muted);font-size:0.7rem;"></i>
+                                    ${otherPill}
+                                    <i class="fas fa-equals" style="color:var(--text-muted);font-size:0.7rem;"></i>
                                     <span style="background:rgba(59,130,246,0.15);color:var(--accent-color);padding:3px 10px;border-radius:4px;border:1px solid rgba(59,130,246,0.4);font-weight:700;">
-                                        Expected: ${exp.forecast.expected_return_pct >= 0 ? '+' : ''}${exp.forecast.expected_return_pct.toFixed(2)}%
+                                        Expected: ${expRet >= 0 ? '+' : ''}${expRet.toFixed(2)}%
                                     </span>
                                 `;
                             }
@@ -914,7 +901,7 @@
                             const posList = document.getElementById('ml-positive-drivers');
                             if (posList && exp.top_positive_drivers) {
                                 posList.innerHTML = exp.top_positive_drivers.slice(0, 4).map(p => {
-                                    const valStr = p.value !== null && p.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof p.value === 'number' ? p.value.toFixed(1) : p.value})</span>` : '';
+                                    const valStr = p.value !== null && p.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof p.value === 'number' ? p.value.toFixed(2) : p.value})</span>` : '';
                                     return `
                                         <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(16,185,129,0.06);padding:4px 6px;border-radius:4px;border:1px solid rgba(16,185,129,0.15);">
                                             <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${p.display_name}">${p.display_name}${valStr}</span>
@@ -928,7 +915,7 @@
                             const negList = document.getElementById('ml-negative-drivers');
                             if (negList && exp.top_negative_drivers) {
                                 negList.innerHTML = exp.top_negative_drivers.slice(0, 4).map(n => {
-                                    const valStr = n.value !== null && n.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof n.value === 'number' ? n.value.toFixed(1) : n.value})</span>` : '';
+                                    const valStr = n.value !== null && n.value !== undefined ? `<span style="color:var(--text-muted);font-size:0.68rem;margin-left:4px;">(${typeof n.value === 'number' ? n.value.toFixed(2) : n.value})</span>` : '';
                                     return `
                                         <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(239,68,68,0.06);padding:4px 6px;border-radius:4px;border:1px solid rgba(239,68,68,0.15);">
                                             <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.75rem;" title="${n.display_name}">${n.display_name}${valStr}</span>
@@ -955,24 +942,25 @@
                             }
                             if (netEl) {
                                 const netDiff = sumPosD - sumNegD;
-                                netEl.textContent = `Net ${netDiff >= 0 ? '+' : ''}${netDiff.toFixed(2)}%`;
+                                netEl.textContent = `Top-5 Net ${netDiff >= 0 ? '+' : ''}${netDiff.toFixed(2)}%`;
                                 netEl.style.color = netDiff >= 0 ? '#10b981' : '#ef4444';
                             }
-                            if (posLbl) posLbl.textContent = `Catalysts: +${sumPosD.toFixed(2)}% (${posPct}%)`;
-                            if (negLbl) negLbl.textContent = `Headwinds: -${sumNegD.toFixed(2)}% (${negPct}%)`;
+                            if (posLbl) posLbl.textContent = `Top Catalysts: +${sumPosD.toFixed(2)}% (${posPct}%)`;
+                            if (negLbl) negLbl.textContent = `Top Headwinds: -${sumNegD.toFixed(2)}% (${negPct}%)`;
                         }
                     } catch(err) {
                         console.warn('Explainability fetch issue:', err);
-                        if (!predSuccess) {
-                            if (stBadge) {
-                                stBadge.textContent = 'Ensemble Standby';
-                                stBadge.className = 'badge neutral-badge';
-                            }
-                            const narrHead = document.getElementById('ml-narrative-headline');
-                            if (narrHead) narrHead.textContent = 'Multi-Factor Model Inactive for ' + cleanTicker;
-                            const narrBody = document.getElementById('ml-narrative-body');
-                            if (narrBody) narrBody.textContent = 'Historical financial ratios and price candles are synchronizing. Live quotes remain active above.';
+                    }
+
+                    if (!explainSuccess) {
+                        if (stBadge) {
+                            stBadge.textContent = 'Model Standby';
+                            stBadge.className = 'badge neutral-badge';
                         }
+                        const narrHead = document.getElementById('ml-narrative-headline');
+                        if (narrHead) narrHead.textContent = 'Multi-Factor Model Unavailable for ' + cleanTicker;
+                        const narrBody = document.getElementById('ml-narrative-body');
+                        if (narrBody) narrBody.textContent = 'Sufficient historical candles or factor features are not available yet for 65-feature SHAP attribution.';
                     }
                 }
                 loadMLExplainability();
@@ -1035,27 +1023,45 @@
                         scoreEl.textContent = `${Number(totalScore).toFixed(0)}/100`;
                         ratingEl.textContent = healthRating;
                         const r = fundData.key_ratios || fundData.ratios || {};
-                        if (r.pe_ratio !== undefined && r.pe_ratio !== null) {
+                        const isFinancialSector = /bank|insurance|modaraba|leasing|investment/i.test(String(fundData.sector || ''));
+                        if (r.pe_ratio !== undefined && r.pe_ratio !== null && Number.isFinite(Number(r.pe_ratio))) {
                             peEl.textContent = `${Number(r.pe_ratio).toFixed(2)}x`;
                         } else {
                             peEl.textContent = 'N/A';
                         }
-                        if (r.roe_pct !== undefined && r.roe_pct !== null) {
-                            roeEl.textContent = `${Number(r.roe_pct).toFixed(1)}%`;
+                        if (r.roe_pct !== undefined && r.roe_pct !== null && Number.isFinite(Number(r.roe_pct))) {
+                            const roeVal = Number(r.roe_pct);
+                            roeEl.textContent = `${roeVal.toFixed(1)}%`;
+                            roeEl.style.color = roeVal >= 12 ? '#10b981' : (roeVal >= 0 ? '#d97706' : '#ef4444');
                         } else {
                             roeEl.textContent = 'N/A';
+                            roeEl.style.color = 'var(--text-primary)';
                         }
-                        if (r.debt_to_equity !== undefined && r.debt_to_equity !== null) {
-                            deEl.textContent = Number(r.debt_to_equity).toFixed(2);
-                        } else if (r.equity_ratio_pct !== undefined && r.equity_ratio_pct !== null) {
+                        const deLabel = document.getElementById('fund-card-de-label');
+                        const deSub = document.getElementById('fund-card-de-sub');
+                        if (isFinancialSector && r.equity_ratio_pct !== undefined && r.equity_ratio_pct !== null) {
+                            // Bank-aware solvency metric: deposits inflate raw D/E, so display Equity / Total Assets %
+                            if (deLabel) deLabel.innerHTML = '<span class="adv-only">Equity / Assets (Bank)</span><span class="simple-only">Bank Capital Buffer</span>';
                             deEl.textContent = `${Number(r.equity_ratio_pct).toFixed(1)}%`;
-                            const deSub = document.getElementById('fund-card-de-sub');
-                            if (deSub) deSub.textContent = 'Equity / Assets (Bank)';
+                            deEl.style.color = Number(r.equity_ratio_pct) >= 8 ? '#10b981' : '#d97706';
+                            if (deSub) deSub.innerHTML = '<span class="adv-only">Capital Adequacy Proxy (D/E N/A for banks)</span><span class="simple-only">Higher equity buffer = safer bank</span>';
+                        } else if (r.debt_to_equity !== undefined && r.debt_to_equity !== null && Number.isFinite(Number(r.debt_to_equity))) {
+                            if (deLabel) deLabel.innerHTML = '<span class="adv-only">Debt-to-Equity</span><span class="simple-only">Company Debt Level</span>';
+                            const deVal = Number(r.debt_to_equity);
+                            deEl.textContent = `${deVal.toFixed(2)}x`;
+                            deEl.style.color = deVal <= 1.0 ? '#10b981' : (deVal <= 2.0 ? '#d97706' : '#ef4444');
+                            if (deSub) deSub.innerHTML = '<span class="adv-only">Solvency Ratio (Lower = Less Leverage)</span><span class="simple-only">Lower usually means safer debt</span>';
+                        } else if (r.equity_ratio_pct !== undefined && r.equity_ratio_pct !== null) {
+                            if (deLabel) deLabel.innerHTML = '<span class="adv-only">Equity / Assets</span><span class="simple-only">Capital Buffer</span>';
+                            deEl.textContent = `${Number(r.equity_ratio_pct).toFixed(1)}%`;
+                            if (deSub) deSub.textContent = 'Equity / Total Assets';
                         } else {
                             deEl.textContent = 'N/A';
                         }
-                        if (r.net_margin_pct !== undefined && r.net_margin_pct !== null) {
-                            npmEl.textContent = `${Number(r.net_margin_pct).toFixed(1)}%`;
+                        if (r.net_margin_pct !== undefined && r.net_margin_pct !== null && Number.isFinite(Number(r.net_margin_pct))) {
+                            const npmVal = Number(r.net_margin_pct);
+                            npmEl.textContent = `${npmVal.toFixed(1)}%`;
+                            npmEl.style.color = npmVal >= 10 ? '#10b981' : (npmVal >= 0 ? 'var(--text-primary)' : '#ef4444');
                         } else {
                             npmEl.textContent = 'N/A';
                         }
@@ -1103,6 +1109,7 @@
                             title: 'LIVE'
                         });
                         if (priceHeader) {
+                            priceHeader.dataset.liveSet = '1';
                             priceHeader.textContent = `Rs ${livePrice.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${changePct > 0 ? '+' : ''}${changePct.toFixed(2)}% today · LIVE`;
                             priceHeader.classList.remove('bullish', 'bearish', 'sideways');
                             priceHeader.classList.add(changePct > 0 ? 'bullish' : changePct < 0 ? 'bearish' : 'sideways');
@@ -1150,7 +1157,7 @@
         });
     </script>
     <script src="js/main.js?v=20261207_uimode8"></script>
-    <script src="js/adaptive-analysis.js"></script>
+    <script src="js/adaptive-analysis.js?v=20261208_fix1"></script>
     <script src="js/news.js?v=20261206_sectors1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
 </body>

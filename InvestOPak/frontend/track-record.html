@@ -6,7 +6,7 @@
     <title>InvestOPak | Signal Track Record</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-    <link href="css/style.css?v=20261207_uimode8" rel="stylesheet"/>
+    <link href="css/style.css?v=20261208_nav1" rel="stylesheet"/>
     <style>
         /* Chart colours: up / sideways / down. Sideways is a neutral gray (not amber) so it can
            never be confused with "down" red; every segment is also labelled in text. */
@@ -144,7 +144,7 @@
                         <span class="simple-step-num">2</span>
                         <div>
                             <div class="simple-step-title">Honest Real-World Accuracy</div>
-                            <div class="simple-step-desc">Our market-mood model correctly identifies stock trends <strong>62.5%</strong> of the time across 490 PSX stocks and <strong>56.6%</strong> on KSE-100. Our 1-week &amp; 2-week 3-way forecasts hit <strong>40.94%</strong> and <strong>39.61%</strong> (beating 33.3% random guessing).</div>
+                            <div class="simple-step-desc">Our market-mood model correctly identifies stock trends <strong id="tr-simple-hmm-all">--%</strong> of the time across <span id="tr-simple-hmm-stocks">PSX</span> stocks and <strong id="tr-simple-hmm-kse">--%</strong> on KSE-100. Our 1-week &amp; 2-week 3-way forecasts hit <strong id="tr-simple-5d">--%</strong> and <strong id="tr-simple-10d">--%</strong> (beating 33.3% random guessing).</div>
                         </div>
                     </div>
                     <div class="simple-step-box">
@@ -258,7 +258,7 @@
     </div>
 
     <script src="js/main.js?v=20261207_uimode8"></script>
-    <script src="js/track-record.js?v=20261207_acc1"></script>
+    <script src="js/track-record.js?v=20261208_acc2"></script>
     <script src="js/live-market.js?v=20261018_1"></script>
 </body>
 </html>
