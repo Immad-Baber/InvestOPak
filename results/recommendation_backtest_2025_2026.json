@@ -1,0 +1,105 @@
+{
+  "protocol": "Frozen candidate_5d_t + candidate_10d_t (trained <= 2023, calibrated 2024), non-overlapping 10D rebalance dates (Jan 2025 - Oct 2026)",
+  "overall_2025_2026": {
+    "BUY": {
+      "count": 636,
+      "share_pct": 14.82,
+      "mean_fwd_10d_pct": 1.327,
+      "median_fwd_10d_pct": 0.738,
+      "directional_win_pct": 55.03,
+      "strict_band_hit_pct": 38.99
+    },
+    "WAIT": {
+      "count": 2761,
+      "share_pct": 64.33,
+      "mean_fwd_10d_pct": 0.639,
+      "median_fwd_10d_pct": -0.048,
+      "directional_win_pct": 39.12,
+      "strict_band_hit_pct": 39.12
+    },
+    "AVOID": {
+      "count": 895,
+      "share_pct": 20.85,
+      "mean_fwd_10d_pct": -0.605,
+      "median_fwd_10d_pct": -1.442,
+      "directional_win_pct": 60.11,
+      "strict_band_hit_pct": 41.34
+    },
+    "ABSTAIN": {
+      "count": 0
+    },
+    "ALL": {
+      "count": 4292,
+      "mean_fwd_10d_pct": 0.481,
+      "positive_pct": 48.16
+    }
+  },
+  "year_2025": {
+    "BUY": {
+      "count": 339,
+      "share_pct": 13.94,
+      "mean_fwd_10d_pct": 1.233,
+      "median_fwd_10d_pct": 0.732,
+      "directional_win_pct": 55.16,
+      "strict_band_hit_pct": 38.05
+    },
+    "WAIT": {
+      "count": 1501,
+      "share_pct": 61.74,
+      "mean_fwd_10d_pct": 1.694,
+      "median_fwd_10d_pct": 0.707,
+      "directional_win_pct": 38.04,
+      "strict_band_hit_pct": 38.04
+    },
+    "AVOID": {
+      "count": 591,
+      "share_pct": 24.31,
+      "mean_fwd_10d_pct": 0.559,
+      "median_fwd_10d_pct": -0.428,
+      "directional_win_pct": 54.15,
+      "strict_band_hit_pct": 36.04
+    },
+    "ABSTAIN": {
+      "count": 0
+    },
+    "ALL": {
+      "count": 2431,
+      "mean_fwd_10d_pct": 1.354,
+      "positive_pct": 53.31
+    }
+  },
+  "year_2026": {
+    "BUY": {
+      "count": 297,
+      "share_pct": 15.96,
+      "mean_fwd_10d_pct": 1.436,
+      "median_fwd_10d_pct": 0.798,
+      "directional_win_pct": 54.88,
+      "strict_band_hit_pct": 40.07
+    },
+    "WAIT": {
+      "count": 1260,
+      "share_pct": 67.71,
+      "mean_fwd_10d_pct": -0.618,
+      "median_fwd_10d_pct": -0.748,
+      "directional_win_pct": 40.4,
+      "strict_band_hit_pct": 40.4
+    },
+    "AVOID": {
+      "count": 304,
+      "share_pct": 16.34,
+      "mean_fwd_10d_pct": -2.869,
+      "median_fwd_10d_pct": -2.719,
+      "directional_win_pct": 71.71,
+      "strict_band_hit_pct": 51.64
+    },
+    "ABSTAIN": {
+      "count": 0
+    },
+    "ALL": {
+      "count": 1861,
+      "mean_fwd_10d_pct": -0.658,
+      "positive_pct": 41.43
+    }
+  }
+}

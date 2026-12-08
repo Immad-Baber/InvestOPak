@@ -99,6 +99,157 @@ COMPANY_METADATA = {
 }
 
 
+def _extend_ticker_panel_from_csv(ticker_clean: str, sub_full: pd.DataFrame) -> pd.DataFrame:
+    """Append post-parquet trading sessions from per-stock CSV + KSE100.csv with exact causal 52 TECH_FEATS."""
+    try:
+        csv_path = BACKEND_DIR / "data" / "stocks" / f"{ticker_clean}.csv"
+        kse_path = BACKEND_DIR / "data" / "stocks" / "KSE100.csv"
+        if not csv_path.exists():
+            return sub_full
+        panel_max_dt = pd.to_datetime(sub_full["trading_date"].max())
+        df_csv = pd.read_csv(csv_path)
+        df_csv.columns = [str(c).strip().lower() for c in df_csv.columns]
+        if "date" not in df_csv.columns or "close" not in df_csv.columns:
+            return sub_full
+        df_csv["trading_date"] = pd.to_datetime(df_csv["date"], errors="coerce")
+        df_csv = df_csv.dropna(subset=["trading_date", "close"]).sort_values("trading_date").drop_duplicates("trading_date", keep="last").reset_index(drop=True)
+        if df_csv.empty or df_csv["trading_date"].max() <= panel_max_dt:
+            return sub_full
+
+        # Use trailing 300 sessions for causal rolling windows (200D SMA/pct_rank)
+        g = df_csv.tail(350).copy().reset_index(drop=True)
+        c = pd.to_numeric(g["close"], errors="coerce")
+        h = pd.to_numeric(g["high"], errors="coerce").fillna(c)
+        l = pd.to_numeric(g["low"], errors="coerce").fillna(c)
+        v = pd.to_numeric(g["volume"] if "volume" in g.columns else 0.0, errors="coerce").fillna(0.0).clip(lower=0.0)
+        sc = c.replace(0.0, np.nan)
+        r1 = c.pct_change()
+
+        g["adj_close"] = c
+        g["daily_ret_pct_v2"] = r1
+        g["ret_1d"] = r1 * 100.0
+        for w in (5, 10, 20, 60, 120):
+            g[f"ret_{w}d"] = c.pct_change(w) * 100.0
+        for w in (10, 20, 50, 100, 200):
+            sma_w = c.rolling(w, min_periods=w).mean()
+            g[f"dist_sma_{w}_pct"] = ((c / sma_w) - 1.0) * 100.0
+            if w == 20:
+                sma20 = sma_w
+            elif w == 50:
+                sma50 = sma_w
+            elif w == 200:
+                sma200 = sma_w
+        ema12 = c.ewm(span=12, adjust=False, min_periods=12).mean()
+        ema26 = c.ewm(span=26, adjust=False, min_periods=26).mean()
+        ema50 = c.ewm(span=50, adjust=False, min_periods=50).mean()
+        g["dist_ema_12_pct"] = ((c / ema12) - 1.0) * 100.0
+        g["dist_ema_26_pct"] = ((c / ema26) - 1.0) * 100.0
+        g["dist_ema_50_pct"] = ((c / ema50) - 1.0) * 100.0
+        g["sma_20_slope_5d_pct"] = sma20.pct_change(5) * 100.0
+        g["sma_50_200_spread_pct"] = ((sma50 - sma200) / sma200.replace(0.0, np.nan)) * 100.0
+        g["ema_12_26_spread_pct"] = ((ema12 - ema26) / sc) * 100.0
+
+        macd = ema12 - ema26
+        macd_sig = macd.ewm(span=9, adjust=False, min_periods=9).mean()
+        g["macd_rel_pct"] = (macd / sc) * 100.0
+        g["macd_signal_rel_pct"] = (macd_sig / sc) * 100.0
+        g["macd_diff_rel_pct"] = ((macd - macd_sig) / sc) * 100.0
+
+        delta = c.diff()
+        gain = delta.clip(lower=0.0).ewm(alpha=1.0 / 14.0, adjust=False, min_periods=14).mean()
+        loss = (-delta.clip(upper=0.0)).ewm(alpha=1.0 / 14.0, adjust=False, min_periods=14).mean()
+        g["rsi_14"] = 100.0 - (100.0 / (1.0 + gain / loss.replace(0.0, np.nan)))
+        g["roc_10d"] = g["ret_10d"]
+        low14 = l.rolling(14, min_periods=14).min()
+        high14 = h.rolling(14, min_periods=14).max()
+        stoch_k = ((c - low14) / (high14 - low14).replace(0.0, np.nan)) * 100.0
+        g["stoch_k_14"] = stoch_k
+        g["stoch_d_3"] = stoch_k.rolling(3, min_periods=3).mean()
+        g["close_pct_rank_60d"] = (c - c.rolling(60, min_periods=60).min()) / (c.rolling(60, min_periods=60).max() - c.rolling(60, min_periods=60).min()).replace(0.0, np.nan)
+        g["close_pct_rank_200d"] = (c - c.rolling(200, min_periods=200).min()) / (c.rolling(200, min_periods=200).max() - c.rolling(200, min_periods=200).min()).replace(0.0, np.nan)
+
+        vol10 = r1.rolling(10, min_periods=10).std() * np.sqrt(252.0) * 100.0
+        vol20 = r1.rolling(20, min_periods=20).std() * np.sqrt(252.0) * 100.0
+        vol60 = r1.rolling(60, min_periods=60).std() * np.sqrt(252.0) * 100.0
+        g["vol_10d"] = vol10
+        g["vol_20d"] = vol20
+        g["vol_60d"] = vol60
+        g["vol_ratio_10_60"] = vol10 / vol60.replace(0.0, np.nan)
+        g["downside_vol_20d"] = np.sqrt((r1.clip(upper=0.0) ** 2).rolling(20, min_periods=20).mean()) * np.sqrt(252.0) * 100.0
+
+        prev_c = c.shift(1)
+        tr = pd.concat([(h - l), (h - prev_c).abs(), (l - prev_c).abs()], axis=1).max(axis=1)
+        g["atr_14_pct"] = (tr.ewm(alpha=1.0 / 14.0, adjust=False, min_periods=14).mean() / sc) * 100.0
+        bb_std = c.rolling(20, min_periods=20).std()
+        bb_up = sma20 + 2.0 * bb_std
+        bb_lo = sma20 - 2.0 * bb_std
+        g["bb_position"] = (c - bb_lo) / (bb_up - bb_lo).replace(0.0, np.nan)
+        g["bb_width_pct"] = ((bb_up - bb_lo) / sma20.replace(0.0, np.nan)) * 100.0
+        g["hl_range_pct"] = ((h - l) / sc) * 100.0
+
+        v_sma5 = v.rolling(5, min_periods=5).mean()
+        v_sma20 = v.rolling(20, min_periods=20).mean()
+        v_sma60 = v.rolling(60, min_periods=60).mean()
+        g["rel_vol_20d"] = v / v_sma20.replace(0.0, np.nan)
+        g["rel_vol_60d"] = v / v_sma60.replace(0.0, np.nan)
+        obv = (np.sign(c.diff().fillna(0.0)) * v).cumsum()
+        g["obv_slope_20d"] = (obv - obv.shift(20)) / (v_sma20.replace(0.0, np.nan) * 20.0)
+        g["vol_momentum_5_20"] = v_sma5 / v_sma20.replace(0.0, np.nan)
+        g["vol_std_20d_ratio"] = v.rolling(20, min_periods=20).std() / v_sma20.replace(0.0, np.nan)
+        g["bb_upper"] = bb_up
+        g["bb_lower"] = bb_lo
+        g["bb_pct"] = g["bb_position"]
+        g["ema_20"] = c.ewm(span=20, adjust=False, min_periods=20).mean()
+        g["sma_50"] = sma50
+        g["macd"] = macd
+        g["macd_signal"] = macd_sig
+        g["macd_hist"] = macd - macd_sig
+
+        # KSE-100 market context & HMM regime
+        if kse_path.exists():
+            kdf = pd.read_csv(kse_path)
+            kdf.columns = [str(col).strip().lower() for col in kdf.columns]
+            kdf["trading_date"] = pd.to_datetime(kdf["date"], errors="coerce")
+            kdf = kdf.dropna(subset=["trading_date", "close"]).sort_values("trading_date").drop_duplicates("trading_date", keep="last").tail(350).reset_index(drop=True)
+            ic = pd.to_numeric(kdf["close"], errors="coerce")
+            ir1 = ic.pct_change()
+            isma50 = ic.rolling(50, min_periods=50).mean()
+            isma200 = ic.rolling(200, min_periods=200).mean()
+            hmom20 = (ic / ic.shift(20) - 1.0).fillna(0.0)
+            mkt = pd.DataFrame({
+                "_mtd": kdf["trading_date"],
+                "kse100_ret_1d": ir1,
+                "mkt_kse100_ret_5d": ic.pct_change(5) * 100.0,
+                "mkt_kse100_ret_20d": ic.pct_change(20) * 100.0,
+                "mkt_kse100_ret_60d": ic.pct_change(60) * 100.0,
+                "mkt_kse100_dist_sma50_pct": ((ic / isma50) - 1.0) * 100.0,
+                "mkt_kse100_dist_sma200_pct": ((ic / isma200) - 1.0) * 100.0,
+                "mkt_kse100_vol_20d": ir1.rolling(20, min_periods=20).std() * np.sqrt(252.0) * 100.0,
+                "hmm_regime_bull": np.where(hmom20 > 0.02, 1.0, 0.0).astype(np.float32),
+                "hmm_regime_bear": np.where(hmom20 < -0.02, 1.0, 0.0).astype(np.float32),
+            })
+            mkt["hmm_regime_sideways"] = (1.0 - mkt["hmm_regime_bull"] - mkt["hmm_regime_bear"]).astype(np.float32)
+            g = pd.merge_asof(g.sort_values("trading_date"), mkt.sort_values("_mtd"), left_on="trading_date", right_on="_mtd", direction="backward", tolerance=pd.Timedelta(days=7)).drop(columns=["_mtd"])
+            g["rel_ret_20d_vs_kse100"] = g["ret_20d"] - g["mkt_kse100_ret_20d"]
+            g["rel_ret_60d_vs_kse100"] = g["ret_60d"] - g["mkt_kse100_ret_60d"]
+            mr = pd.to_numeric(g["kse100_ret_1d"], errors="coerce")
+            g["rolling_beta_60d"] = r1.rolling(60, min_periods=60).cov(mr) / mr.rolling(60, min_periods=60).var().replace(0.0, np.nan)
+        g["mkt_breadth_above_sma50"] = (g["dist_sma_50_pct"] > 0).astype(float)
+
+        new_only = g[g["trading_date"] > panel_max_dt].copy()
+        if new_only.empty:
+            return sub_full
+
+        last_row = sub_full.iloc[-1]
+        for col in sub_full.columns:
+            if col not in new_only.columns:
+                new_only[col] = last_row[col]
+        new_only["effective_ticker"] = ticker_clean
+        return pd.concat([sub_full, new_only[sub_full.columns]], ignore_index=True).sort_values("trading_date").reset_index(drop=True)
+    except Exception:
+        return sub_full
+
+
 def _get_data_panel() -> pd.DataFrame:
     global _PANEL_CACHE
     if _PANEL_CACHE is None:
@@ -442,6 +593,15 @@ def get_forecasting_lab_analysis(
     sub_full = df_panel[df_panel["effective_ticker"] == ticker_clean].sort_values("trading_date").reset_index(drop=True)
     if len(sub_full) == 0:
         raise HTTPException(status_code=404, detail=f"Stock ticker '{ticker_clean}' not found.")
+
+    # Dynamically extend sub_full with newer OHLCV sessions from local CSV + KSE100.csv (e.g. Nov 12 -> Dec 8+)
+    try:
+        if not as_of_date or pd.to_datetime(as_of_date) >= pd.Timestamp.now().normalize() - pd.Timedelta(days=1):
+            from backend import live_market
+            live_market.sync_single_stock(ticker_clean)
+    except Exception:
+        pass
+    sub_full = _extend_ticker_panel_from_csv(ticker_clean, sub_full)
 
     # 1. Date resolution & non-trading day alignment
     max_date_str = str(sub_full["trading_date"].iloc[-1])[:10]

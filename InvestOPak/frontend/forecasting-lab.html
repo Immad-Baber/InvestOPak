@@ -464,7 +464,7 @@
                     <!-- Cutoff Date Input -->
                     <div class="lab-control-item adv-only">
                         <label class="lab-control-label" for="lab-cutoff-date"><i class="fas fa-calendar-alt"></i> Point-in-Time Cutoff Date</label>
-                        <input type="date" id="lab-cutoff-date" class="lab-input" value="2026-11-11" min="2020-01-01" max="2026-11-20"/>
+                        <input type="date" id="lab-cutoff-date" class="lab-input" value="" min="2020-01-01"/>
                     </div>
 
                     <!-- Horizon Filter -->
@@ -2254,7 +2254,11 @@
                 const data = await res.json();
                 renderAnalysis(data);
 
-                // Keep user's selected cutoff date (do not overwrite with a delisted stock's earlier max date)
+                // Set date picker on initial load if empty, without overwriting user's chosen date across tickers
+                const dateEl = document.getElementById('lab-cutoff-date');
+                if (dateEl && !dateEl.value && data.actual_as_of_date) {
+                    dateEl.value = data.actual_as_of_date;
+                }
 
                 // Filter horizon cards if selected
                 applyHorizonFilter(horizon);
@@ -2338,7 +2342,7 @@
             // 1. Check URL parameters
             const urlParams = new URLSearchParams(window.location.search);
             const paramTicker = (urlParams.get('ticker') || 'OGDC').toUpperCase();
-            const paramDate = urlParams.get('as_of_date') || '2026-11-11';
+            const paramDate = urlParams.get('as_of_date') || '';
             const paramHorizon = urlParams.get('horizon') || 'all';
 
             const tickerSelect = document.getElementById('lab-ticker-select');
@@ -2346,7 +2350,10 @@
             const horizonSelect = document.getElementById('lab-horizon-filter');
 
             if (tickerSelect) tickerSelect.value = paramTicker;
-            if (dateInput) dateInput.value = paramDate;
+            if (dateInput) {
+                dateInput.max = new Date().toISOString().slice(0, 10);
+                dateInput.value = paramDate;
+            }
             if (horizonSelect) horizonSelect.value = paramHorizon;
 
             // 2. Fetch full tickers catalog to enrich dropdown
