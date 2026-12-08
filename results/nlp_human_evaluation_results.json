@@ -1,0 +1,900 @@
+{
+  "status": "EVALUATED_ON_HUMAN_VERIFIED_LABELS",
+  "evaluated_at_utc": "2026-11-27T18:43:59.837343+00:00",
+  "dataset_name": "psx_v101_human_verified_eval_250",
+  "verified_sample_size": 250,
+  "gold_class_distribution": {
+    "NEUTRAL": 88,
+    "NEGATIVE": 73,
+    "POSITIVE": 89
+  },
+  "inter_annotator_agreement": null,
+  "model_comparison": {
+    "finbert_prosusai_v1": {
+      "dataset_name": "psx_v101_human_verified_eval_250",
+      "is_human_verified": true,
+      "sample_size": 250,
+      "accuracy": 0.62,
+      "macro_f1": 0.6209,
+      "weighted_f1": 0.6142,
+      "log_loss": 0.936492,
+      "brier_score": 0.555776,
+      "expected_calibration_error": 0.215051,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.6353,
+          "recall": 0.6067,
+          "f1": 0.6207,
+          "support": 89
+        },
+        "NEGATIVE": {
+          "precision": 0.6705,
+          "recall": 0.8082,
+          "f1": 0.7329,
+          "support": 73
+        },
+        "NEUTRAL": {
+          "precision": 0.5455,
+          "recall": 0.4773,
+          "f1": 0.5091,
+          "support": 88
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            54,
+            7,
+            28
+          ],
+          [
+            7,
+            59,
+            7
+          ],
+          [
+            24,
+            22,
+            42
+          ]
+        ]
+      }
+    },
+    "psx_financial_lexicon_v1": {
+      "dataset_name": "psx_v101_human_verified_eval_250",
+      "is_human_verified": true,
+      "sample_size": 250,
+      "accuracy": 0.44,
+      "macro_f1": 0.388,
+      "weighted_f1": 0.3878,
+      "log_loss": 1.09045,
+      "brier_score": 0.66735,
+      "expected_calibration_error": 0.239896,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.6364,
+          "recall": 0.1573,
+          "f1": 0.2523,
+          "support": 89
+        },
+        "NEGATIVE": {
+          "precision": 0.8571,
+          "recall": 0.2466,
+          "f1": 0.383,
+          "support": 73
+        },
+        "NEUTRAL": {
+          "precision": 0.3768,
+          "recall": 0.8864,
+          "f1": 0.5288,
+          "support": 88
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            14,
+            1,
+            74
+          ],
+          [
+            0,
+            18,
+            55
+          ],
+          [
+            8,
+            2,
+            78
+          ]
+        ]
+      }
+    },
+    "finbert_minus_lexicon_accuracy": 0.18,
+    "finbert_minus_lexicon_macro_f1": 0.2329
+  },
+  "calibration_temperature_scaling_diagnostic": {
+    "temperature": 1.8788,
+    "ece_before": 0.215051,
+    "ece_after": 0.06454,
+    "brier_before": 0.555776,
+    "brier_after": 0.487389,
+    "sample_count": 250
+  },
+  "stratified_finbert_by_text_coverage": {
+    "FULL_TEXT": {
+      "dataset_name": "psx_v101_human_verified_eval_250[text_coverage=FULL_TEXT]",
+      "is_human_verified": true,
+      "sample_size": 55,
+      "accuracy": 0.6727,
+      "macro_f1": 0.65,
+      "weighted_f1": 0.6804,
+      "log_loss": 0.840981,
+      "brier_score": 0.49272,
+      "expected_calibration_error": 0.225806,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.3889,
+          "recall": 0.7778,
+          "f1": 0.5185,
+          "support": 9
+        },
+        "NEGATIVE": {
+          "precision": 0.7826,
+          "recall": 0.8182,
+          "f1": 0.8,
+          "support": 22
+        },
+        "NEUTRAL": {
+          "precision": 0.8571,
+          "recall": 0.5,
+          "f1": 0.6316,
+          "support": 24
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            7,
+            1,
+            1
+          ],
+          [
+            3,
+            18,
+            1
+          ],
+          [
+            8,
+            4,
+            12
+          ]
+        ]
+      }
+    },
+    "HEADLINE_AND_SUMMARY": {
+      "dataset_name": "psx_v101_human_verified_eval_250[text_coverage=HEADLINE_AND_SUMMARY]",
+      "is_human_verified": true,
+      "sample_size": 20,
+      "accuracy": 0.7,
+      "macro_f1": 0.6692,
+      "weighted_f1": 0.6935,
+      "log_loss": 0.842319,
+      "brier_score": 0.494438,
+      "expected_calibration_error": 0.199914,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.6667,
+          "recall": 0.75,
+          "f1": 0.7059,
+          "support": 8
+        },
+        "NEGATIVE": {
+          "precision": 0.8571,
+          "recall": 0.8571,
+          "f1": 0.8571,
+          "support": 7
+        },
+        "NEUTRAL": {
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444,
+          "support": 5
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            2
+          ],
+          [
+            1,
+            6,
+            0
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "HEADLINE_ONLY": {
+      "dataset_name": "psx_v101_human_verified_eval_250[text_coverage=HEADLINE_ONLY]",
+      "is_human_verified": true,
+      "sample_size": 175,
+      "accuracy": 0.5943,
+      "macro_f1": 0.5972,
+      "weighted_f1": 0.5921,
+      "log_loss": 0.977273,
+      "brier_score": 0.582604,
+      "expected_calibration_error": 0.236382,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.7069,
+          "recall": 0.5694,
+          "f1": 0.6308,
+          "support": 72
+        },
+        "NEGATIVE": {
+          "precision": 0.6034,
+          "recall": 0.7955,
+          "f1": 0.6863,
+          "support": 44
+        },
+        "NEUTRAL": {
+          "precision": 0.4746,
+          "recall": 0.4746,
+          "f1": 0.4746,
+          "support": 59
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            41,
+            6,
+            25
+          ],
+          [
+            3,
+            35,
+            6
+          ],
+          [
+            14,
+            17,
+            28
+          ]
+        ]
+      }
+    }
+  },
+  "stratified_finbert_by_source": {
+    "Business Recorder": {
+      "dataset_name": "psx_v101_human_verified_eval_250[source=Business Recorder]",
+      "is_human_verified": true,
+      "sample_size": 24,
+      "accuracy": 0.7917,
+      "macro_f1": 0.7722,
+      "weighted_f1": 0.7882,
+      "log_loss": 0.59722,
+      "brier_score": 0.326597,
+      "expected_calibration_error": 0.165272,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.6667,
+          "recall": 0.8571,
+          "f1": 0.75,
+          "support": 7
+        },
+        "NEGATIVE": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        },
+        "NEUTRAL": {
+          "precision": 0.8,
+          "recall": 0.5714,
+          "f1": 0.6667,
+          "support": 7
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            6,
+            0,
+            1
+          ],
+          [
+            1,
+            9,
+            0
+          ],
+          [
+            2,
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    "DAWN": {
+      "sample_size": 2,
+      "skipped": "sample_size < 5"
+    },
+    "Dawn": {
+      "dataset_name": "psx_v101_human_verified_eval_250[source=Dawn]",
+      "is_human_verified": true,
+      "sample_size": 30,
+      "accuracy": 0.5667,
+      "macro_f1": 0.54,
+      "weighted_f1": 0.5747,
+      "log_loss": 1.103024,
+      "brier_score": 0.651501,
+      "expected_calibration_error": 0.338053,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.2727,
+          "recall": 0.75,
+          "f1": 0.4,
+          "support": 4
+        },
+        "NEGATIVE": {
+          "precision": 0.6923,
+          "recall": 0.75,
+          "f1": 0.72,
+          "support": 12
+        },
+        "NEUTRAL": {
+          "precision": 0.8333,
+          "recall": 0.3571,
+          "f1": 0.5,
+          "support": 14
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            2,
+            9,
+            1
+          ],
+          [
+            6,
+            3,
+            5
+          ]
+        ]
+      }
+    },
+    "Dawn Business": {
+      "dataset_name": "psx_v101_human_verified_eval_250[source=Dawn Business]",
+      "is_human_verified": true,
+      "sample_size": 9,
+      "accuracy": 0.8889,
+      "macro_f1": 0.8519,
+      "weighted_f1": 0.9012,
+      "log_loss": 0.358429,
+      "brier_score": 0.20736,
+      "expected_calibration_error": 0.23582,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "support": 1
+        },
+        "NEGATIVE": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 5
+        },
+        "NEUTRAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    "Mettis Global": {
+      "dataset_name": "psx_v101_human_verified_eval_250[source=Mettis Global]",
+      "is_human_verified": true,
+      "sample_size": 10,
+      "accuracy": 0.6,
+      "macro_f1": 0.6667,
+      "weighted_f1": 0.6,
+      "log_loss": 0.998413,
+      "brier_score": 0.649124,
+      "expected_calibration_error": 0.416863,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 4
+        },
+        "NEGATIVE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "NEUTRAL": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 4
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "Profit by Pakistan Today": {
+      "dataset_name": "psx_v101_human_verified_eval_250[source=Profit by Pakistan Today]",
+      "is_human_verified": true,
+      "sample_size": 94,
+      "accuracy": 0.5638,
+      "macro_f1": 0.5174,
+      "weighted_f1": 0.5773,
+      "log_loss": 1.111316,
+      "brier_score": 0.658707,
+      "expected_calibration_error": 0.274683,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.8108,
+          "recall": 0.566,
+          "f1": 0.6667,
+          "support": 53
+        },
+        "NEGATIVE": {
+          "precision": 0.5938,
+          "recall": 0.8636,
+          "f1": 0.7037,
+          "support": 22
+        },
+        "NEUTRAL": {
+          "precision": 0.16,
+          "recall": 0.2105,
+          "f1": 0.1818,
+          "support": 19
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            30,
+            3,
+            20
+          ],
+          [
+            2,
+            19,
+            1
+          ],
+          [
+            5,
+            10,
+            4
+          ]
+        ]
+      }
+    },
+    "The Express Tribune": {
+      "dataset_name": "psx_v101_human_verified_eval_250[source=The Express Tribune]",
+      "is_human_verified": true,
+      "sample_size": 81,
+      "accuracy": 0.6173,
+      "macro_f1": 0.6147,
+      "weighted_f1": 0.6169,
+      "log_loss": 0.850232,
+      "brier_score": 0.509472,
+      "expected_calibration_error": 0.196896,
+      "per_class": {
+        "POSITIVE": {
+          "precision": 0.5455,
+          "recall": 0.6,
+          "f1": 0.5714,
+          "support": 20
+        },
+        "NEGATIVE": {
+          "precision": 0.5926,
+          "recall": 0.7273,
+          "f1": 0.6531,
+          "support": 22
+        },
+        "NEUTRAL": {
+          "precision": 0.6875,
+          "recall": 0.5641,
+          "f1": 0.6197,
+          "support": 39
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "POSITIVE",
+          "NEGATIVE",
+          "NEUTRAL"
+        ],
+        "matrix": [
+          [
+            12,
+            3,
+            5
+          ],
+          [
+            1,
+            16,
+            5
+          ],
+          [
+            9,
+            8,
+            22
+          ]
+        ]
+      }
+    }
+  },
+  "finbert_error_analysis": {
+    "total_inspected": 250,
+    "mismatch_count": 95,
+    "mismatch_rate": 0.38,
+    "error_category_counts": {
+      "neutral_reporting": 46,
+      "ambiguous_impact": 32,
+      "financial_terminology": 20,
+      "mixed_sentiment": 11,
+      "negation": 10,
+      "multiple_company": 4,
+      "figurative_or_sarcasm": 3
+    },
+    "confusion_transitions": {
+      "POSITIVE->NEUTRAL": 28,
+      "NEUTRAL->POSITIVE": 24,
+      "NEUTRAL->NEGATIVE": 22,
+      "NEGATIVE->NEUTRAL": 7,
+      "NEGATIVE->POSITIVE": 7,
+      "POSITIVE->NEGATIVE": 7
+    },
+    "sample_cases": [
+      {
+        "article_id": "profit_wafi-energy-pakistan-reports-rs641m-q2-loss-despite-21pc-rise-in-half-year-profit",
+        "text": "Wafi energy pakistan reports rs641m q2 loss despite 21pc rise in half year profit",
+        "reference": "NEUTRAL",
+        "predicted": "NEGATIVE",
+        "error_categories": [
+          "negation",
+          "mixed_sentiment",
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "tribune_euro-emerges-as-surprise-winner-in-tariff-war",
+        "text": "Euro emerges as surprise winner in tariff war",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "financial_terminology",
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "tribune_manpower-exodus-tops-615000-amid-barriers",
+        "text": "Manpower exodus tops 615000 amid barriers",
+        "reference": "NEGATIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "ambiguous_impact"
+        ]
+      },
+      {
+        "article_id": "live_news_cache_95f27263ac7c1b46",
+        "text": "BOJ's Takata calls for swift hike in rates to 'good' position",
+        "reference": "NEGATIVE",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "figurative_or_sarcasm"
+        ]
+      },
+      {
+        "article_id": "tribune_energy-production-ogdc-to-begin-lpg-extraction-from-kunnar-pasakhi-field",
+        "text": "Energy production ogdc to begin lpg extraction from kunnar pasakhi field",
+        "reference": "POSITIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "ambiguous_impact"
+        ]
+      },
+      {
+        "article_id": "mettis_Panther-Tyres-commissions-35MW-solar-power-plant-65055",
+        "text": "Panther Tyres commissions 3",
+        "reference": "POSITIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "multiple_company"
+        ]
+      },
+      {
+        "article_id": "news_articles_clean:99",
+        "text": "Stocks fall as geopolitical uncertainty offsets staff-level agreement with IMF. Total disbursements under the two programmes would reach about $5.7bn.However, concerns over the widening trade deficit,",
+        "reference": "NEGATIVE",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "negation",
+          "financial_terminology",
+          "mixed_sentiment",
+          "multiple_company"
+        ]
+      },
+      {
+        "article_id": "tribune_parched-balochistan-pn-vessels-supply-gwadar-with-fresh-water",
+        "text": "Parched balochistan pn vessels supply gwadar with fresh water",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "profit_psx-to-regain-momentum-on-improving-economic-indicators-but-regional-uncertainty-remains-near-term-risk-report",
+        "text": "Psx to regain momentum on improving economic indicators but regional uncertainty remains near term risk report",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "negation",
+          "financial_terminology",
+          "mixed_sentiment",
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "profit_cherat-cement-finally-gets-to-buy-something-it-is-not-a-cement-company",
+        "text": "Cherat cement finally gets to buy something it is not a cement company",
+        "reference": "POSITIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "negation"
+        ]
+      },
+      {
+        "article_id": "profit_ceo-of-bata-pakistan-muhammad-imran-malik-steps-down-from-his-position",
+        "text": "Ceo of bata pakistan muhammad imran malik steps down from his position",
+        "reference": "NEUTRAL",
+        "predicted": "NEGATIVE",
+        "error_categories": [
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "news_articles_clean:74",
+        "text": "KARACHI: The State Bank of Pakistan (SBP) and Competition Commission of Pakistan (CCP) have signed a memorandum of understanding (MoU) to share information, the central bank said i.",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "financial_terminology",
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "tribune_quaid-e-azam-trophy-gold-with-303-run-first-innings-lead-sngpl-in-full-control",
+        "text": "Quaid e azam trophy gold with 303 run first innings lead sngpl in full control",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "tribune_turkey-says-us-patriot-system-deployed-to-boost-air-defence-amid-iran-war",
+        "text": "Turkey says us patriot system deployed to boost air defence amid iran war",
+        "reference": "NEGATIVE",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "ambiguous_impact"
+        ]
+      },
+      {
+        "article_id": "news_articles_clean:146",
+        "text": "The devices could also include upgrades to its HomePod smart speaker and Apple TV devices, analysts said.Apple is launching these products as it tries to fend off challenges from rivals, including tra",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "tribune_brian-thompsons-killer-luigi-mangione-planned-to-throw-monopoly-money-over-his-body-but-forgot",
+        "text": "Brian thompsons killer luigi mangione planned to throw monopoly money over his body but forgot",
+        "reference": "NEUTRAL",
+        "predicted": "NEGATIVE",
+        "error_categories": [
+          "negation",
+          "mixed_sentiment",
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "profit_ogdcl-discovers-gas-and-condensate-at-soghri-north-1-well-in-attock",
+        "text": "Ogdcl discovers gas and condensate at soghri north 1 well in attock",
+        "reference": "POSITIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "ambiguous_impact"
+        ]
+      },
+      {
+        "article_id": "tribune_k-electric-seeks-rs495unit-tariff-cut",
+        "text": "K electric seeks rs495unit tariff cut",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "financial_terminology",
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "news_articles_clean:66",
+        "text": "They said the government should facilitate the growth of businesses which would automatically generate more tax revenue, create more jobs and increase exports of the country.",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "tribune_not-the-future-we-worked-all-our-lives-for-shaan-shahid-upset-about-rupee-devaluation",
+        "text": "Not the future we worked all our lives for shaan shahid upset about rupee devaluation",
+        "reference": "NEGATIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "negation",
+          "financial_terminology"
+        ]
+      },
+      {
+        "article_id": "tribune_ppl-hubco-pmdc-told-to-renew-leases",
+        "text": "Ppl hubco pmdc told to renew leases",
+        "reference": "NEUTRAL",
+        "predicted": "NEGATIVE",
+        "error_categories": [
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "mettis_Gold-holds-above-3900-as-focus-shifts-to-US-inflation-data-64973",
+        "text": "Gold holds above $3,900 as focus shifts to US inflation dataGold prices held steady on Friday with attention now turning to upcoming US inflation data",
+        "reference": "NEUTRAL",
+        "predicted": "POSITIVE",
+        "error_categories": [
+          "neutral_reporting"
+        ]
+      },
+      {
+        "article_id": "profit_engro-board-authorises-negotiations-on-lotte-chemical-offer-to-acquire-epcl-stake",
+        "text": "Engro board authorises negotiations on lotte chemical offer to acquire epcl stake",
+        "reference": "POSITIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "ambiguous_impact"
+        ]
+      },
+      {
+        "article_id": "profit_chinas-shengtang-group-eyes-dollar10-million-mou-investment-in-seven-sectors-in-pakistan",
+        "text": "Chinas shengtang group eyes dollar10 million mou investment in seven sectors in pakistan",
+        "reference": "POSITIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "ambiguous_impact"
+        ]
+      },
+      {
+        "article_id": "profit_govt-to-air-pia-bidding-live-as-privatisation-enters-final-stretch",
+        "text": "Govt to air pia bidding live as privatisation enters final stretch",
+        "reference": "POSITIVE",
+        "predicted": "NEUTRAL",
+        "error_categories": [
+          "ambiguous_impact"
+        ]
+      }
+    ]
+  }
+}

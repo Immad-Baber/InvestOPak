@@ -1,0 +1,48 @@
+{
+  "catalog_name": "InvestOPak Complete Experiment & Validation Results Archive",
+  "directory": "results/",
+  "total_json_files": 29,
+  "categories": {
+    "ml_forecasting_and_ablations": [
+      {"file": "exp_comprehensive_final_results.json", "description": "Consolidated 21-fold historical + multimodal fusion + Oct-Nov diagnostic results"},
+      {"file": "exp_final_multimodal_v2_results.json", "description": "Controlled multimodal ablation (5D, 10D, 20D) using track_c_news_panel_v2, quiet OOS, PIT liquid universe, and post-2026-10-01 slice"},
+      {"file": "exp_final_selective_comparison_results.json", "description": "Head-to-head Cal-frozen selective prediction (100%..10% coverage) across Frozen 2023, Annual 2024, and Monthly 2026"},
+      {"file": "exp_focused_rolling_sector_results.json", "description": "Rolling 2Y/3Y training-window comparison and quantitative sector-context (SEC_10) evaluation across 2024-2026"},
+      {"file": "exp_frozen_2026_monthly_diag_results.json", "description": "Frozen <=2023-trained / 2024-calibrated month-by-month 2026 diagnostic (5D & 10D) + post-2026-10-01 slice"},
+      {"file": "exp_historical_and_repro_results.json", "description": "21-fold Technical-only benchmark (2006-2026), fusion configs (T+N+S, T+N+F+S, RedTech+N), and post-2026-10-01 reproduction"},
+      {"file": "exp_monthly_2026_results.json", "description": "Month-by-month expanding-window retraining (2026-01..2026-10) for T and T+F across 5D, 10D, 20D"},
+      {"file": "exp_targeted_news_validation_results.json", "description": "Isolated news-group ablations and 1,000-replicate date-block bootstraps"},
+      {"file": "exp_walkforward_fusion_results.json", "description": "3-fold expanding-window walk-forward (2024, 2025, 2026) across E01-E13 + RN4 and selective prediction"},
+      {"file": "threshold_20d_sensitivity.json", "description": "20D classification threshold sensitivity analysis"},
+      {"file": "challenge_evaluated_results.json", "description": "Challenge evaluation set results"}
+    ],
+    "production_benchmarks_and_audits": [
+      {"file": "candidate_and_prod_benchmarks.json", "description": "OOS benchmarks and confidence intervals for candidate_5d_tn, candidate_10d_tnh, candidate_20d_tfn, and production models"},
+      {"file": "model_manifest_and_metrics.json", "description": "Canonical model manifest, feature counts, SHA-256 hashes, and metrics"},
+      {"file": "candidate_models_audit_snapshot.json", "description": "Audit snapshot of candidate model artifacts"},
+      {"file": "genuine_leakage_audit_results.json", "description": "Point-in-time and zero-leakage verification audit (max_diff = 0.0)"}
+    ],
+    "recommendation_engine_backtests": [
+      {"file": "recommendation_backtest_2025_2026.json", "description": "Frozen synthesizer OOS backtest across 4,292 non-overlapping 10D rebalance observations (45 dates, 100 equities, Jan 2025-Oct 2026)"},
+      {"file": "recommendation_backtest_audit.json", "description": "Verification audit comparing synthesizer vs forecast-only baseline, guardrail unit checks, reconciliation, and date-clustered 95% CIs"},
+      {"file": "recommendation_backtest_10stock_quarterly_2022_2026.json", "description": "Quarterly 10-stock benchmark backtest (19 rebalance dates, 190 decisions, Dev <=2023 vs OOS 2024-2026)"}
+    ],
+    "independent_multi_track_research_v2": [
+      {"file": "independent_v2_master_research_results.json", "description": "Master summary of independent Track A/B/C and fusion research"},
+      {"file": "independent_v2_track_a_technical_results.json", "description": "Track A (Technical) model results"},
+      {"file": "independent_v2_track_b_fundamental_results.json", "description": "Track B (Fundamental) model results"},
+      {"file": "independent_v2_track_c_news_results.json", "description": "Track C (News Sentiment) model results"}
+    ],
+    "nlp_and_data_quality": [
+      {"file": "nlp_human_evaluation_results.json", "description": "FinBERT vs domain lexicon baseline on 250 manually annotated PSX articles"},
+      {"file": "nlp_stacked_calibrator_results.json", "description": "FinBERT temperature scaling calibration results (ECE reduction)"},
+      {"file": "nlp_full_corpus_finbert_reconciliation.json", "description": "Full corpus FinBERT entity filtering and reconciliation metrics"},
+      {"file": "nlp_model_evaluation_metrics.json", "description": "NLP sentiment model evaluation metrics"},
+      {"file": "module0_quality_summary.json", "description": "Module 0 OHLCV data cleaning and quality summary"}
+    ],
+    "risk_and_software_testing": [
+      {"file": "risk_engine_numerical_validation.json", "description": "Risk engine return conventions, lookback minimums, and manual numerical reference check"},
+      {"file": "automated_test_suite_results.json", "description": "Pytest canonical (137/137) and live (132 passed, 8 skipped) runs, portability (14/14), and JS/HTML syntax checks (25/25)"}
+    ]
+  }
+}

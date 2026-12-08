@@ -1,0 +1,55 @@
+{
+  "validation_name": "Automated Software & Quantitative Test Suite Results",
+  "source_report": "FYP1_FINAL_REPORT_EVIDENCE/08_Testing_and_Validation.md",
+  "runs": {
+    "canonical_verification_2026_12_04": {
+      "python_version": "3.12.10",
+      "hmmlearn_version": "0.3.3",
+      "passed": 137,
+      "skipped": 0,
+      "failed": 0,
+      "includes": [
+        "test_database.py",
+        "test_storage.py",
+        "test_regime.py",
+        "test_walkforward.py",
+        "test_api.py",
+        "test_auth.py",
+        "test_conflicts.py",
+        "test_dataset_builder.py",
+        "test_ml_engine.py",
+        "test_explainability_engine.py",
+        "test_fundamental_engine.py",
+        "test_fyp1_quantitative_engine.py",
+        "test_ga.py",
+        "test_indicators.py",
+        "test_recommender.py",
+        "test_technical_engine.py",
+        "test_track_record.py",
+        "test_backtest.py",
+        "test_calibration.py",
+        "test_data_loader.py",
+        "test_eval_regime.py"
+      ]
+    },
+    "live_run_2026_12_05": {
+      "python_version": "3.14",
+      "command": "python -m pytest tests/ -q --tb=no",
+      "passed": 132,
+      "skipped": 8,
+      "failed": 0,
+      "duration_seconds": 307.84,
+      "skip_reason": "hmmlearn-dependent tests"
+    },
+    "cross_machine_portability": {
+      "test_file": "test_cross_machine_portability.py",
+      "passed": 14,
+      "total": 14
+    },
+    "frontend_js_html_syntax_check": {
+      "node_version": "v24.20.0",
+      "script_blocks_passed": 25,
+      "script_blocks_total": 25
+    }
+  }
+}

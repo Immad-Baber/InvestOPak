@@ -1,0 +1,31 @@
+{
+  "validation_name": "Risk Engine Numerical Validation (FYP1 Final)",
+  "source_report": "docs/reports/RISK_ENGINE_NUMERICAL_VALIDATION.md",
+  "module": "InvestOPak/backend/risk_engine.py",
+  "test_suite": "InvestOPak/tests/test_fyp1_quantitative_engine.py",
+  "conventions": {
+    "return_convention_drawdown_var_es_sharpe_sortino_beta": "simple daily returns close.pct_change()",
+    "return_convention_volatility": "log returns ln(C_t / C_{t-1}), std(ddof=1) * sqrt(252) * 100",
+    "var_es_units": "positive loss-magnitude percentages with ES >= VaR >= 0",
+    "sharpe_sortino": "annualized (* 252 mean / * sqrt(252) std or downside deviation) with 0.0% excess return baseline",
+    "heuristic_composite_score_weights": {"volatility": 0.30, "drawdown": 0.25, "expected_shortfall": 0.25, "liquidity": 0.20}
+  },
+  "lookback_minimums_sessions": {
+    "lt_5": {"status": "insufficient_data", "risk_classification": "Unavailable", "heuristic_risk_score": null},
+    "5_to_19": {"risk_classification": "Unavailable", "heuristic_risk_score": null},
+    "ge_20": ["volatility_20d", "median_turnover_20d_pkr", "zero_volume_ratio_60d_pct"],
+    "ge_30_aligned": ["market_beta_60d_vs_kse100"],
+    "ge_60": ["downside_deviation_252d", "var_95_1d", "es_95_1d", "sharpe_ratio", "sortino_ratio"]
+  },
+  "manual_synthetic_reference_test": {
+    "test_name": "test_risk_engine_manual_numerical_reference",
+    "input": "60 alternating +1% / -1% daily returns",
+    "expected_annualized_volatility_pct": 16.008,
+    "expected_var_95_1d_pct": 1.00,
+    "status": "passed"
+  },
+  "ogdc_example_metrics": {
+    "var_95_1d_pct": 2.96,
+    "es_95_1d_pct": 4.11
+  }
+}

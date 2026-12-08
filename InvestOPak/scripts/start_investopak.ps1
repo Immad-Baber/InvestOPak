@@ -10,7 +10,7 @@
 #    first, and a refused IPv6 connection costs about 2 seconds per request.
 param([switch]$RefreshNews, [switch]$NoModule2)
 
-$root    = $PSScriptRoot
+$root    = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $module2 = Join-Path $root "module 2 news sentiment analysis"
 $app     = Join-Path $root "InvestOPak"
 if (-not (Test-Path $app)) { Write-Host "Folder not found: $app" -ForegroundColor Red; Read-Host "Press Enter to exit"; exit 1 }

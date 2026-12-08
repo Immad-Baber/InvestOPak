@@ -134,7 +134,7 @@ jobs:
 
       - name: Run cross-machine portability verification (with PostgreSQL)
         run: |
-          python test_cross_machine_portability.py
+          python tests/test_cross_machine_portability.py
 
   release:
     name: Build & Draft Release Archive

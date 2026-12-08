@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 INVESTOPAK_DIR = REPO_ROOT / "InvestOPak"
 BACKEND_DIR = INVESTOPAK_DIR / "backend"
 MODELS_DIR = REPO_ROOT / "investopak_fusion_research" / "models"

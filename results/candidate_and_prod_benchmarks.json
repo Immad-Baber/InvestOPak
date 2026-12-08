@@ -1,0 +1,187 @@
+{
+  "candidate_baselines_and_cis": {
+    "5d": {
+      "n_eval": 41447,
+      "model_acc": 0.4365,
+      "model_acc_95ci": [
+        0.4259,
+        0.4497
+      ],
+      "model_log_loss": 1.0622,
+      "model_brier": 0.6412,
+      "uniform_log_loss": 1.0986,
+      "uniform_brier": 0.6667,
+      "train_prior_probs": [
+        0.291,
+        0.4168,
+        0.2923
+      ],
+      "train_prior_log_loss": 1.0856,
+      "train_prior_brier": 0.6577,
+      "beats_uniform_logloss": true,
+      "beats_prior_logloss": true
+    },
+    "10d": {
+      "n_eval": 41417,
+      "model_acc": 0.4046,
+      "model_acc_95ci": [
+        0.3924,
+        0.4177
+      ],
+      "model_log_loss": 1.0774,
+      "model_brier": 0.6525,
+      "uniform_log_loss": 1.0986,
+      "uniform_brier": 0.6667,
+      "train_prior_probs": [
+        0.3146,
+        0.363,
+        0.3225
+      ],
+      "train_prior_log_loss": 1.0974,
+      "train_prior_brier": 0.6658,
+      "beats_uniform_logloss": true,
+      "beats_prior_logloss": true
+    },
+    "20d": {
+      "n_eval": 41357,
+      "model_acc": 0.5481,
+      "model_acc_95ci": [
+        0.5333,
+        0.5631
+      ],
+      "model_log_loss": 0.6928,
+      "model_brier": 0.2495,
+      "uniform_log_loss": 0.6931,
+      "uniform_brier": 0.25,
+      "train_prior_probs": [
+        0.503,
+        0.497
+      ],
+      "train_prior_log_loss": 0.6932,
+      "train_prior_brier": 0.25,
+      "beats_uniform_logloss": true,
+      "beats_prior_logloss": true
+    }
+  },
+  "production_full_universe_oos": {
+    "canonical_dataset_source": "InvestOPak/backend/data/stocks/*.csv + fundamentals_pit_v2.parquet",
+    "dataset_sha256": "5e5e3c001c28a360cf8c42d3fe5b46596b71534a528aac4a4f5011f68dc8a0e7",
+    "deployment_total_samples": 1159893,
+    "eligible_stocks_count": 508,
+    "excluded_stocks_count": 30,
+    "excluded_stocks": {
+      "KSE100_INDEX_HISTORY_2002_2026": "non_stock_archive_or_index_excluded",
+      "PSX_2002_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2003_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2004_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2005_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2006_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2007_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2008_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2009_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2010_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2011_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2012_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2013_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2014_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2015_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2016_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2017_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2018_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2019_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2020_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2021_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2022_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2023_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2024_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2025_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "PSX_2026_FULL_DATA": "non_stock_archive_or_index_excluded",
+      "SARMAAYA_ALL_HISTORICAL_DATA": "non_stock_archive_or_index_excluded",
+      "KSE100": "benchmark_index_or_archive_excluded",
+      "PSX": "benchmark_index_or_archive_excluded",
+      "SARMAAYA": "load_error: KeyError"
+    },
+    "latest_dataset_date": "2026-11-03",
+    "train_period": "2000-08-15 to 2024-06-28",
+    "eval_period": "2025-01-01 to 2026-11-03",
+    "n_train": 867501,
+    "n_eval": 228467,
+    "features_used": 65,
+    "accuracy": 0.3847,
+    "balanced_accuracy": 0.3758,
+    "macro_f1": 0.3578,
+    "log_loss": 1.0971,
+    "reg_mae_pct": 12.14,
+    "reg_rmse_pct": 23.55,
+    "reg_r2": -0.0681,
+    "reg_sign_accuracy": 0.4999,
+    "reg_eval_quantiles_pct": {
+      "0.0": -99.87,
+      "0.01": -32.19,
+      "0.05": -18.18,
+      "0.5": 0.09,
+      "0.95": 31.18,
+      "0.99": 84.29,
+      "1.0": 665.99
+    },
+    "reg_naive_baselines": {
+      "zero": {
+        "const_pct": 0.0,
+        "mae_pct": 11.76,
+        "rmse_pct": 23.02
+      },
+      "train_mean": {
+        "const_pct": 1.65,
+        "mae_pct": 11.86,
+        "rmse_pct": 22.84
+      },
+      "train_median": {
+        "const_pct": 0.09,
+        "mae_pct": 11.76,
+        "rmse_pct": 23.01
+      }
+    },
+    "reg_top5_abs_errors": [
+      {
+        "symbol": "ICIBL",
+        "date": "2025-05-30",
+        "close": 1.47,
+        "target_ret_pct": 665.99,
+        "pred_ret_pct": 2.27,
+        "abs_err_pct": 663.71
+      },
+      {
+        "symbol": "ICIBL",
+        "date": "2025-05-27",
+        "close": 1.55,
+        "target_ret_pct": 597.42,
+        "pred_ret_pct": 1.89,
+        "abs_err_pct": 595.53
+      },
+      {
+        "symbol": "ASTM",
+        "date": "2026-07-24",
+        "close": 23.84,
+        "target_ret_pct": 572.57,
+        "pred_ret_pct": 0.87,
+        "abs_err_pct": 571.7
+      },
+      {
+        "symbol": "KHYT",
+        "date": "2025-05-05",
+        "close": 501.94,
+        "target_ret_pct": 572.74,
+        "pred_ret_pct": 1.61,
+        "abs_err_pct": 571.13
+      },
+      {
+        "symbol": "KPUS",
+        "date": "2026-03-19",
+        "close": 125.93,
+        "target_ret_pct": 568.92,
+        "pred_ret_pct": 4.71,
+        "abs_err_pct": 564.21
+      }
+    ]
+  }
+}

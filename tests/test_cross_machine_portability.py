@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 # Paths
-REPO_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 INVESTOPAK_DIR = REPO_ROOT / "InvestOPak"
 BACKEND_DIR = INVESTOPAK_DIR / "backend"
 
@@ -110,7 +110,7 @@ def test_req4_gitignore():
 
 def test_req5_reproducible_setup():
     """5. Reproducible setup script availability."""
-    setup_file = REPO_ROOT / "setup_environment.py"
+    setup_file = REPO_ROOT / "InvestOPak" / "scripts" / "setup_environment.py"
     passed = setup_file.exists() and setup_file.stat().st_size > 1000
     record_result(5, "Automated setup script setup_environment.py present", passed,
                   f"File size: {setup_file.stat().st_size} bytes")
@@ -239,7 +239,6 @@ def test_req9_fresh_isolated_directory():
             shutil.copytree(REPO_ROOT / "investopak_fusion_research", sim_repo / "investopak_fusion_research")
         if (REPO_ROOT / "independent_forecasting_v2").exists():
             shutil.copytree(REPO_ROOT / "independent_forecasting_v2", sim_repo / "independent_forecasting_v2")
-        shutil.copy(REPO_ROOT / "setup_environment.py", sim_repo / "setup_environment.py")
 
         # Run diagnostic report in the isolated folder
         cmd = [sys.executable, "-c", "import sys; from pathlib import Path; p = Path.cwd(); sys.path.insert(0, str(p)); sys.path.insert(0, str(p/'InvestOPak')); from backend.system_health import get_system_diagnostic_report; rep = get_system_diagnostic_report(); print('ISOLATED_STATUS:', rep['status'])"]

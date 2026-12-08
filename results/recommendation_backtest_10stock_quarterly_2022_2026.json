@@ -1,0 +1,41 @@
+{
+  "experiment_name": "Historical Recommendation Strategy Backtest (10-Stock Quarterly, 2022-2026)",
+  "source_report": "docs/reports/RECOMMENDATION_BACKTEST_RESULTS.md",
+  "setup": {
+    "universe": ["OGDC", "PPL", "FFC", "LUCK", "SYS", "HBL", "UBL", "MARI", "PSO", "SEARL"],
+    "universe_size": 10,
+    "rebalance_cadence": "Quarterly non-overlapping 60-trading-day steps",
+    "rebalance_dates": 19,
+    "total_decisions": 190,
+    "period": "2022-2026",
+    "horizon": "10d",
+    "transaction_cost_bps": 25
+  },
+  "development_split_le_2023": {
+    "n_periods": 9,
+    "strategies": {
+      "buy_and_hold_universe": {"total_return_pct": 10.03, "sharpe": 0.6473, "sortino": 1.3058, "max_drawdown_pct": -25.16, "win_rate_pct": 33.33, "trades": 0, "coverage_pct": 100.0},
+      "kse100_benchmark": {"total_return_pct": 47.21, "sharpe": 1.7518, "sortino": 7.9661, "max_drawdown_pct": -10.35, "win_rate_pct": 44.44, "trades": 0, "coverage_pct": 100.0},
+      "forecast_only_10d": {"total_return_pct": 6.85, "sharpe": 0.5449, "sortino": 0.7150, "max_drawdown_pct": -17.27, "win_rate_pct": 33.33, "trades": 42, "coverage_pct": 28.89},
+      "forecast_plus_risk_gate": {"total_return_pct": 18.94, "sharpe": 0.9391, "sortino": 1.0223, "max_drawdown_pct": -18.38, "win_rate_pct": 44.44, "trades": 34, "coverage_pct": 22.22},
+      "full_synthesizer": {"total_return_pct": 31.23, "sharpe": 1.3432, "sortino": 2.3545, "max_drawdown_pct": -15.04, "win_rate_pct": 33.33, "trades": 54, "coverage_pct": 48.89}
+    }
+  },
+  "oos_split_2024_2026": {
+    "n_periods": 10,
+    "strategies": {
+      "buy_and_hold_universe": {"total_return_pct": 97.63, "sharpe": 2.6477, "sortino": 4.8605, "max_drawdown_pct": -9.39, "win_rate_pct": 80.00, "trades": 0, "coverage_pct": 100.0},
+      "kse100_benchmark": {"total_return_pct": 167.63, "sharpe": 4.6127, "sortino": 10.1380, "max_drawdown_pct": -5.39, "win_rate_pct": 90.00, "trades": 0, "coverage_pct": 100.0},
+      "forecast_only_10d": {"total_return_pct": 23.93, "sharpe": 1.0419, "sortino": 1.0812, "max_drawdown_pct": -30.67, "win_rate_pct": 50.00, "trades": 49, "coverage_pct": 39.00},
+      "forecast_plus_risk_gate": {"total_return_pct": -2.30, "sharpe": 0.2038, "sortino": 0.1669, "max_drawdown_pct": -33.03, "win_rate_pct": 40.00, "trades": 39, "coverage_pct": 29.00},
+      "full_synthesizer": {"total_return_pct": 21.97, "sharpe": 1.0482, "sortino": 0.9666, "max_drawdown_pct": -30.46, "win_rate_pct": 50.00, "trades": 51, "coverage_pct": 49.00}
+    }
+  },
+  "full_period_action_distribution": {
+    "total_decisions": 190,
+    "BUY": {"count": 93, "pct": 48.95},
+    "AVOID": {"count": 58, "pct": 30.53},
+    "HOLD": {"count": 39, "pct": 20.53},
+    "ABSTAIN": {"count": 0, "pct": 0.00}
+  }
+}

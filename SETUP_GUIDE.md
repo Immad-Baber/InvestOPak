@@ -53,7 +53,7 @@ Individual commands:
 5. **Run Full Test Suite & Portability Suite**:
    ```bash
    cd InvestOPak && python -m pytest tests -v --tb=short
-   cd .. && python test_cross_machine_portability.py
+   cd .. && python tests/test_cross_machine_portability.py
    ```
 
 ---

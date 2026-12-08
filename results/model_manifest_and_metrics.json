@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-12-04T13:48:29.945715",
+  "models": {
+    "5d": {
+      "file": "InvestOPak\\backend\\models\\candidate_5d_tn.joblib",
+      "model_id": "V3_H5_PURGED_TN",
+      "modality": "T+N",
+      "feature_count": 63,
+      "temperature_oos": 1.5291,
+      "n_train": 168560,
+      "n_calib": 24439,
+      "n_eval": 41447,
+      "sha256": "aa62891c4f9f5b8ba756d9c4cc4840614b2759a79b766522f8e6eb6c93cf6285",
+      "calibrated_metrics": {
+        "accuracy": 0.4365,
+        "balanced_accuracy": 0.4087,
+        "macro_f1": 0.4031,
+        "class_precision": [
+          0.3868,
+          0.4905,
+          0.3575
+        ],
+        "class_recall": [
+          0.3088,
+          0.6466,
+          0.2707
+        ],
+        "log_loss": 1.0622,
+        "brier": 0.6412,
+        "ece": 0.0077,
+        "reliability": [
+          {
+            "bin": "0.3-0.4",
+            "n": 16916,
+            "avg_conf": 0.3737,
+            "emp_acc": 0.3805
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 18943,
+            "avg_conf": 0.4399,
+            "emp_acc": 0.4431
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 4568,
+            "avg_conf": 0.5365,
+            "emp_acc": 0.5598
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 822,
+            "avg_conf": 0.6367,
+            "emp_acc": 0.6411
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 189,
+            "avg_conf": 0.7373,
+            "emp_acc": 0.8995
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 9,
+            "avg_conf": 0.8168,
+            "emp_acc": 1.0
+          }
+        ]
+      }
+    },
+    "10d": {
+      "file": "InvestOPak\\backend\\models\\candidate_10d_tnh.joblib",
+      "model_id": "V3_H10_PURGED_TNH_PROXY",
+      "modality": "T+N+KSE100-Proxy",
+      "feature_count": 66,
+      "temperature_oos": 1.9937,
+      "n_train": 168050,
+      "n_calib": 23930,
+      "n_eval": 41417,
+      "sha256": "a15c0e50d33823feb3f9af9053be2899d0d1654f4a245617b22f5f1653220f29",
+      "calibrated_metrics": {
+        "accuracy": 0.4046,
+        "balanced_accuracy": 0.4034,
+        "macro_f1": 0.4032,
+        "class_precision": [
+          0.386,
+          0.4499,
+          0.3767
+        ],
+        "class_recall": [
+          0.3602,
+          0.433,
+          0.417
+        ],
+        "log_loss": 1.0774,
+        "brier": 0.6525,
+        "ece": 0.0026,
+        "reliability": [
+          {
+            "bin": "0.3-0.4",
+            "n": 22538,
+            "avg_conf": 0.3731,
+            "emp_acc": 0.3727
+          },
+          {
+            "bin": "0.4-0.5",
+            "n": 16898,
+            "avg_conf": 0.4328,
+            "emp_acc": 0.4295
+          },
+          {
+            "bin": "0.5-0.6",
+            "n": 1738,
+            "avg_conf": 0.534,
+            "emp_acc": 0.5282
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 236,
+            "avg_conf": 0.6354,
+            "emp_acc": 0.75
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 7,
+            "avg_conf": 0.7117,
+            "emp_acc": 1.0
+          }
+        ]
+      }
+    },
+    "20d": {
+      "file": "InvestOPak\\backend\\models\\candidate_20d_tfn.joblib",
+      "model_id": "V3_H20_PURGED_TFN",
+      "modality": "T+F+N",
+      "feature_count": 75,
+      "temperature_oos": 1.4562,
+      "n_train": 167030,
+      "n_calib": 22910,
+      "n_eval": 41357,
+      "sha256": "0919ec49a0b33f8f2fda7b999c352d0cdef08bcd493e95380353f112007b1a81",
+      "calibrated_metrics": {
+        "accuracy": 0.5481,
+        "balanced_accuracy": 0.5485,
+        "macro_f1": 0.5475,
+        "class_precision": [
+          0.5401,
+          0.5576
+        ],
+        "class_recall": [
+          0.5896,
+          0.5074
+        ],
+        "log_loss": 0.6928,
+        "brier": 0.2495,
+        "ece": 0.0494,
+        "reliability": [
+          {
+            "bin": "0.5-0.6",
+            "n": 23913,
+            "avg_conf": 0.5473,
+            "emp_acc": 0.5183
+          },
+          {
+            "bin": "0.6-0.7",
+            "n": 13231,
+            "avg_conf": 0.643,
+            "emp_acc": 0.5786
+          },
+          {
+            "bin": "0.7-0.8",
+            "n": 3941,
+            "avg_conf": 0.7344,
+            "emp_acc": 0.6123
+          },
+          {
+            "bin": "0.8-0.9",
+            "n": 272,
+            "avg_conf": 0.8184,
+            "emp_acc": 0.7574
+          }
+        ],
+        "auroc": 0.5703
+      }
+    }
+  }
+}
