@@ -108,6 +108,7 @@
                     <div id="lightweight-chart-container" style="height: 380px; width: 100%; border-radius: var(--radius-md); background: var(--bg-primary); display: flex; align-items: center; justify-content: center;">
                         <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fas fa-circle-notch fa-spin"></i> Loading Technical Chart...</span>
                     </div>
+                    <div id="adaptive-oscillators-container" style="display:grid;gap:0.65rem;margin-top:0.65rem;"></div>
                 </div>
             </div>
 
@@ -164,6 +165,7 @@
                                 <option value="ema">EMA</option><option value="sma">SMA</option><option value="rsi">RSI</option>
                                 <option value="macd">MACD</option><option value="bb">Bollinger Bands</option>
                                 <option value="atr">ATR</option><option value="adx">ADX</option><option value="stoch">Stochastic</option>
+                                <option value="obv">OBV</option>
                             </select>
                             <button type="button" id="add-indicator-btn" class="tab-btn">Add indicator</button>
                             <button type="button" id="reset-indicators-btn" class="tab-btn">Reset</button>
@@ -1201,7 +1203,7 @@
         });
     </script>
     <script src="js/main.js?v=20261207_uimode8"></script>
-    <script src="js/adaptive-analysis.js?v=20261208_fix1"></script>
+    <script src="js/adaptive-analysis.js?v=20261209_indfix1"></script>
     <script src="js/news.js?v=20261206_sectors1"></script>
     <script src="js/live-market.js?v=20261024_1"></script>
 </body>
