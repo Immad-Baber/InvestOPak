@@ -437,7 +437,7 @@
                             <i class="fas fa-circle-info" style="color:var(--accent-color); font-size:1.05rem; margin-top:2px;"></i>
                             <div>
                                 <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.2rem;" id="fund-empty-title">No Verified Point-in-Time Financial Filings Available</div>
-                                <div>Authentic quarterly financial statements are currently covered for <strong>184 major PSX equities</strong> (2,421 PIT filings). InvestOPak does not fabricate synthetic financial ratios for uncovered tickers &mdash; technical indicators, HMM + stacker regime, risk metrics, and calibrated ML forecasts above remain active.</div>
+                                <div id="fund-empty-desc">Authentic quarterly financial statements are currently covered for <strong>184 major PSX equities</strong> (2,421 PIT filings). InvestOPak does not fabricate synthetic financial ratios for uncovered tickers &mdash; technical indicators, HMM + stacker regime, risk metrics, and calibrated ML forecasts above remain active.</div>
                             </div>
                         </div>
                     </div>
@@ -641,6 +641,7 @@
                         setTxt('ml-narrative-body', isNotFound ? `Unknown PSX ticker '${cleanTicker}'. Verify the symbol or choose a listed company from the search bar.` : 'Price data unavailable.');
                         ['fund-card-grid', 'fund-pillar-bars', 'fund-card-details'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
                         setTxt('fund-empty-title', isNotFound ? `Unknown PSX Ticker '${cleanTicker}' (HTTP 404)` : `No Financial Filings for ${cleanTicker}`);
+                        setTxt('fund-empty-desc', isNotFound ? `No PSX price history or financial filings exist for '${cleanTicker}'. Please verify the ticker symbol or pick a listed company from the search bar.` : `No point-in-time financial statements are currently available for ${cleanTicker}.`);
                         const fundEmpty = document.getElementById('fund-card-empty');
                         if (fundEmpty) fundEmpty.style.display = 'block';
 
