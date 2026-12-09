@@ -549,12 +549,15 @@
                 
                 let mockData = [];
                 const cleanTicker = ticker.replace(/(NC|XD|XR|XB|SPOT)$/, '').trim().toUpperCase();
+                const safeTxt = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
                 const labBtn = document.getElementById('btn-open-forecasting-lab');
                 if (labBtn) labBtn.href = `forecasting-lab.html?ticker=${encodeURIComponent(cleanTicker)}`;
+                let candlesStatus = 0;
                 
                 try {
                     // Full history from the light endpoint: no regime model to wait for, so the chart draws at once.
                     const apiResponse = await fetch(`/api/stocks/${encodeURIComponent(cleanTicker)}/candles`);
+                    candlesStatus = apiResponse.status;
                     if (!apiResponse.ok) throw new Error(`Candles API returned ${apiResponse.status}`);
                     const candleJson = await apiResponse.json();
                     window.investOPakCandleData = candleJson.candles || [];
@@ -602,7 +605,47 @@
                     } catch {}
                     
                     if (!mockData.length) {
-                        chartContainer.innerHTML = `<div style="padding:1rem;color:var(--text-secondary);font-size:.85rem;"><i class="fas fa-circle-info" style="color:var(--accent-color);margin-right:6px;"></i> Historical PSX price candles for <strong>${cleanTicker}</strong> are currently synchronizing. Please select another stock or refresh.</div>`;
+                        const isNotFound = candlesStatus === 404;
+                        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+                        const safeSym = safeTxt(cleanTicker);
+                        const titleEl = document.getElementById('stock-report-title');
+                        if (titleEl) titleEl.innerHTML = `${safeSym} <span style="font-size:0.95rem;color:${isNotFound ? '#ef4444' : 'var(--text-secondary)'};font-weight:600;">${isNotFound ? 'Unknown PSX Ticker (404)' : 'Data Unavailable'}</span>`;
+                        const hdrEl = document.getElementById('stock-price-header');
+                        if (hdrEl) hdrEl.innerHTML = `<span style="color:${isNotFound ? '#ef4444' : 'var(--text-secondary)'};font-size:0.95rem;font-weight:700;"><i class="fas fa-circle-exclamation" style="margin-right:6px;"></i>${isNotFound ? 'Ticker Not Found (HTTP 404)' : 'Price Data Unavailable'}</span>`;
+                        setTxt('comp-sector', isNotFound ? 'Not Listed on PSX' : 'Unavailable');
+                        setTxt('comp-last-session', 'N/A');
+                        setTxt('comp-range', 'N/A');
+                        setTxt('comp-turnover', 'N/A');
+                        const chartBadge = document.getElementById('chart-data-badge');
+                        if (chartBadge) {
+                            chartBadge.className = 'badge bearish-badge';
+                            chartBadge.innerHTML = `<i class="fas fa-circle-exclamation" style="font-size:0.65rem;"></i> ${isNotFound ? 'HTTP 404 · Not Found' : 'Data Unavailable'}`;
+                        }
+                        setTxt('adaptive-api-status', isNotFound ? 'HTTP 404 · Unknown Ticker' : 'Unavailable');
+                        setTxt('hmm-regime-value', 'Unavailable');
+                        setTxt('hmm-regime-meta', isNotFound ? `No PSX price history found for '${cleanTicker}'.` : 'Price history could not be loaded.');
+                        setTxt('raw-regime-conf', 'N/A');
+                        setTxt('calibrated-outcome-prob', 'N/A');
+                        const recBadge = document.getElementById('sd-rec-badge');
+                        if (recBadge) { recBadge.textContent = 'NOT FOUND'; recBadge.className = 'badge bearish-badge'; }
+                        setTxt('sd-rec-action', isNotFound ? 'Unavailable (HTTP 404)' : 'Unavailable');
+                        setTxt('sd-rec-reason', isNotFound ? `Unknown symbol '${cleanTicker}': no PSX history exists, so no recommendation is issued.` : 'Data unavailable.');
+                        setTxt('sd-risk-class', 'Unavailable');
+                        setTxt('sd-risk-metrics', 'No trading history.');
+                        setTxt('sd-sector-name', 'Unmapped');
+                        setTxt('sd-sector-metrics', 'N/A');
+                        setTxt('sd-conflicts-count', '0 (No Data)');
+                        const mlBadge = document.getElementById('ml-status-badge');
+                        if (mlBadge) { mlBadge.textContent = isNotFound ? 'HTTP 404 · Not Found' : 'Unavailable'; }
+                        setTxt('ml-narrative-headline', `Multi-Factor Model Unavailable for ${cleanTicker}`);
+                        setTxt('ml-narrative-body', isNotFound ? `Unknown PSX ticker '${cleanTicker}'. Verify the symbol or choose a listed company from the search bar.` : 'Price data unavailable.');
+                        ['fund-card-grid', 'fund-pillar-bars', 'fund-card-details'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+                        setTxt('fund-empty-title', isNotFound ? `Unknown PSX Ticker '${cleanTicker}' (HTTP 404)` : `No Financial Filings for ${cleanTicker}`);
+                        const fundEmpty = document.getElementById('fund-card-empty');
+                        if (fundEmpty) fundEmpty.style.display = 'block';
+
+                        chartContainer.style.display = 'flex';
+                        chartContainer.innerHTML = `<div style="padding:1.5rem;text-align:center;color:var(--text-secondary);font-size:0.9rem;max-width:520px;"><div style="color:${isNotFound ? '#ef4444' : 'var(--text-primary)'};font-weight:700;font-size:1rem;margin-bottom:6px;"><i class="fas fa-triangle-exclamation" style="margin-right:6px;"></i>${isNotFound ? `HTTP 404 — Unknown Stock Ticker '${safeSym}'` : `Historical Data Unavailable for '${safeSym}'`}</div>${isNotFound ? 'No PSX OHLCV price history exists for this symbol. Check the ticker spelling or pick a listed company from the search bar above.' : 'Historical PSX price candles could not be loaded right now. Please select another stock or refresh.'}</div>`;
                         return;
                     }
                 }
